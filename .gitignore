@@ -1,0 +1,92 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test / type-check / coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ---------------------------------------------------------------------------
+# massql / mass-spec working files
+# ---------------------------------------------------------------------------
+# massql writes feather caches next to whatever file it reads.
+*.msql.feather
+*_ms1.msql.feather
+*_ms2.msql.feather
+
+# Intermediate MGFs written by msql_backend / batch_screen.
+temp_mgf/
+ba_massql_*/
+
+# Annotation outputs — regenerate with annotate_spectrum.py / batch_screen.py
+# rather than committing them, so results always match the current rules.
+results.tsv
+scan_*.json
+
+# Raw acquisition data: too large for git, and not the source of truth for
+# anything here. Keep it alongside the repo, not inside it.
+*.mzML
+*.mzXML
+*.raw
+*.mgf
+!.claude/skills/**/tests/**/*.mgf
+
+# ---------------------------------------------------------------------------
+# Skill bundles (build artifacts)
+# ---------------------------------------------------------------------------
+# Regenerate with .claude/skills/bile-acid-msms-annotation/scripts/bundle_skill.sh
+.claude/skills/*.zip
+.claude/skills/*.skill
+
+# ---------------------------------------------------------------------------
+# Large source archives
+# ---------------------------------------------------------------------------
+# These exceed GitHub's 100 MB per-file hard limit, so the repository cannot be
+# pushed while they are tracked. They are also redundant: each is a download
+# bundle whose contents are already extracted into directories here.
+#
+# If any of these must be versioned, use Git LFS instead of removing these
+# lines — plain git will reject the push.
+OneDrive_*.zip
+Papers.zip
+transcripts.zip
+*.zip
+# Git patterns are case-sensitive; catch uppercase variants (e.g. MASS_S~2.ZIP).
+*.ZIP
+
+# The Hagey book (~300 MB of PDFs) and the raw page scans (~340 MB). The skill
+# does not read either at runtime; the rules distilled from them live in
+# .claude/skills/bile-acid-msms-annotation/references/.
+The great book from Lee Hagey*/
+Bile Acid PDF Scans/
+
+# ---------------------------------------------------------------------------
+# Editor / OS noise
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

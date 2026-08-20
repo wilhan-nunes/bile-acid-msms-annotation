@@ -1,0 +1,6 @@
+# Runtime dependencies for the bile-acid MassQL annotation scripts.
+massql
+pyteomics
+pyyaml
+numpy
+pandas

@@ -1,4 +1,6 @@
-# Core Skeleton Reference — `structures.pdf` [Structures]
+# Core Skeleton Reference — `assets/structures.pdf` [Structures]
+
+> The diagrams described below are bundled with this skill at `assets/structures.pdf`; open that file when a visual check of ring/substituent positions is needed.
 
 Generic bile-acid-core skeleton diagrams with substitutable positions, used to translate a fragment-based annotation (hydroxylation count/position + carbon count + conjugate) into a structural description. All rings drawn in the standard steroid A(-B-C-D) orientation; substituent positions are labeled X1–X5 (each independently H or OH) plus R for the terminal side-chain group.
 

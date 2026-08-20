@@ -1,0 +1,42 @@
+# Bile-acid MassQL classification hierarchy.
+#
+# Ported from wilhan-nunes/streamlit-Multi-Step-MassQL (bile_acid_tree.yaml).
+# Every node name must exist as a key in massql_queries/massql_queries.yaml,
+# except the three top-level category names (Monohydroxy / Dihydroxy /
+# Trihydroxy), which are grouping labels only and are never queried.
+#
+# A scan is assigned the LONGEST root-to-leaf path whose every query node it
+# satisfied. Pipe-joined names are ambiguity bins, not single compounds:
+# "Di-3,12b-OH|Di-7,12b-OH" means the evidence narrows to those two and does
+# not distinguish between them.
+
+Monohydroxy:
+  Monohydroxy_stage1:
+    Monohydroxy_stage2:
+      Mono-3a-OH: {}
+      Mono-7b-OH: {}
+
+Dihydroxy:
+  Dihydroxy_stage1:
+    Dihydroxy_stage2:
+      Di-1-ketone: {}
+      Di-3,12a-OH|Di-7,12a-OH:
+        Di-3,12a-OH: {}
+        Di-7,12a-OH: {}
+      Di-3,7-OH|Di-3,6-OH|Di-3,12b-OH|Di-7,12b-OH:
+        Di-3,7-OH|Di-3,12b-OH|Di-7,12b-OH:
+          Di-3,7-OH: {}
+          Di-3,12b-OH|Di-7,12b-OH: {}
+        Di-3,6-OH: {}
+
+Trihydroxy:
+  Trihydroxy_stage1:
+    Trihydroxy_stage2:
+      Tri-All_ketone_NEW:
+        Tri-3k_7or12_OH: {}
+        Tri-3a_12k: {}
+      Tri-3,6,7_NEW:
+        Tri-3,6b,7a-OH|Tri-3,6a,7b-OH:
+          Tri-3,6b,7a-OH: {}
+        Tri-3,6a,7a-OH: {}
+      Tri-3,7a,12a-OH_NEW: {}

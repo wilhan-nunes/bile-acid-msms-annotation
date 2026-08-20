@@ -52,7 +52,7 @@ Same overall logic as dihydroxy, without the ketone-filtering step (monoketones 
 5. The muricholic branch can be further refined for C6/C7 stereochemistry; **C3 epimers are NOT resolvable in either branch by MS/MS** — state this explicitly rather than guessing.
 n=1524 reference spectra. **[Mohanty2026-AC, confirmed]**
 
-Full literal MassQL query strings for every branch above (with per-step FDR/FNR, scan counts, and GNPS2 job links) live in `Papers/ac5c05677_si_002.xlsx` — consult that file directly if exact tolerances are needed for a borderline call.
+Full literal MassQL query strings for every branch above (with per-step FDR/FNR, scan counts, and GNPS2 job links) live in `assets/ac5c05677_si_002.xlsx` (bundled with this skill) — consult that file directly if exact tolerances are needed for a borderline call. Note that the queries this skill actually executes are in `scripts/rules/massql_queries.yaml`; the spreadsheet is the published reference with the error rates attached.
 
 ## C. D-ring substituent markers (15/16-hydroxylation, common in birds)
 
