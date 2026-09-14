@@ -27,7 +27,7 @@ This skill provides **rule-based, literature- and specialist-grounded annotation
 | `references/nomenclature_glossary.md` | Naming conventions, taxonomic priors, non-bile-acid contaminant classes to rule out |
 | `scripts/README.md` | The deterministic pre-pass: CLIs, query semantics, and what it does and does not cover |
 
-Two source documents ship alongside these: `assets/ac5c05677_si_002.xlsx` (the published MassQL query table with per-step FDR/FNR, for borderline calls) and `assets/structures.pdf` (core skeleton diagrams). Other sources cited in `citations.md` live outside this skill and may not be present — see that file's "What ships with this skill" section before pointing a user at one.
+Four source documents ship alongside these: `assets/ac5c05677_si_002.xlsx` (the published MassQL query table with per-step FDR/FNR, for borderline calls), `assets/structures.pdf` (core skeleton diagrams), `assets/bax-plate-extractions/` (BAXplate sample-manifest scan + prior transcription CSVs), and `assets/precursor-tables/` (precursor-mass reference-table scan + prior transcription CSVs, including the taurine-conjugate fragment ladders — see `references/citations.md`'s `[Notebook-PrecursorTables]` entry before citing). Other sources cited in `citations.md` live outside this skill and may not be present — see that file's "What ships with this skill" section before pointing a user at one.
 
 ## Deterministic pre-pass — run this first
 
