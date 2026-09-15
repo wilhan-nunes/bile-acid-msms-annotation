@@ -1,0 +1,292 @@
+"Column guide: Precursor_mz (left number) = the precursor ion m/z. Secondary_mz = the second number printed on the row. CONFIRMED ONLY for the Taurine di/tri/tetrahydroxy conjugate ladder sections on pages 3-4 (plain and unsaturated/delta series): Secondary_mz = precursor ion mass minus water (18.02) plus one added hydrogen. This formula is NOT confirmed for any other section in this table (bile alcohol sulfate ladders on pages 6-7, amino-acid conjugates, PEG/surfactants, biogenic amines, lipids, etc.) - there, Secondary_mz and Tertiary_mz are simply the additional value(s) printed on the line with no formula implied."
+
+Page,Section,Precursor_mz,Compound_Assignment,Secondary_mz,Tertiary_mz,Fragment_or_Extra_Values,RT_or_Extra,Text_Color,Flagged_Circled,Notes
+3,Page 3 - Taurine-conjugated di/trihydroxy C-oic ladder,,,,,,,black,,Header text: 'M/z numbers'. Standing note: 'The MS2 will show water-loss fragments as [M+H] peaks'
+3,"Taurine dihydroxy (OH)2 conjugates, C29-C23",587.4089,C29oic(OH)2-tau,570.3810,,,,black,,
+3,"Taurine dihydroxy (OH)2 conjugates, C29-C23",573.3932,C28oic(OH)2-tau,556.3673,,,,black,,
+3,"Taurine dihydroxy (OH)2 conjugates, C29-C23",559.3775,C27oic(OH)2-tau,542.3496,,,,green,,has a 3.53 unk
+3,"Taurine dihydroxy (OH)2 conjugates, C29-C23",545.3620,C26oic(OH)2-tau,528.3342,,,,black,,
+3,"Taurine dihydroxy (OH)2 conjugates, C29-C23",531.1346,C25oic(OH)2-tau,514.3185,,,,black,,
+3,"Taurine dihydroxy (OH)2 conjugates, C29-C23",517.3306,C24oic(OH)2-tau,500.3028,,,,green,,
+3,"Taurine dihydroxy (OH)2 conjugates, C29-C23",503.3141,C23oic(OH)2-tau,486.2871,,,,black,,has a 503 unk @ 8.82 (printed); 'has unk @ 1.98' handwritten in pencil alongside
+3,"Taurine dihydroxy (OH)2 conjugates, unsaturated (delta), C29-C23",585.3940,ΔC29oic(OH)2-tau,568.2661,,,,black,,
+3,"Taurine dihydroxy (OH)2 conjugates, unsaturated (delta), C29-C23",571.3783,ΔC28oic(OH)2-tau,554.3524,,,,black,,
+3,"Taurine dihydroxy (OH)2 conjugates, unsaturated (delta), C29-C23",557.3604,ΔC27oic(OH)2-tau,540.3339,,,,black,precursor value circled in green ink,
+3,"Taurine dihydroxy (OH)2 conjugates, unsaturated (delta), C29-C23",543.3471,ΔC26oic(OH)2-tau,526.3193,,,,black,,
+3,"Taurine dihydroxy (OH)2 conjugates, unsaturated (delta), C29-C23",529.1197,ΔC25oic(OH)2-tau,512.3036,,,,black,,
+3,"Taurine dihydroxy (OH)2 conjugates, unsaturated (delta), C29-C23",515.3157,ΔC24oic(OH)2-tau,498.2879,,,,black,,
+3,"Taurine dihydroxy (OH)2 conjugates, unsaturated (delta), C29-C23",501.2992,ΔC23oic(OH)2-tau,484.2722,,,,black,,
+3,"Taurine trihydroxy (OH)3 conjugates, C29-C23",603.4038,C29oic(OH)3-tau,586.3773,,,,black,,
+3,"Taurine trihydroxy (OH)3 conjugates, C29-C23",589.3881,C28oic(OH)3-tau,572.3616,,,,black,,
+3,"Taurine trihydroxy (OH)3 conjugates, C29-C23",575.3724,C27oic(OH)3-tau,558.3459,,,,black,,"1,2-propane diol 3-ether-NH3"
+3,"Taurine trihydroxy (OH)3 conjugates, C29-C23",561.3562,C26oic(OH)3-tau,544.3297,,,,black,,will p/u C24oic(OH)(K)2-tau
+3,"Taurine trihydroxy (OH)3 conjugates, C29-C23",547.3405,C25oic(OH)3-tau,530.3140,,,,black,,will p/u C24oic(OH)3-NMeTau
+3,"Taurine trihydroxy (OH)3 conjugates, C29-C23",533.3248,C24oic(OH)3-tau,516.2983,,,,green,,also 538.2894-Na; also @ 561.3551 (green)
+3,"Taurine trihydroxy (OH)3 conjugates, C29-C23",519.3091,C23oic(OH)3-tau,502.2826,,,,green,,
+3,"Taurine trihydroxy (OH)3 conjugates, unsaturated (delta), C29-C23",601.3876,ΔC29oic(OH)3-tau,584.3611,,,,black,,
+3,"Taurine trihydroxy (OH)3 conjugates, unsaturated (delta), C29-C23",587.3719,ΔC28oic(OH)3-tau,570.3454,,,,black,,
+3,"Taurine trihydroxy (OH)3 conjugates, unsaturated (delta), C29-C23",573.3562,ΔC27oic(OH)3-tau,556.3297,,,,black,precursor value circled in green ink,
+3,"Taurine trihydroxy (OH)3 conjugates, unsaturated (delta), C29-C23",559.3405,ΔC26oic(OH)3-tau,542.3140,,,,black,,
+3,"Taurine trihydroxy (OH)3 conjugates, unsaturated (delta), C29-C23",545.3248,ΔC25oic(OH)3-tau,528.2983,,,,black,,
+3,"Taurine trihydroxy (OH)3 conjugates, unsaturated (delta), C29-C23",531.3091,ΔC24oic(OH)3-tau,514.2826,,,,green,,
+3,"Taurine trihydroxy (OH)3 conjugates, unsaturated (delta), C29-C23",517.2934,ΔC23oic(OH)3-tau,500.2669,,,,black,,
+3,"Taurine tetrahydroxy (OH)4 conjugates, C29-C26 (continues on page 4)",619.3987,C29oic(OH)4-tau,602.3721,,,,black,,
+3,"Taurine tetrahydroxy (OH)4 conjugates, C29-C26 (continues on page 4)",605.3830,C28oic(OH)4-tau,588.3564,,,,black,,
+3,"Taurine tetrahydroxy (OH)4 conjugates, C29-C26 (continues on page 4)",591.3673,C27oic(OH)4-tau,574.3674,,,,green,secondary value 574.3674 circled in green ink,
+3,"Taurine tetrahydroxy (OH)4 conjugates, C29-C26 (continues on page 4)",577.3516,C26oic(OH)4-tau,560.3250,,,,black,,
+4,"Taurine tetrahydroxy (OH)4 conjugates, C25-C23 (continued from page 3)",563.3359,C25oic(OH)4-tau,546.3093,,,,black,,
+4,"Taurine tetrahydroxy (OH)4 conjugates, C25-C23 (continued from page 3)",549.3203,C24oic(OH)4-tau,532.2940,,,,green,,
+4,"Taurine tetrahydroxy (OH)4 conjugates, C25-C23 (continued from page 3)",535.3045,C23oic(OH)4-tau,518.2783,,,,black,,will p/u a 9.42 unk
+4,"Taurine tetrahydroxy (OH)4 conjugates, unsaturated (delta), C29-C23",617.3830,ΔC29oic(OH)4-tau,600.3564,,,,black,,
+4,"Taurine tetrahydroxy (OH)4 conjugates, unsaturated (delta), C29-C23",603.3673,ΔC28oic(OH)4-tau,586.3407,,,,black,,
+4,"Taurine tetrahydroxy (OH)4 conjugates, unsaturated (delta), C29-C23",589.3516,ΔC27oic(OH)4-tau,572.2325,,,,green,,
+4,"Taurine tetrahydroxy (OH)4 conjugates, unsaturated (delta), C29-C23",575.3359,ΔC26oic(OH)4-tau,558.3093,,,,black,,
+4,"Taurine tetrahydroxy (OH)4 conjugates, unsaturated (delta), C29-C23",561.3202,ΔC25oic(OH)4-tau,544.2936,,,,green,,
+4,"Taurine tetrahydroxy (OH)4 conjugates, unsaturated (delta), C29-C23",547.3045,ΔC24oic(OH)4-tau,530.2779,,,,black,,
+4,"Taurine tetrahydroxy (OH)4 conjugates, unsaturated (delta), C29-C23",533.2888,ΔC23oic(OH)4-tau,516.2633,,,,green,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",341.2466,C23oic(OH)3,,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",392.3155,ΔC24oic(OH),375.2835,,,,green,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",392.8156,,,,,,green,,No compound name given; non-integer-typical mass (.8156) as printed
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",408.3122,ΔC24oic(OH)2,391.2827,,,,green,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",410.3279,C24oic(OH)2,393.3299,,,,green,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",416.316,C24oic(OH)-gly,,,,,black,,will p/u a 9.28 unk
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",424.3058,C24oic(OH)4,442.3160-NH3,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",424.3071,C24oic(OH)2(K)-NH3,407.2806,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",425.3371,,,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",426.3215,C24oic(OH)3-NH3,409.2963,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",432.3104,C24oic(OH)2-gly,450.3102-NH3,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",435.3105,3-acetoC24oic(OH)2,,,"347.29, 329.28, 119.07",,black,,with C-C bond @ C3
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",440.3364,C24oic(OH)3-MeOH,,,,,black,,handwritten pencil label alongside: '3-hydroxyoctadecadienoyl carnitine'
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",442.3160,C24oic(OH)4,424.3058,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",449.2902,3'-acetyl C24oic(OH)3,,,,,black,,'Bufolic acid II' - entire row highlighted in yellow/orange highlighter in source
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",449.3371,C24oic(OH) Δ7-gly-NH3,,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",449.5996,CH3CONH-A-ring C24oic(OH)3,,,,,black,compound name text circled in red pencil/ink,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",450.3217,C24oic(OH)2-gly,467.3392,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",451.3054,"C24oic(OH)(K)-gly, 3-acetoC24oic(OH)3",,,,,black,,single mz maps to two alternative compound assignments as printed
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",451.3439,C27oic(OH)3 (calculated),468.3704-NH3,,,,black,,will p/u a 9.20 lipid
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",452.2755,C27oic(OH)2,435.2490,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",458.3,C26al(OH)3,,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",461.3,Bufolic acid D,,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",462.3215,3a12k,,,,,black,,will p/u a lipid
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",463.3065,3a12k-H2O,,,,,black,,3'-propionyl C24oic(OH)3
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",464.3007,C24oic(OH)2(K)-gly,481.3273-NH3,,,,black,'481.3273-NH3' boxed in red ink; red checkmark mark also appears at the left margin of this row,"part of a red-ink annotated cluster spanning this row and the next two rows (connecting loop/arrow drawn in red down to row 466.3167) - exact intent of the grouping is not defined, flagged"
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",465.3320,C24oic(OH)2Δ7-gly-NH3,,,,,black,,
+4,"Misc C23/C24/C26/C27-oic derivatives (glycine conj., ketones, acetylated, MeOH adducts)",466.3167,C24oic(OH)3-gly,483.3433-NH3,,"430.2935, 412.2838, 465.3321",,black,row underlined/looped in red ink with a red arrow connecting back up to the 464.3007 row,end of the red-ink annotated cluster noted above
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,467.3434,a fast dihydroxy-gly,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,477.3222,3'-butyryl C24oic(OH),495.3775,,,,black,,secondary value 495.3775 printed in green
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,480.3315,,497.3582-NH3,,,,green,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,481.3627,,446.2532,,464.3369,,green,,'frag @ 464.3369' printed after the 446.2532 value
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,482.3231,,,,,,black,,Handwritten (blue ink): '15:0 LysoPC & 18:0 LysoPE'
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,482.3569,,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,490.2833,C24oic(OH)2-SO4-NH3,473.2568,,,,black,,handwritten pencil note: 'will p/u 16:3 LysoPC'
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,491.3378,3'-valeryl C24oic(OH)3,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,494.2570,"delta-1,8-BA",,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,495.3775,,,,,,green,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,496.2730,,,,,,green,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,496.3083,3a7k12a-methylcysteamine sulfoxide,,,108,,black,,"'(fragment @ 108)' - entire row highlighted in yellow/orange highlighter, bold text"
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,498.2875,C24oic(OH)(K)-tau,515.3140-Na,,,,green,,will p/u a 1.75 unk
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,499.3194,C24oic(OH) Δ7-tau-NH3,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,501.2874,,515.3145,,,,green,,"'specific for C24oic(OH)(K)-tau, C24oic(OH)(K)-tau-H2O'"
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,501.3359,C24oic(OH)-tau-NH3,484.3079,,,,black,,secondary value 484.3079 printed in green
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,502.3752,metformin-DC,486.3803,,,,black,,secondary value labeled 'metformin-LC'
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,,C23oic(OH)2-tau,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,506.2782,C24oic(OH)3-SO4-NH3,489.2517,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,515.3142,C24oic(OH)2Δ7-tau-NH3,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,528.3181,NH2-A-ring DC27ol(OH)4-SO4,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,528.3752,,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,529.2949,C24oic(OH)(K)2-tau,,,,,green,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,541.3858,C27oic(OH)4-gly-NH3,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,545.3259,,,,,,green,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,548.3253,,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,555.3464,C27oic(OH)2(K)2-NH3,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,573.3568,C27oic(OH)2(K)-tau-NH3,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,557.3239,,,,,,green,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,560.2271,C24oic(OH)3-tau-carboxylate,,,,,green,,handwritten (blue ink): 'UNK @ 4.86 surfactant'
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,563.3366,,,,,,green,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,569.3320,C24oic(OH)2-gluc,,,,,black,precursor value circled in red ink,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,574.2413,,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,576.2562,,,,,,black,,handwritten (pencil): 'unk @ 2.74 surfactant'
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,602.3540,,,,,,green,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,614.4258,,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,619.5534,ent-O3,,,,,black,,"reading of 'O3' suffix uncertain (could be '03'), flagged"
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,642.3514,C24oic(OH)3-glucuronide,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,692.3310,C24oic(OH)3-tau-glucuronide,,,,,black,,
+5,Misc C24-oic butyryl/valeryl/methylcysteamine and taurine-K adduct series,695.3788,C24oic(OH)3-tau-glucose-NH3,677.3445,,,,green,,
+5,"Handwritten margin additions, bottom-right of page 5 (blue ink unless noted)",584.3586,C24oic(OH)2-gluc-NH3,,,,,black,,"handwritten, blue ink"
+5,"Handwritten margin additions, bottom-right of page 5 (blue ink unless noted)",679.3834,C24oic(OH)2-gluc-Tau-NH3,,,,,black,,"handwritten, blue ink"
+5,"Handwritten margin additions, bottom-right of page 5 (blue ink unless noted)",629.4008,C24oic(OH)3-NAcgluc-NH3,,,,,black,,"handwritten, blue/green ink; a short illegible label directly before '629.4008' is crossed out"
+5,"Handwritten margin additions, bottom-right of page 5 (blue ink unless noted)",607.3627,C27oic(OH)5-Tau-NH3,,,,,black,,"handwritten, gray pencil"
+5,"Handwritten margin additions, bottom-right of page 5 (blue ink unless noted)",605.3470,ΔC27oic(OH)5-Tau-NH3,,,,,black,,"handwritten, gray pencil"
+6,Bile alcohol sulfate glucuronide/benzoyl/palmitoyl conjugates,742.3678,C26ol(OH)6-SO4-gluc-NH3,725.3413,,,,black,,
+6,Bile alcohol sulfate glucuronide/benzoyl/palmitoyl conjugates,753.3618,C24oic(OH)3-tau-3a-benzoyl malate,,,,,black,,
+6,Bile alcohol sulfate glucuronide/benzoyl/palmitoyl conjugates,753.5209,C24oic(OH)3-tau-3a-palmitoyl,,,,,black,,
+6,Methyl cysteamine (sulfoxide/sulfodioxide) series,484.3293,CDCA methyl cysteamine,,,"75.02, 92.05",,black,,
+6,Methyl cysteamine (sulfoxide/sulfodioxide) series,496.3083,3a7k12a methyl cysteamine sulfoxide,,,108.04,,black,,"entire row highlighted yellow/orange, bold text (same compound/value also appears on page 5)"
+6,Methyl cysteamine (sulfoxide/sulfodioxide) series,498.3243,CA methyl cysteamine sulfoxide,,,108.04,,black,,
+6,Methyl cysteamine (sulfoxide/sulfodioxide) series,514.3203,CA methyl cysteamine sulfodioxide,,,124.04,,black,,
+6,"Bile Alcohols (printed section header, underlined)",460.3087,C24ol(OH)2-SO4-NH3,443.2824,,,,black,,
+6,"Bile Alcohols (printed section header, underlined)",446.2930,C23ol(OH)2-SO4-NH3,429.2667,,,,black,,
+6,"Bile Alcohols (printed section header, underlined)",476.3036,C24ol(OH)3-SO4-NH3,459.2773,,,,black,,
+6,"Bile Alcohols (printed section header, underlined)",462.2879,C23ol(OH)3-SO4-NH3,445.2616,,,,black,,"handwritten margin note 'Reverse' with an arrow, to the left of this row"
+6,"Bile Alcohols (printed section header, underlined)",478.2828,C23ol(OH)4-SO4-NH3,461.2565,,,,black,,
+6,"Bile Alcohols (printed section header, underlined)",492.2985,C24ol(OH)4-SO4-NH3,475.2722,,,,black,,
+6,"Bile Alcohols (printed section header, underlined)",506.3142,C25ol(OH)4-SO4-NH3,489.2879,,,,black,,will p/u C27oic(OH)2-tau @ 8.90
+6,"Bile Alcohols (printed section header, underlined)",520.3296,C26ol(OH)4-SO4-NH3,502.3052,,,,black,,"will p/u 8.85 18:2 lysoPC & 8.90 13C-CDCA-tau (last clause handwritten in blue ink, with a circle around '13C')"
+6,"Bile Alcohols (printed section header, underlined)",534.3448,C27ol(OH)4-SO4-NH3,517.3194,,,,black,,
+6,"Bile Alcohols (printed section header, underlined)",548.3620,C28ol(OH)4-SO4-NH3,531.3367,,,,black,,handwritten addition: '& 20:2 LysoPC'
+6,"Bile Alcohols (printed section header, underlined)",562.3791,C29ol(OH)4-SO4-NH3,545.3540,,,,black,,
+6,"Bile Alcohols, unsaturated (delta) tetrahydroxy sulfate series",476.2671,ΔC23ol(OH)4-SO4-NH3,459.2408,,,,black,,
+6,"Bile Alcohols, unsaturated (delta) tetrahydroxy sulfate series",490.2828,ΔC24ol(OH)4-SO4-NH3,473.2565,,,,black,,handwritten: '16:2 lysoPC & 1.96 UNK'
+6,"Bile Alcohols, unsaturated (delta) tetrahydroxy sulfate series",504.2985,ΔC25ol(OH)4-SO4-NH3,487.2722,,,,black,,will p/u a 1.84 unk
+6,"Bile Alcohols, unsaturated (delta) tetrahydroxy sulfate series",518.3139,ΔC26ol(OH)4-SO4-NH3,501.2895,,,,black,,will p/u a 9.13 unk; handwritten addition (blue ink): '& 16:0 LysoPC-Na'
+6,"Bile Alcohols, unsaturated (delta) tetrahydroxy sulfate series",532.3291,ΔC27ol(OH)4-SO4-NH3,515.3037,,,,black,,will p/u 8.76 lipid
+6,"Bile Alcohols, unsaturated (delta) tetrahydroxy sulfate series",546.3463,ΔC28ol(OH)4-SO4-NH3,529.3210,,,,black,,
+6,"Bile Alcohols, unsaturated (delta) tetrahydroxy sulfate series",560.3634,ΔC29ol(OH)4-SO4-NH3,543.3383,,,,black,,
+6,"Bile Alcohols, pentahydroxy (OH)5 sulfate series",522.3091,C25ol(OH)5-SO4-NH3,505.2828,,,,black,,
+6,"Bile Alcohols, pentahydroxy (OH)5 sulfate series",536.3245,C26ol(OH)5-SO4-NH3,519.3001,,,6.40,green,,'will detect 13C tauroCA @ 4.75'
+6,"Bile Alcohols, pentahydroxy (OH)5 sulfate series",550.3397,C27ol(OH)5-SO4-NH3,533.3143,,,7.20,green,,frags @ 399.3247 & 453.3545
+6,"Bile Alcohols, pentahydroxy (OH)5 sulfate series",564.3569,C28ol(OH)5-SO4-NH3,547.3316,,,8.50,green,,handwritten pencil addition: '2.03 UNK'
+6,"Bile Alcohols, pentahydroxy (OH)5 sulfate series",578.3740,C29ol(OH)5-SO4-NH3,561.3489,,,,black,,
+7,"Bile Alcohols, unsaturated (delta) pentahydroxy sulfate series (continued from page 6)",520.2934,ΔC25ol(OH)5-SO4-NH3,503.2671,,,,black,,"handwritten mark 'wt'; margin note 'green' with a squiggly arrow pointing at this block, top-left of page"
+7,"Bile Alcohols, unsaturated (delta) pentahydroxy sulfate series (continued from page 6)",534.3088,ΔC26ol(OH)5-SO4-NH3,517.2844,,,,black,,'will detect 13C bile acid @ 3.72'; handwritten addition (blue ink): '16:2 PC @ 8.15'
+7,"Bile Alcohols, unsaturated (delta) pentahydroxy sulfate series (continued from page 6)",548.3240,ΔC27ol(OH)5-SO4-NH3,531.2986,,,5.75,green,,
+7,"Bile Alcohols, unsaturated (delta) pentahydroxy sulfate series (continued from page 6)",562.3412,ΔC28ol(OH)5-SO4-NH3,545.3159,,,,black,,
+7,"Bile Alcohols, unsaturated (delta) pentahydroxy sulfate series (continued from page 6)",576.3583,ΔC29ol(OH)5-SO4-NH3,559.3332,,,,black,precursor value 576.3583 circled in green ink,'@ 8.25'
+7,"Bile Alcohols, hexahydroxy (OH)6 sulfate series",538.3040,C25ol(OH)6-SO4-NH3,521.2777,,,,black,,
+7,"Bile Alcohols, hexahydroxy (OH)6 sulfate series",552.3194,C26ol(OH)6-SO4-NH3,535.2950,,,,black,,handwritten addition: 'will p/u 18:2(2OH) PC'
+7,"Bile Alcohols, hexahydroxy (OH)6 sulfate series",566.3356,C27ol(OH)6-SO4-NH3,549.3092,,,5.76,green,,
+7,"Bile Alcohols, hexahydroxy (OH)6 sulfate series",580.3518,C28ol(OH)6-SO4-NH3,563.3265,,,,black,,handwritten addition: '+ PC @ 9.01'
+7,"Bile Alcohols, hexahydroxy (OH)6 sulfate series",594.3689,C29ol(OH)6-SO4-NH3,577.3438,,,,black,,handwritten addition: '+ PC @ 9.04'
+7,"Bile Alcohols, unsaturated (delta) hexahydroxy sulfate series",536.2883,ΔC25ol(OH)6-SO4-NH3,519.2620,,,,black,,
+7,"Bile Alcohols, unsaturated (delta) hexahydroxy sulfate series",550.3037,ΔC26ol(OH)6-SO4-NH3,533.2793,,,,black,,
+7,"Bile Alcohols, unsaturated (delta) hexahydroxy sulfate series",564.3199,ΔC27ol(OH)6-SO4-NH3,547.2935,,,,black,,
+7,"Bile Alcohols, unsaturated (delta) hexahydroxy sulfate series",578.3361,ΔC28ol(OH)6-SO4-NH3,561.3108,,,,black,,handwritten addition: '+ PEG @ 2.05'
+7,"Bile Alcohols, unsaturated (delta) hexahydroxy sulfate series",592.3532,ΔC29ol(OH)6-SO4-NH3,575.3281,,,,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",480.3783,Ala,464.3834,448.3885,90,,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",565.3950,Arg,549.4001,533.4052,"116, 70, 60",,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",523.4033,Asn,507.4084,491.4135,,,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",524.3873,Asp,508.3924,492.3975,,,black,,"handwritten pencil addition, best-effort reading: 'will p/u Phe's' - handwriting unclear, flagged"
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",512.3041,Cys,496.3092,480.3143,122,,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",537.3537,Gln,521.3588,505.3639,,,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",538.3376,Glu,522.3427,506.3478,"147, 130, 84",,black,,handwritten addition (blue ink): '& 18:1 LysoPC'
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",466.3164,Gly,450.3215,434.3266,,,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",546.3540,His,530.3591,514.3642,,,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",522.3792,Ile,506.3841,490.3982,,,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",522.3792,Leu,506.3841,490.3892,"130, 86",,black,,secondary value 506.3841 printed in green
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",537.3902,Lys,521.3950,505.4004,"147, 130, 84",,black,,'isoLys has no 128'; secondary value 521.3950 printed in green
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",540.3354,Met,524.3686,508.3737,,,black,,handwritten pencil addition: 'will p/u LysoPC'; precursor value 540.3354 printed in green
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",556.3635,Phe,540.3686,524.3737,,,black,,secondary value 540.3686 printed in green
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",506.3475,Pro,490.3526,474.3577,"116, 70",,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",496.3270,Ser,480.3321,464.3372,106,,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",510.3427,Thr,494.3478,478.3579,,,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",595.3745,Trp,579.3796,563.3847,,,black,,
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",572.3584,Tyr,556.3635,540.3686,"136, 165, 182",,black,,secondary value 556.3635 printed in green
+7,"Bile acids conjugated to amino acids (printed header: 'If found, subtract 2.0157 for ketones')",508.3635,Val,492.3686,476.3737,,,black,,
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",,"PEG in bile, HO-(CH2CH2O)n-H+H+NH3",,,,,black,,"Printed card header, red bold text"
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",,,,,,,black,,"Printed, green bold text: 'Major fragments @ 89.06, 133.08, 177.11, 221.14'"
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",,,,,,,black,,"Printed, green bold text: 'Fragments are separated by -CH2CH2O- or 44.0263'"
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",212.1501,PEG#4 [M+H]+NH3,,,,1.11,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",256.1764,PEG#5 [M+H]+NH3,,,,1.59,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",300.2027,PEG#6 [M+H]+NH3,,,,1.70,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",344.2290,PEG#7 [M+H]+NH3,,,,1.77,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",388.2553,PEG#8 [M+H]+NH3,,,,1.83,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",432.2817,PEG#9 [M+H]+NH3,,,,1.88,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",476.3079,PEG#10 [M+H]+NH3,,,,1.94,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",520.3342,PEG#11 [M+H]+NH3,,,,1.98,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",564.3605,PEG#12 [M+H]+NH3,,,,2.03,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",608.3868,PEG#13 [M+H]+NH3,,,,2.06,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",652.4131,PEG#14 [M+H]+NH3,,,,2.12,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",696.4394,PEG#15 [M+H]+NH3,,,,2.17,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Polyethylene Glycol (PEG) reference (red section header, appears to be an overlay/typed label added over the scan)",740.4657,PEG#16 [M+H]+NH3,,,,2.21,red,,Printed reference card (red text) pasted/taped onto the page
+8,"Surfactant homolog series - C12 alkyl-ethoxylate (C12EOx), handwritten below the PEG card",468.3889,C12E6+H,,,,9.19,black,,
+8,"Surfactant homolog series - C12 alkyl-ethoxylate (C12EOx), handwritten below the PEG card",424.3626,C12E5+H,,,,9.20,black,,
+8,"Surfactant homolog series - C12 alkyl-ethoxylate (C12EOx), handwritten below the PEG card",380.3363,C12E4+H,,,,9.21,black,,
+8,"Surfactant homolog series - C12 alkyl-ethoxylate (C12EOx), handwritten below the PEG card",336.3100,C12E3+H,,,,9.21,black,,
+8,"Surfactant homolog series - C12 alkyl-ethoxylate (C12EOx), handwritten below the PEG card",512.4192,C12E7+H,,,,9.20,green,,
+8,"Surfactant homolog series - C12 alkyl-ethoxylate (C12EOx), handwritten below the PEG card",556.4412,C12E8+H,,,,9.18,green,,
+8,"Surfactant homolog series - C12 alkyl-ethoxylate (C12EOx), handwritten below the PEG card",600.4675,C12E9+H,,,,9.19,green,,
+8,"Surfactant homolog series - C12 alkyl-ethoxylate (C12EOx), handwritten below the PEG card",644.4934,C12E10+H,,,,9.18,green,,
+8,"Surfactant homolog series - C12 alkyl-ethoxylate (C12EOx), handwritten below the PEG card",292.2837,C12E2,,,,,red,,"written top-right of this block, separate from the main list"
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,299.1287,enterolactone,,,,,black,,
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,301.1444,enterodiol,,,,,black,,
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,465.3690,"1,3-diaminopropane",449.3741,433.3792,,,black,,
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,479.3846,Putrescine,463.3897,447.3948,"72, 128, 154",,black,,precursor and secondary values printed in green
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,493.4003,Cadaverine,477.4054,461.4105,"86, 103, 168",,black,,precursor and secondary values printed in green
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,494.3478,Amino butyric acid,478.3529,462.3580,"86, 104, 168",,black,,"secondary value 478.3529 has a red vertical bar/bracket mark beside it in source, meaning unclear, flagged; an empty/orphaned 'Commented [LH1]:' placeholder box appears to the right of this row with no visible comment text - likely an artifact of the original Word/PDF export, no content to transcribe"
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,512.3737,Phenylethyl amine,496.3788,480.3839,,,black,,
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,521.3947,NAc-putrescine,505.3998,489.4049,"131, 114",,black,,secondary value 505.3998 printed in green
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,521.4064,Agmatine,505.4114,489.4166,,,black,,
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,522.3905,N-carbamoyl putrescine,506.3956,490.4007,,,black,,row label truncated in source as 'N-carbamoyl putresci'
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,523.3745,Ornithine,507.3796,491.3847,,,black,,
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,528.3686,Tyramine,512.3737,496.3788,,,black,,
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,535.4110,NAc-cadaverine,519.4161,503.4212,"145, 128, 86",,black,,precursor value printed in green
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,536.3584,NAc-g-butyric acid,520.3635,504.3686,,,black,,
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,565.3851,NAc-ornithine,549.3902,533.3953,"175, 158, 116",,black,,precursor value printed in green
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,593.5008,Spermine,577.5059,561.5110,,,black,,
+9,Enterolignans / polyamines / biogenic amine conjugate triplets,635.5114,NAc-spermine,619.5165,603.5216,,,black,,
+9,"Unusual frog bile acids, alcohols, and lactones (printed section header, underlined)",407.2806,Cholicone A,,,,,black,,
+9,"Unusual frog bile acids, alcohols, and lactones (printed section header, underlined)",445.3328,Bufolic acid A,,,,,black,,
+9,"Unusual frog bile acids, alcohols, and lactones (printed section header, underlined)",448.3199,Bufonic acid II,,,,,black,,
+9,"Unusual frog bile acids, alcohols, and lactones (printed section header, underlined)",461.3277,Bufolic acid D,,,,,black,,
+9,"Unusual frog bile acids, alcohols, and lactones (printed section header, underlined)",463.3434,Bufolic acids B & C,,,,,black,,
+9,"Unusual frog bile acids, alcohols, and lactones (printed section header, underlined)",466.2940,Cholicone B,,,,,black,,
+9,"Unusual frog bile acids, alcohols, and lactones (printed section header, underlined)",477.3226,Bufolic acid E,,,,,black,,
+9,"Lipid PC (Phosphatidylcholine) reference note (red section header, overlay/typed label; red-boxed paragraph)",,,,,,,black,,"Boxed paragraph text: 'Lipids  PC = 184 frag, PE = 141.018 frag, M-181 (loss of PE head + glycerol), PS = M-87 (loss of CHC(COOH)H-NH2, frag 77, M-183 PS+Na frag 208), PI = M-260 (loss of PI), M-282 (loss of PI+Na).  Sph- sphingolipids.'"
+9,"Lipid PC (Phosphatidylcholine) reference note (red section header, overlay/typed label; red-boxed paragraph)",,,,,,,black,,"Boxed paragraph text (labeled 'Caution:' in red): 'the sodium salts of lipids show a different fragmentation than their non-sodiated forms.  However, the sodium salt is weak for PC phospholipids.  A normal PC phospholipid will have a large 184 and a small M+H and a smaller M+H-18.  An ether-bonded phospholipid will [look, printed as ""ook"" - likely a typo/OCR artifact of the original document] the same, but have a large middle fragment from the ether-linked fatty acid.  All acyl carnitines will show fragments @ 60.08, 85.02, and 144.10.'"
+9,"Lipid PC (Phosphatidylcholine) reference note (red section header, overlay/typed label; red-boxed paragraph)",316.2119,,,,,,black,,"Trailing unlabeled m/z value at the end of the boxed paragraph, no compound name given"
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,331.2472,ΔC18 fatty acid(OH)3,,,,,green,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,368.3999,C20 Sph,368.3835,,,,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,388.2546,,,,"89, 133, 107, 177",,black,,labeled only 'lipid'
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,391.2824,di-ethylhexyl phthalate,,,149,,green,,"DOP-type plasticizer contaminant, not a bile acid analyte"
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,414.4310,C22 Sph,"414.3737, 396.4207, 378.4089",,,,black,,handwritten addition (blue ink): '& 89/133 PEG'
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,419.3171,di-isononyl phthalate,,,,,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,432.2380,,,,,,green,,'frag at 119 @ 8.68'
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,437.2663,18:1 lysoPA,454.2928-NH3,,,,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,442.4626,C24 Sph,,,,,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,446.2530,,,,"119, 135, 107",,black,"precursor value overwritten with blue-pen scribble loops in source; digits remain legible underneath (not a clean strikethrough) - transcribed as read, scribble meaning undocumented",
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,448.2896,,,,"129, 259",,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,452.2772,16:1 lysoPE,,,,,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,466.3007,,,,,,black,,'frag @ 141.018'
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,468.3042,14:0 lysoPC,,,"86, 104, 184, 468.35",,black,precursor value overwritten with blue-pen scribble loops; digits legible underneath,'aminophenol LC'
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,468.3888,,,,"89, 133, 177",,black,precursor value overwritten with blue-pen scribble loops; digits legible underneath,labeled only 'lipid'
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,480.3085,18:1 lysoPE,,,,,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,480.3384,,,,"184, 124.99",,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,482.3245,15:0 lysoPC,,,,,black,precursor value overwritten with blue-pen scribble loops; digits legible underneath,"'with frags & 86, 104, 184. 504.3065-Na'"
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,[obscured - blue/green pen scribble too dense to read with confidence],16:1 lysoPC,516.3065-Na,,,,black,,"'(will also show tauroCA)'. Cross-reference: page 11's clean printed reference table gives 16:1 LysoPC Sn1 = 494.3231, which is the best estimate for this obscured value, but it is not read with confidence here and is flagged rather than substituted"
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,[obscured - blue/green pen scribble too dense to read with confidence],16:0 lysoPC,518.3319-Na,,"86, 104, 184",9.93,black,,"Cross-reference: page 11's clean printed reference table gives 16:0 LysoPC Sn2 = 496.3388, the best estimate for this obscured value, but it is not read with confidence here and is flagged rather than substituted"
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,518.3183,,,,"297, 353, 427",,black,,"'will p/u 16:0 lysoPC-Na, frag @ 459'"
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,"[obscured - scribbled over, green text underneath]",18:2 lysoPC,542.3220-Na,,,,black,precursor value scribbled over in source; underlying printed text is green,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,"[obscured - scribbled over, green text underneath]",18:1 lysoPC,544.3377-Na,,,,black,precursor value scribbled over in source; underlying printed text is green,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,"[obscured - scribbled over, green text underneath]",18:0 lysoPC,546.3536-Na,,"86, 104, 184",,black,precursor value scribbled over in source; underlying printed text is green,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,"[obscured - scribbled over, red text underneath]",,,,"104, 184",,black,precursor value scribbled over in source; underlying printed text is red,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,540.4029,C20 Sph-PG,"368.3895, 386.4015, 350.3790",,,,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,[obscured - scribbled over],20:4 lysoPC,,,,,black,precursor value scribbled over in source,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,545.3703,18:0 (OH) LysoPS.NH3,,,,,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,[obscured - scribbled over],22:6 lysoPC,,,,,black,precursor value scribbled over in source,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,568.4342,C22 Sph-PG,"396.4207, 414.4314, 378.4101",,,,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,"[obscured - scribbled over, partially red]",,,,,,black,precursor value scribbled over in source; no compound label clearly visible,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,596.4656,C24 Sph-PG,"424.4516, 442.1632, 406.440",,,,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,610.1833,,,,,,black,,"'unk @ 9.33, frag 91, 167, 355'"
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,[obscured - scribbled over],,,,"363, 120",,black,precursor value scribbled over in source,handwritten addition (blue ink) beside this row: 'sn2 LysoPC'
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,758.5684,16:0/18:2 PC,,,"184, 125, 86",,black,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,760.5841,16:0/18:1 PC,,,"184, 124, 86",,green,,
+10,Misc lipids / sphingoid bases / phthalate contaminants / lysoPC-PG series,815.6990,Δ18:1/24:0 sph,,,"86, 124, 184",,black,,
+10,"Elemental Isomers (printed section header, underlined)",516.3178,C24oic(OH)3-tau-13C,,,,,black,,
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",[largely illegible red scribbled label],unk PC,,,"184, 125, 86",,red,,"handwritten, badly overlapped scribble - compound label not legible"
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",580.3621,unk PC,,,"184, 125, 86",,blue,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",394.3729,unk PC,,,"184, 125, 86",,blue,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",476.7060,"Na salt of [value uncertain, reads approximately '459.2795'] @ 1.94",,,,,blue,,"handwritten; the referenced mass is written oddly (transcribed digits uncertain), flagged"
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",[illegible],20:2 lysoPC,,,,,green,,"handwritten, partially illegible label before '20:2 lysoPC'"
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",[largely illegible purple scribble],,,,,,purple,,"handwritten, not legible enough to transcribe with confidence - flagged"
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",442.3513,hydroxy octadecyl monoenoyl carnitine . Na,,,,,red/pink,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",440.3396,hydroxyoctadecyldienoyl carnitine . Na,,,,,green,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",426.3564,octadecylmonoenoyl carnitine . Na,,,,,green,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",424.3407,octadecyldienoyl carnitine . Na,,,,,green,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",436.3265,dihydroxyoctadecyldienoyl carnitine . Na,,,,,green,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",452.3462,dihydroxyoctadecylmonoenoyl carnitine . Na,,,,,red/pink,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",396.3101,hexadecyldienoyl carnitine . Na,,,,,green,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",398.3250,hexadecylmonoenoyl carnitine . Na,,,,,red,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",578.3730,d18:1/18:0 sphingomyelin,,,,,purple/blue,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",534.3196,16:2 PC hydroxy,,,,,green,,"handwritten; parenthetical note alongside: '(is 293.2 frag, it's 18:2(hydroxy) PC)'"
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",552.3249,18:2(2OH) PC,,,,,green,,handwritten
+10,"Handwritten margin additions, right side of page 10 (mixed ink colors)",452.24,,,,,,black/gray,,small handwritten note beneath the row above: 'one is @ C13'

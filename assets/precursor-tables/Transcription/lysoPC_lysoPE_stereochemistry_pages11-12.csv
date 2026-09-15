@@ -1,0 +1,66 @@
+=== PAGE 11: LysoPC fragments / LysoPC vs LysoPE Sn1 vs Sn2 stereochemistry reference ===
+All red text unless noted.
+
+Item,Value,Notes
+184.0741,C25H15NO4P,
+125.0004,C2H6O4P,
+M-183,reveals the backbone after a loss of the headgroup,
+
+,,"Printed paragraph: 'Look for the presence of 104.1072, as it reveals the stereochemistry.  With a 104 present, its Sn1 (a 1,3 attachment).  Less polar as the OH group is masked.  Without a 104, its Sn2 (a 2,3 attachment).  Less stable and more polar with OH group exposed.'"
+
+Chain_Length,LysoPC_mz,LysoPC_Sn1_RT,LysoPC_Sn2_RT,Color,Notes
+14:0,468.3074,8.70,,red,
+15:0,482.3231,8.81,,red,
+16:0,496.3388,,8.88,red,
+16:1,494.3231,8.77,,red,
+16:2,492.3074,,,red,
+16:3,490.2885,8.69,,red,
+16:4,488.2760,,,red,
+17:0,510.3545,9.05,,red,
+18:0,524.3700,10.79,9.17,red,
+18:1,522.3542,8.97,,red,
+18:2,520.3386,8.83,,red,
+20:0,552.4014,,,red,
+20:1,550.3857,,,red,
+20:2,548.3719,9.08,,red,
+20:3,546.3543,,,red,
+20:4,544.3386,8.98,,red,
+22:0,580.3400,,,red,
+22:6,568.6458,,,red,
+23:0,594.7557,,,red,
+26:0,636.3862,,9.02,red,"printed in red at bottom of the LysoPC list, RT column shows '9.02' with a dash under Sn1"
+
+Chain_Length,LysoPE_mz,LysoPE_Sn1_RT,Main_Fragment_mz,Color,Notes
+18:0,482.3250,9.12,341.305,green,handwritten
+18:1,480.3093,,339.2893,green,handwritten
+18:2,478.2936,,337.2736,green,handwritten
+
+,,Handwritten (blue) section header: 'LysoPC' / 'LysoPE' with 'Sn1' / 'Sn2' / 'MAIN FRAG' column labels above the green LysoPE rows
+,,"Handwritten (blue ink) note at bottom of page: 'LysoPE: THE M+H IS LOST AS AN INVISIBLE FRAGMENT, LEAVING BEHIND THE CHARGED GLYCEROL BACKBONE AS THE MAJOR FRAGMENT. THUS CAN BE A SMALL 62.'"
+,,"Handwritten (blue ink) note: 'TO DISTINGUISH Sn1 VS Sn2: For Sn1 M+H-141.019 is DOMINANT. For Sn2, M+H-141.019-18.0105 is VISIBLE.'"
+
+
+"=== PAGE 12: 'hydroxy lyso PC' reference table (handwritten, blue ink, on a separate loose sheet) ==="
+Note: the scan for this page shows a faint mirror-image bleed-through of page 11's content showing from the sheet placed behind it; that bleed-through is not new content and is not transcribed as data.
+
+Chain_Length,Hydroxy_LysoPC_mz,Notes
+14:0,484.3023,
+15:0,498.3180,
+16:0,512.3337,
+16:1,510.3180,
+16:2,508.3023,
+16:3,506.2834,
+16:4,504.2709,
+17:0,526.3494,
+18:0,540.3649,
+18:1,538.3491,also shows a second value '532.3508' with 'RT 8.40 Sn1' written beside it in red ink
+18:2,536.3335,
+20:0,568.3963,
+20:1,566.3806,
+20:2,564.3668,
+20:3,562.3492,
+20:4,560.3335,
+22:0,596.3349,"a second, mostly illegible value is written just above/beside it, crossed out or overlapping - not transcribed, flagged"
+22:6,584.6407,
+23:0,610.7506,
+22:1,594.3192,"written last, out of the chain-length order of the rows above it"

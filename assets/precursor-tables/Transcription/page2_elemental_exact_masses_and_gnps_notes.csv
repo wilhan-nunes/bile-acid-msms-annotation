@@ -1,0 +1,53 @@
+Item_Label,Value_or_Exact_Mass,Percent_or_Extra_Value,Ink_Color,Notes
+ELEMENTAL EXACT MASSES,,,black (header),"Page title, handwritten"
+C,12.000,,black,
+H,1.00785,,blue,
+N,14.003074,,blue,
+16-O (superscript 16),15.9949,,black,
+32-S (superscript 32),31.9720,94%,black,
+Taurine,126.0225,,black,
+Glycine,75.067,,blue,
+SO3,79.9567,,black,
+13-C (superscript 13),1.00335,1.1%,blue,
+F,18.9984,,blue,
+P,30.9737,,blue,
+"2-H (superscript 2, i.e. deuterium)",2.0141,,blue,
+34-S (superscript 34),33.9678,4.2%,black,
+77-Se (superscript 77),76.9199,7.6%,black,
+78-Se (superscript 78),77.9173,23.7%,black,
+80-Se (superscript 80),79.9165,49.8%,black,
+Na,21.982,,black,
+K,39.0983,,black,
+Si (superscript uncertain: written as '3' but could be '28' or '30'),27.9769,,"blue (superscript), black (Si + value)","Mass value 27.9769 matches the known exact mass of 28-Si; the small superscript digit before 'Si' is ambiguous in the author's hand (could read as '3', '28', or '30') - flagged, mass value itself is unambiguous"
+NH3,17.0265,,blue,
+H2O,18.0105,,blue,
+H2O - NH3,0.984,,blue,
+C27oic vs C24oic,"[value crossed out/scratched through, illegible] then 42.0471",,"black label, blue values",First value under this label is scratched out in the source and not transcribed per convention; clean value 42.0471 follows
+"Structure 1: ether/oxocarbenium fragment - red-circled (+) cation - CH2CH2 - O - CH2CH2 - labeled 'C11' on right arm (hand-drawn, not full structure)",124.0663,,"mixed (red charge symbol, green bonds, black 'O' and 'C11' label, blue mass)","Hand-drawn schematic, not a complete skeletal structure with defined ring system - transcribed descriptively rather than forced into SMILES; charge symbol (+) is drawn in red ink"
+"Structure 2: NH2-CH2-CH2-SO2F (2-aminoethanesulfonyl fluoride, a taurine-analog sulfonyl fluoride)",128.0176,,"black structure, blue mass",
+"Delta note: NH3 - OH2 (i.e. NH3 vs H2O, written with O before H2 as 'OH2')",3.0108,,blue,"Transcribed as written; does not match the H2O-NH3 difference of 0.984 computed two lines above on the same page - flagged as an internal inconsistency, digits are legible"
+Delta note: NH vs O,0.0840,,blue,"Transcribed as written; flagged, meaning/derivation not confirmed"
+35-Cl (superscript 35),34.96885,,black,
+37-Cl (superscript 37),36.9659,,black,
+NaCl,58.9665,,black,listed at top of this mini right-hand column
+"NaCl (second value, presumably 37Cl isotopologue)",60.9636,,black,
+Taurine . Na (sodium adduct),148.0045,,blue,
+Phosphate (H3PO4),97.9769,,black,
+,,,,
+"--- Bottom section: GNPS dataset notes (red overlay label 'GNPS Bile acid datasets', appears to be a digitally-added annotation over the scan, not the same pen as the handwriting) ---",,,,
+GNPS DASHBOARD: 71 Bile Samples,,,black/blue,small checkmark-like mark before '71'
+GNPS DASHBOARD: 1600 Animals,,,black,
+GNPS DASHBOARD: 100 Fecals,,,black,
+GNPS DASHBOARD: Standards,,,black,
+GNPS DASHBOARD: Cat Feces,,,black/blue,small checkmark-like mark before item
+GNPS DASHBOARD: Taurine STDs,,,black,
+GNPS DASHBOARD: 96 Bile Samples,,,black,
+GNPS DATASET BROWSER ID for 71 Bile Samples,97131 (12'),,black,"'(12'')' likely refers to a 12-minute gradient method, consistent with other pages"
+GNPS DATASET BROWSER ID for 1600 Animals,85120,,black,
+GNPS DATASET BROWSER ID for 100 Fecals,86131,,black,
+GNPS DATASET BROWSER ID for Standards,92984,,black,
+GNPS DATASET BROWSER ID for Cat Feces,"[first ID crossed out/scratched through, illegible], 94135",= 0.921 for RRT,"black ID, red note for '= 0.921 for RRT'",First dataset ID for this row is scratched out in the source and not transcribed per convention
+GNPS DATASET BROWSER ID for Taurine STDs,92003,,black,
+GNPS DATASET BROWSER ID for 96 Bile Samples,101073 (Animal 96),,black,
+Red overlay label pointing to the ID column: 'MASSive IDs',,,red (overlay),"Digitally-added annotation, arrow points at the GNPS Dataset Browser ID column"
+Caption below the boxed section: 'Mass Spectroscopy Fragment Finder Calculator',,,gray/faint pencil,

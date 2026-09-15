@@ -1,0 +1,5 @@
+well,filename,field,current_value,status,reason
+D6,BAXplate23_D6.mzML,notes,San Diego Horned Lizard,RESOLVED,"User confirmed in completed manual review: notes field set to 'San Diego Horned Lizard' (the '43R10' numeric annotation question was dropped, not treated as a separate code)."
+D7 / E7,BAXplate23_D7.mzML / BAXplate23_E7.mzML,bax_number,BAX1853 assigned to both wells,TENTATIVE (bolded in your review),"Filename was bolded in BAX_Reviewed, so left untouched per your instructions. E7's species name was resolved to Eastern Emu E and applied, but the BAX1853 duplicate between D7 and E7 is still open."
+E8,BAXplate23_E8.mzML,description,Maria Island Lizard,RESOLVED,User confirmed in completed manual review: description updated to 'Maria Island Lizard'.
+2050,n/a (page3_species_list.csv),description,Hodgson's Grandala,RESOLVED,User confirmed in completed manual review: description updated to 'Hodgson's Grandala'.
