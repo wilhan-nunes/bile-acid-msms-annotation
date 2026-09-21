@@ -10,10 +10,14 @@ assigns the ion form from the MS1 scan at the same retention time.
     python annotate_spectrum.py --peaks spectrum.tsv --precursor 391.2843
     python annotate_spectrum.py --mzml run.mzML --scan 1234 --engine both
 
-This covers only the deterministic part of annotation: hydroxylation count,
-core class, and the isomer bin the published rules reach. Conjugate/cargo
-identification, stereochemistry, and the final structural description remain
-literature reasoning in SKILL.md.
+Optional GNPS2 context (a feature/quant table, library matches, a network graphml) can
+be supplied with --quant / --library-hits / --graphml. It is context only: library
+matches are hypotheses and are never adopted as the annotation.
+
+This covers only the deterministic part of annotation: the bile-acid consistency
+verdict (diagnostic pair + dust region), hydroxylation count, core class, and the isomer
+bin the published rules reach. Conjugate/cargo identification, stereochemistry, and the
+final structural description remain literature reasoning in SKILL.md.
 """
 
 from __future__ import annotations
@@ -25,15 +29,24 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import adduct_context
+import dust_region
+import gnps2_context
+import gnps2_io
 import ms1_context
 import msql_eval
 import query_catalog
 import spectrum_io
 import tree_classifier
+import verdict as verdict_mod
 
 
 def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
-             rt_window_seconds: float = 10.0) -> dict:
+             rt_window_seconds: float = 10.0,
+             gnps2: "gnps2_context.GNPS2Inputs" = None,
+             mobile_phase_ammonium: str = "unknown",
+             mgf_scan=None,
+             dust_params: "dust_region.DustParams" = None) -> dict:
     """Run the full deterministic pipeline on one spectrum."""
     core_queries = query_catalog.load_core_screen_queries()
     isomer_queries = query_catalog.load_isomer_queries()
@@ -66,8 +79,67 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
          "same_precursor": [], "other_precursors": []}
     )
 
+    ion_form_adduct = ion_form.best.adduct if (ion_form.available and ion_form.best) else None
+    gnps2 = gnps2 or gnps2_context.GNPS2Inputs()
+
+    # -- GNPS2 feature resolution (also gives the outlier policy its co-eluting features) --
+    resolution = None
+    coeluting_features = None
+    if gnps2.any:
+        resolution = gnps2_io.resolve_feature(
+            spectrum.precursor_mz, spectrum.rt_seconds, quant=gnps2.quant, network=gnps2.network,
+            library_hits=gnps2.library_hits, feature_id=gnps2.feature_id, mgf_scan=mgf_scan)
+        if resolution.status == "matched" and gnps2.quant is not None:
+            row = gnps2.quant.by_id(resolution.feature_id)
+            if row is not None:
+                near = sorted(gnps2.quant.coeluting_with(row), key=lambda r: abs(r.rt_min - row.rt_min))
+                coeluting_features = [{"row_id": r.row_id, "mz": round(r.mz, 4),
+                                       "rt_min": round(r.rt_min, 3), "is_isf": r.is_isf} for r in near[:5]]
+
+    # -- bile-acid consistency: diagnostic pair + dust region (dust_region_rules.md) --
+    polarity = spectrum.polarity
+    dust = dust_region.analyze_dust(spectrum, dust_params or dust_region.DustParams(), polarity)
+    class_adduct, class_adduct_source = ion_form_adduct, ("MS1 ion-form assessment" if ion_form_adduct else None)
+    if class_adduct is None and resolution is not None and resolution.status == "matched" and gnps2.quant is not None:
+        table_row = gnps2.quant.by_id(resolution.feature_id)
+        if table_row is not None and table_row.best_ion:
+            class_adduct, class_adduct_source = table_row.best_ion, "feature-table ion-identity annotation"
+    precursor_class = dust_region.classify_precursor(spectrum.precursor_mz, class_adduct)
+    precursor_class.adduct_source = class_adduct_source
+    outlier_actions = dust_region.apply_outlier_policy(dust, precursor_class, coeluting_features)
+    pair_present = bool(core_hits)
+    if polarity == "negative":
+        verdict = verdict_mod.negative_mode_verdict()
+    elif not dust.applicable:
+        verdict = verdict_mod.not_assessable_verdict(dust.reason or "dust region not assessable")
+    else:
+        verdict = verdict_mod.decide_verdict(pair_present, dust.passes)
+
+    # -- ammonium adduct among co-eluting ions -----------------------------------
+    ms1 = ms1_context.nearest_ms1(ms1_spectra, spectrum.rt_seconds, spectrum.scan) if ms1_spectra else None
+    feature_for_quant = (resolution.feature_id if resolution is not None and resolution.status == "matched"
+                         else None)
+    ammonium = adduct_context.assess_ammonium(
+        spectrum.precursor_mz, polarity=polarity, ion_form_adduct=ion_form_adduct, ms1=ms1,
+        quant=gnps2.quant, feature_id=feature_for_quant, rt_seconds=spectrum.rt_seconds,
+        mobile_phase_ammonium=mobile_phase_ammonium)
+
+    gnps2_ctx = gnps2_context.build_gnps2_context(
+        gnps2, spectrum, verdict, ion_form_adduct=ion_form_adduct,
+        skill_isomer_call=classification.call, mgf_scan=mgf_scan, resolution=resolution)
+
     report = {
         "input": spectrum.summary(),
+        "bile_acid_verdict": {
+            **verdict.to_dict(),
+            "diagnostic_pair_present": pair_present,
+            "dust_passes": dust.passes if dust.applicable else None,
+            "core_class_hits": core_hits,
+        },
+        "dust_region": {**dust.to_dict(), "precursor_class": precursor_class.to_dict(),
+                        "outlier_actions": outlier_actions},
+        "ammonium_adduct": ammonium.to_dict(),
+        "gnps2": gnps2_ctx,
         "ion_form": ion_form.to_dict(),
         "coeluting_ms2": coelution,
         "core_class_screen": {
@@ -79,21 +151,36 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
             "results": {name: r.to_dict() for name, r in isomer_results.items()},
         },
         "classification": classification.to_dict(),
-        "unresolved": _unresolved(spectrum, core_hits, classification, ion_form),
+        "unresolved": _unresolved(spectrum, core_hits, classification, ion_form,
+                                  verdict=verdict, dust=dust, ammonium=ammonium,
+                                  outlier_actions=outlier_actions, gnps2_ctx=gnps2_ctx),
     }
     return report
 
 
-def _unresolved(spectrum, core_hits, classification, ion_form) -> list[str]:
+def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dust=None,
+                ammonium=None, outlier_actions=None, gnps2_ctx=None) -> list[str]:
     """Everything this deterministic pass could NOT establish, stated plainly."""
     notes: list[str] = []
+    label = verdict.label if verdict is not None else None
 
     if not core_hits:
-        notes.append(
-            "No core-class screening query matched -- this spectrum shows no "
-            "recognized bile-acid core ion pair. Do not annotate it as a bile acid "
-            "on the strength of the isomer queries alone."
-        )
+        if label == verdict_mod.BILE_ACID_LIKE_DUST_ONLY:
+            notes.append(
+                "No core-class screening query matched. The bile-acid-like call rests on the dust region "
+                "alone (tentative at most); the bile-alcohol and non-bile-acid-steroid checks in "
+                "diagnostic_core_ions.md §3 must be done before it is reported."
+            )
+        elif label == verdict_mod.NOT_CONSISTENT:
+            notes.append(
+                "No core-class screening query matched and the dust region does not support a bile acid. "
+                + (verdict.message or verdict_mod.NOT_CONSISTENT_MESSAGE)
+            )
+        else:
+            notes.append(
+                "No core-class screening query matched -- this spectrum shows no recognized bile-acid core "
+                "ion pair. Do not annotate it as a bile acid on the strength of the isomer queries alone."
+            )
     elif len(core_hits) > 1:
         notes.append(
             "More than one core class matched (" + ", ".join(core_hits) +
@@ -143,12 +230,151 @@ def _unresolved(spectrum, core_hits, classification, ion_form) -> list[str]:
             "collision-energy dependent, so ratio-based isomer calls carry extra uncertainty."
         )
 
+    if verdict is not None and label == verdict_mod.UNRESOLVED:
+        notes.append("Bile-acid consistency verdict: unresolved -- " + verdict.reason
+                     + (". " + verdict.message if verdict.message else "."))
+    if core_hits and dust is not None and dust.applicable and not dust.passes:
+        notes.append(
+            f"Diagnostic pair present but the dust region did not pass ({dust.ring_count} ring-derived ion(s) "
+            f"in m/z {dust.params.mz_min:g}-{dust.params.mz_max:g}, {dust.params.min_ions} required): still a "
+            "bile acid by the pair, but every dust-ratio rule (157/159/161 cluster, 201/211, D-ring markers) "
+            "cannot fire, so position-level calls are unresolved."
+        )
+    for action in outlier_actions or []:
+        notes.append(f"Mass-defect outlier at m/z {action['mz']}: {action['action'].replace('_', ' ')} -- "
+                     f"{action['why']}.")
+    if dust is not None and dust.nitrogen_sulfur_ions:
+        notes.append(
+            "Even-mass / nitrogen-or-sulfur-bearing ion(s) in the dust window ("
+            + ", ".join(str(i["mz"]) for i in dust.nitrogen_sulfur_ions[:6])
+            + ") were set aside as cargo-like and not counted; identify them in Step 3 (conjugate_fragments.md)."
+        )
+    if ammonium is not None:
+        if ammonium.state == "absent" and ammonium.informative:
+            notes.append("Ammonium adduct: " + ammonium.inference
+                         + "".join(f" [{c}]" for c in ammonium.caveats))
+        elif ammonium.state == "absent":
+            notes.append("Ammonium adduct: " + ammonium.inference)
+        elif ammonium.state in ("ambiguous", "not_assessable"):
+            notes.append("Ammonium adduct: " + (ammonium.inference or ammonium.state))
+    if gnps2_ctx and gnps2_ctx.get("supplied"):
+        resolution = gnps2_ctx["feature_resolution"]
+        if resolution["status"] != "matched":
+            notes.append("GNPS2 inputs were supplied but not tied to this spectrum: " + resolution["detail"] + ".")
+        for hit in (gnps2_ctx.get("library") or {}).get("hits", [])[:1]:
+            if hit["reconciliation"].startswith("conflict"):
+                notes.append(f"Library match '{hit['name']}' (cosine {hit['cosine']}) conflicts with the "
+                             f"skill's own evidence: {hit['reconciliation_meaning']}.")
+
     return notes
 
 
 # --------------------------------------------------------------------------
 # Rendering
 # --------------------------------------------------------------------------
+
+def _render_verdict_sections(report: dict) -> list[str]:
+    """Bile-acid consistency verdict, dust region, ammonium adduct and GNPS2 context."""
+    lines: list[str] = []
+    verdict = report["bile_acid_verdict"]
+    lines.append("\n## Bile-acid consistency\n")
+    lines.append(f"- Verdict: **{verdict['label']}**  |  confidence ceiling: **{verdict['max_tier']}**")
+    lines.append(f"- Diagnostic pair present: {verdict['diagnostic_pair_present']}  |  "
+                 f"dust passes: {verdict['dust_passes']}")
+    lines.append(f"- Reason: {verdict['reason']}")
+    if verdict.get("message"):
+        lines.append(f"- **{verdict['message']}**")
+    for check in verdict.get("required_checks") or []:
+        lines.append(f"- Required before reporting: {check}")
+
+    dust = report["dust_region"]
+    lines.append("\n## Dust region\n")
+    if not dust["applicable"]:
+        lines.append(f"Not assessed — {dust['reason']}")
+    else:
+        lo, hi = dust["window_mz"]
+        lines.append(f"- Window m/z {lo:g}-{hi:g}; {dust['n_peaks_in_window']} peak(s), "
+                     f"{dust['n_below_intensity_floor']} below the {dust['min_relative_intensity']:.0%} floor")
+        lines.append(f"- Ring-derived (odd-mass, C/H/O) ions: **{dust['ring_ion_count']}** "
+                     f"(need {dust['min_ions_required']}) → passes: **{dust['passes']}**")
+        if dust["ring_ions"]:
+            lines.append("  - " + ", ".join(f"{i['mz']} ({i['formula']})" for i in dust["ring_ions"]))
+        if dust["isotope_peaks"]:
+            lines.append("- Set aside as 13C isotope peaks of a stronger ion (not fragments): "
+                         + ", ".join(f"{i['mz']} (of {i['parent_mz']})" for i in dust["isotope_peaks"]))
+        if dust["nitrogen_sulfur_ions"]:
+            lines.append("- Set aside as nitrogen/sulfur-bearing (cargo-like): "
+                         + ", ".join(f"{i['mz']} ({i['formula']})" for i in dust["nitrogen_sulfur_ions"]))
+        if dust["oxygen_rich_ions"]:
+            lines.append("- Oxygen-rich, not ring-derived: "
+                         + ", ".join(f"{i['mz']} ({i['formula']})" for i in dust["oxygen_rich_ions"]))
+        if dust.get("reason"):
+            lines.append(f"- Note: {dust['reason']}")
+    precursor = dust["precursor_class"]
+    lines.append(f"- Precursor class: **{precursor['status']}**"
+                 + (" (adduct assumed — several hypotheses tried)" if precursor["adduct_was_assumed"] else "")
+                 + (f" (adduct from {precursor['adduct_source']})" if precursor["adduct_source"] else "")
+                 + (f" — {precursor['reason']}" if precursor["reason"] else ""))
+    for match in precursor["matches"][:4]:
+        lines.append(f"  - {match['adduct']}: {match['core']}" + (f" + {match['cargo']}" if match["cargo"] else "")
+                     + f" (Δ {match['error_da']} Da)")
+    for action in dust["outlier_actions"]:
+        lines.append(f"- Outlier m/z {action['mz']}: **{action['action'].replace('_', ' ')}** — {action['why']}")
+
+    ammonium = report["ammonium_adduct"]
+    lines.append("\n## Ammonium adduct among co-eluting ions\n")
+    lines.append(f"- State: **{ammonium['state']}**"
+                 + ("" if ammonium["informative"] is None else f"  |  informative: {ammonium['informative']}")
+                 + f"  |  mobile-phase ammonium: {ammonium['mobile_phase_ammonium']}")
+    if ammonium["inference"]:
+        lines.append(f"- {ammonium['inference']}")
+    for item in ammonium["evidence"]:
+        lines.append(f"  - {item['source']}: {item['detail']}")
+    for label, text in ammonium["searched"].items():
+        lines.append(f"- Searched ({label}): {text}")
+    if ammonium["area_ratio"]:
+        lines.append(f"- Area ratio: {ammonium['area_ratio']['ratio']} "
+                     f"({ammonium['area_ratio']['definition']}; {ammonium['area_ratio']['samples_with_both']} "
+                     "sample(s) with both)")
+    for caveat in ammonium["caveats"]:
+        lines.append(f"- Caveat: {caveat}")
+
+    gnps2 = report["gnps2"]
+    if gnps2.get("supplied"):
+        lines.append("\n## GNPS2 context (hypotheses and context, not annotation)\n")
+        resolution = gnps2["feature_resolution"]
+        lines.append(f"- Feature resolution: **{resolution['status']}**"
+                     + (f" — feature {resolution['feature_id']} via {resolution['method']}"
+                        if resolution["status"] == "matched" else "")
+                     + f" ({resolution['detail']})")
+        quant = gnps2.get("quant")
+        if quant and quant["available"]:
+            feature = quant["feature"]
+            lines.append(f"- Quant: feature {feature['row_id']}, m/z {feature['mz']:.4f}, RT {feature['rt_min']:.3f} min, "
+                         f"best ion {feature['best_ion'] or '—'}; detected in {quant['samples_detected']}/"
+                         f"{quant['samples_total']} samples; {quant['n_coeluting_features']} co-eluting feature(s)")
+        elif quant:
+            lines.append(f"- Quant: {quant['reason']}")
+        network = gnps2.get("network")
+        if network and network["available"]:
+            lines.append(f"- Network: component {network['node']['component']} "
+                         f"({network['component_size']} nodes), {network['n_neighbours']} neighbour(s)")
+            for neighbour in network["neighbours"][:5]:
+                lines.append(f"  - node {neighbour['node_id']}: cosine {neighbour['cosine']}, "
+                             f"Δm/z {neighbour['mass_difference']}, library name {neighbour['library_name'] or '—'}")
+        elif network:
+            lines.append(f"- Network: {network['reason']}")
+        library = gnps2.get("library")
+        if library:
+            lines.append(f"- Library matches (skill verdict: {library['skill_verdict']}). {library['policy']}")
+            if not library["hits"]:
+                lines.append(f"  - {library['reason']}")
+            for hit in library["hits"][:5]:
+                lines.append(f"  - **{hit['name']}** — cosine {hit['cosine']}, {hit['matched_peaks']} shared peaks, "
+                             f"adduct {hit['adduct'] or '—'} → **{hit['reconciliation']}**: "
+                             f"{hit['reconciliation_meaning']}")
+    return lines
+
 
 def _esc(text: str) -> str:
     """Escape pipes — many query names are pipe-joined ambiguity bins, which
@@ -169,6 +395,8 @@ def render_markdown(report: dict) -> str:
     lines.append(f"- Retention time: {rt} min" if rt is not None else "- Retention time: not available")
     lines.append(f"- Polarity: {info['polarity'] or 'not stated'}  |  "
                  f"collision energy: {info['collision_energy'] if info['collision_energy'] is not None else 'not stated'}")
+
+    lines.extend(_render_verdict_sections(report))
 
     ion = report["ion_form"]
     lines.append("\n## Ion form\n")
@@ -291,12 +519,46 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--engine", choices=["pure", "massql", "both"], default="pure",
                         help="pure: transparent evaluator (default). "
                              "both: also run massql and report disagreements.")
+    gnps = parser.add_argument_group(
+        "GNPS2 context (optional; context only -- library matches are hypotheses, never the annotation)")
+    gnps.add_argument("--quant", help="MZmine/IIMN feature (quant) table CSV with 'Peak area' columns")
+    gnps.add_argument("--library-hits", help="GNPS2 library-match TSV/CSV")
+    gnps.add_argument("--graphml", help="GNPS2 molecular-network graphml (may be large; streamed)")
+    gnps.add_argument("--feature-id", type=int,
+                      help="GNPS2 feature/row ID of this spectrum, if known (otherwise matched on "
+                           "precursor m/z + RT)")
+    parser.add_argument("--mobile-phase-ammonium", choices=["yes", "no", "unknown"], default="unknown",
+                        help="does the mobile phase supply ammonium? A missing ammonium adduct is only "
+                             "informative if it does (default: unknown, reported as a caveat)")
+    parser.add_argument("--dust-min-ions", type=int, default=dust_region.DustParams.min_ions,
+                        help="ring-derived ions required in the dust window (default: %(default)s)")
+    parser.add_argument("--dust-min-intensity", type=float, default=dust_region.DustParams.min_relative_intensity,
+                        help="dust-ion intensity floor as a fraction of the base peak (default: %(default)s)")
     parser.add_argument("--rt-window", type=float, default=10.0,
                         help="retention-time window in seconds for co-eluting MS2 (default: 10)")
     parser.add_argument("--json", dest="json_out", help="write the full JSON report here")
     parser.add_argument("--markdown", action="store_true",
                         help="print the Markdown report instead of JSON")
     return parser
+
+
+def _load_gnps2_inputs(args, spectrum) -> "gnps2_context.GNPS2Inputs":
+    """Load whichever optional GNPS2 files were given. The graphml can be large, so when the
+    feature is already known only the edges touching it are kept."""
+    inputs = gnps2_context.GNPS2Inputs(feature_id=args.feature_id)
+    if args.quant:
+        inputs.quant = gnps2_io.load_quant_table(args.quant)
+    if args.library_hits:
+        inputs.library_hits = gnps2_io.load_library_hits(args.library_hits)
+    if args.graphml:
+        focus = None
+        early = gnps2_io.resolve_feature(
+            spectrum.precursor_mz, spectrum.rt_seconds, quant=inputs.quant,
+            feature_id=args.feature_id, mgf_scan=args.scan if args.mgf else None)
+        if early.status == "matched":
+            focus = [early.feature_id]
+        inputs.network = gnps2_io.load_graphml(args.graphml, focus_ids=focus)
+    return inputs
 
 
 def main(argv=None) -> int:
@@ -334,7 +596,18 @@ def main(argv=None) -> int:
             args.peaks, precursor_mz=args.precursor, polarity=args.polarity
         )
 
-    report = annotate(spectrum, ms1_spectra, ms2_spectra, rt_window_seconds=args.rt_window)
+    try:
+        gnps2 = _load_gnps2_inputs(args, spectrum)
+    except (gnps2_io.InputFormatError, OSError) as exc:
+        print(f"could not read a GNPS2 input: {exc}", file=sys.stderr)
+        return 2
+
+    report = annotate(
+        spectrum, ms1_spectra, ms2_spectra, rt_window_seconds=args.rt_window, gnps2=gnps2,
+        mobile_phase_ammonium=args.mobile_phase_ammonium,
+        mgf_scan=args.scan if args.mgf else None,
+        dust_params=dust_region.DustParams(min_ions=args.dust_min_ions,
+                                           min_relative_intensity=args.dust_min_intensity))
 
     exit_code = 0
     if args.engine in ("massql", "both"):

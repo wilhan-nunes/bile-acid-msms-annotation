@@ -36,7 +36,7 @@ The specialist's physical notebooks use color/ink conventions worth mirroring in
 - **Pencil** = tentative guess/hypothesis in progress, subject to revision.
 - Even numbers are sometimes circled green specifically to flag "something fishy" (i.e. a nitrogen-containing fragment) for follow-up.
 
-Other vocabulary: **"12-minute gradient"** = the specialist's standardized LC method, the basis for his retention-time master index (do not apply his RT heuristics to data acquired on a different gradient without adjustment). **"Magic numbers"** = his personal term for cataloged diagnostic/reference m/z values (both observed and calculated), organized by core carbon count and hydroxylation state. **"Dust"** = the low-intensity, low-mass (~m/z 80–300) fingerprint region encoding substitution-position information, as opposed to the large diagnostic/precursor-adjacent "big numbers."
+Other vocabulary: **"12-minute gradient"** = the specialist's standardized LC method, the basis for his retention-time master index (do not apply his RT heuristics to data acquired on a different gradient without adjustment). **"Magic numbers"** = his personal term for cataloged diagnostic/reference m/z values (both observed and calculated), organized by core carbon count and hydroxylation state. **"Dust"** = the low-intensity, low-mass (~m/z 80–300; **100–250** is the window used to count ions in the bile-acid-consistency test, `dust_region_rules.md`) fingerprint region encoding substitution-position information, as opposed to the large diagnostic/precursor-adjacent "big numbers."
 
 ## Non-bile-acid contaminant classes commonly co-eluting in bile samples
 

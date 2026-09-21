@@ -236,6 +236,9 @@ def _find_peak(spectrum: Spectrum, target_mz: float, tolerance: float):
     return float(mzs[idx]), float(intensities[idx])
 
 
+find_peak = _find_peak  # public alias for other modules (adduct_context)
+
+
 def assess_ion_form(ms2: Spectrum, ms1_spectra: Sequence[Spectrum],
                     mz_tolerance: float = 0.01) -> IonFormAssessment:
     """Full ion-form assessment for one MS2 scan."""

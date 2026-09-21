@@ -45,6 +45,10 @@ Everything else cited below (the papers, the Hagey volumes, other notebook scans
 - **[Transcript-STE007]**…**[Transcript-STE010]** — `transcripts-aug3/STE-007.txt` through `STE-010.txt`.
   All are interviews with an (unnamed in transcript, elderly) bile acid MS/MS specialist explaining his diagnostic reasoning to lab members, recorded/transcribed 2026. Treat claims from these as **specialist heuristic** confidence unless corroborated by [Mohanty2026-AC], [Mohanty2024-Cell], or [Notebook] — the specialist himself repeatedly flags many of his own rules as provisional ("I don't have enough standards to prove all these things").
 
+## Specialist revisions relayed by the skill owner
+
+- **[Specialist heuristic — Revision-2026-09-21]** — expert diagnostic rules dictated to the skill owner and relayed for incorporation on 2026-09-21: the dust-region consistency test (window, odd-mass rule, ≥7-ion count, "pair present, dust absent" rule), mass-defect outlier handling (leak vs. cargo), the ammonium-adduct / blocked-carboxylate inference, and the note that most expert information was gathered in positive mode. Collected in `references/dust_region_rules.md`. **The original speaker is not recorded** — treat as `[Specialist heuristic]`, i.e. usable as supporting evidence, never above `probable`, and never `confirmed`. Two of its numeric values (the ≥7 ion count, the 1% dust-ion intensity floor) are working defaults chosen when the rules were written into the skill, not values the specialist stated precisely ("at least like 7"); they are configurable in `scripts/dust_region.py`. No real acquisition has validated these rules yet (see `scripts/README.md`, Tests).
+
 ## Supporting reference files (this project)
 
 - **[Structures]** — `assets/structures.pdf` (**bundled with this skill**; originally at the top level of `ba-agent/`): generic bile-acid-core skeleton diagrams (C23, C24, C24-alkamine, 3-aceto-C24-dihydroxy/C26, C27, C28 side-chain variants) with substitutable-position key (X1–X5 = H/OH, R = OH/Tau/Gly/amine).
