@@ -28,7 +28,13 @@ Lack the 126/76/90/etc. cargo peaks entirely. The specialist notes comparatively
 
 ## Ammonium adducts
 
-Taurine-conjugated bile acids commonly form prominent `[M+NH4]+` adducts in positive mode — sometimes more intense than the bare `[M+H]+`. This is **not universal**: "there are known bile acids that don't form ammonium salts" — treat adduct behavior as supporting, not required, evidence. **[Specialist heuristic — Transcript-UCSD9]**. The notebook independently notes an unresolved observation: "why do 514.2833 & 531.3099 not show the same bile acid patterns? Apparently we do not know why only some bile acid taurine conjugates show NH3 adducts" `[Notebook p.24]` — flag adduct-absence as an open question, not a disqualifying anomaly.
+Taurine-conjugated bile acids commonly form prominent `[M+NH4]+` adducts in positive mode — sometimes more intense than the bare `[M+H]+`. **[Specialist heuristic — Transcript-UCSD9]**. The notebook independently notes an unresolved observation: "why do 514.2833 & 531.3099 not show the same bile acid patterns? Apparently we do not know why only some bile acid taurine conjugates show NH3 adducts" `[Notebook p.24]`.
+
+**Two readings of adduct absence now coexist — weigh them, do not pick one silently:**
+- *Older note* ([Specialist heuristic — Transcript-UCSD9], [Notebook p.24]): "there are known bile acids that don't form ammonium salts" — absence is an open question, **not** disqualifying, and says nothing about the structure.
+- *Newer inference* ([Specialist heuristic — Revision-2026-09-21], `tentative`): a carboxylate (more generally an acidic anionic group) is more likely to be detected as an ammonium adduct, so an ammonium adduct that is **not seen among the co-eluting ions** suggests that group is **blocked** (e.g. a methyl ester or another substituent). "What we don't see is informative." Full procedure, the three-outcome logic and the mobile-phase caveat are in `dust_region_rules.md` §5; `scripts/adduct_context.py` executes it.
+
+Practical consequence: report absence only as "possible blocked acidic group (tentative)", state whether the data could have shown the adduct at all, and never use it alone to name a substituent. Presence of the adduct is the safer, stronger observation.
 
 Diagnostic delta for ammonium vs. water adduct/loss confusion: **NH3 = 17.0266, H2O = 18.0106, difference 0.9840** — use this to distinguish an NH3-adduct series from a dehydration series when peaks are close in nominal mass. `[Notebook p.28, exact figures given in source]`. Ketone-bearing taurine conjugates more readily form ammonia adducts than their hydroxy isomers (which instead tend to lose an additional water). `[Notebook p.28]`
 

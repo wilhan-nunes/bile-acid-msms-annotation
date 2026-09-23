@@ -51,6 +51,10 @@ scan_*.json
 *.raw
 *.mgf
 !.claude/skills/**/tests/**/*.mgf
+# Curated bile-acid-only Orbitrap reference libraries (not raw acquisition data --
+# distilled, filtered, and matched to real scans; see references/citations.md's
+# [OrbitrapLibrary] and [OrbitrapLibrary-RTOrder] entries).
+!assets/orbitrap-library/*.mgf
 
 # ---------------------------------------------------------------------------
 # Skill bundles (build artifacts)

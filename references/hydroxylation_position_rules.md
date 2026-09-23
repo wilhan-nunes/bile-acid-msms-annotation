@@ -2,7 +2,9 @@
 
 This is the hardest and most valuable part of the annotation process: localizing *which* ring positions (3, 6, 7, 12, 15, 16, 23...) carry hydroxyls or ketones, and distinguishing regioisomers (e.g., CDCA-type 3,7 vs. DCA-type 3,12 vs. cholic-type 3,7,12; cholic vs. muricholic). Use this after Steps 1–2 (`diagnostic_core_ions.md`) have established hydroxylation count and after ruling out the bile-alcohol confound.
 
-The specialist calls the low-intensity, low-m/z region (roughly **m/z 80–300**) "the dust." It ranges from A-ring-only fragments (smallest) up through combined A/B/C/D-ring fragments (largest), because the steroid core fragments progressively from the D-ring end toward the A-ring end with increasing collision energy. **[Specialist heuristic — Transcript-UCSD9]**. [Mohanty2026-AC] independently formalized part of this same region into a validated MassQL decision tree using **low-intensity ion-pair intensity ratios** (ions <20 Da apart, so ratios are robust across collision energy/instrument) — this is the paper's central innovation and is the highest-confidence source in this file.
+*Polarity scope: positive mode (see `stereochemistry_and_caveats.md` §6). For the "is this a bile acid at all?" test that runs before this file, see `dust_region_rules.md`.*
+
+The specialist calls the low-intensity, low-m/z region (roughly **m/z 80–300** descriptively; the counting window used for the bile-acid-consistency test is **100–250**, see `dust_region_rules.md` §1) "the dust." It ranges from A-ring-only fragments (smallest) up through combined A/B/C/D-ring fragments (largest), because the steroid core fragments progressively from the D-ring end toward the A-ring end with increasing collision energy. **[Specialist heuristic — Transcript-UCSD9]**. [Mohanty2026-AC] independently formalized part of this same region into a validated MassQL decision tree using **low-intensity ion-pair intensity ratios** (ions <20 Da apart, so ratios are robust across collision energy/instrument) — this is the paper's central innovation and is the highest-confidence source in this file.
 
 ## A. The 157/159/161 fragment cluster (core diagnostic triplet)
 
@@ -26,6 +28,8 @@ Per-position/stereo grid on the same page (paired against a 3-OH background):
 - Side chain/other: 3α,23R and 3α,23S both read as "3α-alone pattern" (i.e., side-chain 23-hydroxylation does not perturb this ring-derived cluster); 3α,Δ5 (C5 double bond); 3α,16α
 
 **Confidence**: this whole intensity-shift table is transcribed directly from the specialist's handwritten notes and has not been independently re-verified against a spectral library in this project — treat as **specialist heuristic, provisional**, useful as a supporting signal alongside the paper-validated rules below, not as a standalone proof.
+
+**Structured fingerprint library.** A more granular, peak-by-peak digitization of this same class of position/stereo grid — ordered peaks with rank and intensity tier per pattern, e.g. `3α,6α` vs `3α,6β`, `3α,7α` vs `3α,7β`, `3α,12α` vs `3α,12-keto`, `3α,23R` vs `3α,23S` — lives in `references/diagnostic_fragment_patterns.json`; see `references/fragment_pattern_fingerprints.md` for the matching procedure, confidence handling, and a documented discrepancy between it and the grid above. Use it to go beyond the coarse up/down-arrow summary here when a finer shape comparison is needed, but never let it override §B's paper-validated calls.
 
 ## B. The 201/211 ion pair and the [Mohanty2026-AC] MassQL filtering tree (paper-validated, has published FDR)
 

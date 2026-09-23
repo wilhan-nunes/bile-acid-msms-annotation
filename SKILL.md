@@ -1,6 +1,6 @@
 ---
 name: bile-acid-msms-annotation
-description: Annotate a query MS2/MS-MS spectrum (an mzML file plus a scan number, an MGF plus a scan number, a TSV of m/z + intensity, or a pasted list of m/z/intensity pairs) suspected to be a bile acid or bile alcohol. Identifies hydroxylation count, conjugate/cargo type, core carbon number, and (where evidence supports it) hydroxylation position and isomer identity, using diagnostic fragment ions and ratios documented in peer-reviewed literature, a specialist's lab notebook, and interview transcripts. Every claim is cited to its source and graded by confidence; explicitly reports "cannot determine" rather than guessing. Use whenever the user provides bile-acid-suspected MS2 peak data and asks for structural annotation/identification.
+description: Annotate a query MS2/MS-MS spectrum (an mzML file plus a scan number, an MGF plus a scan number, a TSV of m/z + intensity, or a pasted list of m/z/intensity pairs) suspected to be a bile acid or bile alcohol, optionally with GNPS2 context: a molecular-network graphml, library matches, and a feature (quant) table with peak areas. Library matches are treated as hypotheses, never ground truth — every annotation goes through this skill's own rationale. Identifies hydroxylation count, conjugate/cargo type, core carbon number, and (where evidence supports it) hydroxylation position and isomer identity, using diagnostic fragment ions and ratios documented in peer-reviewed literature, a specialist's lab notebook, and interview transcripts. Checks the dust region (m/z 100-250) before ever concluding a spectrum is not a bile acid, and reports "not consistent with anything we know about bile acids" when neither the diagnostic pair nor the dust supports one. Every claim is cited to its source and graded by confidence; explicitly reports "cannot determine" rather than guessing. Use whenever the user provides bile-acid-suspected MS2 peak data and asks for structural annotation/identification.
 ---
 
 # Bile Acid MS/MS Annotation
@@ -22,12 +22,16 @@ This skill provides **rule-based, literature- and specialist-grounded annotation
 | `references/conjugate_fragments.md` | Step 3: taurine/glycine/amino-acid/polyamine/sulfate/glucuronide cargo identification |
 | `references/carbon_count_massql_table.md` | Step 4: exact query ions for C23/C24/C26/C27/C28 core-carbon-count classes |
 | `references/core_structure_reference.md` | Translating fragment-based conclusions into a skeleton/structure description |
+| `references/dust_region_rules.md` | **Step 1**: the dust-region consistency test (100–250, ≥7 odd-mass ring ions), the four-row pair/dust verdict matrix, mass-defect outliers (leak vs cargo), and the ammonium-adduct / blocked-carboxylate inference — **read before Step 1** |
 | `references/hydroxylation_position_rules.md` | Step 5: the "dust" region, the validated MassQL filtering tree, ketone-position localization |
-| `references/stereochemistry_and_caveats.md` | Step 6–7: alpha/beta limitations, mass-defect/parity validation, all documented pitfalls — **read before finalizing any report** |
+| `references/fragment_pattern_fingerprints.md` (+ `references/diagnostic_fragment_patterns.json`) | Step 5–6: granular relative-intensity "fingerprints" of the dust-region ion cluster (157/159/161 and neighbours) per position/stereo combination — supplementary to, never above, §B's paper-validated tree calls |
+| `references/stereochemistry_and_caveats.md` | Step 6–7: alpha/beta limitations, mass-defect/parity validation, all documented pitfalls, **§1b RT-order corroboration against the internal Orbitrap library**, **§6 polarity scope (most rules are positive-mode)** — **read before finalizing any report** |
+| `references/rt_order_reference.json` (+ `scripts/rt_order_context.py`, + `assets/orbitrap-library/`) | Step 6: per-run, RT-sorted list of already-identified bile acids, for the RT-order corroboration check — `stereochemistry_and_caveats.md` §1b, corroboration only, never standalone |
 | `references/nomenclature_glossary.md` | Naming conventions, taxonomic priors, non-bile-acid contaminant classes to rule out |
 | `scripts/README.md` | The deterministic pre-pass: CLIs, query semantics, and what it does and does not cover |
+| `scripts/report_template/` | Step 10 / output: `report_template.html` (the outline for every report), `example_context.json` (schema by example), `spectrum_palette.json` (ion-family colors shared by spectrum, evidence tables and decision tree), `render_report.py` (validates, renders HTML, produces the PDF) |
 
-Four source documents ship alongside these: `assets/ac5c05677_si_002.xlsx` (the published MassQL query table with per-step FDR/FNR, for borderline calls), `assets/structures.pdf` (core skeleton diagrams), `assets/bax-plate-extractions/` (BAXplate sample-manifest scan + prior transcription CSVs), and `assets/precursor-tables/` (precursor-mass reference-table scan + prior transcription CSVs, including the taurine-conjugate fragment ladders — see `references/citations.md`'s `[Notebook-PrecursorTables]` entry before citing). Other sources cited in `citations.md` live outside this skill and may not be present — see that file's "What ships with this skill" section before pointing a user at one.
+Several source documents ship alongside these: `assets/ac5c05677_si_002.xlsx` (the published MassQL query table with per-step FDR/FNR, for borderline calls), `assets/structures.pdf` (core skeleton diagrams), `assets/bax-plate-extractions/` (BAXplate sample-manifest scan + prior transcription CSVs), `assets/precursor-tables/` (precursor-mass reference-table scan + prior transcription CSVs, including the taurine-conjugate fragment ladders — see `references/citations.md`'s `[Notebook-PrecursorTables]` entry before citing), and `assets/orbitrap-library/` (two bile-acid-only Orbitrap MGF libraries, real MS2 spectra matched to the raw mzML runs — see `references/citations.md`'s `[OrbitrapLibrary]` and `[OrbitrapLibrary-RTOrder]` entries; the latter also backs the RT-order corroboration check, `references/stereochemistry_and_caveats.md` §1b). Other sources cited in `citations.md` live outside this skill and may not be present — see that file's "What ships with this skill" section before pointing a user at one.
 
 ## Deterministic pre-pass — run this first
 
@@ -47,6 +51,13 @@ python3 annotate_spectrum.py --mgf <file.mgf> --scan <N> --markdown
 # bare peak list (TSV, CSV, or pasted text)
 python3 annotate_spectrum.py --peaks <file-or-text> --precursor <mz> --markdown
 
+# GNPS2 context — any combination, all optional (context only; see "GNPS2 inputs" below)
+python3 annotate_spectrum.py --mgf <feature.mgf> --scan <feature id> \
+    --quant <feature_table.csv> --library-hits <libraryhits.tsv> --graphml <network.graphml> \
+    --mobile-phase-ammonium yes|no|unknown --markdown
+# add --feature-id N when the spectrum's GNPS2 feature/row ID is known (otherwise it is matched
+# on precursor m/z + RT, and an ambiguous match is reported as ambiguous)
+
 # whole-file screen (core-class filter via the real massql engine, then annotation)
 python3 batch_screen.py --mzml <file.mzML> --out results.tsv
 ```
@@ -58,6 +69,9 @@ skip the pre-pass and present the result as if it had run.
 **What the pre-pass establishes** (use its JSON/Markdown as the factual substrate for
 steps 1, 2, 4 and 5 — do not re-derive these by hand):
 
+- **bile-acid consistency** (`bile_acid_verdict`, `dust_region`): whether the diagnostic pair fired, whether ≥7 odd-mass ring ions sit in m/z 100–250, ¹³C peaks set aside, even-mass/nitrogen ions set aside as cargo-like, mass-defect outliers with their leak-vs-cargo action, and the precursor's free-vs-conjugated class
+- **ammonium adduct among co-eluting ions** (`ammonium_adduct`): present / absent / ambiguous / not assessable / not applicable — and whether an absence is informative
+- **GNPS2 context** (`gnps2`, only when supplied): how the spectrum was tied to a feature, quant summary and co-eluting features, network neighbours, and library hits reconciled against the verdict
 - bile-acid core check and hydroxylation count (core-class screening queries)
 - core carbon class (C23 / C24 / C27 / aceto / C24-alkylamine / C28-alcohol)
 - hydroxylation/ketone position to the extent the published tree reaches, with the evidence
@@ -70,7 +84,8 @@ steps 1, 2, 4 and 5 — do not re-derive these by hand):
 
 **What it does NOT establish** — these remain your reasoning against the reference files:
 step 3 (conjugate/cargo identification), step 6 (stereochemistry beyond the ratio rules
-already in the catalog), step 7 (validation pass), step 8 (structural description).
+already in the catalog), step 7 (validation pass), step 8 (structural description), step 9
+(reconciling a library match with your own conclusion).
 
 **Reading its output honestly:**
 
@@ -78,8 +93,10 @@ already in the catalog), step 7 (validation pass), step 8 (structural descriptio
   a compound. Report the set, never one member of it.
 - Everything in the report's `unresolved` list must appear in your "Unresolved aspects"
   section. A `null` or `unresolved` field is reported as unresolved — never smoothed over.
-- No core-class hit means the spectrum shows no recognized bile-acid core. Say that plainly;
-  do not annotate it as a bile acid on the strength of isomer queries alone.
+- No core-class hit means no recognized bile-acid core **pair** — it does not yet mean "not a bile acid". Read `bile_acid_verdict`: the dust region decides what happens next (workflow Step 1). Never annotate a bile acid on the strength of isomer queries alone.
+- `verdict.label = unresolved` with a reason is reported as unresolved. A negative-mode input is always gated (rules were built in positive mode): report the pre-pass output as unvalidated and cap confidence at `tentative`.
+- An **ammonium `absent`** result means something only if `informative` is true; `not_assessable` means nothing may be inferred; either way it is `tentative`, and it never names a substituent.
+- **Library matches are hypotheses.** The `reconciliation` field records agreement/conflict with the verdict; it never raises a tier and a high cosine is not evidence. A conflict is reported in the Unresolved list, not resolved in the library's favour.
 - A `chimeric` flag means paths in more than one hydroxylation category were satisfied —
   check the co-eluting MS2 before treating the spectrum as one compound.
 - `--engine both` cross-checks the transparent evaluator against the reference `massql`
@@ -89,7 +106,7 @@ already in the catalog), step 7 (validation pass), step 8 (structural descriptio
 ## Input handling
 
 Accept whatever the user provides — an mzML or MGF file plus a scan number, a TSV of
-`m/z, intensity` columns, a pasted peak list, or an MGF-style block. Steps:
+`m/z, intensity` columns, a pasted peak list, or an MGF-style block — **optionally together with GNPS2 outputs** (below). Steps:
 
 0. **If an mzML file and scan number are available, prefer them** — that is the only input
    from which precursor m/z, retention time, polarity, collision energy and the ion form can
@@ -99,33 +116,94 @@ Accept whatever the user provides — an mzML or MGF file plus a scan number, a 
 2. Identify **ion mode and adduct**: when the pre-pass returned an `ion_form` assessment with a `best` adduct, use it and cite its evidence (isotope spacing, corroborating MS1 ions) — that is measured, not assumed. Only when no MS1 was available, or the pre-pass reported the ion form as `unresolved`, fall back to the positive-mode ESI `[M+H]+` default (the convention used throughout the reference literature and notebook) — and then say explicitly that this was assumed, not given, and flag if the fragment evidence looks inconsistent with that assumption (e.g., systematic ~17 Da offsets suggesting `[M+NH4]+`, or fragment masses that only make sense in negative mode).
 3. Identify **collision energy**, if given — needed to judge how much weight to put on `hydroxylation_position_rules.md` (see its §"Collision-energy dependence").
 4. If precursor/adduct/mode genuinely cannot be inferred and the interpretation would materially change depending on it, ask the user before proceeding (see below) rather than picking an assumption silently.
+5. **Polarity.** Rules in these references were built in **positive mode** (`stereochemistry_and_caveats.md` §6). For a negative-mode spectrum run the pre-pass but say every positive-derived rule is unvalidated there, cap confidence at `tentative`, and never state "not a bile acid" — state that no positive-mode-derived rule applies.
+
+### GNPS2 inputs (all optional, any combination)
+
+The user may also upload, alongside the spectrum or mzML+scan:
+
+| Input | What it gives | What it must NOT be used as |
+|---|---|---|
+| **Network graphml** (`--graphml`) | node ↔ feature link, best ion/adduct, component, neighbours with cosine and Δm/z | an annotation of this node — a neighbour's library name is a hypothesis about relatedness |
+| **Library matches** (`--library-hits`, or the library columns on the graphml node) | a candidate name, cosine, shared peaks, adduct | **ground truth.** Even a high-cosine match must pass through Steps 1–8 first |
+| **Quant / feature table** (`--quant`; MZmine/IIMN `… Peak area`, or the aligned-features CSV) | co-eluting features (for the ammonium check and chimera/leak reasoning), ion-identity adduct labels, in-source-fragment flags, per-sample areas | structural evidence — areas say *how much*, not *what* |
+
+Join: the spectrum is tied to a feature by explicit `--feature-id`, else by MGF scan number *when verified against the precursor m/z*, else by precursor m/z + RT. An ambiguous match is reported as ambiguous; do not pick a candidate. If the user supplies a library file but no feature id and no table to match against, ask for the feature id.
+
+Also ask, when the ammonium inference will be used: **does the mobile phase supply ammonium?** (`--mobile-phase-ammonium yes|no|unknown`). An absent ammonium adduct is only informative if it does.
 
 ## Step-by-step annotation workflow
 
 Work through these steps in order; each step's output feeds the next, and each should independently state its confidence.
 
-1. **Bile-acid-core check.** Look for a dehydrated-core ion pair (319/337, 321/339, 317/335, or 323/341 — see `diagnostic_core_ions.md` §1). Explicitly check for the bile-alcohol confound (ring ladder present, core pair/cargo absent — `diagnostic_core_ions.md` §3) and for non-bile-acid contaminant classes (PC/lysoPC, PEG, phthalate, acylcarnitine — `nomenclature_glossary.md`). If no core pair and no alternative explanation fits, state plainly that the spectrum does not match known bile-acid or bile-alcohol patterns — do not force an annotation.
+1. **Is there any evidence for a bile acid? (core pair, then dust).** Read `references/dust_region_rules.md` first, then the pre-pass's `bile_acid_verdict` and `dust_region`. Look for a dehydrated-core ion pair (319/337, 321/339, 317/335, or 323/341 — `diagnostic_core_ions.md` §1) **and** the dust region (m/z 100–250: ≥7 odd-mass ring-derived ions; even-mass ions are nitrogen-bearing cargo and are set aside). Apply the matrix:
+   - **pair + dust** → bile-acid evidence present; grade normally.
+   - **pair, no dust** → **still a bile acid** (energy likely went to the cargo); every dust-ratio rule then cannot fire, so position calls are `unresolved`.
+   - **no pair, dust passes** → *bile-acid-like from the dust alone*, `tentative` at most. Before reporting it, run the bile-alcohol confound (`diagnostic_core_ions.md` §3) and the non-bile-acid classes (PC/lysoPC, PEG, phthalate, acylcarnitine — `nomenclature_glossary.md`; phenolic/3-keto-Δ4 steroid markers — `hydroxylation_position_rules.md` §D).
+   - **no pair, no dust** → say exactly: *"The data are not consistent with anything we know about bile acids at the moment."* Propose no structure. This is a statement about current knowledge, not a proof.
+   Then handle **mass-defect outliers**: an ion whose decimal fits no formula is **excluded as a co-eluting leak** if the precursor is an unconjugated bile acid, kept as a **candidate cargo ion** (→ Step 3) if the precursor is a conjugate, and left unresolved if the precursor class is unknown/ambiguous. Read the ammonium result the same way it is defined: absence counts only if the data could have shown the adduct. This step only counts and classifies the dust ions; their relative-intensity *shape* is read later, in Steps 5–6, against `hydroxylation_position_rules.md` §A and the fingerprint library (`references/fragment_pattern_fingerprints.md`).
 2. **Hydroxylation count.** Read off the core pair; apply the ketone-mimicry check against the precursor mass (`diagnostic_core_ions.md` §1). State the count and whether a ketone substitution is suspected.
-3. **Conjugate/cargo identification.** Scan for cargo ions (126.0225 taurine, 76/158 glycine, 90 alanine, 84/130 lysine, 172/128/154 putrescine, etc. — `conjugate_fragments.md`); use the odd/even parity check as a first-pass screen for any nitrogen-bearing cargo not in the table. Apply the formal amidate-confirmation rule (precursor − unmodified-BA mass) where useful. If no cargo ions are found, consider free/unconjugated, sulfate, or glucuronide (check for SO3H loss / 113 ion), and flag lower confidence per `conjugate_fragments.md` §"Free (unconjugated) bile acids."
+3. **Conjugate/cargo identification.** Scan for cargo ions (126.0225 taurine, 76/158 glycine, 90 alanine, 84/130 lysine, 172/128/154 putrescine, etc. — `conjugate_fragments.md`); use the odd/even parity check as a first-pass screen for any nitrogen-bearing cargo not in the table. Apply the formal amidate-confirmation rule (precursor − unmodified-BA mass) where useful. Start from what Step 1 already set aside: the pre-pass's nitrogen/sulfur-bearing dust ions and any `candidate_cargo_ion` outliers. Isobaric cargo pairs (e.g. C24 + glycine vs C23 + alanine) are reported together, not collapsed. If no cargo ions are found, consider free/unconjugated, sulfate, or glucuronide (check for SO3H loss / 113 ion), and flag lower confidence per `conjugate_fragments.md` §"Free (unconjugated) bile acids."
 4. **Core carbon count.** Use the side-chain-intact ion and/or the exact query ions in `carbon_count_massql_table.md` for the specific hydroxylation count already established; cross-check with the −14.0201 Da homolog-shift rule if no exact table entry exists for that carbon count.
-5. **Hydroxylation/ketone position.** Read the tree path and terminal bin from the pre-pass (`classification` in its report), which executes exactly this filtering tree; use `hydroxylation_position_rules.md` to interpret what that bin means and to weigh the dust-region ratios the report shows. Report which terminal bin is reached, cite its published FDR if from `[Mohanty2026-AC]`, and explicitly flag any known-unresolvable case (e.g., C3 epimers, 3,12,16-(OH)3 vs. monoketone) rather than picking one arbitrarily.
-6. **Stereochemistry (alpha/beta).** Attempt only where a validated ion-ratio rule exists (e.g., the 201/211 ratio) or where retention time on a known-comparable gradient supports it. Otherwise state explicitly: "not resolvable from MS/MS alone" (`stereochemistry_and_caveats.md` §1).
-7. **Validation pass before finalizing.** Re-check every fragment used as evidence against the mass-defect/proton-count consistency test and the stated tolerance for its rule (`stereochemistry_and_caveats.md` §2). Drop or downgrade any "evidence" peak that fails this check.
+5. **Hydroxylation/ketone position.** Read the tree path and terminal bin from the pre-pass (`classification` in its report), which executes exactly this filtering tree; use `hydroxylation_position_rules.md` to interpret what that bin means and to weigh the dust-region ratios the report shows. Report which terminal bin is reached, cite its published FDR if from `[Mohanty2026-AC]`, and explicitly flag any known-unresolvable case (e.g., C3 epimers, 3,12,16-(OH)3 vs. monoketone) rather than picking one arbitrarily. Where the tree doesn't reach (e.g. 23R vs 23S, 16α, Δ5), or as a secondary corroboration/conflict check, compare the dust cluster's relative-intensity shape against `references/fragment_pattern_fingerprints.md`'s library — never above `tentative`, and any disagreement with that file's own §A grid is reported as a conflict, not resolved.
+6. **Stereochemistry (alpha/beta).** Attempt only where a validated ion-ratio rule exists (e.g., the 201/211 ratio), where retention time on a known-comparable gradient supports it, or where the fingerprint library (`references/fragment_pattern_fingerprints.md`) gives a `medium`-confidence match — each capped at the tier its own source allows. Otherwise state explicitly: "not resolvable from MS/MS alone" (`stereochemistry_and_caveats.md` §1).
+   **RT-order corroboration, if the query spectrum's FILENAME matches a run in the internal Orbitrap library** (`stereochemistry_and_caveats.md` §1b): once a candidate identity is on the table from Steps 1–5, run `scripts/rt_order_context.py --filename <FILENAME> --rt <query_rt_min>` and check whether the candidate's expected elution position is consistent with its RT-neighbouring, already-identified compounds *from that same run*. Report agreement as corroboration (never raising the tier above what Steps 1–5 support) and disagreement as a conflict in Unresolved — never as a standalone identification, and never across different FILENAMEs/runs.
+7. **Validation pass before finalizing.** Re-check every fragment used as evidence against the mass-defect/proton-count consistency test and the stated tolerance for its rule (`stereochemistry_and_caveats.md` §2). Drop or downgrade any "evidence" peak that fails this check. A peak ~1.0034 above a stronger ion is its ¹³C isotope peak, not a fragment.
 8. **Structural description.** Translate the confirmed calls into a skeleton description using `core_structure_reference.md` and standard nomenclature (`nomenclature_glossary.md`), including the book's `CnHoic(OH)k-conjugate` shorthand where helpful.
+9. **Reconcile with GNPS2 library matches (only if supplied).** *After* Steps 1–8 — never before, to avoid anchoring on the library name — compare your own conclusion with each library hit: `class_consistent` (both point to a bile acid; now compare the specific name and isomer with *your* evidence and bin — do not adopt the name), `conflict_library_not_bile_acid`, `conflict_library_claims_bile_acid` (the match is not accepted as ground truth), `agree_not_bile_acid`, or `cannot_reconcile`. Check the hit's adduct and precursor Δm/z against the measured ion form. A contaminant class (e.g. PEG) can score a high cosine. Report conflicts under Unresolved; cosine never raises a tier. Network neighbours and Δm/z to a neighbour may suggest a *hypothesis* to test — label it as one.
+10. **Report.** Assemble steps 1–9 into the context JSON and render the PDF report as described in "Output format" below — including the Section 9 decision tree, whose nodes cite the evidence-table ids from steps 1–7.
 
-## Output format
+## Output format — the report is a PDF built from the template
 
-Produce a structured report:
+**Every report uses `scripts/report_template/report_template.html` as its outline, and the deliverable is the PDF.** Do not hand-write a different layout, and do not answer with the report body pasted into chat instead of the file. Build a context JSON in the shape of `scripts/report_template/example_context.json` (a complete worked report for scan 2588) and render it:
 
-- **Precursor / input summary** — precursor m/z, assumed or given adduct/mode, collision energy if known.
-- **Proposed annotation** — class/name, with an overall **confidence tier**: `confirmed` (paper-validated FDR or exact-mass-verified match) / `probable` (multiple specialist-heuristic rules agree, no contradicting evidence) / `tentative` (single weak rule or partial evidence) / `unresolved` (insufficient or conflicting evidence — no annotation given).
-- **Evidence table** — one row per diagnostic ion/ratio used: observed m/z → expected m/z (tolerance) → interpretation → source citation tag (e.g., `[Mohanty2026-AC]`, `[Notebook p.21]`, `[Specialist heuristic]`).
-- **Unresolved aspects** — explicit list of anything not determinable from this spectrum (e.g., stereochemistry, a specific isomer bin, D-ring position), with the reason.
-- **Species/taxonomic context used**, if any, clearly marked as a *prior*, not evidence.
+```bash
+python3 scripts/report_template/render_report.py --context <ctx.json> --out <report-stem>
+# writes <report-stem>.pdf (the default deliverable) and <report-stem>.html (its source)
+```
+
+Give the user the **PDF** path first; the HTML is the source and carries a "Download this report as PDF" link. The PDF is made by headless Chrome/Chromium (or WeasyPrint as a fallback). If no engine is available the command exits non-zero and says so — report that plainly ("PDF could not be produced: …"), never present the HTML as if it were the PDF. `--html-only` exists for deliberate opt-out only; use it only if the user asks. The renderer also rejects an inconsistent context (unknown evidence id, unknown color role, missing decision tree) instead of producing a misleading report — fix the context rather than working around the error.
+
+### Sections (numbering is fixed — Section 9 is always the decision tree)
+
+1. **Precursor / input summary** — precursor m/z, given-or-measured adduct/mode, collision energy, how each was obtained.
+2. **Annotated MS/MS spectrum** — highlighted diagnostic ions colored by palette role (below); unassigned peaks in gray.
+3. **Proposed annotation** — class/name plus an aspect table, each aspect with a **confidence tier**: `confirmed` (paper-validated FDR or exact-mass-verified match) / `probable` (multiple specialist-heuristic rules agree, no contradicting evidence) / `tentative` (single weak rule or partial evidence) / `unresolved` (insufficient or conflicting evidence — no annotation given).
+4. **Evidence tables** — *confirmatory* (one row per diagnostic ion/ratio: observed → calculated m/z, ppm, interpretation, source tag such as `[Mohanty2026-AC]`, `[Notebook p.21]`, `[Specialist heuristic]`) and *exclusionary* (what was not observed or failed, and what that rules out), plus the step-7 validation pass. **Every row carries an `id` (`C1…` confirmatory, `X1…` exclusionary) and a `role`.**
+5. **Why the automated tree stalled** (only if it did; otherwise an "Automated Tree Outcome" note keeps the numbering stable).
+6. **Unresolved aspects** — explicit list of anything not determinable from this spectrum (e.g., stereochemistry, a specific isomer bin, D-ring position), with the reason.
+7. **Species/taxonomic context used**, if any, clearly marked as a *prior*, not evidence.
+8. **Chromatographic context** — supporting orientation, never evidence.
+9. **Diagnostic decision tree** — see below.
+
+### Where the new results go (no template change)
+
+The dust / verdict / ammonium / GNPS2 results fit the existing sections:
+
+| Result | Section |
+|---|---|
+| Bile-acid consistency verdict and its ceiling tier | **3** (an aspect row) and the Section 9 verdict box (never a tier above `bile_acid_verdict.max_tier`) |
+| Counted ring ions (with formulas/ppm), ammonium adduct **present**, RT-order **bracketing supports** the candidate | **4** confirmatory rows |
+| Dust absent/failed, outlier **excluded as leak**, ammonium **absent** (with its caveats), library conflicts, RT-order **bracketing conflicts** with the candidate | **4** exclusionary rows (each says what it rules out — or, for an uninformative absence, that it rules out nothing) |
+| "Not consistent …" wording, unresolved outliers, `not_assessable` ammonium, unmatched GNPS2 inputs, RT-order `run_not_in_library`/`before_first`/`after_last` (no bracketing pair) | **6** |
+| Feature/quant summary, co-eluting features, network neighbours | **8** (supporting orientation, never evidence) |
+| Leaf nodes for the above | **9**, citing the `C`/`X` ids from Section 4 |
+
+### Section 9 and the color palette
+
+`scripts/report_template/spectrum_palette.json` is the single source of truth for color: each ion family has a **role** (`core`, `base_peak`, `cargo`, `position_indicator`, `cluster_ratio`, `isomer_ratio`, `dring`, plus `structure` and `excluded` for scaffolding and ruled-out classes). The rules:
+
+- **Draw the Section 2 spectrum with the palette.** Color each highlighted ion by the role of the evidence row that uses it (unassigned peaks: the palette's `unassigned_peak_color`). Never invent a new color for a figure or write a hex code in a context — the renderer resolves every color from the palette, which is what keeps Sections 2, 4 and 9 matching.
+- **Tag each evidence row with its `role`**; the row's `Ref` chip in Section 4 takes that color.
+- **Build the tree as root → branches → leaves**: a branch for *core identity & conjugate*, one for *hydroxylation position*, and one for *alternatives ruled out*. Each leaf is a labeled node for one key fragment or decision rationale, with a `role`, a `verdict` (`pass` ✓ supports the annotation, `excluded` ⊘ alternative ruled out — drawn dashed, `neutral` – context only, `fail` ✗ a test failed), a one-line `detail`, and an `evidence` list of the `C`/`X` ids it stands on. A node with no evidence ids is a claim with no citation — do not add one.
+- **The verdict box at the bottom of the tree carries the overall `tier`** from Section 3 — never a tier the tables don't support. Anything in Section 6's unresolved list stays unresolved in the tree; do not draw a confident leaf for it.
 
 ## When to ask the user
 
 - Precursor m/z, ion mode, or adduct cannot be inferred and materially changes the interpretation.
+- The ammonium inference would be used and the **mobile phase's ammonium** is unknown.
+- GNPS2 library hits were given but the spectrum cannot be tied to a feature (no feature id, no table to match on, or an ambiguous match).
+- The input is **negative mode** and the user expects a bile-acid call: explain that the rules are positive-mode and ask whether positive-mode data exist.
 - The spectrum shows a genuinely novel fragment pattern with no matching rule in any reference file, and the user wants a full identification rather than "cannot annotate" (in that case, offer the fallback: propose that exact 4-decimal mass-matching against candidate elemental formulas, as illustrated by the specialist's cyclic-dipeptide worked example in `conjugate_fragments.md`, could be attempted, and ask whether the user wants that deeper, more speculative pass — clearly labeled as unconfirmed pending synthetic standard).
 - Species/taxonomic origin is relevant to weighing a prior (`nomenclature_glossary.md`) but wasn't provided and would change which candidate is favored.
 - Any point where proceeding would require guessing rather than citing a specific rule.

@@ -25,6 +25,15 @@ for required in "scripts/rules/massql_queries.yaml" \
                 "scripts/bile_acid_tree.yaml" \
                 "assets/ac5c05677_si_002.xlsx" \
                 "assets/structures.pdf" \
+                "scripts/report_template/report_template.html" \
+                "scripts/report_template/render_report.py" \
+                "scripts/report_template/spectrum_palette.json" \
+                "scripts/dust_region.py" \
+                "scripts/adduct_context.py" \
+                "scripts/verdict.py" \
+                "scripts/gnps2_io.py" \
+                "scripts/gnps2_context.py" \
+                "references/dust_region_rules.md" \
                 "SKILL.md"; do
   if [ ! -f "$SKILL_DIR/$required" ]; then
     echo "ERROR: missing required file $required" >&2
@@ -33,9 +42,11 @@ for required in "scripts/rules/massql_queries.yaml" \
 done
 
 echo "Running tests before bundling..."
-python3 "$SCRIPTS_DIR/tests/test_all.py" >/dev/null 2>&1 \
-  && echo "  tests passed" \
-  || { echo "  TESTS FAILED - fix before distributing" >&2; exit 1; }
+for suite in test_all.py test_report.py test_dust_gnps2.py; do
+  python3 "$SCRIPTS_DIR/tests/$suite" >/dev/null 2>&1 \
+    && echo "  $suite passed" \
+    || { echo "  $suite FAILED - fix before distributing" >&2; exit 1; }
+done
 
 rm -f "$OUT"
 ( cd "$SKILLS_PARENT" && zip -r -q "$OUT" "$SKILL_NAME" \

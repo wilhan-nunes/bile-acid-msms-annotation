@@ -1,6 +1,6 @@
 # Diagnostic Core Ions — Hydroxylation Count and Carbon-Count Class
 
-All values are positive-mode ESI, `[M+H]+`-derived product ions unless noted. These are the **first-pass** ions to check: they identify (a) whether a spectrum is a bile-acid core at all, (b) how many hydroxyl-equivalents are on the core, and (c) the core carbon count (C23–C29). Apply Step 1–2 of the workflow in `SKILL.md` using this file.
+All values are positive-mode ESI, `[M+H]+`-derived product ions unless noted (negative mode: see `stereochemistry_and_caveats.md` §6 — these pairs are not validated there). These are the **first-pass** ions to check: they identify (a) whether a spectrum is a bile-acid core at all, (b) how many hydroxyl-equivalents are on the core, and (c) the core carbon count (C23–C29). Apply Step 1–2 of the workflow in `SKILL.md` using this file.
 
 ## 1. The dehydrated-core ion pair (C24 series) — confirms bile-acid core + hydroxylation count
 
@@ -37,7 +37,7 @@ Independent of hydroxylation count, the ion retaining the intact side chain (bef
 
 ## 3. Bile alcohol vs. bile acid — critical confound
 
-Bile **alcohols** (terminal side-chain CH2OH instead of a C24/C27 carboxylic acid, often additionally sulfated) share the *same* low-mass ring-fragment ladder (e.g., 119, 131, 159 region — see `hydroxylation_position_rules.md`) as bile acids, because that ladder comes from the ring system, not the side chain. **They do NOT show the classic C24/C27 dehydrated-core pairs above, nor the conjugate cargo ions (126.0225 taurine, 76/158 glycine — see `conjugate_fragments.md`)**, even when sulfated. Seeing the generic ring ladder without the specific core-pair + cargo combination is a red flag for "bile alcohol, not bile acid" (or, more rarely, a non-bile-acid steroid/triterpenoid sharing the same tetracyclic ring system — see `stereochemistry_and_caveats.md` pitfalls).
+Bile **alcohols** (terminal side-chain CH2OH instead of a C24/C27 carboxylic acid, often additionally sulfated) share the *same* low-mass ring-fragment ladder (e.g., 119, 131, 159 region — see `hydroxylation_position_rules.md`) as bile acids, because that ladder comes from the ring system, not the side chain. **They do NOT show the classic C24/C27 dehydrated-core pairs above, nor the conjugate cargo ions (126.0225 taurine, 76/158 glycine — see `conjugate_fragments.md`)**, even when sulfated. Seeing the generic ring ladder without the specific core-pair + cargo combination is a red flag for "bile alcohol, not bile acid" (or, more rarely, a non-bile-acid steroid/triterpenoid sharing the same tetracyclic ring system — see `stereochemistry_and_caveats.md` pitfalls). **This is exactly the confound that the dust-only path (`dust_region_rules.md` §3, "pair absent, dust passes") cannot rule out on its own**: a passing dust with no core pair is reported as *bile-acid-like, tentative* and this section's checks must be run before it is reported.
 
 Worked example: cyprinol sulfate, a 3,7,12,26,27-pentahydroxy C27 bile alcohol sulfated at C27 — shows the generic ring ladder but lacks C24-type core numbers and lacks 126/76-type cargo ions; correctly reclassified as a bile alcohol rather than a bile acid. **[Specialist heuristic — Transcript-UCSD7/8]**
 

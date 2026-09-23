@@ -15,6 +15,8 @@ reports the evidence behind every match.
 pip install massql pyteomics pyyaml numpy pandas
 ```
 
+Python 3.9: the newest `pyteomics` releases use 3.10+ syntax and fail on import; `pip install pyteomics==4.7.5` works (this is how the tests were run). The GNPS2 and dust modules need only the standard library and numpy.
+
 ## Rule sources
 
 The skill owns its rules — all three files live inside it, and there is no other
@@ -61,6 +63,25 @@ python annotate_spectrum.py --mzml run.mzML --scan 1234 --engine both
 
 `--json out.json` writes the full report. Exit code `3` means the two engines
 disagreed — treat those calls as unverified.
+
+### GNPS2 context (optional)
+
+```bash
+python annotate_spectrum.py --mgf feature.mgf --scan 122 \
+    --quant aligned_features.csv --library-hits libraryhits.tsv --graphml network.graphml \
+    --mobile-phase-ammonium unknown --markdown
+```
+
+| Flag | Input | Notes |
+|---|---|---|
+| `--quant` | MZmine/IIMN feature table (`row ID`, `row m/z`, `row retention time`, `… Peak area`) or the aligned-features CSV | RT is in **minutes**. Optional columns used when present: `best ion`/`adduct`, `neutral M mass`/`parent_mass`, `correlation group ID`, `is_isf`, `isf_parent_id` |
+| `--library-hits` | GNPS2 library-search TSV/CSV (`query_scan`, `NAME`, `cosine`, `matched_peaks`, `ADDUCT`, …) or the older `#Scan#`/`Compound_Name`/`MQScore` layout | a hypothesis, never the annotation |
+| `--graphml` | GNPS2 network export | streamed (a real 72 MB file loads in <1 s); with a known feature only its edges are kept |
+| `--feature-id` | the spectrum's feature/row ID | otherwise matched on MGF scan number (verified against the precursor m/z), then precursor m/z + RT; ambiguity is reported, not resolved |
+| `--mobile-phase-ammonium yes\|no\|unknown` | whether the mobile phase supplies ammonium | an absent ammonium adduct is only informative if it does |
+| `--dust-min-ions`, `--dust-min-intensity` | dust-test parameters | defaults 7 and 0.01 (fraction of base peak) — working defaults, see `references/citations.md` |
+
+Join key (checked on one real GNPS2 job): graphml node id = quant `row ID` = library-hit `query_scan`. Adduct labels are normalised (`[M+NH3+H]1+` → `[M+NH4]+`).
 
 ### Batch screen
 
@@ -110,11 +131,34 @@ ignores a clause — a dropped condition would turn into a confident wrong call.
 `massql` remains the authority: `tests/test_all.py::test_engine_agreement`
 asserts both engines agree on every query in both catalogs.
 
+## Bile-acid consistency, dust region and ammonium adduct
+
+Runs before any count/class/isomer call (rules: `references/dust_region_rules.md`):
+
+| Module | Does |
+|---|---|
+| `dust_region.py` | assigns C/H/N/O/S formulas to peaks in m/z 100–250 (¹³C peaks set aside first; odd-mass C/H/O ions = ring-derived; even-mass N/S ions = cargo-like; no-formula peaks = outliers); classifies the precursor free/conjugated by mass arithmetic; applies the leak-vs-cargo outlier policy |
+| `adduct_context.py` | ammonium adduct among co-eluting ions: present / absent / ambiguous / not_assessable / not_applicable (negative mode), with mobile-phase caveat |
+| `verdict.py` | the pair × dust decision matrix (`decide_verdict`) and the negative-mode / not-assessable gates |
+| `gnps2_io.py`, `gnps2_context.py` | parse the quant table, library hits, graphml; tie the spectrum to a feature; reconcile library hits against the verdict |
+
+The formula check is necessary, not sufficient: about 0.5–1% of random peaks in 100–250 fit a ring formula by chance at 10 ppm (asserted in the tests), and a bile alcohol or other steroid also passes. So a dust-only call is capped at `tentative`. Isotope peaks and free-vs-conjugated coincidences are documented in the reference file §2, §4 and §7.
+
+## RT-order corroboration (optional, run separately from the pre-pass)
+
+`rt_order_context.py` is **not** part of `annotate_spectrum.py`'s automatic pipeline — run it by hand once Steps 1–5 have already produced a candidate identity, if the query spectrum's FILENAME matches a run in the bundled Orbitrap library:
+
+```bash
+python3 rt_order_context.py --filename BAXplate23_A8.mzML --rt 6.14
+```
+
+Looks up `../references/rt_order_reference.json` (a per-FILENAME, RT-sorted list of already-identified bile acids, distilled from `../assets/orbitrap-library/Bile_Acid_Orbitrap_Reference_Library_BileAcidsOnly.mgf`) and reports whether the query RT is bracketed by two known compounds in that same run, is near/at an existing entry's RT (check this isn't the same feature before using it as bracketing), or falls outside the run's known range. See `references/stereochemistry_and_caveats.md` §1b for how to weigh the result — corroboration only, never a standalone call, and never across different FILENAMEs.
+
 ## Scope
 
-**Covered** (deterministic): bile-acid core check, hydroxylation count, core
+**Covered** (deterministic): bile-acid consistency (pair + dust), hydroxylation count, core
 carbon class, hydroxylation/ketone position to the extent the published rules
-reach, ion form, co-elution context.
+reach, ion form, ammonium adduct, co-elution context, GNPS2 context.
 
 **Not covered** — these remain literature reasoning in `SKILL.md`: conjugate /
 cargo identification (taurine, glycine, sulfate, …), stereochemistry beyond the
@@ -128,15 +172,45 @@ discriminate within it. The reports say so explicitly.
 ## Tests
 
 ```bash
-python3 tests/test_all.py     # or: pytest tests/
+python3 tests/test_all.py         # or: pytest tests/
+python3 tests/test_dust_gnps2.py  # dust, ammonium, GNPS2 inputs, reconciliation
 ```
 
-26 tests: catalog integrity, one pass/fail pair per query directive at its
+`test_all.py` (26 tests): catalog integrity, one pass/fail pair per query directive at its
 boundary, tree classification, I/O round-trips, MS1 ion form, and the
-engine-agreement check.
+engine-agreement check. `test_dust_gnps2.py` (68 tests): dust window/count/floor boundaries, parity,
+isotope peaks, outlier policy, precursor classification, every ammonium state, parser errors, feature
+joining, library reconciliation, negative-mode gating, and the CLI. Four of them
+(`test_verdict_matrix_*`) are the acceptance spec for `verdict.decide_verdict` and fail until it is
+implemented.
 
 **Caveat:** no real bile-acid data ships with this repo, so the tests use
-synthetic spectra and a synthetic mzML. They validate the query semantics, the
+synthetic spectra, a synthetic mzML and small hand-built GNPS2 files in the real column layouts. (The dust/GNPS2 code was also smoke-run by hand on three real spectra from a GNPS2 job — cholic acid `[M+NH4]+`, glycocholic acid, a 12-keto dihydroxy acid — see `references/dust_region_rules.md` §7; that is a check, not validation.) They validate the query semantics, the
 plumbing, and scan-number mapping — they do **not** validate that the rules
 themselves make the right biological call. Validation against a real acquisition
 with known standards is still outstanding.
+
+## Reports (PDF by default)
+
+Every annotation report is rendered from `report_template/report_template.html`:
+
+```bash
+python3 report_template/render_report.py --context <ctx.json> --out <report-stem>
+```
+
+writes `<report-stem>.pdf` (the default deliverable) and `<report-stem>.html`.
+`report_template/example_context.json` is a complete worked context; its rendered
+outputs (`example_rendered.pdf` / `.html`) are checked in for reference.
+
+- **PDF engine**: headless Chrome/Chromium/Edge (found via `$BILE_ACID_CHROME`, `PATH`,
+  or the macOS app bundles), else WeasyPrint. With neither, the command exits 2, keeps the
+  HTML, and says no PDF was produced. `--html-only` opts out on purpose.
+- **Colors** come from `report_template/spectrum_palette.json` (role -> hex). The annotated
+  spectrum, the `Ref` chips in the Section 4 evidence tables, and the Section 9 decision-tree
+  nodes all use it, so they cannot drift apart. Contexts name roles, never hex codes.
+- **Traceability checks** (exit 1 before anything is written): every evidence row has a unique
+  `id` and a known `role`; every decision-tree node has a `role`; every id a node cites exists
+  in the confirmatory or exclusionary table; the verdict `tier` is one of confirmed / probable /
+  tentative / unresolved. `tree_evidence_warnings()` in `render_report.py` is the hook for softer,
+  judgement-based checks (printed as warnings, never blocking).
+- Tests: `python3 tests/test_report.py` (needs only jinja2).
