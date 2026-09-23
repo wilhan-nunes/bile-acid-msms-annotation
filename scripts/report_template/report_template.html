@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bile-Acid MS/MS Annotation Report{% if scan_number %} — Scan {{ scan_number }}{% endif %}</title>
+<style>
+  :root {
+    --navy: #1b3a5c;
+    --heading-blue: #1f4e78;
+    --zebra: #f2f2f2;
+    --border: #c9d3dc;
+    --text: #202020;
+    --muted: #5a5a5a;
+    --confirmed: #1e7e34;
+    --probable: #b3690f;
+    --tentative: #a6390f;
+    --unresolved: #444444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+    line-height: 1.45;
+    font-size: 14px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 26px;
+    margin: 0 0 6px;
+  }
+  .subtitle {
+    text-align: left;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 12px;
+  }
+  .titlebar-rule {
+    border: none;
+    border-top: 2px solid var(--navy);
+    margin: 0 0 28px;
+  }
+  h2 {
+    color: var(--heading-blue);
+    font-size: 18px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin: 36px 0 14px;
+  }
+  h3 {
+    color: var(--heading-blue);
+    font-size: 15px;
+    margin: 22px 0 10px;
+  }
+  p { margin: 0 0 12px; }
+  .caveat, .note, .footnote {
+    color: var(--muted);
+    font-size: 12.5px;
+    margin: 6px 0 16px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 10px;
+    font-size: 13px;
+  }
+  caption {
+    caption-side: bottom;
+    text-align: left;
+    color: var(--muted);
+    font-size: 12.5px;
+    padding-top: 8px;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 7px 10px;
+    font-weight: 600;
+  }
+  td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: var(--zebra); }
+  .col-narrow { white-space: nowrap; }
+  th.col-interp { width: 30%; }
+  .tier { font-weight: 700; }
+  .tier-confirmed { color: var(--confirmed); }
+  .tier-probable  { color: var(--probable); }
+  .tier-tentative { color: var(--tentative); }
+  .tier-unresolved{ color: var(--unresolved); }
+  figure { margin: 12px 0 6px; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  figcaption {
+    text-align: left;
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 8px;
+  }
+  ol.unresolved { padding-left: 22px; margin: 0 0 12px; }
+  ol.unresolved li { margin-bottom: 10px; }
+  ul.bullets { padding-left: 22px; margin: 0 0 12px; }
+  ul.bullets li { margin-bottom: 8px; }
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    padding-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    font-style: italic;
+  }
+
+  /* Never hard-code a color below or in a report context: every accent comes from
+     spectrum_palette.json (resolved by render_report.py), so the spectrum figure,
+     the Section 4 reference chips and the Section 9 tree cannot drift apart. */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pdf-download { text-align: right; margin: -8px 0 8px; font-size: 12.5px; }
+  .pdf-download a { color: var(--heading-blue); font-weight: 600; }
+  .ref {
+    display: inline-block;
+    min-width: 28px;
+    padding: 1px 7px;
+    margin: 0 3px 2px 0;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Decision tree: root and branches use a plain nested-list org chart; the leaves
+     under each branch stack vertically so the tree stays inside one page width. */
+  .tree-wrap { overflow-x: auto; padding: 4px 0 12px; }
+  .tree, .tree ul, .tree li { list-style: none; margin: 0; padding: 0; position: relative; }
+  .tree { text-align: center; }
+  .tree, .tree ul { display: table; margin: 0 auto; }
+  .tree ul { padding-top: 24px; }
+  .tree li {
+    display: table-cell;
+    vertical-align: top;
+    padding: 24px 10px 0;
+  }
+  .tree li > .node-box { margin: 0 auto; }
+  .tree li::before, .tree li::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 50%;
+    width: 50%; height: 24px;
+    border-top: 2px solid var(--border);
+  }
+  .tree li::after { right: auto; left: 50%; border-left: 2px solid var(--border); }
+  .tree li:only-child { padding-top: 0; }
+  .tree li:only-child::before, .tree li:only-child::after { display: none; }
+  .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+  .tree li:last-child::before { border-right: 2px solid var(--border); border-radius: 0 6px 0 0; }
+  .tree li:first-child::after { border-radius: 6px 0 0 0; }
+  .tree ul::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    width: 0; height: 24px;
+    border-left: 2px solid var(--border);
+  }
+  .node-box {
+    min-width: 150px;
+    max-width: 250px;
+    text-align: left;
+    font-size: 12px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-left-width: 6px;
+    border-radius: 6px;
+    padding: 8px 12px;
+  }
+  .node-excluded { border-style: dashed; border-left-style: solid; background: #fafafa; }
+  .node-label { display: flex; align-items: flex-start; gap: 6px; font-weight: 700; }
+  .node-detail { margin-top: 4px; color: var(--muted); font-size: 11.5px; }
+  .node-refs { margin-top: 6px; }
+  .node-verdict { font-size: 13px; line-height: 1.2; }
+  .leaf-stack {
+    margin: 0 0 0 22px;
+    padding: 2px 0 0 14px;
+    border-left: 2px solid var(--border);
+    text-align: left;
+  }
+  .leaf { position: relative; margin-top: 8px; }
+  .leaf::before {
+    content: '';
+    position: absolute;
+    left: -14px; top: 18px;
+    width: 14px;
+    border-top: 2px solid var(--border);
+  }
+  .leaf .node-box { margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 8px; font-size: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .legend-key { color: var(--muted); font-size: 12px; margin: 0 0 14px; }
+  .tree-verdict-arrow { margin: -8px 0 10px; text-align: center; font-size: 22px; color: var(--muted); }
+  .tree-verdict-box {
+    max-width: 540px;
+    margin: 0 auto 8px;
+    padding: 12px 18px;
+    text-align: center;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+  }
+  .tree-verdict-box .verdict-title { font-size: 14px; font-weight: 700; }
+  .tree-verdict-box .verdict-detail { margin-top: 4px; color: var(--text); font-weight: 400; font-size: 12.5px; }
+
+  /* PDF / print: this is what the default PDF deliverable is rendered with. */
+  @page { size: Letter; margin: 0.5in; }
+  @media print {
+    body { max-width: none; padding: 0; font-size: 12.5px; }
+    .pdf-download { display: none; }
+    h2 { break-after: avoid; }
+    thead { display: table-header-group; }
+    tr, figure, .legend, .tree-verdict-box, .leaf { break-inside: avoid; }
+    h2.page-start { break-before: page; }
+    th, td { padding: 5px 7px; }
+    footer { margin-top: 16px; }
+    .tree-wrap { overflow: visible; zoom: 0.82; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Bile-Acid MS/MS Annotation Report</h1>
+<p class="subtitle">{{ source_file }} &mdash; Scan {{ scan_number }} | Generated with the {{ skill_name }} skill</p>
+<hr class="titlebar-rule">
+{% if pdf_href %}<p class="pdf-download"><a href="{{ pdf_href }}" download>&#8681; Download this report as PDF</a></p>{% endif %}
+
+<h2>1. Precursor / Input Summary</h2>
+<table>
+  <thead>
+    <tr><th>Field</th><th>Value</th><th>How obtained</th></tr>
+  </thead>
+  <tbody>
+    {% for row in precursor_rows %}
+    <tr>
+      <td>{{ row.field }}</td>
+      <td>{{ row.value }}</td>
+      <td>{{ row.source }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if collision_energy_note %}
+<p class="caveat">{{ collision_energy_note|safe }}</p>
+{% endif %}
+
+<h2>2. Annotated MS/MS Spectrum</h2>
+<figure>
+  <img src="{{ spectrum_image_src }}" alt="Annotated MS/MS spectrum, scan {{ scan_number }}">
+  <figcaption>{{ spectrum_caption|safe }}</figcaption>
+</figure>
+
+<h2>3. Proposed Annotation</h2>
+<p>
+  {{ annotation_statement_prefix }} &mdash; {{ annotation_statement_desc }} &mdash; i.e.
+  <strong>{{ annotation_statement_name }}</strong> {{ annotation_statement_suffix }}
+</p>
+<table>
+  <thead>
+    <tr><th>Aspect</th><th>Call</th><th>Tier</th></tr>
+  </thead>
+  <tbody>
+    {% for row in aspect_rows %}
+    <tr>
+      <td>{{ row.aspect }}</td>
+      <td>{{ row.call }}</td>
+      <td class="tier tier-{{ row.tier }}">{{ row.tier|capitalize }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if skeleton_note %}
+<p class="note">{{ skeleton_note }}</p>
+{% endif %}
+
+<h2>4. Evidence Table</h2>
+<h3>Confirmatory (positive) evidence</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Ref</th><th>Obs. m/z</th><th>%base</th><th>Assignment</th><th>Calc.</th>
+      <th>&Delta;ppm</th><th class="col-interp">Interpretation</th><th>Source</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in confirmatory_evidence_rows %}
+    <tr>
+      <td class="col-narrow"><span class="ref" style="background: {{ row.color }};">{{ row.id }}</span></td>
+      <td class="col-narrow">{{ row.mz }}</td>
+      <td class="col-narrow">{{ row.pct_base }}</td>
+      <td>{{ row.assignment }}</td>
+      <td class="col-narrow">{{ row.calc }}</td>
+      <td class="col-narrow">{{ row.ppm }}</td>
+      <td>{{ row.interpretation|safe }}</td>
+      <td>{{ row.source }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if confirmatory_footnote %}
+<p class="footnote">{{ confirmatory_footnote }}</p>
+{% endif %}
+
+<h3>Exclusionary (negative) evidence &mdash; what this rules out</h3>
+<table>
+  <thead>
+    <tr><th>Ref</th><th>Not observed / failed</th><th>Rules out</th><th>Source</th></tr>
+  </thead>
+  <tbody>
+    {% for row in exclusionary_evidence_rows %}
+    <tr>
+      <td class="col-narrow"><span class="ref" style="background: {{ row.color }};">{{ row.id }}</span></td>
+      <td>{{ row.not_observed }}</td>
+      <td>{{ row.rules_out }}</td>
+      <td>{{ row.source }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3>Step-7 validation pass</h3>
+{% if validation_pass_text %}<p>{{ validation_pass_text|safe }}</p>{% endif %}
+{% if parity_check_text %}<p>{{ parity_check_text|safe }}</p>{% endif %}
+
+{% if tree_stall_section %}
+<h2>5. Why the Automated Tree Stalled at &ldquo;{{ tree_stall_section.terminal_bin }}&rdquo;</h2>
+<p>{{ tree_stall_section.intro|safe }}</p>
+<ul class="bullets">
+  {% for bullet in tree_stall_section.bullets %}
+  <li>{{ bullet|safe }}</li>
+  {% endfor %}
+</ul>
+<p>{{ tree_stall_section.conclusion|safe }}</p>
+{% else %}
+<h2>5. Automated Tree Outcome</h2>
+<p>{{ tree_outcome_text|default("The automated MassQL tree ran to a terminal bin without stalling; the bin reached and its published FDR (where applicable) are reported in Section 3.")|safe }}</p>
+{% endif %}
+
+<h2>6. Unresolved Aspects</h2>
+<ol class="unresolved">
+  {% for item in unresolved_aspects %}
+  <li><strong>{{ item.title }}</strong> {{ item.text|safe }}</li>
+  {% endfor %}
+</ol>
+
+<h2>7. Species / Taxonomic Context</h2>
+<p>{{ species_context_text|safe }}</p>
+
+<h2>8. Chromatographic Context (Supporting, Not Evidence)</h2>
+<p>{{ chromatography_intro }}</p>
+<table>
+  <thead>
+    <tr><th>Trace</th><th>Chromatographic peaks (RT min, apex intensity)</th></tr>
+  </thead>
+  <tbody>
+    {% for row in chromatography_rows %}
+    <tr>
+      <td class="col-narrow">{{ row.trace }}</td>
+      <td>{{ row.peaks }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if chromatography_note %}
+<p class="note">{{ chromatography_note|safe }}</p>
+{% endif %}
+
+{% macro ref_chips(refs) %}{% for r in refs %}<span class="ref" style="background: {{ r.color }};">{{ r.id }}</span>{% endfor %}{% endmacro %}
+
+{% macro node_box(node) %}
+<div class="node-box{% if node.verdict == 'excluded' %} node-excluded{% endif %}" style="border-left-color: {{ node.color }};">
+  <div class="node-label">
+    {% if node.verdict == "pass" %}<span class="node-verdict" style="color: {{ node.color }};" title="supports the annotation">&#10003;</span>
+    {% elif node.verdict == "excluded" %}<span class="node-verdict" style="color: {{ node.color }};" title="alternative ruled out">&#8856;</span>
+    {% elif node.verdict == "fail" %}<span class="node-verdict" style="color: var(--tentative);" title="test failed">&#10007;</span>
+    {% elif node.verdict == "neutral" %}<span class="node-verdict" style="color: var(--muted);" title="context only">&ndash;</span>
+    {% endif %}
+    <span>{{ node.label }}</span>
+  </div>
+  {% if node.detail %}<div class="node-detail">{{ node.detail|safe }}</div>{% endif %}
+  {% if node.evidence_refs %}<div class="node-refs">{{ ref_chips(node.evidence_refs) }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro render_tree_node(node) %}
+<li>
+  {{ node_box(node) }}
+  {% if node.children %}
+    {% if node.children|selectattr("children")|list|length == 0 %}
+    <div class="leaf-stack">
+      {% for child in node.children %}<div class="leaf">{{ node_box(child) }}</div>{% endfor %}
+    </div>
+    {% else %}
+    <ul>
+      {% for child in node.children %}
+      {{ render_tree_node(child) }}
+      {% endfor %}
+    </ul>
+    {% endif %}
+  {% endif %}
+</li>
+{% endmacro %}
+
+<h2 class="page-start">9. Diagnostic Decision Tree</h2>
+<p class="note">Each node's accent color is the color of the corresponding ion family highlighted in the Section 2 spectrum. The numbered chips (C = confirmatory, X = exclusionary) are the Ref column of the Section 4 evidence tables, so every node traces back to its ions, mass errors and sources.</p>
+<div class="legend">
+  {% for item in tree_legend %}
+  <span class="legend-item"><span class="swatch" style="background: {{ item.color }};"></span>{{ item.label }}</span>
+  {% endfor %}
+</div>
+<p class="legend-key">&#10003; supports the annotation &nbsp;&middot;&nbsp; &#8856; alternative ruled out (dashed box) &nbsp;&middot;&nbsp; &ndash; context only</p>
+<div class="tree-wrap">
+  <ul class="tree">
+    {{ render_tree_node(decision_tree) }}
+  </ul>
+</div>
+{% if decision_tree_verdict %}
+<div class="tree-verdict-arrow">&#8595;</div>
+<div class="tree-verdict-box" style="border-color: var(--{{ decision_tree_verdict.tier }});">
+  <div class="verdict-title" style="color: var(--{{ decision_tree_verdict.tier }});">{{ decision_tree_verdict.label }} <span class="tier tier-{{ decision_tree_verdict.tier }}">({{ decision_tree_verdict.tier|capitalize }})</span></div>
+  {% if decision_tree_verdict.detail %}<div class="verdict-detail">{{ decision_tree_verdict.detail|safe }}</div>{% endif %}
+</div>
+{% endif %}
+
+<footer>{{ footer_text }}</footer>
+
+</body>
+</html>
