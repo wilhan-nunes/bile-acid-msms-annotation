@@ -4,6 +4,8 @@ Source for every rule below: **[Specialist heuristic — Revision-2026-09-21]** 
 
 These rules answer one question that comes *before* any hydroxylation-count, carbon-count or position call: **is there any evidence at all that this spectrum is a bile acid?** They are executed by `scripts/dust_region.py` (deterministic) and consumed by workflow Step 1 in `SKILL.md`. Polarity scope: **positive mode** (see `stereochemistry_and_caveats.md` §6).
 
+This file only counts and classifies the dust ions; it does not interpret their *shape*. Once a spectrum passes this consistency check, the same dust ions (chiefly the 157/159/161 triplet) are read again for their relative-intensity pattern in Step 5/6 — see `hydroxylation_position_rules.md` §A and the fingerprint library at `references/fragment_pattern_fingerprints.md` / `references/diagnostic_fragment_patterns.json`.
+
 ## 1. Definition — the counting window
 
 For the *counting* and *parity* tests in this file, "dust" is **m/z 100–250**. (`hydroxylation_position_rules.md` and `nomenclature_glossary.md` describe the dust more loosely as ~80–300; that wider description is still fine for prose, but a peak only counts toward the ≥7 test if it lies in 100–250.) The window, the count and the intensity floor below are parameters of `scripts/dust_region.py`, not physical constants.

@@ -1,0 +1,2271 @@
+{
+  "_provenance": {
+    "source": "Bile_Acid_Orbitrap_Reference_Library.mgf (specialist-annotated Orbitrap MS/MS library, manually verified precursor m/z + retention time against the raw mzML files)",
+    "filtered_to": "assets/orbitrap-library/Bile_Acid_Orbitrap_Reference_Library_BileAcidsOnly.mgf (lipids/PEGs/phthalates/unlabeled entries removed -- see references/citations.md's [OrbitrapLibrary-RTOrder] entry)",
+    "purpose": "Per-run (per-FILENAME) retention-time-ordered list of already-identified bile acids, for the RT-order corroboration check in references/stereochemistry_and_caveats.md section 1b. Only valid as corroboration WITHIN the same FILENAME/run (same LC gradient) as the query spectrum -- never across runs.",
+    "n_files": 18,
+    "n_compounds": 310
+  },
+  "by_file": {
+    "BAXplate23_A8.mzML": {
+      "organism": "Andean Cock of the Rock (Rupicola peruvianus)",
+      "compounds": [
+        {
+          "compound_name": "3a7a12a-Tau\u00b7NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 4.9125,
+          "pepmass": 533.32562,
+          "usi": "mzspec:MSV000097131:BAXplate23_A8.mzML:scan:1891"
+        },
+        {
+          "compound_name": "Likely 3a7K but time is slow, 3K7a? (author's own hedge)",
+          "confidence": "putative",
+          "retention_time_min": 5.3916,
+          "pepmass": 515.31494,
+          "usi": "mzspec:MSV000097131:BAXplate23_A8.mzML:scan:2076"
+        },
+        {
+          "compound_name": "3a7a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7389,
+          "pepmass": 517.33066,
+          "usi": "mzspec:MSV000097131:BAXplate23_A8.mzML:scan:2594"
+        },
+        {
+          "compound_name": "[25S] 3a7K C27oic-Tau\u00b7NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 8.5312,
+          "pepmass": 575.37258,
+          "usi": "mzspec:MSV000097131:BAXplate23_A8.mzML:scan:3285"
+        },
+        {
+          "compound_name": "[25S] 3a7a C27oic-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 8.9083,
+          "pepmass": 542.34966,
+          "usi": "mzspec:MSV000097131:BAXplate23_A8.mzML:scan:3418"
+        }
+      ]
+    },
+    "BAXplate23_B2.mzML": {
+      "organism": "Angolan Red-neck Spurfowl (Pternistis afer afer)",
+      "compounds": [
+        {
+          "compound_name": "3a6a7B-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 3.2471,
+          "pepmass": 533.32599,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:1277"
+        },
+        {
+          "compound_name": "3a7a C23oic-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 4.8326,
+          "pepmass": 503.3152,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:1882"
+        },
+        {
+          "compound_name": "3a7a12a-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 4.9158,
+          "pepmass": 533.32611,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:1913"
+        },
+        {
+          "compound_name": "3a7a16a-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 5.0859,
+          "pepmass": 533.32585,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:1976"
+        },
+        {
+          "compound_name": "3a7a23R-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 5.2557,
+          "pepmass": 533.32581,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:2039"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 6.2665,
+          "pepmass": 331.24766,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:2423"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 6.4514,
+          "pepmass": 331.24768,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:2494"
+        },
+        {
+          "compound_name": "3a7a-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.8541,
+          "pepmass": 517.33016,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:2635"
+        },
+        {
+          "compound_name": "C27oic(OH)4-Tau-NH3; Likely [24R,25R]-DVA",
+          "confidence": "putative",
+          "retention_time_min": 7.8573,
+          "pepmass": 575.37273,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:3026"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 7.9407,
+          "pepmass": 331.2476,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:3057"
+        },
+        {
+          "compound_name": "C27oic(OH)4-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 8.9029,
+          "pepmass": 534.34649,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:3420"
+        },
+        {
+          "compound_name": "[25S] 3a7a C27oic-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 8.9099,
+          "pepmass": 559.3777,
+          "usi": "mzspec:MSV000097131:BAXplate23_B2.mzML:scan:3422"
+        }
+      ]
+    },
+    "BAXplate23_B4.mzML": {
+      "organism": "Asian Water Monitor (Varanus salvator)",
+      "compounds": [
+        {
+          "compound_name": "C27oic(OH)5*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 2.6635,
+          "pepmass": 607.36311,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1048"
+        },
+        {
+          "compound_name": "C27oic(OH)3(K)*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 2.8674,
+          "pepmass": 589.35554,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1128"
+        },
+        {
+          "compound_name": "C27oic(OH)4*Tau*NH3 (1.5m)",
+          "confidence": "confirmed",
+          "retention_time_min": 3.3739,
+          "pepmass": 591.36776,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1328"
+        },
+        {
+          "compound_name": "C27oic(OH)5*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 3.4879,
+          "pepmass": 607.36285,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1369"
+        },
+        {
+          "compound_name": "C27oic(OH)4(K)*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 3.5191,
+          "pepmass": 605.34682,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1381"
+        },
+        {
+          "compound_name": "C27oic(OH)5*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 3.7084,
+          "pepmass": 607.36273,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1456"
+        },
+        {
+          "compound_name": "C24oic(OH)2(K)*NH3 (1.5m)",
+          "confidence": "confirmed",
+          "retention_time_min": 3.7231,
+          "pepmass": 531.31001,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1461"
+        },
+        {
+          "compound_name": "C27oic(OH)4*Tau*NH3 (1.5m)",
+          "confidence": "confirmed",
+          "retention_time_min": 3.8886,
+          "pepmass": 591.36815,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1526"
+        },
+        {
+          "compound_name": "C27oic(OH)3(K)*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 4.1394,
+          "pepmass": 589.35208,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1627"
+        },
+        {
+          "compound_name": "C27oic(OH)4(K)*Tau - \"ketone in nucleus\" (author's own annotation)",
+          "confidence": "confirmed",
+          "retention_time_min": 4.6788,
+          "pepmass": 572.32535,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1833"
+        },
+        {
+          "compound_name": "C27oic(OH)5*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 4.8041,
+          "pepmass": 607.36231,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1884"
+        },
+        {
+          "compound_name": "3a7a12a-Tau (650K)",
+          "confidence": "confirmed",
+          "retention_time_min": 4.9322,
+          "pepmass": 498.28714,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1929"
+        },
+        {
+          "compound_name": "C27oic(OH)3(K)*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 5.0574,
+          "pepmass": 589.35175,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:1972"
+        },
+        {
+          "compound_name": "[24R,25R] 3a7a12a24R C27oic*Tau*NH3 (220m)",
+          "confidence": "confirmed",
+          "retention_time_min": 5.3171,
+          "pepmass": 591.36749,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:2070"
+        },
+        {
+          "compound_name": "Likely [24R,25S] 3a7a12a24R C27oic*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 5.9661,
+          "pepmass": 591.36779,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:2301"
+        },
+        {
+          "compound_name": "C27oic(OH)4(K)*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.0441,
+          "pepmass": 605.34572,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:2327"
+        },
+        {
+          "compound_name": "C27oic(OH)3(K)*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.1011,
+          "pepmass": 589.35192,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:2348"
+        },
+        {
+          "compound_name": "C27oic(OH)3(K)*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.3883,
+          "pepmass": 589.35162,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:2454"
+        },
+        {
+          "compound_name": "3a7a-Tau*NH3 (2.1m)",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7501,
+          "pepmass": 517.33084,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:2588"
+        },
+        {
+          "compound_name": "[24R,25R] 3a12a24R C27oic*Tau*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 7.3815,
+          "pepmass": 540.33489,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:2833"
+        },
+        {
+          "compound_name": "C27oic(OH)6*SO4*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 7.4923,
+          "pepmass": 550.34095,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:2873"
+        },
+        {
+          "compound_name": "Free CA*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 7.7641,
+          "pepmass": 426.32118,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:2979"
+        },
+        {
+          "compound_name": "[24R,25S] 3a12a24R C27oic*Tau*NH3 (2.1m)",
+          "confidence": "confirmed",
+          "retention_time_min": 7.7849,
+          "pepmass": 575.37278,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:2986"
+        },
+        {
+          "compound_name": "Free C27oic(OH)3*NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 8.8768,
+          "pepmass": 468.36823,
+          "usi": "mzspec:MSV000097131:BAXplate23_B4.mzML:scan:3388"
+        }
+      ]
+    },
+    "BAXplate23_B8.mzML": {
+      "organism": "Caracal (Caracal caracal)",
+      "compounds": [
+        {
+          "compound_name": "3a7a12a-Tau-Gluc-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 2.3947,
+          "pepmass": 695.37887,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:940"
+        },
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.4041,
+          "pepmass": 549.321,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:943"
+        },
+        {
+          "compound_name": "3a7a12K-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 2.6285,
+          "pepmass": 514.28339,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:1026"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.914,
+          "pepmass": 531.31067,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:1136"
+        },
+        {
+          "compound_name": "3a7B12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 3.0499,
+          "pepmass": 498.28811,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:1179"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)3-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.4402,
+          "pepmass": 533.32599,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:1329"
+        },
+        {
+          "compound_name": "3K7a12k-Tau ?",
+          "confidence": "putative",
+          "retention_time_min": 3.5371,
+          "pepmass": 529.2945,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:1363"
+        },
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3; 3a7a12a-25R-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.721,
+          "pepmass": 549.31921,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:1429"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 4.5485,
+          "pepmass": 531.31035,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:1738"
+        },
+        {
+          "compound_name": "3B7a-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 4.7789,
+          "pepmass": 517.33117,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:1824"
+        },
+        {
+          "compound_name": "Delta-1,2-TauroCA (faint, uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 4.7956,
+          "pepmass": 494.25716,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:1829"
+        },
+        {
+          "compound_name": "3a7a12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 4.8768,
+          "pepmass": 498.28768,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:1857"
+        },
+        {
+          "compound_name": "C24oic(OH)3-Tau (faint)",
+          "confidence": "putative",
+          "retention_time_min": 5.3308,
+          "pepmass": 500.30426,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:2023"
+        },
+        {
+          "compound_name": "3a7K-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 5.3793,
+          "pepmass": 515.31522,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:2039"
+        },
+        {
+          "compound_name": "3a7a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7587,
+          "pepmass": 500.30324,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:2568"
+        },
+        {
+          "compound_name": "3a12K-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.917,
+          "pepmass": 515.31524,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:2627"
+        },
+        {
+          "compound_name": "3a12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 7.1616,
+          "pepmass": 500.30421,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:2723"
+        },
+        {
+          "compound_name": "Free CA",
+          "confidence": "confirmed",
+          "retention_time_min": 7.7883,
+          "pepmass": 426.32144,
+          "usi": "mzspec:MSV000097131:BAXplate23_B8.mzML:scan:2968"
+        }
+      ]
+    },
+    "BAXplate23_A4.mzML": {
+      "organism": "Chinese Bamboo Partridge (Bambusicola thoracica thoracica)",
+      "compounds": [
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.3898,
+          "pepmass": 549.32112,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:885"
+        },
+        {
+          "compound_name": "C24oic(OH)2(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 2.8959,
+          "pepmass": 531.31057,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1068"
+        },
+        {
+          "compound_name": "3a7K12K-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 2.9313,
+          "pepmass": 529.29498,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1081"
+        },
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.0879,
+          "pepmass": 549.32017,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1137"
+        },
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.3662,
+          "pepmass": 549.32103,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1241"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)3-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.5181,
+          "pepmass": 529.29469,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1297"
+        },
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.6356,
+          "pepmass": 549.32097,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1342"
+        },
+        {
+          "compound_name": "C24oic(OH)3(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.6725,
+          "pepmass": 514.28282,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1353"
+        },
+        {
+          "compound_name": "3a7a12a-Tau-gluc",
+          "confidence": "confirmed",
+          "retention_time_min": 3.8964,
+          "pepmass": 695.37897,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1432"
+        },
+        {
+          "compound_name": "C24oic(OH)2(K)-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 4.4782,
+          "pepmass": 531.31005,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1651"
+        },
+        {
+          "compound_name": "C23oic 20a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 4.6193,
+          "pepmass": 503.31415,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1697"
+        },
+        {
+          "compound_name": "3a7a12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 4.667,
+          "pepmass": 533.32438,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1713"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 4.7111,
+          "pepmass": 515.31372,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1726"
+        },
+        {
+          "compound_name": "3a7a16a-Taurine",
+          "confidence": "confirmed",
+          "retention_time_min": 4.9953,
+          "pepmass": 516.29794,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1813"
+        },
+        {
+          "compound_name": "1,2-Propanediol-3-Ether linked to TauroC",
+          "confidence": "confirmed",
+          "retention_time_min": 5.1463,
+          "pepmass": 574.34075,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1862"
+        },
+        {
+          "compound_name": "3a7a23R-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 5.2667,
+          "pepmass": 515.3139,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:1898"
+        },
+        {
+          "compound_name": "3a12K-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 5.6425,
+          "pepmass": 498.2882,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:2030"
+        },
+        {
+          "compound_name": "3a7a12a-gly",
+          "confidence": "confirmed",
+          "retention_time_min": 5.8965,
+          "pepmass": 483.34337,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:2129"
+        },
+        {
+          "compound_name": "3a7a-Tau (201 is 4x 211)",
+          "confidence": "confirmed",
+          "retention_time_min": 6.6174,
+          "pepmass": 517.33122,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:2396"
+        },
+        {
+          "compound_name": "3a7a-Tau @ 1 C13 Atom",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7139,
+          "pepmass": 516.31787,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:2426"
+        },
+        {
+          "compound_name": "1,2-Propanediol-3-Ether linked to alloCDC-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 6.8496,
+          "pepmass": 558.34514,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:2471"
+        },
+        {
+          "compound_name": "3a12a-Tau (201-209)",
+          "confidence": "confirmed",
+          "retention_time_min": 7.1386,
+          "pepmass": 517.33037,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:2572"
+        },
+        {
+          "compound_name": "1,2-Propanediol Ether linked to TauroCDC",
+          "confidence": "confirmed",
+          "retention_time_min": 7.5984,
+          "pepmass": 558.3458,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:2728"
+        },
+        {
+          "compound_name": "Free CA",
+          "confidence": "confirmed",
+          "retention_time_min": 7.7798,
+          "pepmass": 373.27346,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:2788"
+        },
+        {
+          "compound_name": "1,2-Propanediol-3-Ether (faint)",
+          "confidence": "putative",
+          "retention_time_min": 7.9169,
+          "pepmass": 575.37235,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:2832"
+        },
+        {
+          "compound_name": "3a7a-gly",
+          "confidence": "confirmed",
+          "retention_time_min": 8.4478,
+          "pepmass": 450.32161,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:3022"
+        },
+        {
+          "compound_name": "3a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 8.7688,
+          "pepmass": 501.33597,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:3123"
+        },
+        {
+          "compound_name": "Methanol Adduct of CA",
+          "confidence": "confirmed",
+          "retention_time_min": 8.8572,
+          "pepmass": 440.33646,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:3149"
+        },
+        {
+          "compound_name": "3a7a C27oic-Tau [25S]",
+          "confidence": "confirmed",
+          "retention_time_min": 8.9891,
+          "pepmass": 559.37749,
+          "usi": "mzspec:MSV000097131:BAXplate23_A4.mzML:scan:3189"
+        }
+      ]
+    },
+    "BAXplate23_A7.mzML": {
+      "organism": "Eastern Emu (Dromaius novaehollandiae) - individual \"L\"",
+      "compounds": [
+        {
+          "compound_name": "TauroCA",
+          "confidence": "putative",
+          "retention_time_min": 4.9274,
+          "pepmass": 533.32587,
+          "usi": "mzspec:MSV000097131:BAXplate23_A7.mzML:scan:1888"
+        },
+        {
+          "compound_name": "3a7a12a-glycine",
+          "confidence": "confirmed",
+          "retention_time_min": 5.9003,
+          "pepmass": 483.34293,
+          "usi": "mzspec:MSV000097131:BAXplate23_A7.mzML:scan:2254"
+        },
+        {
+          "compound_name": "3a7a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7539,
+          "pepmass": 517.33087,
+          "usi": "mzspec:MSV000097131:BAXplate23_A7.mzML:scan:2565"
+        },
+        {
+          "compound_name": "3a7B-gly",
+          "confidence": "putative",
+          "retention_time_min": 8.1898,
+          "pepmass": 467.34781,
+          "usi": "mzspec:MSV000097131:BAXplate23_A7.mzML:scan:3113"
+        },
+        {
+          "compound_name": "3a7a-glycine",
+          "confidence": "confirmed",
+          "retention_time_min": 8.4614,
+          "pepmass": 467.34735,
+          "usi": "mzspec:MSV000097131:BAXplate23_A7.mzML:scan:3217"
+        },
+        {
+          "compound_name": "[25S] 3a7K C27oic-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 8.5409,
+          "pepmass": 558.34457,
+          "usi": "mzspec:MSV000097131:BAXplate23_A7.mzML:scan:3243"
+        },
+        {
+          "compound_name": "[25S] 3a7a C27oic-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 8.9031,
+          "pepmass": 542.35001,
+          "usi": "mzspec:MSV000097131:BAXplate23_A7.mzML:scan:3367"
+        }
+      ]
+    },
+    "BAXplate23_D2.mzML": {
+      "organism": "Eastern Emu (Dromaius novaehollandiae) - individual \"K\"",
+      "compounds": [
+        {
+          "compound_name": "3a7a12a-Tau\u00b7NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 4.914,
+          "pepmass": 533.32541,
+          "usi": "mzspec:MSV000097131:BAXplate23_D2.mzML:scan:1884"
+        },
+        {
+          "compound_name": "3a7a12a-Tau\u00b7NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 4.914,
+          "pepmass": 533.32541,
+          "usi": "mzspec:MSV000097131:BAXplate23_D2.mzML:scan:1884"
+        },
+        {
+          "compound_name": "likely 3a7a12a 2H K (author's own hedge)",
+          "confidence": "putative",
+          "retention_time_min": 6.1272,
+          "pepmass": 589.3506,
+          "usi": "mzspec:MSV000097131:BAXplate23_D2.mzML:scan:2348"
+        },
+        {
+          "compound_name": "probably 3K (author's own hedge)",
+          "confidence": "putative",
+          "retention_time_min": 6.1552,
+          "pepmass": 540.33361,
+          "usi": "mzspec:MSV000097131:BAXplate23_D2.mzML:scan:2356"
+        },
+        {
+          "compound_name": "3a7a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7162,
+          "pepmass": 517.33024,
+          "usi": "mzspec:MSV000097131:BAXplate23_D2.mzML:scan:2551"
+        },
+        {
+          "compound_name": "3a7a-Tau\u00b7NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7162,
+          "pepmass": 517.33024,
+          "usi": "mzspec:MSV000097131:BAXplate23_D2.mzML:scan:2551"
+        },
+        {
+          "compound_name": "[25R] 3a7a12aC27oic\u00b7Tau\u00b7NH3",
+          "confidence": "putative",
+          "retention_time_min": 7.8917,
+          "pepmass": 575.37114,
+          "usi": "mzspec:MSV000097131:BAXplate23_D2.mzML:scan:2970"
+        },
+        {
+          "compound_name": "[25R] 3a7K C27oic-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 8.4542,
+          "pepmass": 540.3351,
+          "usi": "mzspec:MSV000097131:BAXplate23_D2.mzML:scan:3168"
+        },
+        {
+          "compound_name": "[25R] 3a7a C27oic(OH)2\u00b7Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 8.7942,
+          "pepmass": 542.35043,
+          "usi": "mzspec:MSV000097131:BAXplate23_D2.mzML:scan:3278"
+        }
+      ]
+    },
+    "BAXplate23_D10.mzML": {
+      "organism": "Goldfish (Carassius auratus)",
+      "compounds": [
+        {
+          "compound_name": "alloC24oic(OH)3-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.1675,
+          "pepmass": 516.29873,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:1246"
+        },
+        {
+          "compound_name": "3K-C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.8135,
+          "pepmass": 531.3099,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:1495"
+        },
+        {
+          "compound_name": "C27oic(OH)4-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 4.4649,
+          "pepmass": 566.33597,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:1746"
+        },
+        {
+          "compound_name": "Delta-C27oic(OH)4-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 4.6462,
+          "pepmass": 564.32011,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:1813"
+        },
+        {
+          "compound_name": "C27oic(OH)3-SO4-? (suffix illegible)",
+          "confidence": "putative",
+          "retention_time_min": 4.6928,
+          "pepmass": 550.34098,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:1831"
+        },
+        {
+          "compound_name": "C27oic(OH)4-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 4.7245,
+          "pepmass": 566.33583,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:1842"
+        },
+        {
+          "compound_name": "Delta-C27oic(OH)4-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 4.8149,
+          "pepmass": 564.32029,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:1875"
+        },
+        {
+          "compound_name": "TauroAlloCA",
+          "confidence": "confirmed",
+          "retention_time_min": 4.8845,
+          "pepmass": 498.28683,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:1896"
+        },
+        {
+          "compound_name": "Delta-C27oic(OH)4-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 5.0028,
+          "pepmass": 564.31992,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:1935"
+        },
+        {
+          "compound_name": "C27oic(OH)4-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 5.4386,
+          "pepmass": 566.33588,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:2098"
+        },
+        {
+          "compound_name": "C27oic(OH)4-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 5.6178,
+          "pepmass": 566.33598,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:2167"
+        },
+        {
+          "compound_name": "Free alloCA",
+          "confidence": "putative",
+          "retention_time_min": 5.9199,
+          "pepmass": 408.31037,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:2279"
+        },
+        {
+          "compound_name": "3K-C26a(OH)3-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 6.2136,
+          "pepmass": 536.32526,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:2385"
+        },
+        {
+          "compound_name": "TauroAlloCDC-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.6582,
+          "pepmass": 517.33106,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:2553"
+        },
+        {
+          "compound_name": "Delta-C27oic(OH)3-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 6.7436,
+          "pepmass": 548.3243,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:2581"
+        },
+        {
+          "compound_name": "Delta-C27oic(OH)2-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 6.8648,
+          "pepmass": 564.3196,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:2625"
+        },
+        {
+          "compound_name": "alloC26a(OH)3-SO4-NH3 (uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 6.8926,
+          "pepmass": 536.32462,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:2633"
+        },
+        {
+          "compound_name": "Delta-C27oic(OH)3-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 6.9224,
+          "pepmass": 548.3244,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:2642"
+        },
+        {
+          "compound_name": "AlloCA",
+          "confidence": "confirmed",
+          "retention_time_min": 7.7571,
+          "pepmass": 426.32092,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:2910"
+        },
+        {
+          "compound_name": "alloC24oic(OH)3 (uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 8.3765,
+          "pepmass": 409.34243,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:3139"
+        },
+        {
+          "compound_name": "alloC27oic(OH)4-SO4-NH3 (uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 8.7443,
+          "pepmass": 532.33117,
+          "usi": "mzspec:MSV000097131:BAXplate23_D10.mzML:scan:3262"
+        }
+      ]
+    },
+    "BAXplate23_B5.mzML": {
+      "organism": "Grass Snake",
+      "compounds": [
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.3871,
+          "pepmass": 549.32109,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:937"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.7768,
+          "pepmass": 547.30501,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1088"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)2-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.8982,
+          "pepmass": 531.3108,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1136"
+        },
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.954,
+          "pepmass": 549.32075,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1155"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.0379,
+          "pepmass": 547.30424,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1184"
+        },
+        {
+          "compound_name": "3a7b12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 3.0445,
+          "pepmass": 533.32454,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1186"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.2808,
+          "pepmass": 547.30522,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1275"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)3-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.3941,
+          "pepmass": 529.29451,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1319"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)2-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.4241,
+          "pepmass": 498.28797,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1329"
+        },
+        {
+          "compound_name": "3a7a12k-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.5632,
+          "pepmass": 529.29451,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1381"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.6834,
+          "pepmass": 531.30933,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1422"
+        },
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3; 3a7a12a23R",
+          "confidence": "putative",
+          "retention_time_min": 3.7162,
+          "pepmass": 549.31866,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1432"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.9291,
+          "pepmass": 531.31035,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1510"
+        },
+        {
+          "compound_name": "3a7a4S C24oic-Tau",
+          "confidence": "putative",
+          "retention_time_min": 4.4171,
+          "pepmass": 498.28832,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1699"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 4.4637,
+          "pepmass": 531.30988,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1715"
+        },
+        {
+          "compound_name": "TauroC",
+          "confidence": "confirmed",
+          "retention_time_min": 4.7195,
+          "pepmass": 533.325,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1808"
+        },
+        {
+          "compound_name": "Delta-1,8 CA-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 4.7416,
+          "pepmass": 494.25587,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1815"
+        },
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 5.2609,
+          "pepmass": 591.36661,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:1982"
+        },
+        {
+          "compound_name": "3K16a-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 5.3706,
+          "pepmass": 515.31494,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2019"
+        },
+        {
+          "compound_name": "Free alloCA",
+          "confidence": "confirmed",
+          "retention_time_min": 5.9119,
+          "pepmass": 408.31067,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2228"
+        },
+        {
+          "compound_name": "CA-gly",
+          "confidence": "confirmed",
+          "retention_time_min": 5.9192,
+          "pepmass": 483.34273,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2230"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 6.2555,
+          "pepmass": 331.24757,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2357"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 6.4437,
+          "pepmass": 331.24766,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2431"
+        },
+        {
+          "compound_name": "3a7a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7164,
+          "pepmass": 517.33082,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2538"
+        },
+        {
+          "compound_name": "3a12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 7.1404,
+          "pepmass": 517.33097,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2699"
+        },
+        {
+          "compound_name": "5a-Cyprinol.SO4",
+          "confidence": "confirmed",
+          "retention_time_min": 7.3029,
+          "pepmass": 550.34102,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2760"
+        },
+        {
+          "compound_name": "3a7a12a",
+          "confidence": "putative",
+          "retention_time_min": 7.4781,
+          "pepmass": 426.32134,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2826"
+        },
+        {
+          "compound_name": "C27oic(OH)(K)",
+          "confidence": "putative",
+          "retention_time_min": 7.6468,
+          "pepmass": 575.37232,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2892"
+        },
+        {
+          "compound_name": "C24oic(OH)2-NH3",
+          "confidence": "putative",
+          "retention_time_min": 7.7543,
+          "pepmass": 426.32132,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2934"
+        },
+        {
+          "compound_name": "C27oic(OH)(K)",
+          "confidence": "putative",
+          "retention_time_min": 7.8464,
+          "pepmass": 575.37271,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:2969"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 7.9327,
+          "pepmass": 331.24743,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:3003"
+        },
+        {
+          "compound_name": "CDC-gly",
+          "confidence": "confirmed",
+          "retention_time_min": 8.4399,
+          "pepmass": 450.32126,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:3201"
+        },
+        {
+          "compound_name": "[255] 3a7k C27oic-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 8.4554,
+          "pepmass": 557.36204,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:3206"
+        },
+        {
+          "compound_name": "[255] 3a7a C27oic-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 8.9137,
+          "pepmass": 559.37749,
+          "usi": "mzspec:MSV000097131:BAXplate23_B5.mzML:scan:3362"
+        }
+      ]
+    },
+    "BAXplate23_A6.mzML": {
+      "organism": "Northern Plains Grey Langur (Semnopithecus entellus)",
+      "compounds": [
+        {
+          "compound_name": "3a7K-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 5.3642,
+          "pepmass": 515.31494,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:2029"
+        },
+        {
+          "compound_name": "3a7a12a-gly",
+          "confidence": "confirmed",
+          "retention_time_min": 5.8953,
+          "pepmass": 466.31606,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:2230"
+        },
+        {
+          "compound_name": "Free CA",
+          "confidence": "putative",
+          "retention_time_min": 5.969,
+          "pepmass": 408.31013,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:2252"
+        },
+        {
+          "compound_name": "3a7a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7552,
+          "pepmass": 500.30302,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:2548"
+        },
+        {
+          "compound_name": "3a7a12K\u00b7? (author's own '?')",
+          "confidence": "putative",
+          "retention_time_min": 7.0807,
+          "pepmass": 448.30558,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:2672"
+        },
+        {
+          "compound_name": "3a16a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 7.0996,
+          "pepmass": 500.30371,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:2678"
+        },
+        {
+          "compound_name": "5a-Cyprinol\u00b7SO4",
+          "confidence": "confirmed",
+          "retention_time_min": 7.2994,
+          "pepmass": 550.34101,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:2750"
+        },
+        {
+          "compound_name": "Free CA",
+          "confidence": "confirmed",
+          "retention_time_min": 7.7577,
+          "pepmass": 426.3214,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:2929"
+        },
+        {
+          "compound_name": "3a7a-glycine",
+          "confidence": "confirmed",
+          "retention_time_min": 8.4289,
+          "pepmass": 432.31011,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:3179"
+        },
+        {
+          "compound_name": "glyco CDC derivative or 495 mixture",
+          "confidence": "putative",
+          "retention_time_min": 8.4439,
+          "pepmass": 495.3776,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:3184"
+        },
+        {
+          "compound_name": "3a-Taurine",
+          "confidence": "confirmed",
+          "retention_time_min": 8.7899,
+          "pepmass": 501.33569,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:3301"
+        },
+        {
+          "compound_name": "[25S] 3a7a C27oic-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 8.9111,
+          "pepmass": 559.37703,
+          "usi": "mzspec:MSV000097131:BAXplate23_A6.mzML:scan:3338"
+        }
+      ]
+    },
+    "BAXplate23_B1.mzML": {
+      "organism": "Oriole Warbler (Hypergerus atriceps)",
+      "compounds": [
+        {
+          "compound_name": "3a7a12a,16a-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.5764,
+          "pepmass": 549.32084,
+          "usi": "mzspec:MSV000097131:BAXplate23_B1.mzML:scan:1405"
+        },
+        {
+          "compound_name": "3a7B16a-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 3.6372,
+          "pepmass": 533.32657,
+          "usi": "mzspec:MSV000097131:BAXplate23_B1.mzML:scan:1427"
+        },
+        {
+          "compound_name": "C24oic(OH)3(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.8308,
+          "pepmass": 514.28337,
+          "usi": "mzspec:MSV000097131:BAXplate23_B1.mzML:scan:1501"
+        },
+        {
+          "compound_name": "Delta 3a7B16a-Tau",
+          "confidence": "putative",
+          "retention_time_min": 4.4853,
+          "pepmass": 514.28344,
+          "usi": "mzspec:MSV000097131:BAXplate23_B1.mzML:scan:1743"
+        },
+        {
+          "compound_name": "TauroCA-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 4.8984,
+          "pepmass": 533.32581,
+          "usi": "mzspec:MSV000097131:BAXplate23_B1.mzML:scan:1900"
+        },
+        {
+          "compound_name": "3a7a16a-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 5.068,
+          "pepmass": 533.32545,
+          "usi": "mzspec:MSV000097131:BAXplate23_B1.mzML:scan:1961"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 6.2557,
+          "pepmass": 331.24763,
+          "usi": "mzspec:MSV000097131:BAXplate23_B1.mzML:scan:2404"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 6.4439,
+          "pepmass": 331.24763,
+          "usi": "mzspec:MSV000097131:BAXplate23_B1.mzML:scan:2476"
+        },
+        {
+          "compound_name": "TauroCDC-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7326,
+          "pepmass": 517.33077,
+          "usi": "mzspec:MSV000097131:BAXplate23_B1.mzML:scan:2581"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 7.9388,
+          "pepmass": 331.24766,
+          "usi": "mzspec:MSV000097131:BAXplate23_B1.mzML:scan:3041"
+        },
+        {
+          "compound_name": "C27oic(OH)4-SO4-NH3 (uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 8.9198,
+          "pepmass": 534.34669,
+          "usi": "mzspec:MSV000097131:BAXplate23_B1.mzML:scan:3410"
+        }
+      ]
+    },
+    "BAXplate23_B10.mzML": {
+      "organism": "Purple-collared Woodstar (Myrtis fanny)",
+      "compounds": [
+        {
+          "compound_name": "3a7a12a-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 4.9205,
+          "pepmass": 533.32575,
+          "usi": "mzspec:MSV000097131:BAXplate23_B10.mzML:scan:1925"
+        },
+        {
+          "compound_name": "C27oic(OH)4-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 5.4742,
+          "pepmass": 566.33599,
+          "usi": "mzspec:MSV000097131:BAXplate23_B10.mzML:scan:2140"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 6.2507,
+          "pepmass": 331.24755,
+          "usi": "mzspec:MSV000097131:BAXplate23_B10.mzML:scan:2447"
+        },
+        {
+          "compound_name": "C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 6.4421,
+          "pepmass": 331.24746,
+          "usi": "mzspec:MSV000097131:BAXplate23_B10.mzML:scan:2522"
+        },
+        {
+          "compound_name": "3a7a-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7414,
+          "pepmass": 517.33097,
+          "usi": "mzspec:MSV000097131:BAXplate23_B10.mzML:scan:2637"
+        },
+        {
+          "compound_name": "allo-3a7a12a,27-C27oic-SO4-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 7.2848,
+          "pepmass": 550.34114,
+          "usi": "mzspec:MSV000097131:BAXplate23_B10.mzML:scan:2851"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 7.999,
+          "pepmass": 331.24762,
+          "usi": "mzspec:MSV000097131:BAXplate23_B10.mzML:scan:3133"
+        }
+      ]
+    },
+    "BAXplate23_B11.mzML": {
+      "organism": "Sudan Golden Sparrow (Passer luteus)",
+      "compounds": [
+        {
+          "compound_name": "3a7a12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 4.9318,
+          "pepmass": 533.3255,
+          "usi": "mzspec:MSV000097131:BAXplate23_B11.mzML:scan:1913"
+        },
+        {
+          "compound_name": "3a7a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7318,
+          "pepmass": 517.33067,
+          "usi": "mzspec:MSV000097131: BAXplate23_B10.mzML:scan:2598"
+        },
+        {
+          "compound_name": "5a-Cyprinol.SO4",
+          "confidence": "confirmed",
+          "retention_time_min": 7.286,
+          "pepmass": 550.34094,
+          "usi": "mzspec:MSV000097131:BAXplate23_B11.mzML:scan:2813"
+        }
+      ]
+    },
+    "BAXplate23_D11.mzML": {
+      "organism": "Trinidad Snail Eater (Dipsas variegata trinitatis)",
+      "compounds": [
+        {
+          "compound_name": "C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.0991,
+          "pepmass": 533.32633,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:826"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)-Tau; 3B7a12K (uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 2.2354,
+          "pepmass": 514.28339,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:875"
+        },
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3 (faint sub-note illegible)",
+          "confidence": "putative",
+          "retention_time_min": 2.3478,
+          "pepmass": 549.32107,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:912"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 2.3656,
+          "pepmass": 498.28842,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:917"
+        },
+        {
+          "compound_name": "C24oic(OH)2(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 2.4516,
+          "pepmass": 514.28385,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:948"
+        },
+        {
+          "compound_name": "C24oic(OH)2-Tau-NH3; 3B7B12a? (uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 2.6452,
+          "pepmass": 533.32619,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1019"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)3-Tau",
+          "confidence": "putative",
+          "retention_time_min": 2.7593,
+          "pepmass": 529.2949,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1064"
+        },
+        {
+          "compound_name": "Delta-C27oic(OH)4-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.7944,
+          "pepmass": 561.31952,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1076"
+        },
+        {
+          "compound_name": "C24oic(OH)2(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 2.891,
+          "pepmass": 514.28356,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1108"
+        },
+        {
+          "compound_name": "3a7B12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 3.0565,
+          "pepmass": 516.2994,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1170"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)4-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.1115,
+          "pepmass": 547.30502,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1190"
+        },
+        {
+          "compound_name": "C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.2142,
+          "pepmass": 533.32617,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1227"
+        },
+        {
+          "compound_name": "C24oic(OH)3(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.2932,
+          "pepmass": 514.2828,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1257"
+        },
+        {
+          "compound_name": "C24oic(OH)3-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.3483,
+          "pepmass": 516.29938,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1277"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.4095,
+          "pepmass": 498.2883,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1299"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)3-Tau; 3K7a12K-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.5369,
+          "pepmass": 529.29492,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1342"
+        },
+        {
+          "compound_name": "3a7B16a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 3.6151,
+          "pepmass": 516.29953,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1368"
+        },
+        {
+          "compound_name": "C24oic(OH)3(K)-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.6679,
+          "pepmass": 531.31018,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1388"
+        },
+        {
+          "compound_name": "C24oic(OH)3(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.7038,
+          "pepmass": 514.28345,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1400"
+        },
+        {
+          "compound_name": "C24oic(OH)4-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.7246,
+          "pepmass": 549.31812,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1407"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.8345,
+          "pepmass": 498.28768,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1445"
+        },
+        {
+          "compound_name": "C24oic(OH)3-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.8781,
+          "pepmass": 516.2979,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1458"
+        },
+        {
+          "compound_name": "3a7a6S-Cyproic-Tau (uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 4.4102,
+          "pepmass": 498.2885,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1662"
+        },
+        {
+          "compound_name": "Likely 1,8-TCA (uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 4.7584,
+          "pepmass": 494.25683,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1786"
+        },
+        {
+          "compound_name": "3a7a12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 4.9665,
+          "pepmass": 516.29781,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1850"
+        },
+        {
+          "compound_name": "C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 5.3027,
+          "pepmass": 517.33097,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:1971"
+        },
+        {
+          "compound_name": "3a7k-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 5.3872,
+          "pepmass": 515.31533,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:2003"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 6.2756,
+          "pepmass": 331.24773,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:2338"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 6.459,
+          "pepmass": 331.24781,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:2406"
+        },
+        {
+          "compound_name": "3a7a-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7196,
+          "pepmass": 517.33096,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:2505"
+        },
+        {
+          "compound_name": "3a12K-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.938,
+          "pepmass": 515.31538,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:2586"
+        },
+        {
+          "compound_name": "3a12a-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 7.1456,
+          "pepmass": 517.33103,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:2666"
+        },
+        {
+          "compound_name": "Free CA-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 7.7624,
+          "pepmass": 426.32134,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:2895"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 7.9467,
+          "pepmass": 331.24769,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:2966"
+        },
+        {
+          "compound_name": "ethanol adduct of CA (uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 8.8501,
+          "pepmass": 440.33693,
+          "usi": "mzspec:MSV000097131:BAXplate23_D11.mzML:scan:3306"
+        }
+      ]
+    },
+    "BAXplate23_B3.mzML": {
+      "organism": "White-collared Yuhina (Parayuhina diademata)",
+      "compounds": [
+        {
+          "compound_name": "3a7a16a-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.2226,
+          "pepmass": 549.32104,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:881"
+        },
+        {
+          "compound_name": "3a7a12B-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 2.8637,
+          "pepmass": 533.32596,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:1123"
+        },
+        {
+          "compound_name": "3a7K16a-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.8687,
+          "pepmass": 531.31012,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:1503"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 4.4007,
+          "pepmass": 531.31005,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:1704"
+        },
+        {
+          "compound_name": "Delta-C24oic(OH)3-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 4.8814,
+          "pepmass": 531.31,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:1885"
+        },
+        {
+          "compound_name": "3a7a16a-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 5.0225,
+          "pepmass": 533.32416,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:1935"
+        },
+        {
+          "compound_name": "3K16a-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 5.3884,
+          "pepmass": 515.31519,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:2069"
+        },
+        {
+          "compound_name": "Delta-C18FA(OH)3",
+          "confidence": "putative",
+          "retention_time_min": 6.2562,
+          "pepmass": 331.24756,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:2397"
+        },
+        {
+          "compound_name": "Delta-C18(OH)3-FA",
+          "confidence": "putative",
+          "retention_time_min": 6.4465,
+          "pepmass": 331.2477,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:2470"
+        },
+        {
+          "compound_name": "TauroCDC-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7007,
+          "pepmass": 517.33097,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:2564"
+        },
+        {
+          "compound_name": "Delta-C18(OH)3-FA",
+          "confidence": "putative",
+          "retention_time_min": 7.9958,
+          "pepmass": 331.2476,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:3070"
+        },
+        {
+          "compound_name": "C27oic(OH)4-SO4-NH3",
+          "confidence": "putative",
+          "retention_time_min": 8.9375,
+          "pepmass": 534.34576,
+          "usi": "mzspec:MSV000097131:BAXplate23_B3.mzML:scan:3427"
+        }
+      ]
+    },
+    "BAXplate23_C5.mzML": {
+      "organism": "White-Faced Whistling Tree Duck (Dendrocygna viduata)",
+      "compounds": [
+        {
+          "compound_name": "3a7B12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 3.0457,
+          "pepmass": 516.29933,
+          "usi": "mzspec:MSV000097131:BAXplate23_C5.mzML:scan:1207"
+        },
+        {
+          "compound_name": "TauroC",
+          "confidence": "putative",
+          "retention_time_min": 4.9252,
+          "pepmass": 498.28737,
+          "usi": "mzspec:MSV000097131:BAXplate23_C5.mzML:scan:1926"
+        },
+        {
+          "compound_name": "3a12a16a-Tau?",
+          "confidence": "putative",
+          "retention_time_min": 5.0482,
+          "pepmass": 533.32584,
+          "usi": "mzspec:MSV000097131:BAXplate23_C5.mzML:scan:1969"
+        },
+        {
+          "compound_name": "3a7a15a-Tau",
+          "confidence": "putative",
+          "retention_time_min": 5.1105,
+          "pepmass": 516.29913,
+          "usi": "mzspec:MSV000097131:BAXplate23_C5.mzML:scan:1993"
+        },
+        {
+          "compound_name": "3a7K-Taurine",
+          "confidence": "confirmed",
+          "retention_time_min": 5.3644,
+          "pepmass": 515.31534,
+          "usi": "mzspec:MSV000097131:BAXplate23_C5.mzML:scan:2084"
+        },
+        {
+          "compound_name": "3a7a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 6.7422,
+          "pepmass": 500.3029,
+          "usi": "mzspec:MSV000097131:BAXplate23_C5.mzML:scan:2616"
+        },
+        {
+          "compound_name": "3a12a-Tau? (\"it's early\")",
+          "confidence": "confirmed",
+          "retention_time_min": 7.1672,
+          "pepmass": 500.30405,
+          "usi": "mzspec:MSV000097131:BAXplate23_C5.mzML:scan:2778"
+        },
+        {
+          "compound_name": "3a7a-glycine",
+          "confidence": "confirmed",
+          "retention_time_min": 8.4378,
+          "pepmass": 450.3213,
+          "usi": "mzspec:MSV000097131:BAXplate23_C5.mzML:scan:3273"
+        },
+        {
+          "compound_name": "[25S] 3a7a C27oic-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 8.9374,
+          "pepmass": 542.35016,
+          "usi": "mzspec:MSV000097131:BAXplate23_C5.mzML:scan:3452"
+        }
+      ]
+    },
+    "BAXplate23_A5.mzML": {
+      "organism": "Yunnan Large Niltava (Niltava grandis)",
+      "compounds": [
+        {
+          "compound_name": "C24oic(OH)4-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.3945,
+          "pepmass": 549.32102,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:905"
+        },
+        {
+          "compound_name": "3a7a12k-Tau-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 2.5814,
+          "pepmass": 531.31061,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:975"
+        },
+        {
+          "compound_name": "3a7a12B-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 2.8533,
+          "pepmass": 516.29887,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1076"
+        },
+        {
+          "compound_name": "C24oic(OH)3(K)-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 2.8979,
+          "pepmass": 531.31012,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1090"
+        },
+        {
+          "compound_name": "3a7K12K-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 2.9333,
+          "pepmass": 529.29487,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1103"
+        },
+        {
+          "compound_name": "3a7B12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 3.0248,
+          "pepmass": 516.29933,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1136"
+        },
+        {
+          "compound_name": "C24oic(OH)3(K)-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.1185,
+          "pepmass": 531.30942,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1166"
+        },
+        {
+          "compound_name": "3a6a7B-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 3.244,
+          "pepmass": 462.26608,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1213"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)2-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.525,
+          "pepmass": 529.29462,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1315"
+        },
+        {
+          "compound_name": "3a7B16a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 3.6802,
+          "pepmass": 516.29894,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1374"
+        },
+        {
+          "compound_name": "C24oic(OH)3(K)-Tau-NH3",
+          "confidence": "putative",
+          "retention_time_min": 3.7024,
+          "pepmass": 531.30952,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1381"
+        },
+        {
+          "compound_name": "C24oic(OH)3(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 3.8775,
+          "pepmass": 531.31002,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1444"
+        },
+        {
+          "compound_name": "C24oic(OH)2(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 4.102,
+          "pepmass": 531.30988,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1529"
+        },
+        {
+          "compound_name": "C24oic(OH)2(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 4.3818,
+          "pepmass": 531.31009,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1638"
+        },
+        {
+          "compound_name": "C24oic(OH)2-Tau",
+          "confidence": "putative",
+          "retention_time_min": 4.4506,
+          "pepmass": 462.26713,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1663"
+        },
+        {
+          "compound_name": "C24oic(OH)2(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 4.5548,
+          "pepmass": 531.3099,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1704"
+        },
+        {
+          "compound_name": "C24oic(OH)2(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 4.7277,
+          "pepmass": 531.3098,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1769"
+        },
+        {
+          "compound_name": "3B7a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 4.7498,
+          "pepmass": 517.33073,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1777"
+        },
+        {
+          "compound_name": "Delta-1,8-BA (small hand-drawn ring structure sketch alongside label)",
+          "confidence": "putative",
+          "retention_time_min": 4.779,
+          "pepmass": 494.25701,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1787"
+        },
+        {
+          "compound_name": "3a7a12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 4.7903,
+          "pepmass": 516.298,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1790"
+        },
+        {
+          "compound_name": "3a7a C23oic-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 4.82,
+          "pepmass": 503.31378,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1799"
+        },
+        {
+          "compound_name": "3a7a16a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 4.9578,
+          "pepmass": 516.29788,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1843"
+        },
+        {
+          "compound_name": "C27oic (faint, partial)",
+          "confidence": "putative",
+          "retention_time_min": 5.205,
+          "pepmass": 574.33963,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1928"
+        },
+        {
+          "compound_name": "3a12a16a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 5.2995,
+          "pepmass": 516.29515,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1957"
+        },
+        {
+          "compound_name": "3a7k-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 5.303,
+          "pepmass": 515.31421,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:1958"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 5.6404,
+          "pepmass": 515.31538,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2078"
+        },
+        {
+          "compound_name": "3K12k-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 5.6717,
+          "pepmass": 498.28842,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2089"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 5.8118,
+          "pepmass": 515.31542,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2141"
+        },
+        {
+          "compound_name": "3a7a12a-glycine",
+          "confidence": "confirmed",
+          "retention_time_min": 5.8992,
+          "pepmass": 483.34335,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2175"
+        },
+        {
+          "compound_name": "Free BA (faint)",
+          "confidence": "putative",
+          "retention_time_min": 5.9454,
+          "pepmass": 550.34106,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2190"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 6.2727,
+          "pepmass": 515.31528,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2310"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)3-Tau",
+          "confidence": "putative",
+          "retention_time_min": 6.4397,
+          "pepmass": 515.31513,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2375"
+        },
+        {
+          "compound_name": "3a7a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 6.4976,
+          "pepmass": 500.30301,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2393"
+        },
+        {
+          "compound_name": "C24oic(OH)(K)3-Tau",
+          "confidence": "putative",
+          "retention_time_min": 6.6156,
+          "pepmass": 515.31415,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2430"
+        },
+        {
+          "compound_name": "1,2-Propanediol-3-Ether linked to 3a7B-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 6.767,
+          "pepmass": 575.37071,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2478"
+        },
+        {
+          "compound_name": "C27oic(OH)4-Tau",
+          "confidence": "putative",
+          "retention_time_min": 6.9358,
+          "pepmass": 575.37165,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2538"
+        },
+        {
+          "compound_name": "3a16a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 7.0162,
+          "pepmass": 500.30328,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2565"
+        },
+        {
+          "compound_name": "5a-Cyprinol.SO4",
+          "confidence": "confirmed",
+          "retention_time_min": 7.0348,
+          "pepmass": 550.34102,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2571"
+        },
+        {
+          "compound_name": "3a12a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 7.1894,
+          "pepmass": 500.30335,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2626"
+        },
+        {
+          "compound_name": "1,2-Propanediol ether-linked to 3a7a-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 7.5739,
+          "pepmass": 558.34649,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2768"
+        },
+        {
+          "compound_name": "Free AlloCA",
+          "confidence": "confirmed",
+          "retention_time_min": 7.6548,
+          "pepmass": 426.32086,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2794"
+        },
+        {
+          "compound_name": "C27oic(OH)4-Tau",
+          "confidence": "putative",
+          "retention_time_min": 7.7726,
+          "pepmass": 575.37278,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2837"
+        },
+        {
+          "compound_name": "Free CA",
+          "confidence": "confirmed",
+          "retention_time_min": 7.8242,
+          "pepmass": 426.3214,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2858"
+        },
+        {
+          "compound_name": "1,2-Propanediol",
+          "confidence": "putative",
+          "retention_time_min": 8.0833,
+          "pepmass": 558.34643,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2951"
+        },
+        {
+          "compound_name": "C24oic(OH)2(K) (uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 8.1652,
+          "pepmass": 467.34549,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:2981"
+        },
+        {
+          "compound_name": "C24oic(OH)3 (uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 8.325,
+          "pepmass": 409.34169,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3036"
+        },
+        {
+          "compound_name": "3a7a-glycine",
+          "confidence": "confirmed",
+          "retention_time_min": 8.4297,
+          "pepmass": 467.34822,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3068"
+        },
+        {
+          "compound_name": "3a7K C27oic-Tau [25R]",
+          "confidence": "confirmed",
+          "retention_time_min": 8.4368,
+          "pepmass": 557.36246,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3070"
+        },
+        {
+          "compound_name": "3a7K C27oic-Tau [255]",
+          "confidence": "confirmed",
+          "retention_time_min": 8.5195,
+          "pepmass": 575.37303,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3097"
+        },
+        {
+          "compound_name": "C27oic(OH)4",
+          "confidence": "putative",
+          "retention_time_min": 8.6235,
+          "pepmass": 438.3216,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3132"
+        },
+        {
+          "compound_name": "Free CA (uncertain, faint)",
+          "confidence": "putative",
+          "retention_time_min": 8.7309,
+          "pepmass": 408.31031,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3166"
+        },
+        {
+          "compound_name": "3K-Taurine-NH3",
+          "confidence": "confirmed",
+          "retention_time_min": 8.789,
+          "pepmass": 501.33593,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3185"
+        },
+        {
+          "compound_name": "[25R] 3a7a C27oic-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 8.8107,
+          "pepmass": 559.3775,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3191"
+        },
+        {
+          "compound_name": "3a7a12a Methanol Adduct",
+          "confidence": "confirmed",
+          "retention_time_min": 8.837,
+          "pepmass": 440.33677,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3199"
+        },
+        {
+          "compound_name": "C27oic(OH)3(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 8.8523,
+          "pepmass": 557.36157,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3203"
+        },
+        {
+          "compound_name": "[255] 3a7a C27oic-Tau",
+          "confidence": "confirmed",
+          "retention_time_min": 8.9875,
+          "pepmass": 559.37652,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3245"
+        },
+        {
+          "compound_name": "C27oic(OH)3(K)-Tau",
+          "confidence": "putative",
+          "retention_time_min": 9.0209,
+          "pepmass": 557.36176,
+          "usi": "mzspec:MSV000097131:BAXplate23_A5.mzML:scan:3255"
+        }
+      ]
+    },
+    "BAXplate23_A3.mzML": {
+      "organism": "Llama (Lama glama)",
+      "compounds": [
+        {
+          "compound_name": "T3a7a16a (faint, uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 5.1148,
+          "pepmass": 533.32577,
+          "usi": "mzspec:MSV000097131:BAXplate23_A3.mzML:scan:1981"
+        },
+        {
+          "compound_name": "1,2-Propanediol-3-Ether, probably TauroCA",
+          "confidence": "confirmed",
+          "retention_time_min": 5.2556,
+          "pepmass": 574.34104,
+          "usi": "mzspec:MSV000097131:BAXplate23_A3.mzML:scan:2036"
+        },
+        {
+          "compound_name": "3a7a12a-gly",
+          "confidence": "confirmed",
+          "retention_time_min": 5.885,
+          "pepmass": 466.31617,
+          "usi": "mzspec:MSV000097131:BAXplate23_A3.mzML:scan:2268"
+        },
+        {
+          "compound_name": "probable TCDC (faint, uncertain)",
+          "confidence": "putative",
+          "retention_time_min": 6.7242,
+          "pepmass": 517.33106,
+          "usi": "mzspec:MSV000097131:BAXplate23_A3.mzML:scan:2592"
+        },
+        {
+          "compound_name": "GlycoCDC - CO2 (faint, uncertain reading)",
+          "confidence": "putative",
+          "retention_time_min": 8.4327,
+          "pepmass": 450.32127,
+          "usi": "mzspec:MSV000097131:BAXplate23_A3.mzML:scan:3270"
+        }
+      ]
+    }
+  }
+}

@@ -144,6 +144,16 @@ Runs before any count/class/isomer call (rules: `references/dust_region_rules.md
 
 The formula check is necessary, not sufficient: about 0.5–1% of random peaks in 100–250 fit a ring formula by chance at 10 ppm (asserted in the tests), and a bile alcohol or other steroid also passes. So a dust-only call is capped at `tentative`. Isotope peaks and free-vs-conjugated coincidences are documented in the reference file §2, §4 and §7.
 
+## RT-order corroboration (optional, run separately from the pre-pass)
+
+`rt_order_context.py` is **not** part of `annotate_spectrum.py`'s automatic pipeline — run it by hand once Steps 1–5 have already produced a candidate identity, if the query spectrum's FILENAME matches a run in the bundled Orbitrap library:
+
+```bash
+python3 rt_order_context.py --filename BAXplate23_A8.mzML --rt 6.14
+```
+
+Looks up `../references/rt_order_reference.json` (a per-FILENAME, RT-sorted list of already-identified bile acids, distilled from `../assets/orbitrap-library/Bile_Acid_Orbitrap_Reference_Library_BileAcidsOnly.mgf`) and reports whether the query RT is bracketed by two known compounds in that same run, is near/at an existing entry's RT (check this isn't the same feature before using it as bracketing), or falls outside the run's known range. See `references/stereochemistry_and_caveats.md` §1b for how to weigh the result — corroboration only, never a standalone call, and never across different FILENAMEs.
+
 ## Scope
 
 **Covered** (deterministic): bile-acid consistency (pair + dust), hydroxylation count, core

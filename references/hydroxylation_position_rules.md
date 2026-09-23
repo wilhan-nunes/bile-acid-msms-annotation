@@ -29,6 +29,8 @@ Per-position/stereo grid on the same page (paired against a 3-OH background):
 
 **Confidence**: this whole intensity-shift table is transcribed directly from the specialist's handwritten notes and has not been independently re-verified against a spectral library in this project — treat as **specialist heuristic, provisional**, useful as a supporting signal alongside the paper-validated rules below, not as a standalone proof.
 
+**Structured fingerprint library.** A more granular, peak-by-peak digitization of this same class of position/stereo grid — ordered peaks with rank and intensity tier per pattern, e.g. `3α,6α` vs `3α,6β`, `3α,7α` vs `3α,7β`, `3α,12α` vs `3α,12-keto`, `3α,23R` vs `3α,23S` — lives in `references/diagnostic_fragment_patterns.json`; see `references/fragment_pattern_fingerprints.md` for the matching procedure, confidence handling, and a documented discrepancy between it and the grid above. Use it to go beyond the coarse up/down-arrow summary here when a finer shape comparison is needed, but never let it override §B's paper-validated calls.
+
 ## B. The 201/211 ion pair and the [Mohanty2026-AC] MassQL filtering tree (paper-validated, has published FDR)
 
 **Worked example from the paper**: TCDCA (7α-OH) vs. TDCA (12α-OH) — near-identical overall spectra (cosine similarity 0.9664) but the intensity ratio of **m/z 201.163 to m/z 211.148** differs sharply: ~4:1 (201 >> 211) in TCDCA, vs. ~1:2 (211 > 201) in TDCA. This same ratio also separates the 12β epimer. **[Mohanty2026-AC, confirmed]**

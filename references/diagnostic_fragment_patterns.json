@@ -1,0 +1,244 @@
+{
+  "source": "Bile Acid Summary.pdf — freehand diagnostic fragment-pattern reference grid (stereochemistry/position comparison sketches)",
+  "schema_notes": {
+    "peaks[].order": "left-to-right position in the sketch, 1-based",
+    "peaks[].mz": "m/z value ONLY if actually handwritten next to that bar; null if the bar is unlabeled",
+    "peaks[].rank": "visual height rank within this pattern, 1 = tallest (base peak)",
+    "peaks[].tier": "max (100%, tallest) | relative max (~80-99%) | major (~50-79%) | minor (21-49%) | trace (1-20%) | unclear",
+    "annotator_text_notes": "the annotator's own written notes (enhanced/suppressed/equal/etc.) — kept separate from peak reads, not converted into a peak label",
+    "ambiguous_marks": "scribbles, overlapping ink, duplicate/illegible labels — flagged instead of silently resolved",
+    "confidence": "this session's confidence in the visual read of relative heights — low/medium/high. Every entry needs a human pass; these are estimates from a small freehand sketch, not measurements."
+  },
+  "patterns": [
+    {
+      "id": "3a6a",
+      "label": "3α,6α",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 4, "tier": "trace" },
+        { "order": 2, "mz": null, "rank": 2, "tier": "major" },
+        { "order": 3, "mz": 161, "rank": 1, "tier": "max" },
+        { "order": 4, "mz": null, "rank": 3, "tier": "minor" }
+      ],
+      "annotator_text_notes": [],
+      "ambiguous_marks": [],
+      "confidence": "medium"
+    },
+    {
+      "id": "3a6b",
+      "label": "3α,6β",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 4, "tier": "trace" },
+        { "order": 2, "mz": null, "rank": 2, "tier": "major" },
+        { "order": 3, "mz": 161, "rank": 1, "tier": "max" },
+        { "order": 4, "mz": null, "rank": 3, "tier": "minor" }
+      ],
+      "annotator_text_notes": [],
+      "ambiguous_marks": [
+        "Dense circular scribble drawn over/around the position-1 bar — could be accidental ink, a fill/hatch meaning 'large peak here', or a strikethrough meaning 'not present'. Do not resolve automatically.",
+        "'161' appears to be labeled at position 3"
+      ],
+      "confidence": "low"
+    },
+    { "id": "3b6a", "label": "3β,6α", "sketched": false, "note": "label only, no diagnostic sketch drawn yet" },
+    { "id": "3k6k", "label": "3κ,6κ", "sketched": false, "note": "label only, no diagnostic sketch drawn yet" },
+    { "id": "3k6a", "label": "3κ,6α", "sketched": false, "note": "label only, no diagnostic sketch drawn yet" },
+
+    {
+      "id": "3a7a",
+      "label": "3α,7α",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": 159, "rank": 1, "tier": "max" },
+        { "order": 2, "mz": 161, "rank": 2, "tier": "relative max" },
+        { "order": 3, "mz": null, "rank": 3, "tier": "major" }
+      ],
+      "annotator_text_notes": [],
+      "ambiguous_marks": [
+        "159 and 161 labels are stacked directly above nearly the same spot — the two peaks read as very close in height; rank order between them (159 vs 161 as the taller one) is a low-confidence call."
+      ],
+      "confidence": "low-medium"
+    },
+    {
+      "id": "3a7b",
+      "label": "3α,7β",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 4, "tier": "trace" },
+        { "order": 2, "mz": null, "rank": 2, "tier": "major" },
+        { "order": 3, "mz": 161, "rank": 1, "tier": "max" },
+        { "order": 4, "mz": null, "rank": 3, "tier": "minor" }
+      ],
+      "annotator_text_notes": [],
+      "ambiguous_marks": [],
+      "confidence": "medium"
+    },
+    {
+      "id": "3b7a",
+      "label": "3β,7α",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 1, "tier": "trace" },
+        { "order": 2, "mz": null, "rank": 2, "tier": "major" },
+        { "order": 3, "mz": 161, "rank": 2, "tier": "max" },
+        { "order": 4, "mz": null, "rank": 2, "tier": "major" }
+      ],
+      "annotator_text_notes": ["big enhanced 161"],
+      "ambiguous_marks": [
+        "Green dashed line labeled 'equal' spans peaks at order 2 and 4 — read as the annotator explicitly marking those two as equal height to each other (not equal to the 161 base peak). Kept as a relationship note rather than forced into the rank field."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "3a7k",
+      "label": "3α,7κ",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 5, "tier": "trace" },
+        { "order": 2, "mz": null, "rank": 3, "tier": "minor" },
+        { "order": 3, "mz": 159, "rank": 1, "tier": "max" },
+        { "order": 4, "mz": null, "rank": 2, "tier": "major" },
+        { "order": 5, "mz": null, "rank": 4, "tier": "trace" }
+      ],
+      "annotator_text_notes": ["suppressed 161"],
+      "ambiguous_marks": [
+        "five bars drawn close together and similar height apart from the 159 base peak — ranks 2-4 among the unlabeled bars are a rough estimate only."
+      ],
+      "confidence": "medium"
+    },
+    { "id": "3k7a", "label": "3κ,7α", "sketched": false, "note": "label only, no diagnostic sketch drawn yet" },
+    { "id": "3b7k", "label": "3β,7κ", "sketched": false, "note": "label only, no diagnostic sketch drawn yet" },
+
+    {
+      "id": "3a12a",
+      "label": "3α,12α",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 4, "tier": "trace" },
+        { "order": 2, "mz": null, "rank": 2, "tier": "major" },
+        { "order": 3, "mz": 161, "rank": 1, "tier": "max" },
+        { "order": 4, "mz": null, "rank": 3, "tier": "minor" }
+      ],
+      "annotator_text_notes": [],
+      "ambiguous_marks": [],
+      "confidence": "medium"
+    },
+    {
+      "id": "3a12b",
+      "label": "3α,12β",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 4, "tier": "minor" },
+        { "order": 2, "mz": 159, "rank": 1, "tier": "max" },
+        { "order": 3, "mz": null, "rank": 2, "tier": "relative max" },
+        { "order": 4, "mz": null, "rank": 3, "tier": "major" }
+      ],
+      "annotator_text_notes": [],
+      "ambiguous_marks": [],
+      "confidence": "medium"
+    },
+    {
+      "id": "3b12a",
+      "label": "3β,12α",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 4, "tier": "trace" },
+        { "order": 2, "mz": null, "rank": 2, "tier": "minor" },
+        { "order": 3, "mz": 161, "rank": 1, "tier": "max" },
+        { "order": 4, "mz": null, "rank": 3, "tier": "minor" }
+      ],
+      "annotator_text_notes": ["enhanced 161"],
+      "ambiguous_marks": [],
+      "confidence": "medium"
+    },
+    {
+      "id": "3a12k",
+      "label": "3α,12κ",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 2, "tier": "trace" },
+        { "order": 2, "mz": 161, "rank": 1, "tier": "base" }
+      ],
+      "annotator_text_notes": ["suppressed 159"],
+      "ambiguous_marks": [],
+      "confidence": "medium"
+    },
+    {
+      "id": "3k12a",
+      "label": "3κ,12α",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 5, "tier": "trace" },
+        { "order": 2, "mz": null, "rank": 2, "tier": "major" },
+        { "order": 3, "mz": 159, "rank": 1, "tier": "max" },
+        { "order": 4, "mz": null, "rank": 3, "tier": "minor" },
+        { "order": 5, "mz": null, "rank": 4, "tier": "trace" }
+      ],
+      "annotator_text_notes": ["suppressed 161"],
+      "ambiguous_marks": [
+        "The red label itself is written messily with a small superscript-like '12' overlapping the 'α' — transcribed as 3κ12α but the exact intended label needs confirmation against the original."
+      ],
+      "confidence": "low"
+    },
+    { "id": "3b12k", "label": "3β,12κ", "sketched": false, "note": "label only, no diagnostic sketch drawn yet" },
+
+    {
+      "id": "3a23R",
+      "label": "3α,23R",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 4, "tier": "trace" },
+        { "order": 2, "mz": null, "rank": 3, "tier": "major" },
+        { "order": 3, "mz": 161, "rank": 1, "tier": "max" },
+        { "order": 4, "mz": null, "rank": 2, "tier": "major" }
+      ],
+      "annotator_text_notes": ["3α alone pattern"],
+      "ambiguous_marks": [],
+      "confidence": "medium"
+    },
+    {
+      "id": "3a23S",
+      "label": "3α,23S",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 4, "tier": "trace" },
+        { "order": 2, "mz": null, "rank": 1, "tier": "minor" },
+        { "order": 3, "mz": null, "rank": 2, "tier": "max" },
+        { "order": 4, "mz": null, "rank": 3, "tier": "major" }
+      ],
+      "annotator_text_notes": ["3α alone pattern"],
+      "ambiguous_marks": [
+        "No m/z label is legible on this specific sketch (the reference sketches around it are labeled 161/159, but this one is not) — left unlabeled per instruction rather than assumed."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "3aD5",
+      "label": "3α,Δ5",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 5, "tier": "trace" },
+        { "order": 2, "mz": null, "rank": 3, "tier": "major" },
+        { "order": 3, "mz": 159, "rank": 1, "tier": "minor" },
+        { "order": 4, "mz": null, "rank": 2, "tier": "major" },
+        { "order": 5, "mz": null, "rank": 4, "tier": "minor" }
+      ],
+      "annotator_text_notes": [],
+      "ambiguous_marks": [],
+      "confidence": "low-medium"
+    },
+    {
+      "id": "3a16a",
+      "label": "3α,16α",
+      "sketched": true,
+      "peaks": [
+        { "order": 1, "mz": null, "rank": 2, "tier": "major" },
+        { "order": 2, "mz": 161, "rank": 1, "tier": "base" }
+      ],
+      "annotator_text_notes": [],
+      "ambiguous_marks": [],
+      "confidence": "medium"
+    }
+  ]
+}
