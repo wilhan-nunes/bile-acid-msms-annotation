@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""Render report_template.html against a JSON context and produce the PDF report.
+
+    python render_report.py --context example_context.json --out example_report
+
+This writes example_report.pdf (the default deliverable) and example_report.html
+(its source). The PDF is rendered from the HTML by headless Chrome/Chromium, with
+WeasyPrint as a fallback; if neither is available the command fails loudly, keeps
+the HTML, and exits non-zero rather than quietly handing back HTML only.
+Pass --html-only to skip the PDF on purpose.
+
+The context JSON schema is documented by example_context.json. Three things in it
+are checked before anything is rendered, because the Section 9 decision tree is
+only useful if it stays traceable to the rest of the report:
+
+  * every evidence row has a unique `id` (C1.. confirmatory, X1.. exclusionary)
+    and a `role` from spectrum_palette.json;
+  * every decision_tree node has a `role`, and every id in its `evidence` list
+    exists in one of the two evidence tables;
+  * colors are never written in the context - they are resolved from the palette,
+    the same palette the annotated spectrum in Section 2 must be drawn with.
+
+`spectrum_image_src` should point at the annotated-spectrum PNG for that scan; by
+default it is embedded as a base64 data URI so the HTML is a single portable file.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import mimetypes
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+import jinja2
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_TEMPLATE = os.path.join(HERE, "report_template.html")
+DEFAULT_PALETTE = os.path.join(HERE, "spectrum_palette.json")
+
+TIERS = ("confirmed", "probable", "tentative", "unresolved")
+EVIDENCE_TABLES = ("confirmatory_evidence_rows", "exclusionary_evidence_rows")
+
+CHROME_NAMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge")
+CHROME_MAC_APPS = (
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+)
+
+
+class ContextError(ValueError):
+    """The report context is inconsistent; fix it rather than render a misleading report."""
+
+
+class PdfEngineError(RuntimeError):
+    """No PDF engine is available, or the one that ran did not produce a valid PDF."""
+
+
+# --------------------------------------------------------------------------- context
+
+
+def load_palette(path: str = DEFAULT_PALETTE) -> dict:
+    with open(path, "r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def _role_color(roles: dict, role, where: str) -> str:
+    if role not in roles:
+        raise ContextError(f"{where}: unknown role {role!r}; palette roles are {sorted(roles)}")
+    return roles[role]["color"]
+
+
+def _walk(node: dict):
+    yield node
+    for child in node.get("children", []):
+        yield from _walk(child)
+
+
+def tree_evidence_warnings(evidence_rows: list, tree_nodes: list) -> list:
+    """Return human-readable warnings about how well the tree covers the evidence tables.
+
+    evidence_rows: every confirmatory and exclusionary row, already carrying its
+                   resolved `id`, `role` and `color`.
+    tree_nodes:    every node in the decision tree (root, branches and leaves),
+                   already carrying `role`, `color` and `evidence` (a list of ids).
+
+    Structural errors (unknown ids or roles, missing tree, duplicate ids) are raised
+    elsewhere; this hook is only for the *judgement* calls, and its warnings are
+    printed to stderr but never block the report.
+
+    TODO(human): decide what "the tree is faithful to the evidence tables" means here.
+    Candidates: (a) a row that no node cites, (b) a node whose role color is shared by
+    none of the rows it cites, which is exactly the drift between Sections 2, 4 and 9
+    that the palette exists to prevent, (c) a leaf with a verdict but no evidence.
+    Return one string per problem; return [] to accept everything.
+    """
+    return []
+
+
+def resolve_context(context: dict, palette: dict) -> dict:
+    """Attach colors and evidence links from the palette; raise ContextError on any inconsistency."""
+    roles = palette["roles"]
+
+    evidence = {}
+    for table in EVIDENCE_TABLES:
+        for index, row in enumerate(context.get(table, [])):
+            where = f"{table}[{index}]"
+            for field in ("id", "role"):
+                if field not in row:
+                    raise ContextError(f"{where}: missing required field {field!r}")
+            if row["id"] in evidence:
+                raise ContextError(f"{where}: duplicate evidence id {row['id']!r}")
+            row["color"] = _role_color(roles, row["role"], f"{where} ({row['id']})")
+            evidence[row["id"]] = row
+
+    tree = context.get("decision_tree")
+    if not tree:
+        raise ContextError(
+            "decision_tree is required: Section 9 is part of every report. "
+            "See example_context.json for the shape."
+        )
+
+    used_roles = {row["role"] for row in evidence.values()}
+    for node in _walk(tree):
+        where = f"decision_tree node {node.get('label')!r}"
+        if "role" not in node:
+            raise ContextError(f"{where}: missing required field 'role'")
+        node["color"] = _role_color(roles, node["role"], where)
+        unknown = [ref for ref in node.get("evidence", []) if ref not in evidence]
+        if unknown:
+            raise ContextError(f"{where}: cites evidence ids that are in neither table: {unknown}")
+        node["evidence_refs"] = [{"id": ref, "color": evidence[ref]["color"]} for ref in node.get("evidence", [])]
+        used_roles.add(node["role"])
+
+    verdict = context.get("decision_tree_verdict")
+    if verdict and verdict.get("tier") not in TIERS:
+        raise ContextError(f"decision_tree_verdict.tier must be one of {TIERS}, got {verdict.get('tier')!r}")
+
+    context["tree_legend"] = [
+        {"label": spec["label"], "color": spec["color"]} for role, spec in roles.items() if role in used_roles
+    ]
+
+    for warning in tree_evidence_warnings(list(evidence.values()), list(_walk(tree))):
+        print(f"warning: {warning}", file=sys.stderr)
+    return context
+
+
+def embed_image(context: dict, base_dir: str) -> None:
+    src = context.get("spectrum_image_src")
+    if not src or src.startswith("data:"):
+        return
+    image_path = src if os.path.isabs(src) else os.path.join(base_dir, src)
+    mime, _ = mimetypes.guess_type(image_path)
+    with open(image_path, "rb") as handle:
+        encoded = base64.b64encode(handle.read()).decode("ascii")
+    context["spectrum_image_src"] = f"data:{mime or 'image/png'};base64,{encoded}"
+
+
+def render_html(context: dict, template_path: str = DEFAULT_TEMPLATE) -> str:
+    env = jinja2.Environment(
+        loader=jinja2.FileSystemLoader(os.path.dirname(template_path)),
+        autoescape=jinja2.select_autoescape(["html"]),
+        undefined=jinja2.StrictUndefined if os.environ.get("REPORT_STRICT") else jinja2.Undefined,
+    )
+    return env.get_template(os.path.basename(template_path)).render(**context)
+
+
+# --------------------------------------------------------------------------- PDF
+
+
+def find_chrome() -> str | None:
+    """Locate a Chrome/Chromium/Edge binary: $BILE_ACID_CHROME, then PATH, then macOS app bundles."""
+    candidates = [os.environ.get("BILE_ACID_CHROME")]
+    candidates += [shutil.which(name) for name in CHROME_NAMES]
+    candidates += list(CHROME_MAC_APPS)
+    for candidate in candidates:
+        if candidate and os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return candidate
+    return None
+
+
+def _check_pdf(pdf_path: str, engine: str) -> None:
+    if not os.path.isfile(pdf_path) or os.path.getsize(pdf_path) == 0:
+        raise PdfEngineError(f"{engine} ran but wrote no PDF to {pdf_path}")
+    with open(pdf_path, "rb") as handle:
+        if handle.read(5) != b"%PDF-":
+            raise PdfEngineError(f"{engine} wrote {pdf_path}, but it is not a PDF")
+
+
+def _wait_for_stable_file(path: str, proc: subprocess.Popen, timeout: float) -> bool:
+    """True once `path` exists and has kept the same non-zero size for ~1 s (i.e. Chrome finished writing)."""
+    deadline = time.monotonic() + timeout
+    last_size, stable_since = -1, None
+    while time.monotonic() < deadline:
+        size = os.path.getsize(path) if os.path.isfile(path) else 0
+        if size > 0 and size == last_size:
+            stable_since = stable_since or time.monotonic()
+            if time.monotonic() - stable_since >= 1.0:
+                return True
+        else:
+            last_size, stable_since = size, None
+        if proc.poll() not in (None, 0):
+            return False  # Chrome died before writing anything useful
+        time.sleep(0.25)
+    return False
+
+
+def pdf_via_chrome(chrome: str, html_path: str, pdf_path: str, timeout: float = 120.0) -> None:
+    # Chrome's headless --print-to-pdf can write the file and then linger (child processes keep
+    # its pipes open), so `subprocess.run` would block forever. Instead: send its output to a
+    # file, wait for the PDF to stop growing, then stop Chrome's whole process group ourselves.
+    if os.path.exists(pdf_path):
+        os.remove(pdf_path)  # never mistake a stale PDF from an earlier run for this run's output
+    with tempfile.TemporaryDirectory() as profile:
+        cmd = [
+            chrome, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+            f"--user-data-dir={profile}", f"--print-to-pdf={pdf_path}",
+            Path(html_path).resolve().as_uri(),
+        ]
+        if hasattr(os, "geteuid") and os.geteuid() == 0:  # containers/CI run as root; Chrome refuses without this
+            cmd.insert(2, "--no-sandbox")
+        log_path = os.path.join(profile, "chrome.log")
+        with open(log_path, "w") as log:
+            proc = subprocess.Popen(cmd, stdout=log, stderr=log, start_new_session=True)
+            try:
+                finished = _wait_for_stable_file(pdf_path, proc, timeout)
+            finally:
+                if proc.poll() is None:
+                    os.killpg(proc.pid, signal.SIGTERM)
+                    try:
+                        proc.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(proc.pid, signal.SIGKILL)
+        if not finished:
+            with open(log_path) as log:
+                raise PdfEngineError(f"{chrome} produced no PDF within {timeout:.0f}s: {log.read().strip()[-400:]}")
+    _check_pdf(pdf_path, "Chrome")
+
+
+def pdf_via_weasyprint(html_path: str, pdf_path: str) -> None:
+    import weasyprint  # imported lazily: optional dependency
+
+    weasyprint.HTML(filename=html_path).write_pdf(pdf_path)
+    _check_pdf(pdf_path, "WeasyPrint")
+
+
+def write_pdf(html_path: str, pdf_path: str) -> str:
+    """Render html_path to pdf_path; return the name of the engine used."""
+    failures = []
+    chrome = find_chrome()
+    if chrome:
+        try:
+            pdf_via_chrome(chrome, html_path, pdf_path)
+            return "chrome"
+        except (PdfEngineError, subprocess.TimeoutExpired) as exc:
+            failures.append(f"Chrome ({chrome}): {exc}")
+    try:
+        pdf_via_weasyprint(html_path, pdf_path)
+        return "weasyprint"
+    except ImportError:
+        failures.append("WeasyPrint: not installed")
+    except Exception as exc:  # WeasyPrint raises assorted errors when pango/cairo libs are missing
+        failures.append(f"WeasyPrint: {exc}")
+    raise PdfEngineError(
+        "could not produce a PDF. " + " | ".join(failures) + ". Install Google Chrome or Chromium "
+        "(or set BILE_ACID_CHROME to its binary), or `pip install weasyprint`."
+    )
+
+
+# --------------------------------------------------------------------------- CLI
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--template", default=DEFAULT_TEMPLATE)
+    parser.add_argument("--palette", default=DEFAULT_PALETTE, help="role -> color palette shared with the spectrum plot")
+    parser.add_argument("--context", required=True, help="JSON file matching example_context.json's schema")
+    parser.add_argument("--out", help="output path; its extension is ignored - writes <stem>.pdf and <stem>.html "
+                                      "(default: <context stem> next to the context file)")
+    parser.add_argument("--html-only", action="store_true", help="skip the PDF (the default deliverable) on purpose")
+    parser.add_argument("--no-embed-image", action="store_true",
+                        help="leave spectrum_image_src as-is instead of inlining it as a data URI")
+    return parser
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+
+    with open(args.context, "r", encoding="utf-8") as handle:
+        context = json.load(handle)
+
+    stem = os.path.splitext(args.out or os.path.splitext(args.context)[0])[0]
+    html_path, pdf_path = stem + ".html", stem + ".pdf"
+
+    if not args.no_embed_image:
+        embed_image(context, base_dir=os.path.dirname(os.path.abspath(args.context)))
+    if not args.html_only:
+        context.setdefault("pdf_href", os.path.basename(pdf_path))
+
+    try:
+        resolve_context(context, load_palette(args.palette))
+    except ContextError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+    with open(html_path, "w", encoding="utf-8") as handle:
+        handle.write(render_html(context, args.template))
+    print(f"wrote {html_path}")
+
+    if args.html_only:
+        return 0
+    try:
+        engine = write_pdf(html_path, pdf_path)
+    except PdfEngineError as exc:
+        print(f"error: {exc}\nThe HTML was kept at {html_path}, but NO PDF was produced.", file=sys.stderr)
+        return 2
+    print(f"wrote {pdf_path} (via {engine})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

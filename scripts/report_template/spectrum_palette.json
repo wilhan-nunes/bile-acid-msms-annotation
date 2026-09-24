@@ -1,0 +1,51 @@
+{
+  "_comment": "Single source of truth for report colors. The annotated-spectrum figure (Section 2), the evidence-table reference chips (Section 4) and the decision-tree nodes (Section 9) must all take their colors from these roles - never hard-code a hex value in a report context. Order here is the order of the Section 9 legend.",
+  "roles": {
+    "core": {
+      "color": "#d05000",
+      "label": "Dehydrated-core pair",
+      "meaning": "Bile-acid core ions (e.g. 339/321) - carbon count and hydroxylation count"
+    },
+    "base_peak": {
+      "color": "#20a860",
+      "label": "Base peak / side-chain-intact ion",
+      "meaning": "[M+H-nH2O]+ ion that still carries the cargo"
+    },
+    "cargo": {
+      "color": "#c03828",
+      "label": "Conjugate / cargo ions",
+      "meaning": "Taurine, glycine, amino-acid, sulfate or other cargo fragments"
+    },
+    "position_indicator": {
+      "color": "#10a080",
+      "label": "Position indicator",
+      "meaning": "Single-ion position tests (e.g. 201 present vs 211 absent)"
+    },
+    "cluster_ratio": {
+      "color": "#8840a8",
+      "label": "Cluster ratio",
+      "meaning": "Dust-region cluster ratios (e.g. 159/161)"
+    },
+    "isomer_ratio": {
+      "color": "#2880b8",
+      "label": "Isomer-query ratio",
+      "meaning": "Published MassQL isomer-discriminating ratio tests (e.g. 173/175)"
+    },
+    "dring": {
+      "color": "#788888",
+      "label": "D-ring check",
+      "meaning": "199/213/215 unsaturation check"
+    },
+    "structure": {
+      "color": "#1b3a5c",
+      "label": "Grouping / precursor arithmetic",
+      "meaning": "Tree scaffolding and exact-mass (precursor) arithmetic - not a spectrum peak"
+    },
+    "excluded": {
+      "color": "#5a5a5a",
+      "label": "Ruled out (no diagnostic ion family)",
+      "meaning": "Alternative excluded by absence of a whole class of ions"
+    }
+  },
+  "unassigned_peak_color": "#b0b0b0"
+}
