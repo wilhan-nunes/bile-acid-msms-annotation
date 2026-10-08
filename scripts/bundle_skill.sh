@@ -41,16 +41,29 @@ for required in "scripts/rules/massql_queries.yaml" \
   fi
 done
 
+# Claude rejects uploads whose SKILL.md description exceeds 1024 characters.
+desc_len="$(python3 -c 'import re,sys; m=re.search(r"^description:\s*(.*)$", open(sys.argv[1], encoding="utf-8").read(), re.M); print(len(m.group(1)) if m else -1)' "$SKILL_DIR/SKILL.md")"
+if [ "$desc_len" -lt 0 ] || [ "$desc_len" -gt 1024 ]; then
+  echo "ERROR: SKILL.md description is $desc_len characters (missing, or over the 1024 limit)" >&2
+  exit 1
+fi
+
 echo "Running tests before bundling..."
 for suite in test_all.py test_report.py test_dust_gnps2.py; do
-  python3 "$SCRIPTS_DIR/tests/$suite" >/dev/null 2>&1 \
-    && echo "  $suite passed" \
-    || { echo "  $suite FAILED - fix before distributing" >&2; exit 1; }
+  if log="$(python3 "$SCRIPTS_DIR/tests/$suite" 2>&1)"; then
+    echo "  $suite passed"
+  else
+    echo "  $suite FAILED - fix before distributing" >&2
+    grep -E "FAIL|Error|Traceback" <<<"$log" | head -20 >&2 || true
+    exit 1
+  fi
 done
 
+# Papers/ and the prompt/notes files are source material, not read at runtime.
 rm -f "$OUT"
 ( cd "$SKILLS_PARENT" && zip -r -q "$OUT" "$SKILL_NAME" \
-    -x "*/.git/*" "*/__pycache__/*" "*.pyc" "*/.DS_Store" "*.zip" "*.skill" )
+    -x "*/.git/*" "*/__pycache__/*" "*.pyc" "*/.DS_Store" "*.zip" "*.skill" \
+       "$SKILL_NAME/Papers/*" "$SKILL_NAME/prompt_for_*.md" "$SKILL_NAME/references_update.txt" )
 
 echo "Wrote $OUT"
 unzip -l "$OUT" | tail -1

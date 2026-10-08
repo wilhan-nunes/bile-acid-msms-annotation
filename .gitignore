@@ -26,6 +26,7 @@ ENV/
 htmlcov/
 .tox/
 .nox/
+test_reports/
 
 # ---------------------------------------------------------------------------
 # massql / mass-spec working files

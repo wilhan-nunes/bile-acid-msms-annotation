@@ -47,18 +47,38 @@ def decide_verdict(pair_present: bool, dust_passes: bool) -> Verdict:
       pair absent,  dust passes   -> bile-acid-like from dust alone; at most 'tentative';
                                      bile-alcohol / non-bile-acid-steroid checks required
       pair absent,  dust fails    -> NOT_CONSISTENT_MESSAGE; no structure proposed
-
-    Return a `Verdict` for each row: pick `label` from the constants above, `max_tier`
-    from TIERS, a one-sentence `reason`, and -- where the reference file requires it --
-    `required_checks` (a list of short strings) and/or `message`.
     """
-    # TODO(human): implement the four-row decision matrix above.
-    # Until this is filled in the function fails SAFE: it returns UNRESOLVED, so the
-    # pipeline can never emit a confident verdict by accident.
+    if pair_present and dust_passes:
+        return Verdict(
+            label=BILE_ACID,
+            max_tier="confirmed",
+            reason="diagnostic core-ion pair present and the dust region passes; graded with the normal tiers",
+        )
+    if pair_present:
+        # The class rests on the pair alone, so it is capped below 'confirmed'.
+        return Verdict(
+            label=BILE_ACID,
+            max_tier="probable",
+            reason=("diagnostic core-ion pair present but the dust region did not pass: still a bile acid, "
+                    "but every dust-ratio rule cannot fire (likely cause: energy diverted to the cargo)"),
+        )
+    if dust_passes:
+        return Verdict(
+            label=BILE_ACID_LIKE_DUST_ONLY,
+            max_tier="tentative",
+            reason=("no core-class screening query matched; bile-acid-like from the dust region alone, "
+                    "which cannot separate a bile acid from a bile alcohol"),
+            required_checks=[
+                "bile-alcohol confound (diagnostic_core_ions.md §3)",
+                "non-bile-acid-steroid confound (diagnostic_core_ions.md §3, "
+                "hydroxylation_position_rules.md §D last rows)",
+            ],
+        )
     return Verdict(
-        label=UNRESOLVED,
+        label=NOT_CONSISTENT,
         max_tier="unresolved",
-        reason="verdict matrix not implemented yet (verdict.decide_verdict)",
+        reason="no core-class screening query matched and the dust region does not pass; no structure proposed",
+        message=NOT_CONSISTENT_MESSAGE,
     )
 
 
