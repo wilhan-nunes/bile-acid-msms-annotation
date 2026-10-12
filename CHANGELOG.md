@@ -77,7 +77,50 @@ be organised in one dedicated table. Approved from a preview of the scan-5499 re
 5. Section 3 gives one call per cargo aspect and points to the A rows; Section 6 lists only what
    stays open and what would settle it. Section 9 tree leaves may cite A ids.
 
-### Files changed
+### Rule change: check the diet when a compound is typical of another clade (Section 7)
+
+**Source.** `[User feedback — Revision-2026-10-12 (diet)]`, review of the v3 report for scan 3407
+of `20240909_Erin_CirMiceBApos_004_IlealCont_134_T12__1_.mzML` (cholyl-cysteinolic acid,
+C27H47NO8S, `[M+NH4]+` 563.3360).
+
+**What the v3 report did.** The annotation was correct, and Section 7 correctly noted that
+cysteinolic-acid amides are documented in marine fish `[Hagey-Fishes]`. But it ended with
+"whether this conjugate is host-made, microbial or diet-derived cannot be judged from MS/MS".
+
+**Expert reasoning.** The open question was how a fish-type compound gets into mice. The study
+fed LabDiet 5010, whose 4th ingredient is **Fish Meal** (verified on the manufacturer's page,
+2026-10-12). Fish meal is made from whole fish, so a fish bile acid in mouse gut contents is
+expected if it is diet-derived.
+
+**New rule (written into the skill).**
+1. When the annotated compound is documented mainly in another clade (fish, sharks, birds,
+   reptiles), Section 7 checks the **diet** before calling the origin unknown.
+2. Diet is an optional input. If it is missing, the skill **does not ask** — it states in
+   Sections 6 and 7 that the diet was not provided and is the first thing to check.
+3. Section 7 is written in three parts, always in this order: **host prior**, **expected
+   producer** (clade + citation), **plausible route** (diet-derived plausible / diet checked,
+   no match / diet not provided / not needed), followed by follow-ups that would test the route:
+   run the chow; purified fish-free diet control; stomach → small intestine → faeces gradient;
+   co-occurring markers of the same source; germ-free/antibiotic animals.
+4. Context only: it never changes a tier and never rescues a weak spectral call.
+5. A verified-chow table records checked diets; a chow not in it is *unknown*, not fish-free.
+   Seeded with LabDiet 5010 only (Fish Meal 4th, Porcine Animal Fat 10th).
+6. The same question is raised for unusual conjugates in **stomach contents** (e.g. scan 5499).
+
+### Files changed (all of v3.1; full test suite: 125 passed)
+- `references/source_and_diet_context.md` — **new**: when to apply the diet check, diet as an
+  optional input, verified-chow table, three-part Section 7, follow-ups, scan-3407 worked example.
+- `references/nomenclature_glossary.md` — taxonomic priors point to the diet check.
+- `references/citations.md` — new tags `[User feedback — Revision-2026-10-12 (diet)]` and
+  `[LabDiet-5010]`.
+- `SKILL.md` — reference-file table, input handling (optional diet), Section 7 description,
+  placement table and "When to ask the user" (diet is noted, not asked for).
+- `scripts/report_template/report_template.html` / `render_report.py` — Section 7 renders
+  `species_context_rows` (Host prior / Expected producer / Plausible route, order enforced) and
+  `species_context_followups`; the free-text `species_context_text` stays as the lead line.
+- `scripts/report_template/example_context.json` (+ regenerated `example_rendered.html/.pdf`) —
+  example Section 7 in the three-part form.
+- `scripts/tests/test_report.py` — 3 new tests for Section 7.
 - `scripts/report_template/report_template.html` — cargo-evidence table markup and styles;
   Section 9 note mentions A chips.
 - `scripts/report_template/render_report.py` — validates `cargo_evidence_groups` (required
@@ -104,7 +147,7 @@ be organised in one dedicated table. Approved from a preview of the scan-5499 re
 - `scripts/annotate_spectrum.py` — Markdown pre-pass output prints `free_acid_candidates`.
 - `scripts/README.md` — documents the new field.
 - `SKILL.md` frontmatter — `description` is now quoted; unquoted, its `: ` made the YAML invalid and the skill failed packaging validation.
-- `scripts/tests/test_dust_gnps2.py` — 4 new tests for the ranking states (full suite with the template tests: 122 passed).
+- `scripts/tests/test_dust_gnps2.py` — 4 new tests for the ranking states.
 
 ## v3 — baseline
 

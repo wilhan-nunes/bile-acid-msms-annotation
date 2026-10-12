@@ -417,7 +417,31 @@
 </ol>
 
 <h2>7. Species / Taxonomic Context</h2>
-<p>{{ species_context_text|safe }}</p>
+{% if species_context_text %}<p>{{ species_context_text|safe }}</p>{% endif %}
+{% if species_context_rows %}
+<table>
+  <thead>
+    <tr><th>Part</th><th>Finding</th><th>Source</th></tr>
+  </thead>
+  <tbody>
+    {% for row in species_context_rows %}
+    <tr>
+      <td class="col-narrow"><strong>{{ row.part }}</strong></td>
+      <td>{{ row.finding|safe }}</td>
+      <td>{{ row.source|default("") }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% if species_context_followups %}
+<p class="note">Follow-ups that would test the route:</p>
+<ul class="bullets">
+  {% for item in species_context_followups %}
+  <li>{{ item|safe }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
 
 <h2>8. Chromatographic Context (Supporting, Not Evidence)</h2>
 <p>{{ chromatography_intro }}</p>

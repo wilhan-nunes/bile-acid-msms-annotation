@@ -94,7 +94,12 @@
     {"title": "Which named compound this is", "text": "is not settled by the spectrum. TCDCA is the common member of the 3,7-dihydroxy family in most mammals, but that is a taxonomic prior, and none is available here (see Section 7)."}
   ],
 
-  "species_context_text": "None available \u2014 no prior was applied. The file provides only P:\\20240809_BAX_new_plate23_Lee \u2192 plate 23, well B4, acquired 2024-08-10. No species is recorded in the mzML. Species context would not change the 3,7 regiochemistry, which rests on fragment evidence, but it would weight the epimer question (Section 6.1) and is the single most useful missing input.",
+  "species_context_text": "Prior, not evidence. Species context would not change the 3,7 regiochemistry, which rests on fragment evidence, but it would weight the epimer question (Section 6.1) and is the single most useful missing input.",
+  "species_context_rows": [
+    {"part": "Host prior", "finding": "None available \u2014 no prior was applied. The file provides only P:\\20240809_BAX_new_plate23_Lee \u2192 plate 23, well B4, acquired 2024-08-10; no species is recorded in the mzML.", "source": "mzML header"},
+    {"part": "Expected producer", "finding": "Not assessed \u2014 with no host recorded there is nothing to compare a taurine-conjugated dihydroxy C24 acid against.", "source": ""},
+    {"part": "Plausible route", "finding": "Not needed; diet not provided.", "source": "source_and_diet_context.md \u00a73"}
+  ],
 
   "chromatography_intro": "Extracted-ion chromatograms over the whole run:",
   "chromatography_rows": [

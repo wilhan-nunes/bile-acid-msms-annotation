@@ -47,6 +47,7 @@ DEFAULT_TEMPLATE = os.path.join(HERE, "report_template.html")
 DEFAULT_PALETTE = os.path.join(HERE, "spectrum_palette.json")
 
 TIERS = ("confirmed", "probable", "tentative", "unresolved")
+SPECIES_CONTEXT_PARTS = ("Host prior", "Expected producer", "Plausible route")
 # Ruled-out candidates are deliberately absent: they belong in the exclusionary table only.
 CARGO_STATUSES = ("supported", "favoured", "possible", "disfavoured", "unresolved")
 EVIDENCE_TABLES = ("confirmatory_evidence_rows", "exclusionary_evidence_rows")
@@ -172,6 +173,15 @@ def resolve_context(context: dict, palette: dict) -> dict:
             raise ContextError(f"{where}: cites evidence ids that are in neither table: {unknown}")
         node["evidence_refs"] = [{"id": ref, "color": evidence[ref]["color"]} for ref in node.get("evidence", [])]
         used_roles.add(node["role"])
+
+    # Section 7 (source_and_diet_context.md §3): host prior / expected producer / plausible route
+    parts = [row.get("part") for row in context.get("species_context_rows", [])]
+    for index, row in enumerate(context.get("species_context_rows", [])):
+        for field in ("part", "finding"):
+            if field not in row:
+                raise ContextError(f"species_context_rows[{index}]: missing required field {field!r}")
+    if parts and parts[:3] != list(SPECIES_CONTEXT_PARTS):
+        raise ContextError(f"species_context_rows must start with the parts {SPECIES_CONTEXT_PARTS} in that order, got {parts}")
 
     verdict = context.get("decision_tree_verdict")
     if verdict and verdict.get("tier") not in TIERS:

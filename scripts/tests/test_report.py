@@ -278,6 +278,34 @@ def test_report_without_cargo_groups_still_renders():
 
 
 # --------------------------------------------------------------------------
+# Section 7: host prior / expected producer / plausible route (v3.1)
+# --------------------------------------------------------------------------
+
+def test_section_7_renders_the_three_parts_and_followups():
+    context = _context()
+    context["species_context_followups"] = ["Run the chow itself"]
+    html = render_report.render_html(render_report.resolve_context(context, render_report.load_palette()))
+    section = html[html.index("7. Species"):html.index("8. Chromatographic")]
+    for part in render_report.SPECIES_CONTEXT_PARTS:
+        assert part in section
+    assert "Run the chow itself" in section
+
+
+def test_section_7_parts_out_of_order_are_an_error():
+    context = _context()
+    context["species_context_rows"] = list(reversed(context["species_context_rows"]))
+    assert "Host prior" in _raises(render_report.ContextError, render_report.resolve_context,
+                                   context, render_report.load_palette())
+
+
+def test_section_7_text_only_still_renders():
+    context = _context()
+    del context["species_context_rows"]
+    html = render_report.render_html(render_report.resolve_context(context, render_report.load_palette()))
+    assert "Prior, not evidence." in html
+
+
+# --------------------------------------------------------------------------
 
 def _main() -> int:
     tests = [(name, obj) for name, obj in sorted(globals().items())
