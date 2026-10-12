@@ -747,3 +747,31 @@ def _main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(_main())
+
+
+# --- §5a candidate ranking [Specialist heuristic -- Revision-2026-10-12] -------------
+
+def test_free_acid_candidates_disfavoured_when_absent_and_mobile_phase_unknown():
+    result = adduct_context.assess_ammonium(CHOLIC_MH, "positive", ms1=_ms1({CHOLIC_MH: 1e6}))
+    assert result.free_acid_candidates == "disfavoured"
+    assert "free carboxylic acid" in result.inference
+
+
+def test_free_acid_candidates_ruled_out_when_absent_and_ammonium_in_mobile_phase():
+    result = adduct_context.assess_ammonium(CHOLIC_MH, "positive", ms1=_ms1({CHOLIC_MH: 1e6}),
+                                            mobile_phase_ammonium="yes")
+    assert result.free_acid_candidates == "ruled_out"
+
+
+def test_free_acid_candidates_favoured_when_adduct_present():
+    ms1 = _ms1({CHOLIC_MH: 1e6, CHOLIC_MH + NH3_SHIFT: 2e5})
+    result = adduct_context.assess_ammonium(CHOLIC_MH, "positive", ms1=ms1)
+    assert result.free_acid_candidates == "favoured"
+
+
+def test_free_acid_candidates_untouched_when_absence_uninformative_or_unassessable():
+    no_nh4 = adduct_context.assess_ammonium(CHOLIC_MH, "positive", ms1=_ms1({CHOLIC_MH: 1e6}),
+                                            mobile_phase_ammonium="no")
+    blind = adduct_context.assess_ammonium(CHOLIC_MH, "positive")
+    assert no_nh4.free_acid_candidates == "not_affected"
+    assert blind.free_acid_candidates == "not_affected"

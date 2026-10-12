@@ -328,6 +328,9 @@ def _render_verdict_sections(report: dict) -> list[str]:
                  + f"  |  mobile-phase ammonium: {ammonium['mobile_phase_ammonium']}")
     if ammonium["inference"]:
         lines.append(f"- {ammonium['inference']}")
+    if ammonium.get("free_acid_candidates", "not_affected") != "not_affected":
+        lines.append(f"- Candidates with a free acidic group (free -COOH etc.): "
+                     f"**{ammonium['free_acid_candidates']}** (dust_region_rules.md §5a)")
     for item in ammonium["evidence"]:
         lines.append(f"  - {item['source']}: {item['detail']}")
     for label, text in ammonium["searched"].items():

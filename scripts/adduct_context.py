@@ -22,7 +22,19 @@ and, for `absent`, whether the absence is informative at all: it is not when the
 phase supplies no ammonium (`mobile_phase_ammonium="no"`); with "unknown" the caveat is
 carried into the report.
 
-The inference is `tentative` at most. It never names a substituent.
+Rule [Specialist heuristic -- Revision-2026-10-12], `references/dust_region_rules.md` §5a:
+"we see ammonium adducts when a free carboxylic acid is present". The result is therefore
+also returned as `free_acid_candidates`, the action to take on candidate structures that
+carry a free acidic group (free -COOH, -SO3H, ...), counted on the whole intact molecule:
+
+  ruled_out     absent, informative, mobile phase confirmed to contain ammonium
+  disfavoured   absent, informative, mobile-phase ammonium unknown
+  favoured      present (unless a group common to all candidates explains the adduct)
+  not_affected  absent but uninformative, ambiguous, not assessable, not applicable
+
+Blocked candidates (esters, amides, lactones) move the opposite way. The inference on
+its own is `tentative`; the §5a table gives the tier of the ranking. It never names a
+substituent -- choosing among blocked candidates needs fragment evidence.
 """
 
 from __future__ import annotations
@@ -51,6 +63,8 @@ class AmmoniumAssessment:
     mobile_phase_ammonium: str = "unknown"
     area_ratio: Optional[dict] = None
     caveats: list = field(default_factory=list)
+    # dust_region_rules.md §5a: action on candidates with a free acidic group
+    free_acid_candidates: str = "not_affected"
 
     def to_dict(self) -> dict:
         return dict(self.__dict__)
@@ -165,9 +179,13 @@ def assess_ammonium(precursor_mz: Optional[float],
     if present:
         result.state = "present"
         result.informative = True
-        result.inference = ("An ammonium adduct is present among the co-eluting ions: an acidic anionic "
-                            "group able to pair with NH4+ is plausible.")
+        result.inference = ("An ammonium adduct is present among the co-eluting ions: a free carboxylic "
+                            "acid (or another acidic anionic group able to pair with NH4+) is plausible. "
+                            "Candidate structures with a free acidic group are favoured over blocked ones "
+                            "(esters, amides), unless a group shared by all candidates explains the adduct "
+                            "(dust_region_rules.md §5a).")
         result.confidence = "tentative"
+        result.free_acid_candidates = "favoured"
     elif reverse:
         result.state = "ambiguous"
         result.inference = ("Only an ion 17.0265 BELOW the precursor was found. The precursor may itself be "
@@ -183,9 +201,13 @@ def assess_ammonium(precursor_mz: Optional[float],
             result.informative = True
             result.confidence = "tentative"
             result.inference = ("No ammonium adduct among the co-eluting ions although the data could have "
-                                "shown one: the acidic anionic group that would pair with NH4+ may be blocked "
-                                "or absent (e.g. a methyl ester or another substituent). Tentative; the "
-                                "substituent is not identified.")
+                                "shown one: no free carboxylic acid is expected -- the acidic group that would "
+                                "pair with NH4+ is probably blocked or absent (e.g. an ester, an amide, another "
+                                "substituent). Use this to rank candidates: those with a free -COOH are "
+                                + ("ruled out" if mobile_phase_ammonium == "yes" else "disfavoured")
+                                + ", blocked ones favoured (dust_region_rules.md §5a). The substituent is "
+                                "not identified.")
+            result.free_acid_candidates = ("ruled_out" if mobile_phase_ammonium == "yes" else "disfavoured")
             if mobile_phase_ammonium == "unknown":
                 result.caveats.append(
                     "mobile-phase ammonium not stated: if the mobile phase has no ammonium source, this "

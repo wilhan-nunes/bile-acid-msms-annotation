@@ -1,4 +1,4 @@
-# Dust-Region Consistency Test, Mass-Defect Outliers, and the Ammonium-Adduct Inference
+# Dust-Region Consistency Test, Mass-Defect Outliers, and the Ammonium-Adduct Inference (incl. candidate ranking, §5a)
 
 Source for every rule below: **[Specialist heuristic — Revision-2026-09-21]** (see `citations.md`) unless another tag is given. Confidence ceiling for anything derived only from this file: **`probable`** — and `tentative` for the two inferences flagged below. None of it has been validated against a real acquisition with known standards.
 
@@ -46,17 +46,44 @@ Along a homologous series the decimal part of the exact mass rises smoothly with
 
 "Conjugated vs unconjugated" is decided by mass arithmetic against the free-bile-acid ladder and the cargo deltas — not by a raw precursor-size cutoff, because a large unconjugated C27/C28 acid is not "large" in the cargo sense. The adduct is taken from the measured MS1 ion form when available; else from the feature table's ion-identity label (`best ion`/`adduct`, stated as the source in the report); otherwise `[M+H]+`, `[M+NH4]+` and `[M+Na]+` are all tried, and only a *free-versus-conjugated* disagreement between them makes the result `ambiguous` (they may agree on "conjugated" while naming different cargos). Every match is listed: isobaric pairs such as C24 + glycine versus C23 + alanine are reported together and never collapsed to one. The ladder can also match an unrelated mass by coincidence (a few percent of random precursors), so read the listed match, not just the label.
 
-## 5. Ammonium adduct — what it does and does not tell you *(inference: `tentative`)*
+## 5. Ammonium adduct — what it does and does not tell you *(inference: `tentative`; candidate ranking: see §5a)*
 
 Statement from the specialist: a carboxylate is more likely to be detected as an **ammonium adduct**; if the ammonium adduct is **not seen**, the carboxylate is **blocked** (for instance by a methyl group or another substituent). "What we don't see is informative as well." Within all the ions that **co-elute**, check whether the ammonium adduct is there — it is more likely to sit on a molecule with some negative charge to pair with.
+
+**General rule, restated by the specialist on 2026-10-12** `[Specialist heuristic — Revision-2026-10-12]`: *we see ammonium adducts when a free carboxylic acid is present.* An `[M+NH4]+` that is absent from the co-eluting ions therefore argues that the molecule carries **no free carboxylic acid** — every carboxyl is amidated, esterified, or otherwise blocked. This is not only a remark about the precursor; it is a **structural constraint that must be used to rank candidate structures** whenever the spectrum leaves several candidates with the same formula (§5a).
 
 How the skill applies it:
 
 1. **Scope.** Applied to any acidic anionic group that could pair with NH₄⁺ — carboxylate, and for taurine conjugates the sulfonate (a skill-side generalisation, made because taurine conjugates are the ones the notebook notes forming NH₃ adducts; confirm with the specialist).
 2. **Where to look**, in this order: (a) the ion-form assessment says the precursor *is* `[M+NH4]+`; (b) the feature table's ion-identity annotation / correlation group; (c) a co-eluting feature at Δm/z +17.0265 above `[M+H]+` (NH₄⁺ − H⁺ = 18.0338 − 1.0073); (d) the MS1 scan at the same retention time.
-3. **Three outcomes plus one.** *Present* → an unblocked acidic group is plausible. *Absent* (and the data could have shown it) → the group is probably blocked or absent; report as **tentative**. *Not assessable* (no MS1 and no feature table, or the precursor's own feature could not be found) → **infer nothing.** *Ambiguous* (only the lower partner at −17.0265 was found — the precursor may itself be the ammonium adduct, or the lower ion may be an in-source fragment).
+3. **Three outcomes plus one.** *Present* → an unblocked acidic group is plausible. *Absent* (and the data could have shown it) → no free carboxylic acid is expected (the group is blocked or absent); report as **tentative** on its own, and then **apply it to the candidate list (§5a)**. *Not assessable* (no MS1 and no feature table, or the precursor's own feature could not be found) → **infer nothing.** *Ambiguous* (only the lower partner at −17.0265 was found — the precursor may itself be the ammonium adduct, or the lower ion may be an in-source fragment).
 4. **Do not over-read absence.** It is only informative if the mobile phase supplied ammonium. The mobile-phase composition is a required input for this inference (`--mobile-phase-ammonium yes|no|unknown`); with `unknown` the absence is still reported but carries that caveat, and with `no` it is reported as **not informative**.
-5. **This supersedes the older "not universal" note** in `conjugate_fragments.md` only in emphasis: the observation that some bile acids form no ammonium salts (Notebook p.24) is still recorded there and is now the competing explanation to weigh against "blocked carboxylate".
+5. **This supersedes the older "not universal" note** in `conjugate_fragments.md`: the observation that some bile acids form no ammonium salts (Notebook p.24) is still recorded there as the competing explanation, but since 2026-10-12 the specialist's general rule (free carboxylic acid → ammonium adduct seen) is the default reading, and absence is used to rank candidates (§5a).
+
+### 5a. Using the ammonium result to rank candidate structures *(added 2026-10-12)*
+
+The ammonium result is wasted if it is only reported as a stand-alone row. Whenever the fragment evidence fixes an elemental formula (of the whole molecule, or of a cargo / sub-unit) but leaves its identity open, **apply the ammonium result to every candidate before writing "none is supported over the others".**
+
+1. **Count free acidic groups per candidate, on the whole intact molecule.** Write each candidate as the complete structure (bile-acid core + every cargo unit, with the linkages the fragments support) and count the groups that could pair with NH₄⁺: free –COOH (on the bile-acid side chain if it is *not* amidated/esterified, and on any cargo or sub-unit), –SO₃H (taurine, sulfate), glucuronide –COOH, phosphate. An amide-linked bile acid has *no* free C-24 COOH; an amino acid whose C-terminus is amidated to the next unit or esterified has *no* free COOH at that terminus.
+2. **Sort the candidates into two groups**: *free acid* (≥ 1 free acidic group) and *blocked* (none — esters, amides, lactones, alcohols).
+3. **Apply the observed ammonium state:**
+
+| Ammonium state (§5) | Mobile phase | Free-acid candidates | Blocked candidates | Tier of the ranking |
+|---|---|---|---|---|
+| `absent`, informative | `yes` (ammonium present) | **ruled out** — exclusionary row in Section 4 | **favoured** | `probable` for "no free carboxylic acid"; the specific blocked candidate stays `tentative` unless other ions single it out |
+| `absent`, informative | `unknown` | **disfavoured** (exclusionary row, worded "disfavoured — would be ruled out if the mobile phase contains ammonium") | **favoured** | `tentative`; ask the user about the mobile phase (SKILL.md "When to ask") |
+| `absent` | `no` | not affected | not affected | nothing inferred |
+| `present` | any | **favoured**, unless an acidic group common to *all* candidates (e.g. a taurine sulfonate, a free bile-acid C-24 COOH) already explains the adduct | disfavoured under the same proviso | `tentative` |
+| `ambiguous` / `not_assessable` | — | not affected | not affected | nothing inferred; say so in Section 6 |
+
+4. **When the rule does not discriminate**, say why: all candidates carry the same number of free acidic groups (e.g. every candidate is a taurine conjugate, so the sulfonate explains an adduct regardless), or the result is uninformative.
+5. **Never use it to name the blocking group.** Absence tells you a carboxyl is blocked; it does not tell you by what (methyl/ethyl/propyl ester, amide, lactone). Pick among blocked candidates only with fragment evidence (e.g. a neutral loss of the alcohol, C₂H₄ / C₂H₆O for an ethyl ester; C₃H₆ / C₃H₈O for a propyl ester).
+6. **Weigh the competing explanation** recorded in `conjugate_fragments.md` §"Ammonium adducts" (some bile acids — notably some taurine conjugates — do not show NH₃ adducts for unknown reasons, Notebook p.24). It keeps the ranking from exceeding the tiers in the table; it does not cancel it.
+
+**Worked example (real report, scan 5499, `20240909_Erin_CirMiceBApos_771_StomachConts_618_T8.mzML`).** Precursor 669.4142, measured `[M+H]+`, C₃₅H₆₀N₂O₈S = cholic acid + Met + a C₆H₁₃NO₃ unit. `[M+Na]+` 691.3961 and `[M+K]+` 707.3701 were found in the same MS1 scan, so the MS1 could have shown `[M+NH4]+` (686.4408) — it was **absent**. The C₆H₁₃NO₃ unit bonds through its own N to Met's carbonyl, so the cholic C-24 COOH and the Met COOH are both amidated; the only possible free carboxyl is on the C₆ unit. Candidates:
+- hydroxy-leucine / hydroxy-isoleucine, hydroxy-norleucine → free COOH → **disfavoured** (would be ruled out with an ammonium-containing mobile phase);
+- threonine ethyl ester, serine propyl ester (and other O-alkyl esters of a hydroxy amino acid) → blocked → **favoured**.
+The v3 report correctly listed the ammonium absence as X10 but then wrote "None is supported over the others" for the C₆ unit; under this rule Section 6 should instead say *"an ester (e.g. threonine ethyl ester or serine propyl ester) is favoured over a free hydroxy-amino acid because no `[M+NH4]+` is seen among the co-eluting ions; which ester is not determined"*, and the Section 3 aspect row for the C₆ unit should carry that ranking at `tentative` (mobile phase unknown) or `probable` (mobile phase confirmed to contain ammonium).
 
 Polarity: **positive mode only.** In negative mode the analogous adduct question is `[M−H]⁻` versus formate/acetate adducts (King 2000, Table III note — see `primary_literature_ms_data.md` §1), and no rule for it is written here.
 
