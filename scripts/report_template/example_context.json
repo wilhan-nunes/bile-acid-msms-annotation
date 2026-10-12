@@ -28,7 +28,7 @@
     {"aspect": "Bile acid (not bile alcohol, not a contaminant class)", "call": "Yes", "tier": "confirmed"},
     {"aspect": "Core carbon count", "call": "C24", "tier": "confirmed"},
     {"aspect": "Hydroxylation count", "call": "2 (true dihydroxy, not a monoketone)", "tier": "confirmed"},
-    {"aspect": "Conjugate / cargo", "call": "Taurine, amide-linked at the side-chain carboxyl", "tier": "confirmed"},
+    {"aspect": "Conjugate / cargo", "call": "Taurine, amide-linked at the side-chain carboxyl \u2014 see A1\u2013A2", "tier": "confirmed"},
     {"aspect": "Hydroxyl positions", "call": "3,7", "tier": "probable"},
     {"aspect": "Alpha/beta stereochemistry at C3 and C7", "call": "\u2014", "tier": "unresolved"}
   ],
@@ -60,6 +60,15 @@
     {"id": "X8", "role": "core", "not_observed": "Core pair and cargo ion both present; 133.1010 (C10H13+, ordinary ring ion) present but 133.1105 absent", "rules_out": "Bile alcohol", "source": "diagnostic_core_ions.md \u00a73, [Notebook p.40]"},
     {"id": "X9", "role": "excluded", "not_observed": "No 86/104/125/184 (PC-lysoPC), no 44-Da repeat series (PEG), no 149.0233/167.034 (phthalate \u2014 149.1324 present is C11H17+, a ring ion), no 85.028 (acylcarnitine)", "rules_out": "Non-bile-acid contaminant classes", "source": "nomenclature_glossary.md"},
     {"id": "X10", "role": "core", "not_observed": "341.28/323.27, 337.25/319.24, 343.30/325.29 all absent; C23 (325.25/307.24) and C27 (381.32) rows absent", "rules_out": "Mono-, tri-, nonhydroxy; C23 and C27 cores", "source": "carbon_count_massql_table.md"}
+  ],
+
+  "cargo_evidence_groups": [
+    {"question": "1. Cargo composition", "call": "C2H7NO3S, taurine (confirmed)", "rows": [
+      {"id": "A1", "candidate": "Taurine", "formula": "C2H7NO3S; neutral \u2212 dihydroxy C24 acid + H2O", "for_text": "Exact mass +0.5 ppm; free taurine ion 126.0220 and its sodiated form 148.0037; the base peak still carries N+S", "for_refs": ["C11", "C4", "C6", "C3"], "status": "supported", "tier": "confirmed"}
+    ]},
+    {"question": "2. Bond between the bile acid and taurine", "call": "amide at C-24 (confirmed)", "rows": [
+      {"id": "A2", "candidate": "Amide at the side-chain carboxyl (C-24)", "formula": "N-acyl taurine", "for_text": "Pent-2-enoyl-taurine amide ion 208.0631 (side-chain amidate fragment)", "for_refs": ["C5"], "status": "supported", "tier": "confirmed"}
+    ]}
   ],
 
   "validation_pass_text": "Every ion used above was re-checked against its elemental formula with electron mass applied. All fall within \u00b14 ppm (systematic bias \u2248 -2 ppm), well inside the \u00b10.01 Da / \u00b120 ppm tolerances the rules specify. One ion, 189.1625 (C14H21+, -6.8 ppm), is the loosest fit in the spectrum and was <strong>not used as evidence</strong>.",

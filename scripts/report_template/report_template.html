@@ -118,6 +118,39 @@
      spectrum_palette.json (resolved by render_report.py), so the spectrum figure,
      the Section 4 reference chips and the Section 9 tree cannot drift apart. */
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Section 4 — Cargo evidence table */
+  table.cargo td.cargo-question {
+    background: #e8eef4;
+    color: var(--navy);
+    font-weight: 700;
+    border-top: 2px solid var(--navy);
+    padding-top: 8px;
+  }
+  table.cargo td.cargo-question .question-call {
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+  table.cargo tbody tr:nth-child(even) { background: transparent; }
+  table.cargo .candidate { font-weight: 600; }
+  table.cargo .formula { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+  table.cargo .why { display: block; }
+  table.cargo .refs { display: block; margin-top: 3px; }
+  .status {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid currentColor;
+  }
+  .status-supported   { color: var(--confirmed); }
+  .status-favoured    { color: var(--confirmed); }
+  .status-possible    { color: var(--unresolved); }
+  .status-disfavoured { color: var(--probable); }
+  .status-unresolved  { color: var(--unresolved); border-style: dotted; }
   .pdf-download { text-align: right; margin: -8px 0 8px; font-size: 12.5px; }
   .pdf-download a { color: var(--heading-blue); font-weight: 600; }
   .ref {
@@ -284,6 +317,7 @@
 <p class="note">{{ skeleton_note }}</p>
 {% endif %}
 
+{% macro ref_chips(refs) %}{% for r in refs %}<span class="ref" style="background: {{ r.color }};">{{ r.id }}</span>{% endfor %}{% endmacro %}
 <h2>4. Evidence Table</h2>
 <h3>Confirmatory (positive) evidence</h3>
 <table>
@@ -328,6 +362,34 @@
     {% endfor %}
   </tbody>
 </table>
+
+{% if cargo_evidence_groups %}
+<h3 id="cargo">Cargo evidence &mdash; what is attached to the bile acid</h3>
+<p class="note">{{ cargo_evidence_intro|default("Every cargo candidate still in play, grouped by the question it answers. Each row cites the C/X rows above that support or argue against it; candidates already ruled out appear only in the exclusionary table. The Section 3 calls and Section 6 open questions are drawn from this table.")|safe }}</p>
+<table class="cargo">
+  <thead>
+    <tr>
+      <th>Ref</th><th>Candidate</th><th>Evidence for</th><th>Evidence against</th><th>Status</th><th>Tier</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for group in cargo_evidence_groups %}
+    <tr><td colspan="6" class="cargo-question">{{ group.question }}{% if group.call %}<span class="question-call">&rarr; {{ group.call|safe }}</span>{% endif %}</td></tr>
+    {% for row in group.rows %}
+    <tr class="row-{{ row.status }}">
+      <td class="col-narrow"><span class="ref" style="background: {{ row.color }};">{{ row.id }}</span></td>
+      <td><span class="candidate">{{ row.candidate }}</span>{% if row.formula %}<span class="formula">{{ row.formula|safe }}</span>{% endif %}</td>
+      <td>{% if row.for_text %}<span class="why">{{ row.for_text|safe }}</span>{% else %}&mdash;{% endif %}{% if row.for_refs_resolved %}<span class="refs">{{ ref_chips(row.for_refs_resolved) }}</span>{% endif %}</td>
+      <td>{% if row.against_text %}<span class="why">{{ row.against_text|safe }}</span>{% else %}&mdash;{% endif %}{% if row.against_refs_resolved %}<span class="refs">{{ ref_chips(row.against_refs_resolved) }}</span>{% endif %}</td>
+      <td><span class="status status-{{ row.status }}">{{ row.status|replace("_", " ")|capitalize }}</span></td>
+      <td class="tier tier-{{ row.tier }}">{{ row.tier|capitalize }}</td>
+    </tr>
+    {% endfor %}
+    {% endfor %}
+  </tbody>
+</table>
+{% if cargo_evidence_footnote %}<p class="footnote">{{ cargo_evidence_footnote|safe }}</p>{% endif %}
+{% endif %}
 
 <h3>Step-7 validation pass</h3>
 {% if validation_pass_text %}<p>{{ validation_pass_text|safe }}</p>{% endif %}
@@ -376,7 +438,6 @@
 <p class="note">{{ chromatography_note|safe }}</p>
 {% endif %}
 
-{% macro ref_chips(refs) %}{% for r in refs %}<span class="ref" style="background: {{ r.color }};">{{ r.id }}</span>{% endfor %}{% endmacro %}
 
 {% macro node_box(node) %}
 <div class="node-box{% if node.verdict == 'excluded' %} node-excluded{% endif %}" style="border-left-color: {{ node.color }};">
@@ -413,7 +474,7 @@
 {% endmacro %}
 
 <h2 class="page-start">9. Diagnostic Decision Tree</h2>
-<p class="note">Each node's accent color is the color of the corresponding ion family highlighted in the Section 2 spectrum. The numbered chips (C = confirmatory, X = exclusionary) are the Ref column of the Section 4 evidence tables, so every node traces back to its ions, mass errors and sources.</p>
+<p class="note">Each node's accent color is the color of the corresponding ion family highlighted in the Section 2 spectrum. The numbered chips (C = confirmatory, X = exclusionary, A = cargo evidence) are the Ref column of the Section 4 evidence tables, so every node traces back to its ions, mass errors and sources.</p>
 <div class="legend">
   {% for item in tree_legend %}
   <span class="legend-item"><span class="swatch" style="background: {{ item.color }};"></span>{{ item.label }}</span>

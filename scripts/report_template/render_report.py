@@ -13,7 +13,8 @@ The context JSON schema is documented by example_context.json. Three things in i
 are checked before anything is rendered, because the Section 9 decision tree is
 only useful if it stays traceable to the rest of the report:
 
-  * every evidence row has a unique `id` (C1.. confirmatory, X1.. exclusionary)
+  * every evidence row has a unique `id` (C1.. confirmatory, X1.. exclusionary, A1.. cargo evidence)
+  * cargo-evidence rows cite only existing C/X ids, and never carry status `ruled_out`
     and a `role` from spectrum_palette.json;
   * every decision_tree node has a `role`, and every id in its `evidence` list
     exists in one of the two evidence tables;
@@ -46,6 +47,8 @@ DEFAULT_TEMPLATE = os.path.join(HERE, "report_template.html")
 DEFAULT_PALETTE = os.path.join(HERE, "spectrum_palette.json")
 
 TIERS = ("confirmed", "probable", "tentative", "unresolved")
+# Ruled-out candidates are deliberately absent: they belong in the exclusionary table only.
+CARGO_STATUSES = ("supported", "favoured", "possible", "disfavoured", "unresolved")
 EVIDENCE_TABLES = ("confirmatory_evidence_rows", "exclusionary_evidence_rows")
 
 CHROME_NAMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge")
@@ -120,6 +123,36 @@ def resolve_context(context: dict, palette: dict) -> dict:
                 raise ContextError(f"{where}: duplicate evidence id {row['id']!r}")
             row["color"] = _role_color(roles, row["role"], f"{where} ({row['id']})")
             evidence[row["id"]] = row
+
+    # Section 4 cargo-evidence table (A1..): each row cites C/X rows, and is itself citable by the tree
+    cargo_ids = []
+    for g_index, group in enumerate(context.get("cargo_evidence_groups", [])):
+        for index, row in enumerate(group.get("rows", [])):
+            where = f"cargo_evidence_groups[{g_index}].rows[{index}]"
+            for field in ("id", "candidate", "status", "tier"):
+                if field not in row:
+                    raise ContextError(f"{where}: missing required field {field!r}")
+            if row["status"] == "ruled_out":
+                raise ContextError(f"{where} ({row['id']}): ruled-out candidates are not listed in the cargo "
+                                   "table; keep them as an exclusionary (X) row only")
+            if row["status"] not in CARGO_STATUSES:
+                raise ContextError(f"{where}: status must be one of {CARGO_STATUSES}, got {row['status']!r}")
+            if row["tier"] not in TIERS:
+                raise ContextError(f"{where}: tier must be one of {TIERS}, got {row['tier']!r}")
+            if row["id"] in evidence:
+                raise ContextError(f"{where}: duplicate evidence id {row['id']!r}")
+            role = row.get("role") or "cargo"
+            row["role"] = role
+            row["color"] = _role_color(roles, role, f"{where} ({row['id']})")
+            cargo_ids.append(row)
+    for row in cargo_ids:
+        for side in ("for_refs", "against_refs"):
+            unknown = [ref for ref in row.get(side, []) if ref not in evidence]
+            if unknown:
+                raise ContextError(f"cargo row {row['id']}: {side} cites ids in neither C/X table: {unknown}")
+            row[side + "_resolved"] = [{"id": ref, "color": evidence[ref]["color"]} for ref in row.get(side, [])]
+    for row in cargo_ids:
+        evidence[row["id"]] = row
 
     tree = context.get("decision_tree")
     if not tree:

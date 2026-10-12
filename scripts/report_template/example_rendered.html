@@ -118,6 +118,39 @@
      spectrum_palette.json (resolved by render_report.py), so the spectrum figure,
      the Section 4 reference chips and the Section 9 tree cannot drift apart. */
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Section 4 — Cargo evidence table */
+  table.cargo td.cargo-question {
+    background: #e8eef4;
+    color: var(--navy);
+    font-weight: 700;
+    border-top: 2px solid var(--navy);
+    padding-top: 8px;
+  }
+  table.cargo td.cargo-question .question-call {
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+  table.cargo tbody tr:nth-child(even) { background: transparent; }
+  table.cargo .candidate { font-weight: 600; }
+  table.cargo .formula { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+  table.cargo .why { display: block; }
+  table.cargo .refs { display: block; margin-top: 3px; }
+  .status {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid currentColor;
+  }
+  .status-supported   { color: var(--confirmed); }
+  .status-favoured    { color: var(--confirmed); }
+  .status-possible    { color: var(--unresolved); }
+  .status-disfavoured { color: var(--probable); }
+  .status-unresolved  { color: var(--unresolved); border-style: dotted; }
   .pdf-download { text-align: right; margin: -8px 0 8px; font-size: 12.5px; }
   .pdf-download a { color: var(--heading-blue); font-weight: 600; }
   .ref {
@@ -340,7 +373,7 @@
     
     <tr>
       <td>Conjugate / cargo</td>
-      <td>Taurine, amide-linked at the side-chain carboxyl</td>
+      <td>Taurine, amide-linked at the side-chain carboxyl — see A1–A2</td>
       <td class="tier tier-confirmed">Confirmed</td>
     </tr>
     
@@ -360,6 +393,7 @@
 </table>
 
 <p class="note">[Structures] skeleton family 2 (standard C24 cholanic core) with R = Tau, X1 = OH (~C3), X2 = OH (~C7), X3/X4/X5 = H.</p>
+
 
 
 <h2>4. Evidence Table</h2>
@@ -580,6 +614,46 @@
   </tbody>
 </table>
 
+
+<h3 id="cargo">Cargo evidence &mdash; what is attached to the bile acid</h3>
+<p class="note">Every cargo candidate still in play, grouped by the question it answers. Each row cites the C/X rows above that support or argue against it; candidates already ruled out appear only in the exclusionary table. The Section 3 calls and Section 6 open questions are drawn from this table.</p>
+<table class="cargo">
+  <thead>
+    <tr>
+      <th>Ref</th><th>Candidate</th><th>Evidence for</th><th>Evidence against</th><th>Status</th><th>Tier</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr><td colspan="6" class="cargo-question">1. Cargo composition<span class="question-call">&rarr; C2H7NO3S, taurine (confirmed)</span></td></tr>
+    
+    <tr class="row-supported">
+      <td class="col-narrow"><span class="ref" style="background: #c03828;">A1</span></td>
+      <td><span class="candidate">Taurine</span><span class="formula">C2H7NO3S; neutral − dihydroxy C24 acid + H2O</span></td>
+      <td><span class="why">Exact mass +0.5 ppm; free taurine ion 126.0220 and its sodiated form 148.0037; the base peak still carries N+S</span><span class="refs"><span class="ref" style="background: #1b3a5c;">C11</span><span class="ref" style="background: #c03828;">C4</span><span class="ref" style="background: #c03828;">C6</span><span class="ref" style="background: #20a860;">C3</span></span></td>
+      <td>&mdash;</td>
+      <td><span class="status status-supported">Supported</span></td>
+      <td class="tier tier-confirmed">Confirmed</td>
+    </tr>
+    
+    
+    <tr><td colspan="6" class="cargo-question">2. Bond between the bile acid and taurine<span class="question-call">&rarr; amide at C-24 (confirmed)</span></td></tr>
+    
+    <tr class="row-supported">
+      <td class="col-narrow"><span class="ref" style="background: #c03828;">A2</span></td>
+      <td><span class="candidate">Amide at the side-chain carboxyl (C-24)</span><span class="formula">N-acyl taurine</span></td>
+      <td><span class="why">Pent-2-enoyl-taurine amide ion 208.0631 (side-chain amidate fragment)</span><span class="refs"><span class="ref" style="background: #c03828;">C5</span></span></td>
+      <td>&mdash;</td>
+      <td><span class="status status-supported">Supported</span></td>
+      <td class="tier tier-confirmed">Confirmed</td>
+    </tr>
+    
+    
+  </tbody>
+</table>
+
+
+
 <h3>Step-7 validation pass</h3>
 <p>Every ion used above was re-checked against its elemental formula with electron mass applied. All fall within ±4 ppm (systematic bias ≈ -2 ppm), well inside the ±0.01 Da / ±20 ppm tolerances the rules specify. One ion, 189.1625 (C14H21+, -6.8 ppm), is the loosest fit in the spectrum and was <strong>not used as evidence</strong>.</p>
 <p>Odd/even parity check (conjugate_fragments.md): the three even-mass fragments — 126, 208, 464 — are exactly the three assigned N-containing (taurine-bearing) formulas; every ring/“dust” ion (95, 105, 107, 121, 133, 145, 147, 149, 159, 161, 173, 175, 199, 201, 215, 321, 339) is odd and N-free. The parity rule is satisfied without exception.</p>
@@ -653,9 +727,8 @@
 
 
 
-
 <h2 class="page-start">9. Diagnostic Decision Tree</h2>
-<p class="note">Each node's accent color is the color of the corresponding ion family highlighted in the Section 2 spectrum. The numbered chips (C = confirmatory, X = exclusionary) are the Ref column of the Section 4 evidence tables, so every node traces back to its ions, mass errors and sources.</p>
+<p class="note">Each node's accent color is the color of the corresponding ion family highlighted in the Section 2 spectrum. The numbered chips (C = confirmatory, X = exclusionary, A = cargo evidence) are the Ref column of the Section 4 evidence tables, so every node traces back to its ions, mass errors and sources.</p>
 <div class="legend">
   
   <span class="legend-item"><span class="swatch" style="background: #d05000;"></span>Dehydrated-core pair</span>

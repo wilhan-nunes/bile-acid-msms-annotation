@@ -7,7 +7,8 @@ Chrome/Chromium or WeasyPrint when present and prints SKIP when neither is.
 
 What is load-bearing here: Section 9 must stay traceable. Every tree node takes its
 color from the shared palette, every evidence id it cites must exist in the Section 4
-tables, and the PDF must be the default output.
+tables, and the PDF must be the default output. The cargo-evidence table (A rows)
+lists only candidates still in play; ruled-out ones stay in the exclusionary table.
 """
 
 from __future__ import annotations
@@ -227,6 +228,53 @@ def test_real_pdf_render_when_an_engine_is_available():
         render_report.write_pdf(html_path, pdf_path)
         with open(pdf_path, "rb") as handle:
             assert handle.read(5) == b"%PDF-"
+
+
+# --------------------------------------------------------------------------
+# Section 4: cargo-evidence table (v3.1)
+# --------------------------------------------------------------------------
+
+def test_cargo_table_renders_after_the_exclusionary_table():
+    html = render_report.render_html(_resolved())
+    assert 'id="cargo"' in html
+    assert html.index("Exclusionary (negative) evidence") < html.index('id="cargo"') < html.index("Step-7 validation pass")
+    assert re.search(r'class="ref"[^>]*>A1<', html)
+
+
+def test_cargo_rows_link_to_c_and_x_rows_with_their_colors():
+    context = _resolved()
+    rows = {row["id"]: row for table in render_report.EVIDENCE_TABLES for row in context[table]}
+    for group in context["cargo_evidence_groups"]:
+        for row in group["rows"]:
+            for chip in row["for_refs_resolved"] + row["against_refs_resolved"]:
+                assert chip["color"] == rows[chip["id"]]["color"]
+
+
+def test_ruled_out_candidates_are_rejected_from_the_cargo_table():
+    context = _context()
+    context["cargo_evidence_groups"][0]["rows"][0]["status"] = "ruled_out"
+    message = _raises(render_report.ContextError, render_report.resolve_context, context, render_report.load_palette())
+    assert "exclusionary" in message
+
+
+def test_cargo_row_citing_an_unknown_id_is_an_error():
+    context = _context()
+    context["cargo_evidence_groups"][0]["rows"][0]["for_refs"] = ["C99"]
+    assert "C99" in _raises(render_report.ContextError, render_report.resolve_context,
+                            context, render_report.load_palette())
+
+
+def test_tree_may_cite_cargo_rows():
+    context = _context()
+    context["decision_tree"]["children"][0]["children"][0]["evidence"] = ["C1", "A1"]
+    render_report.resolve_context(context, render_report.load_palette())
+
+
+def test_report_without_cargo_groups_still_renders():
+    context = _context()
+    del context["cargo_evidence_groups"]
+    html = render_report.render_html(render_report.resolve_context(context, render_report.load_palette()))
+    assert 'id="cargo"' not in html and "Step-7 validation pass" in html
 
 
 # --------------------------------------------------------------------------

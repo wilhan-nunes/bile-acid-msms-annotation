@@ -1,10 +1,11 @@
 # Changelog — bile-acid-msms-annotation
 
-Versions follow the skill releases tested in claude.ai (`bile-acid-msms-annotation-vN`).
+Versions follow the skill releases tested in claude.ai (`bile-acid-msms-annotation-vN`, with
+minor revisions as `vN.M`).
 Each entry records the rule change, the expert reasoning behind it, the report that
 prompted it, and the files touched.
 
-## v4 — 2026-10-12
+## v3.1 — 2026-10-12 (in progress, not yet pushed)
 
 ### Rule change: ammonium adducts flag a free carboxylic acid — use it to rank candidates
 
@@ -45,8 +46,8 @@ threonine ethyl ester, serine propyl ester) is favoured.
 
 3. The rule ranks candidates but never names the blocking group; choosing among blocked
    candidates (ethyl vs propyl ester, etc.) still needs fragment evidence.
-4. Reports must state the ranking in Section 6 (and the Section 3 aspect row) instead of
-   "none is supported over the others" whenever the ammonium result is informative.
+4. Reports must state the ranking — in the new Section 4 cargo-evidence table (below) — instead
+   of "none is supported over the others" whenever the ammonium result is informative.
 
 **Expected effect on the scan-5499 report.** The C6H13NO3 row would read: *"an ester (e.g.
 threonine ethyl ester or serine propyl ester) is favoured over a free hydroxy-amino acid
@@ -54,23 +55,56 @@ threonine ethyl ester or serine propyl ester) is favoured over a free hydroxy-am
 co-eluting ions; which ester is not determined"* — `tentative` with the mobile phase unknown,
 `probable` if the mobile phase is confirmed to contain ammonium.
 
+### Report template change: new "Cargo evidence" table in Section 4
+
+**Source.** User review of the scan-5499 report (2026-10-12): cargo possibilities were split
+between Section 3 (Proposed annotation) and Section 6 (Unresolved aspects). All of them should
+be organised in one dedicated table. Approved from a preview of the scan-5499 report; the
+"residue bound to the bile acid" group was then simplified by dropping ruled-out candidates.
+
+**What changes in the report.**
+1. Section 4 keeps the confirmatory and exclusionary tables unchanged and adds a third table,
+   **Cargo evidence — what is attached to the bile acid**, after the exclusionary table.
+2. It is grouped by the question the cargo raises (composition; residue bound to the bile acid;
+   bond to the bile acid; bond between units; identity of each unresolved unit). Each group
+   header carries the call and tier.
+3. One row per candidate, `A1…`: candidate (+ formula / free-acid count), evidence for and
+   evidence against (short reason + chips linking to the C/X rows), status (`supported`,
+   `favoured`, `possible`, `disfavoured`, `unresolved`) and tier.
+4. **Only candidates still in play are listed.** Ruled-out candidates (e.g. MetO-Leu, plain
+   cholyl-Met, taurine/glycine/… for scan 5499) stay in the exclusionary table only; the
+   renderer rejects `status: ruled_out` in the cargo table.
+5. Section 3 gives one call per cargo aspect and points to the A rows; Section 6 lists only what
+   stays open and what would settle it. Section 9 tree leaves may cite A ids.
+
 ### Files changed
+- `scripts/report_template/report_template.html` — cargo-evidence table markup and styles;
+  Section 9 note mentions A chips.
+- `scripts/report_template/render_report.py` — validates `cargo_evidence_groups` (required
+  fields, allowed statuses, no `ruled_out`, unique ids, cited C/X ids exist), colors the A chips
+  from the palette, and lets tree nodes cite A ids.
+- `scripts/report_template/example_context.json` (+ regenerated `example_rendered.html/.pdf`) —
+  the scan-2588 taurine example now has a two-group cargo table and its Section 3 row points to it.
+- `scripts/tests/test_report.py` — 6 new tests for the cargo table.
 - `references/dust_region_rules.md` — §5 restates the general rule; new **§5a** "Using the
+  ammonium result to rank candidate structures" (procedure, tier table, scan-5499 worked
+  example, now pointing to the cargo-evidence table); §5 outcome and supersession wording updated. — §5 restates the general rule; new **§5a** "Using the
   ammonium result to rank candidate structures" (procedure, tier table, scan-5499 worked
   example); §5 outcome and supersession wording updated.
 - `references/conjugate_fragments.md` — §"Ammonium adducts": adds the 2026-10-12 general rule
   and the instruction to rank candidates rather than only report absence.
 - `references/citations.md` — new source tag `[Specialist heuristic — Revision-2026-10-12]`.
-- `SKILL.md` — Step 3 now applies the ammonium ranking to unresolved cargo candidates;
-  pre-pass reading notes, Section 4/6 placement table and "When to ask the user" updated;
-  reference-file table points Step 3 to §5a.
+- `SKILL.md` — Step 3 applies the ammonium ranking to unresolved cargo candidates and records
+  them in the cargo-evidence table; Output-format Sections 3, 4 and 6 describe the new table;
+  pre-pass reading notes, placement table and "When to ask the user" updated; reference-file
+  table points Step 3 to §5a.
 - `scripts/adduct_context.py` — new `free_acid_candidates` field
   (`ruled_out` / `disfavoured` / `favoured` / `not_affected`) and inference text naming the
   free carboxylic acid and the ranking.
 - `scripts/annotate_spectrum.py` — Markdown pre-pass output prints `free_acid_candidates`.
 - `scripts/README.md` — documents the new field.
 - `SKILL.md` frontmatter — `description` is now quoted; unquoted, its `: ` made the YAML invalid and the skill failed packaging validation.
-- `scripts/tests/test_dust_gnps2.py` — 4 new tests for the ranking states (suite: 116 passed).
+- `scripts/tests/test_dust_gnps2.py` — 4 new tests for the ranking states (full suite with the template tests: 122 passed).
 
 ## v3 — baseline
 
