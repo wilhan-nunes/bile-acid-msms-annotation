@@ -86,8 +86,4 @@ a self-contained bundle that can be uploaded to Claude as a skill.
 
 ## Changelog
 
-- **`update-skill-description` branch:** the `description` field in `SKILL.md`
-  was replaced with the placeholder `test`. Claude uses this field to decide
-  when to load the skill, so with the placeholder it will rarely be picked up
-  automatically; it can still be invoked by name. Restore a full description
-  before merging if the skill should trigger on its own.
+Changes to the skill are recorded in [`CHANGELOG.md`](CHANGELOG.md).
