@@ -69,6 +69,7 @@ co-eluting ions; which ester is not determined"* — `tentative` with the mobile
   free carboxylic acid and the ranking.
 - `scripts/annotate_spectrum.py` — Markdown pre-pass output prints `free_acid_candidates`.
 - `scripts/README.md` — documents the new field.
+- `SKILL.md` frontmatter — `description` is now quoted; unquoted, its `: ` made the YAML invalid and the skill failed packaging validation.
 - `scripts/tests/test_dust_gnps2.py` — 4 new tests for the ranking states (suite: 116 passed).
 
 ## v3 — baseline
