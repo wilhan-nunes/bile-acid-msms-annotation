@@ -2,146 +2,520 @@
   "source_file": "BAXplate23_B4.mzML",
   "scan_number": 2588,
   "skill_name": "bile-acid-msms-annotation-v2",
-
   "precursor_rows": [
-    {"field": "Precursor m/z", "value": "517.33084", "source": "mzML scan header"},
-    {"field": "Ion form", "value": "[M+NH4]+, z = 1 (measured, not assumed)", "source": "MS1 scan 2587; isotope spacing 1.0032 Da; corroborated by [M+H]+ 500.30316, [M+Na]+ 522.28632, [M+K]+ 538.25232, [M+H-H2O]+ 482.29340 in the same MS1"},
-    {"field": "Neutral monoisotopic mass", "value": "499.29702", "source": "from the adduct assignment"},
-    {"field": "Retention time", "value": "6.750 min (12.0 min total run)", "source": "mzML"},
-    {"field": "Polarity / collision energy", "value": "positive ESI / NCE 41.67", "source": "mzML"},
-    {"field": "Instrument", "value": "Thermo Q Exactive Orbitrap, centroided (pwiz 3.0.23018)", "source": "mzML header"},
-    {"field": "Isolation window", "value": "517.331 +/- 0.5 Da; only one MS1 ion inside it (517.3309)", "source": "MS1 2587"},
-    {"field": "Peaks in MS2", "value": "54; base peak 464.2822", "source": "mzML"},
-    {"field": "Engine cross-check", "value": "Pure evaluator and reference massql engine agree on every query", "source": "--engine both"}
+    {
+      "field": "Precursor m/z",
+      "value": "517.33084",
+      "source": "mzML scan header"
+    },
+    {
+      "field": "Ion form",
+      "value": "[M+NH4]+, z = 1 (measured, not assumed)",
+      "source": "MS1 scan 2587; isotope spacing 1.0032 Da; corroborated by [M+H]+ 500.30316, [M+Na]+ 522.28632, [M+K]+ 538.25232, [M+H-H2O]+ 482.29340 in the same MS1"
+    },
+    {
+      "field": "Neutral monoisotopic mass",
+      "value": "499.29702",
+      "source": "from the adduct assignment"
+    },
+    {
+      "field": "Retention time",
+      "value": "6.750 min (12.0 min total run)",
+      "source": "mzML"
+    },
+    {
+      "field": "Polarity / collision energy",
+      "value": "positive ESI / NCE 41.67",
+      "source": "mzML"
+    },
+    {
+      "field": "Instrument",
+      "value": "Thermo Q Exactive Orbitrap, centroided (pwiz 3.0.23018)",
+      "source": "mzML header"
+    },
+    {
+      "field": "Isolation window",
+      "value": "517.331 +/- 0.5 Da; only one MS1 ion inside it (517.3309)",
+      "source": "MS1 2587"
+    },
+    {
+      "field": "Peaks in MS2",
+      "value": "54; base peak 464.2822",
+      "source": "mzML"
+    },
+    {
+      "field": "Engine cross-check",
+      "value": "Pure evaluator and reference massql engine agree on every query",
+      "source": "--engine both"
+    }
   ],
-  "collision_energy_note": "Collision energy 41.7 sits just under the NCE ~44-45 range at which the dust-region rules were characterised - close enough to apply them, but it is one reason to keep the position-level call at <em>probable</em> rather than <em>confirmed</em> (stereochemistry_and_caveats.md \u00a74).",
-
+  "collision_energy_note": "Collision energy 41.7 sits just under the NCE ~44-45 range at which the dust-region rules were characterised - close enough to apply them, but it is one reason to keep the position-level call at <em>probable</em> rather than <em>confirmed</em> (stereochemistry_and_caveats.md §4).",
   "spectrum_image_src": "example_spectrum.png",
-  "spectrum_caption": "Full-range spectrum (scan 2588, precursor 517.3308 [M+NH4]+) with the diagnostic ions used in this annotation highlighted; inset zooms the low-intensity \u201cdust\u201d region (m/z 80\u2013350) where hydroxylation-position evidence lives. Gray stems are unassigned peaks.",
-
+  "spectrum_caption": "Scan 2588 (RT 6.75 min, precursor 517.3308 [M+NH4]+). Top: full range. Bottom: m/z 95–347 on its own scale, where the cargo ions and the ring-derived “dust” sit. Colors follow the shared palette; gray stems are unassigned peaks.",
   "annotation_statement_prefix": "C24oic(OH)2-tau, hydroxyls at C3 and C7",
-  "annotation_statement_desc": "Taurine-conjugated 3,7-dihydroxy C24 (5\u03b2-cholanoic) bile acid",
+  "annotation_statement_desc": "Taurine-conjugated 3,7-dihydroxy C24 (5β-cholanoic) bile acid",
   "annotation_statement_name": "taurochenodeoxycholic acid (TCDCA)",
   "annotation_statement_suffix": "or one of its C3/C7 epimers (TUDCA, isoTCDCA, isoTUDCA).",
-
   "aspect_rows": [
-    {"aspect": "Bile acid (not bile alcohol, not a contaminant class)", "call": "Yes", "tier": "confirmed"},
-    {"aspect": "Core carbon count", "call": "C24", "tier": "confirmed"},
-    {"aspect": "Hydroxylation count", "call": "2 (true dihydroxy, not a monoketone)", "tier": "confirmed"},
-    {"aspect": "Conjugate / cargo", "call": "Taurine, amide-linked at the side-chain carboxyl \u2014 see A1\u2013A2", "tier": "confirmed"},
-    {"aspect": "Hydroxyl positions", "call": "3,7", "tier": "probable"},
-    {"aspect": "Alpha/beta stereochemistry at C3 and C7", "call": "\u2014", "tier": "unresolved"}
+    {
+      "aspect": "Bile acid (not bile alcohol, not a contaminant class)",
+      "call": "Yes",
+      "tier": "confirmed"
+    },
+    {
+      "aspect": "Core carbon count",
+      "call": "C24",
+      "tier": "confirmed"
+    },
+    {
+      "aspect": "Hydroxylation count",
+      "call": "2 (true dihydroxy, not a monoketone)",
+      "tier": "confirmed"
+    },
+    {
+      "aspect": "Conjugate / cargo",
+      "call": "Taurine, amide-linked at the side-chain carboxyl — see A1–A2",
+      "tier": "confirmed"
+    },
+    {
+      "aspect": "Hydroxyl positions",
+      "call": "3,7",
+      "tier": "probable"
+    },
+    {
+      "aspect": "Alpha/beta stereochemistry at C3 and C7",
+      "call": "—",
+      "tier": "unresolved"
+    }
   ],
   "skeleton_note": "[Structures] skeleton family 2 (standard C24 cholanic core) with R = Tau, X1 = OH (~C3), X2 = OH (~C7), X3/X4/X5 = H.",
-
   "confirmatory_evidence_rows": [
-    {"id": "C1", "role": "core", "mz": "339.2675", "pct_base": "15.91", "assignment": "C24H35O+", "calc": "339.2682", "ppm": "-2.2", "interpretation": "Dehydrated-core ion, upper member", "source": "diagnostic_core_ions.md \u00a71 \u2014 [TrackSheet], [Mohanty2026-AC]"},
-    {"id": "C2", "role": "core", "mz": "321.2566", "pct_base": "8.13", "assignment": "C24H33+", "calc": "321.2577", "ppm": "-3.4", "interpretation": "Dehydrated-core ion, lower member; pair \u21d2 C24 core, dihydroxy", "source": "carbon_count_massql_table.md C24 row"},
-    {"id": "C3", "role": "base_peak", "mz": "464.2822", "pct_base": "100", "assignment": "C26H42NO4S+ = [M+H-2H2O]+", "calc": "464.2829", "ppm": "-1.5", "interpretation": "Side-chain-intact ion still carrying N+S \u21d2 taurine covalently attached (dihydroxy-taurine C24 marker)", "source": "diagnostic_core_ions.md \u00a72 \u2014 [Transcript-UCSD9], [Notebook p.24/26]"},
-    {"id": "C4", "role": "cargo", "mz": "126.0220", "pct_base": "28.96", "assignment": "C2H8NO3S+ (taurine)", "calc": "126.0219", "ppm": "+0.5", "interpretation": "Taurine cargo \u2014 \u201ca dead giveaway\u201d", "source": "conjugate_fragments.md \u2014 [Notebook p.16], [Transcript-STE004/UCSD9]"},
-    {"id": "C5", "role": "cargo", "mz": "208.0631", "pct_base": "7.98", "assignment": "C7H14NO4S+, pent-2-enoyl-taurine amide", "calc": "208.0638", "ppm": "-3.4", "interpretation": "Side-chain amidate fragment (taurine analogue of glycine-158 ion)", "source": "hydroxylation_position_rules.md \u00a7C \u2014 [Notebook p.21, verified]"},
-    {"id": "C6", "role": "cargo", "mz": "148.0037*", "pct_base": "100*", "assignment": "[taurine+Na]+", "calc": "148.0039", "ppm": "-1.2", "interpretation": "Independent taurine confirmation from co-eluting [M+Na]+ MS2 (scan 2597, RT 6.775)", "source": "arithmetic check, this analysis"},
-    {"id": "C7", "role": "position_indicator", "mz": "201.1633", "pct_base": "15.79", "assignment": "C15H21+", "calc": "201.1638", "ppm": "-2.4", "interpretation": "Large 201 \u21d2 7-substituted (\u201ckeno always has a nice 201\u201d)", "source": "hydroxylation_position_rules.md \u00a7B \u2014 [Mohanty2026-AC], [Notebook p.14]"},
-    {"id": "C8", "role": "isomer_ratio", "mz": "175.1476 / 173.1322", "pct_base": "6.45 / 2.32", "assignment": "C13H19+ / C13H17+", "calc": "175.1481 / 173.1325", "ppm": "-3.0 / -1.6", "interpretation": "Di-3,7-OH query PASSED: 173/175 = 0.360 vs required 0.5\u00b130% (0.35\u20130.65)", "source": "massql_queries.yaml \u2014 [Mohanty2026-AC]"},
-    {"id": "C9", "role": "cluster_ratio", "mz": "161.1319 / 159.1162", "pct_base": "5.83 / 5.44", "assignment": "C12H17+ / C12H15+", "calc": "161.1325 / 159.1168", "ppm": "-3.6 / -3.9", "interpretation": "159/161 \u2248 0.93 (roughly equal) \u21d2 3\u03b1,7\u03b1 \u201ckeno\u201d-type cluster pattern", "source": "hydroxylation_position_rules.md \u00a7A \u2014 [Notebook p.14]"},
-    {"id": "C10", "role": "dring", "mz": "215.1793", "pct_base": "9.54", "assignment": "C16H23+", "calc": "215.1794", "ppm": "-0.6", "interpretation": "215 present with 213 absent \u21d2 no unexpected extra D-ring unsaturation", "source": "\u00a7D 199/213/215 rule \u2014 [Transcript-STE003]"},
-    {"id": "C11", "role": "structure", "mz": "499.29702 (neutral)", "pct_base": "\u2014", "assignment": "C26H45NO6S", "calc": "499.29676", "ppm": "+0.5", "interpretation": "Exact-mass identity of a dihydroxy-C24-taurine conjugate", "source": "precursor arithmetic"}
+    {
+      "id": "C1",
+      "role": "core",
+      "mz": "339.2675",
+      "pct_base": "15.91",
+      "assignment": "C24H35O+",
+      "calc": "339.2682",
+      "ppm": "-2.2",
+      "interpretation": "Dehydrated-core ion, upper member",
+      "source": "diagnostic_core_ions.md §1 — [TrackSheet], [Mohanty2026-AC]"
+    },
+    {
+      "id": "C2",
+      "role": "core",
+      "mz": "321.2566",
+      "pct_base": "8.13",
+      "assignment": "C24H33+",
+      "calc": "321.2577",
+      "ppm": "-3.4",
+      "interpretation": "Dehydrated-core ion, lower member; pair ⇒ C24 core, dihydroxy",
+      "source": "carbon_count_massql_table.md C24 row"
+    },
+    {
+      "id": "C3",
+      "role": "base_peak",
+      "mz": "464.2822",
+      "pct_base": "100",
+      "assignment": "C26H42NO4S+ = [M+H-2H2O]+",
+      "calc": "464.2829",
+      "ppm": "-1.5",
+      "interpretation": "Side-chain-intact ion still carrying N+S ⇒ taurine covalently attached (dihydroxy-taurine C24 marker)",
+      "source": "diagnostic_core_ions.md §2 — [Transcript-UCSD9], [Notebook p.24/26]"
+    },
+    {
+      "id": "C4",
+      "role": "cargo",
+      "mz": "126.0220",
+      "pct_base": "28.96",
+      "assignment": "C2H8NO3S+ (taurine)",
+      "calc": "126.0219",
+      "ppm": "+0.5",
+      "interpretation": "Taurine cargo — “a dead giveaway”",
+      "source": "conjugate_fragments.md — [Notebook p.16], [Transcript-STE004/UCSD9]"
+    },
+    {
+      "id": "C5",
+      "role": "cargo",
+      "mz": "208.0631",
+      "pct_base": "7.98",
+      "assignment": "C7H14NO4S+, pent-2-enoyl-taurine amide",
+      "calc": "208.0638",
+      "ppm": "-3.4",
+      "interpretation": "Side-chain amidate fragment (taurine analogue of glycine-158 ion)",
+      "source": "hydroxylation_position_rules.md §C — [Notebook p.21, verified]"
+    },
+    {
+      "id": "C6",
+      "role": "cargo",
+      "mz": "148.0037*",
+      "pct_base": "100*",
+      "assignment": "[taurine+Na]+",
+      "calc": "148.0039",
+      "ppm": "-1.2",
+      "interpretation": "Independent taurine confirmation from co-eluting [M+Na]+ MS2 (scan 2597, RT 6.775)",
+      "source": "arithmetic check, this analysis",
+      "in_figure": false
+    },
+    {
+      "id": "C7",
+      "role": "position_indicator",
+      "mz": "201.1633",
+      "pct_base": "15.79",
+      "assignment": "C15H21+",
+      "calc": "201.1638",
+      "ppm": "-2.4",
+      "interpretation": "Large 201 ⇒ 7-substituted (“keno always has a nice 201”)",
+      "source": "hydroxylation_position_rules.md §B — [Mohanty2026-AC], [Notebook p.14]"
+    },
+    {
+      "id": "C8",
+      "role": "isomer_ratio",
+      "mz": [
+        "175.1476",
+        "173.1322"
+      ],
+      "pct_base": [
+        "6.45",
+        "2.32"
+      ],
+      "assignment": [
+        "C13H19+",
+        "C13H17+"
+      ],
+      "calc": [
+        "175.1481",
+        "173.1325"
+      ],
+      "ppm": [
+        "-3.0",
+        "-1.6"
+      ],
+      "interpretation": "Di-3,7-OH query PASSED: 173/175 = 0.360 vs required 0.5±30% (0.35–0.65)",
+      "source": "massql_queries.yaml — [Mohanty2026-AC]"
+    },
+    {
+      "id": "C9",
+      "role": "cluster_ratio",
+      "mz": [
+        "161.1319",
+        "159.1162"
+      ],
+      "pct_base": [
+        "5.83",
+        "5.44"
+      ],
+      "assignment": [
+        "C12H17+",
+        "C12H15+"
+      ],
+      "calc": [
+        "161.1325",
+        "159.1168"
+      ],
+      "ppm": [
+        "-3.6",
+        "-3.9"
+      ],
+      "interpretation": "159/161 ≈ 0.93 (roughly equal) ⇒ 3α,7α “keno”-type cluster pattern",
+      "source": "hydroxylation_position_rules.md §A — [Notebook p.14]"
+    },
+    {
+      "id": "C10",
+      "role": "dring",
+      "mz": "215.1793",
+      "pct_base": "9.54",
+      "assignment": "C16H23+",
+      "calc": "215.1794",
+      "ppm": "-0.6",
+      "interpretation": "215 present with 213 absent ⇒ no unexpected extra D-ring unsaturation",
+      "source": "§D 199/213/215 rule — [Transcript-STE003]"
+    },
+    {
+      "id": "C11",
+      "role": "structure",
+      "mz": "499.29702 (neutral)",
+      "pct_base": "—",
+      "assignment": "C26H45NO6S",
+      "calc": "499.29676",
+      "ppm": "+0.5",
+      "interpretation": "Exact-mass identity of a dihydroxy-C24-taurine conjugate",
+      "source": "precursor arithmetic"
+    }
   ],
   "confirmatory_footnote": "* From the sodiated-adduct MS2 (scan 2597), not scan 2588 itself.",
-
   "exclusionary_evidence_rows": [
-    {"id": "X1", "role": "position_indicator", "not_observed": "211.1481 (C16H19+) below detection floor while 201.163 is at 15.79% (201:211 > 12:1)", "rules_out": "12\u03b1-OH. Paper reference: TCDCA (7\u03b1) \u2248 4:1 in favour of 201; TDCA (12\u03b1) \u2248 1:2 the other way", "source": "hydroxylation_position_rules.md \u00a7B \u2014 [Mohanty2026-AC]"},
-    {"id": "X2", "role": "isomer_ratio", "not_observed": "Di-3,6-OH query failed: 201/161 = 2.71 vs required 0.7\u00b160% (0.28\u20131.12)", "rules_out": "3,6-(OH)2 (hyo-/murideoxycholate type)", "source": "massql_queries.yaml"},
-    {"id": "X3", "role": "isomer_ratio", "not_observed": "Di-3,12b-OH|Di-7,12b-OH failed: 173/175 = 0.360 vs required 1.0\u00b120%", "rules_out": "Both 12\u03b2 bins", "source": "massql_queries.yaml"},
-    {"id": "X4", "role": "isomer_ratio", "not_observed": "Di-3,12a-OH, Di-7,12a-OH failed: 243.1743 and 239.1794 both absent", "rules_out": "Both 12\u03b1 bins", "source": "massql_queries.yaml"},
-    {"id": "X5", "role": "cluster_ratio", "not_observed": "Di-1-ketone failed: 161.132 at 5.8% of base, not \u226595%", "rules_out": "Monoketone mimicking dihydroxy", "source": "hydroxylation_position_rules.md \u00a7B step 2"},
-    {"id": "X6", "role": "structure", "not_observed": "Neutral mass fits C26H45NO6S at +0.5 ppm; a monohydroxy-monoketone-taurine (C26H43NO6S, 497.281) would be 2 Da lighter", "rules_out": "Ketone-mimicry confound \u2014 independently and decisively", "source": "diagnostic_core_ions.md \u00a71"},
-    {"id": "X7", "role": "cargo", "not_observed": "208.0631 at 7.98%, far below the >30% threshold", "rules_out": "15-/16-hydroxylation (unstable D-ring)", "source": "\u00a7C \u2014 [Notebook p.21]"},
-    {"id": "X8", "role": "core", "not_observed": "Core pair and cargo ion both present; 133.1010 (C10H13+, ordinary ring ion) present but 133.1105 absent", "rules_out": "Bile alcohol", "source": "diagnostic_core_ions.md \u00a73, [Notebook p.40]"},
-    {"id": "X9", "role": "excluded", "not_observed": "No 86/104/125/184 (PC-lysoPC), no 44-Da repeat series (PEG), no 149.0233/167.034 (phthalate \u2014 149.1324 present is C11H17+, a ring ion), no 85.028 (acylcarnitine)", "rules_out": "Non-bile-acid contaminant classes", "source": "nomenclature_glossary.md"},
-    {"id": "X10", "role": "core", "not_observed": "341.28/323.27, 337.25/319.24, 343.30/325.29 all absent; C23 (325.25/307.24) and C27 (381.32) rows absent", "rules_out": "Mono-, tri-, nonhydroxy; C23 and C27 cores", "source": "carbon_count_massql_table.md"}
+    {
+      "id": "X1",
+      "role": "position_indicator",
+      "not_observed": "211.1481 (C16H19+) below detection floor while 201.163 is at 15.79% (201:211 > 12:1)",
+      "rules_out": "12α-OH. Paper reference: TCDCA (7α) ≈ 4:1 in favour of 201; TDCA (12α) ≈ 1:2 the other way",
+      "source": "hydroxylation_position_rules.md §B — [Mohanty2026-AC]"
+    },
+    {
+      "id": "X2",
+      "role": "isomer_ratio",
+      "not_observed": "Di-3,6-OH query failed: 201/161 = 2.71 vs required 0.7±60% (0.28–1.12)",
+      "rules_out": "3,6-(OH)2 (hyo-/murideoxycholate type)",
+      "source": "massql_queries.yaml"
+    },
+    {
+      "id": "X3",
+      "role": "isomer_ratio",
+      "not_observed": "Di-3,12b-OH|Di-7,12b-OH failed: 173/175 = 0.360 vs required 1.0±20%",
+      "rules_out": "Both 12β bins",
+      "source": "massql_queries.yaml"
+    },
+    {
+      "id": "X4",
+      "role": "isomer_ratio",
+      "not_observed": "Di-3,12a-OH, Di-7,12a-OH failed: 243.1743 and 239.1794 both absent",
+      "rules_out": "Both 12α bins",
+      "source": "massql_queries.yaml"
+    },
+    {
+      "id": "X5",
+      "role": "cluster_ratio",
+      "not_observed": "Di-1-ketone failed: 161.132 at 5.8% of base, not ≥95%",
+      "rules_out": "Monoketone mimicking dihydroxy",
+      "source": "hydroxylation_position_rules.md §B step 2"
+    },
+    {
+      "id": "X6",
+      "role": "structure",
+      "not_observed": "Neutral mass fits C26H45NO6S at +0.5 ppm; a monohydroxy-monoketone-taurine (C26H43NO6S, 497.281) would be 2 Da lighter",
+      "rules_out": "Ketone-mimicry confound — independently and decisively",
+      "source": "diagnostic_core_ions.md §1"
+    },
+    {
+      "id": "X7",
+      "role": "cargo",
+      "not_observed": "208.0631 at 7.98%, far below the >30% threshold",
+      "rules_out": "15-/16-hydroxylation (unstable D-ring)",
+      "source": "§C — [Notebook p.21]"
+    },
+    {
+      "id": "X8",
+      "role": "core",
+      "not_observed": "Core pair and cargo ion both present; 133.1010 (C10H13+, ordinary ring ion) present but 133.1105 absent",
+      "rules_out": "Bile alcohol",
+      "source": "diagnostic_core_ions.md §3, [Notebook p.40]"
+    },
+    {
+      "id": "X9",
+      "role": "excluded",
+      "not_observed": "No 86/104/125/184 (PC-lysoPC), no 44-Da repeat series (PEG), no 149.0233/167.034 (phthalate — 149.1324 present is C11H17+, a ring ion), no 85.028 (acylcarnitine)",
+      "rules_out": "Non-bile-acid contaminant classes",
+      "source": "nomenclature_glossary.md"
+    },
+    {
+      "id": "X10",
+      "role": "core",
+      "not_observed": "341.28/323.27, 337.25/319.24, 343.30/325.29 all absent; C23 (325.25/307.24) and C27 (381.32) rows absent",
+      "rules_out": "Mono-, tri-, nonhydroxy; C23 and C27 cores",
+      "source": "carbon_count_massql_table.md"
+    }
   ],
-
   "cargo_evidence_groups": [
-    {"question": "1. Cargo composition", "call": "C2H7NO3S, taurine (confirmed)", "rows": [
-      {"id": "A1", "candidate": "Taurine", "formula": "C2H7NO3S; neutral \u2212 dihydroxy C24 acid + H2O", "for_text": "Exact mass +0.5 ppm; free taurine ion 126.0220 and its sodiated form 148.0037; the base peak still carries N+S", "for_refs": ["C11", "C4", "C6", "C3"], "status": "supported", "tier": "confirmed"}
-    ]},
-    {"question": "2. Bond between the bile acid and taurine", "call": "amide at C-24 (confirmed)", "rows": [
-      {"id": "A2", "candidate": "Amide at the side-chain carboxyl (C-24)", "formula": "N-acyl taurine", "for_text": "Pent-2-enoyl-taurine amide ion 208.0631 (side-chain amidate fragment)", "for_refs": ["C5"], "status": "supported", "tier": "confirmed"}
-    ]}
+    {
+      "question": "1. Cargo composition",
+      "call": "C2H7NO3S, taurine (confirmed)",
+      "rows": [
+        {
+          "id": "A1",
+          "candidate": "Taurine",
+          "formula": "C2H7NO3S; neutral − dihydroxy C24 acid + H2O",
+          "for_text": "Exact mass +0.5 ppm; free taurine ion 126.0220 and its sodiated form 148.0037; the base peak still carries N+S",
+          "for_refs": [
+            "C11",
+            "C4",
+            "C6",
+            "C3"
+          ],
+          "status": "supported",
+          "tier": "confirmed"
+        }
+      ]
+    },
+    {
+      "question": "2. Bond between the bile acid and taurine",
+      "call": "amide at C-24 (confirmed)",
+      "rows": [
+        {
+          "id": "A2",
+          "candidate": "Amide at the side-chain carboxyl (C-24)",
+          "formula": "N-acyl taurine",
+          "for_text": "Pent-2-enoyl-taurine amide ion 208.0631 (side-chain amidate fragment)",
+          "for_refs": [
+            "C5"
+          ],
+          "status": "supported",
+          "tier": "confirmed"
+        }
+      ]
+    }
   ],
-
-  "validation_pass_text": "Every ion used above was re-checked against its elemental formula with electron mass applied. All fall within \u00b14 ppm (systematic bias \u2248 -2 ppm), well inside the \u00b10.01 Da / \u00b120 ppm tolerances the rules specify. One ion, 189.1625 (C14H21+, -6.8 ppm), is the loosest fit in the spectrum and was <strong>not used as evidence</strong>.",
-  "parity_check_text": "Odd/even parity check (conjugate_fragments.md): the three even-mass fragments \u2014 126, 208, 464 \u2014 are exactly the three assigned N-containing (taurine-bearing) formulas; every ring/\u201cdust\u201d ion (95, 105, 107, 121, 133, 145, 147, 149, 159, 161, 173, 175, 199, 201, 215, 321, 339) is odd and N-free. The parity rule is satisfied without exception.",
-
+  "validation_pass_text": "Every ion used above was re-checked against its elemental formula with electron mass applied. All fall within ±4 ppm (systematic bias ≈ -2 ppm), well inside the ±0.01 Da / ±20 ppm tolerances the rules specify. One ion, 189.1625 (C14H21+, -6.8 ppm), is the loosest fit in the spectrum and was <strong>not used as evidence</strong>.",
+  "parity_check_text": "Odd/even parity check (conjugate_fragments.md): the three even-mass fragments — 126, 208, 464 — are exactly the three assigned N-containing (taurine-bearing) formulas; every ring/“dust” ion (95, 105, 107, 121, 133, 145, 147, 149, 159, 161, 173, 175, 199, 201, 215, 321, 339) is odd and N-free. The parity rule is satisfied without exception.",
   "tree_stall_section": {
     "terminal_bin": "Dihydroxy_stage1",
-    "intro": "The pre-pass reported the terminal bin as <strong>Dihydroxy_stage1</strong> \u2014 apparently unresolved. That is an artifact of which ion was fragmented, not evidence against the annotation:",
+    "intro": "The pre-pass reported the terminal bin as <strong>Dihydroxy_stage1</strong> — apparently unresolved. That is an artifact of which ion was fragmented, not evidence against the annotation:",
     "bullets": [
-      "Dihydroxy_stage2 (the paper's amidate-confirmation step) is written relative to the precursor: MS2PROD = X \u2212 374.2894. This spectrum was acquired on the [M+NH4]+ ion, so X = 517.3308 and the clause resolves to 143.0414 \u2014 nothing there, so the step fails mechanically.",
-      "Re-running the identical peak list with the measured [M+H]+ precursor (500.3040) instead makes the clause resolve to 126.0146, which the observed taurine ion at 126.0220 satisfies inside the \u00b10.01 Da window. The tree then advances to Dihydroxy_stage2. (Note the query's target sits 0.0074 Da below the true taurine cation mass \u2014 it passes on tolerance, not on a tight match.)",
-      "It stops there because both child branches use 211.147 as their ratio reference ion, and 211.147 is below detection here. The branch cannot be evaluated, so the tree returns nothing \u2014 even though absence of 211 alongside a large 201 is itself the strongest possible reading in the 7-OH direction.",
+      "Dihydroxy_stage2 (the paper's amidate-confirmation step) is written relative to the precursor: MS2PROD = X − 374.2894. This spectrum was acquired on the [M+NH4]+ ion, so X = 517.3308 and the clause resolves to 143.0414 — nothing there, so the step fails mechanically.",
+      "Re-running the identical peak list with the measured [M+H]+ precursor (500.3040) instead makes the clause resolve to 126.0146, which the observed taurine ion at 126.0220 satisfies inside the ±0.01 Da window. The tree then advances to Dihydroxy_stage2. (Note the query's target sits 0.0074 Da below the true taurine cation mass — it passes on tolerance, not on a tight match.)",
+      "It stops there because both child branches use 211.147 as their ratio reference ion, and 211.147 is below detection here. The branch cannot be evaluated, so the tree returns nothing — even though absence of 211 alongside a large 201 is itself the strongest possible reading in the 7-OH direction.",
       "The terminal Di-3,7-OH query nevertheless passes on its own terms; it is simply not reachable through the tree because its parent node could not fire."
     ],
-    "conclusion": "Because the published bin was not formally reached, the [Mohanty2026-AC] per-bin FDR does not apply to this call, and the position assignment is graded <em>probable</em>, not <em>confirmed</em>. There is no MS2 anywhere in this run on the [M+H]+ form \u2014 only scan 2588 ([M+NH4]+) and scan 2597 ([M+Na]+). A targeted MS2 on 500.3040 would let the tree run end-to-end with its FDR intact."
+    "conclusion": "Because the published bin was not formally reached, the [Mohanty2026-AC] per-bin FDR does not apply to this call, and the position assignment is graded <em>probable</em>, not <em>confirmed</em>. There is no MS2 anywhere in this run on the [M+H]+ form — only scan 2588 ([M+NH4]+) and scan 2597 ([M+Na]+). A targeted MS2 on 500.3040 would let the tree run end-to-end with its FDR intact."
   },
-
   "unresolved_aspects": [
-    {"title": "Alpha/beta stereochemistry at C3 and C7 \u2014 cannot be determined.", "text": "MS/MS does not resolve epimers (\u201cthe dust tells you where the things are attached\u2026 not if it was alpha or beta\u201d), and the [Mohanty2026-AC] terminal bin 3,7-(OH)2 is regiochemical only. TCDCA (3\u03b1,7\u03b1), TUDCA (3\u03b1,7\u03b2), isoTCDCA (3\u03b2,7\u03b1) and isoTUDCA (3\u03b2,7\u03b2) are all consistent with this spectrum. NMR, or co-injection of authentic standards, is the gold standard here. (stereochemistry_and_caveats.md \u00a71)"},
-    {"title": "The published FDR does not attach to the 3,7 call", "text": "\u2014 see Section 5."},
-    {"title": "Di-3,7-OH passes near its lower boundary", "text": "(0.360 against a 0.35 floor). The direction of the margin is away from the 12\u03b2 bins rather than toward them, so it does not destabilise the call, but it is not a comfortable centre-of-window pass either."},
-    {"title": "Retention time was not used.", "text": "The run is 12.0 min end-to-end, which matches the description of the specialist's standardised \u201c12-minute gradient\u201d (and the source path, 20240809_BAX_new_plate23_Lee, points at that lab), but his RT master index is not available here and the gradient program itself is not in the mzML. Without a same-method standard, the \u201c\u03b2 elutes faster than \u03b1\u201d heuristic cannot be applied. (stereochemistry_and_caveats.md \u00a71)"},
-    {"title": "Which named compound this is", "text": "is not settled by the spectrum. TCDCA is the common member of the 3,7-dihydroxy family in most mammals, but that is a taxonomic prior, and none is available here (see Section 7)."}
+    {
+      "title": "Alpha/beta stereochemistry at C3 and C7 — cannot be determined.",
+      "text": "MS/MS does not resolve epimers (“the dust tells you where the things are attached… not if it was alpha or beta”), and the [Mohanty2026-AC] terminal bin 3,7-(OH)2 is regiochemical only. TCDCA (3α,7α), TUDCA (3α,7β), isoTCDCA (3β,7α) and isoTUDCA (3β,7β) are all consistent with this spectrum. NMR, or co-injection of authentic standards, is the gold standard here. (stereochemistry_and_caveats.md §1)"
+    },
+    {
+      "title": "The published FDR does not attach to the 3,7 call",
+      "text": "— see Section 5."
+    },
+    {
+      "title": "Di-3,7-OH passes near its lower boundary",
+      "text": "(0.360 against a 0.35 floor). The direction of the margin is away from the 12β bins rather than toward them, so it does not destabilise the call, but it is not a comfortable centre-of-window pass either."
+    },
+    {
+      "title": "Retention time was not used.",
+      "text": "The run is 12.0 min end-to-end, which matches the description of the specialist's standardised “12-minute gradient” (and the source path, 20240809_BAX_new_plate23_Lee, points at that lab), but his RT master index is not available here and the gradient program itself is not in the mzML. Without a same-method standard, the “β elutes faster than α” heuristic cannot be applied. (stereochemistry_and_caveats.md §1)"
+    },
+    {
+      "title": "Which named compound this is",
+      "text": "is not settled by the spectrum. TCDCA is the common member of the 3,7-dihydroxy family in most mammals, but that is a taxonomic prior, and none is available here (see Section 7)."
+    }
   ],
-
   "species_context_text": "Prior, not evidence. Species context would not change the 3,7 regiochemistry, which rests on fragment evidence, but it would weight the epimer question (Section 6.1) and is the single most useful missing input.",
   "species_context_rows": [
-    {"part": "Host prior", "finding": "None available \u2014 no prior was applied. The file provides only P:\\20240809_BAX_new_plate23_Lee \u2192 plate 23, well B4, acquired 2024-08-10; no species is recorded in the mzML.", "source": "mzML header"},
-    {"part": "Expected producer", "finding": "Not assessed \u2014 with no host recorded there is nothing to compare a taurine-conjugated dihydroxy C24 acid against.", "source": ""},
-    {"part": "Plausible route", "finding": "Not needed; diet not provided.", "source": "source_and_diet_context.md \u00a73"}
+    {
+      "part": "Host prior",
+      "finding": "None available — no prior was applied. The file provides only P:\\20240809_BAX_new_plate23_Lee → plate 23, well B4, acquired 2024-08-10; no species is recorded in the mzML.",
+      "source": "mzML header"
+    },
+    {
+      "part": "Expected producer",
+      "finding": "Not assessed — with no host recorded there is nothing to compare a taurine-conjugated dihydroxy C24 acid against.",
+      "source": ""
+    },
+    {
+      "part": "Plausible route",
+      "finding": "Not needed; diet not provided.",
+      "source": "source_and_diet_context.md §3"
+    }
   ],
-
   "chromatography_intro": "Extracted-ion chromatograms over the whole run:",
   "chromatography_rows": [
-    {"trace": "517.3308 [M+NH4]+", "peaks": "One peak: 6.78 min, 2.1e6"},
-    {"trace": "500.3040 [M+H]+", "peaks": "6.78 (2.2e5), 7.21 (4.9e4), 9.39 (3.0e4)"},
-    {"trace": "522.2862 [M+Na]+", "peaks": "6.78 (5.0e5), 6.95, 7.21, 8.89 (all \u2264 4.3e4)"}
+    {
+      "trace": "517.3308 [M+NH4]+",
+      "peaks": "One peak: 6.78 min, 2.1e6"
+    },
+    {
+      "trace": "500.3040 [M+H]+",
+      "peaks": "6.78 (2.2e5), 7.21 (4.9e4), 9.39 (3.0e4)"
+    },
+    {
+      "trace": "522.2862 [M+Na]+",
+      "peaks": "6.78 (5.0e5), 6.95, 7.21, 8.89 (all ≤ 4.3e4)"
+    }
   ],
   "chromatography_note": "A single dominant dihydroxy-taurine feature, with minor later-eluting companions ~2% of its size that could be co-occurring isomers (e.g. a 3,12 species) but were never selected for MS2. Per stereochemistry_and_caveats.md, retention time alone identifies nothing; this is orientation only.",
-
   "decision_tree": {
     "label": "MS2 scan 2588",
     "role": "structure",
-    "detail": "precursor 517.3308 [M+NH4]+ \u00b7 54 peaks \u00b7 base peak 464.2822",
+    "detail": "precursor 517.3308 [M+NH4]+ · 54 peaks · base peak 464.2822",
     "children": [
       {
         "label": "Core identity & conjugate",
         "role": "structure",
         "detail": "what the molecule is: carbon count, OH count, cargo",
         "children": [
-          {"label": "C24 dihydroxy core pair", "role": "core", "verdict": "pass", "evidence": ["C1", "C2"],
-           "detail": "339.2675 / 321.2566 (C24H35O+ / C24H33+)"},
-          {"label": "Base peak keeps N+S", "role": "base_peak", "verdict": "pass", "evidence": ["C3"],
-           "detail": "464.2822 [M+H-2H2O]+ \u2192 taurine still attached"},
-          {"label": "Taurine cargo", "role": "cargo", "verdict": "pass", "evidence": ["C4", "C5", "C6"],
-           "detail": "126.0220 + 208.0631; 148.0037 from the [M+Na]+ MS2"},
-          {"label": "Exact mass C26H45NO6S", "role": "structure", "verdict": "pass", "evidence": ["C11"],
-           "detail": "+0.5 ppm; a keto-taurine would be 2 Da lighter"}
+          {
+            "label": "C24 dihydroxy core pair",
+            "role": "core",
+            "verdict": "pass",
+            "evidence": [
+              "C1",
+              "C2"
+            ],
+            "detail": "339.2675 / 321.2566 (C24H35O+ / C24H33+)"
+          },
+          {
+            "label": "Base peak keeps N+S",
+            "role": "base_peak",
+            "verdict": "pass",
+            "evidence": [
+              "C3"
+            ],
+            "detail": "464.2822 [M+H-2H2O]+ → taurine still attached"
+          },
+          {
+            "label": "Taurine cargo",
+            "role": "cargo",
+            "verdict": "pass",
+            "evidence": [
+              "C4",
+              "C5",
+              "C6"
+            ],
+            "detail": "126.0220 + 208.0631; 148.0037 from the [M+Na]+ MS2"
+          },
+          {
+            "label": "Exact mass C26H45NO6S",
+            "role": "structure",
+            "verdict": "pass",
+            "evidence": [
+              "C11"
+            ],
+            "detail": "+0.5 ppm; a keto-taurine would be 2 Da lighter"
+          }
         ]
       },
       {
         "label": "Hydroxylation position",
         "role": "structure",
-        "detail": "where the OH groups sit (automated tree stalled here \u2014 Section 5)",
+        "detail": "where the OH groups sit (automated tree stalled here — Section 5)",
         "children": [
-          {"label": "201 large, 211 absent", "role": "position_indicator", "verdict": "pass", "evidence": ["C7"],
-           "detail": "7-substituted; 201:211 > 12:1"},
-          {"label": "159/161 \u2248 0.93", "role": "cluster_ratio", "verdict": "pass", "evidence": ["C9"],
-           "detail": "3\u03b1,7\u03b1-type cluster pattern"},
-          {"label": "Di-3,7-OH query", "role": "isomer_ratio", "verdict": "pass", "evidence": ["C8"],
-           "detail": "173/175 = 0.360 vs 0.35\u20130.65 required (near the floor)"},
-          {"label": "215 present, 213 absent", "role": "dring", "verdict": "neutral", "evidence": ["C10"],
-           "detail": "no extra D-ring unsaturation"}
+          {
+            "label": "201 large, 211 absent",
+            "role": "position_indicator",
+            "verdict": "pass",
+            "evidence": [
+              "C7"
+            ],
+            "detail": "7-substituted; 201:211 > 12:1"
+          },
+          {
+            "label": "159/161 ≈ 0.93",
+            "role": "cluster_ratio",
+            "verdict": "pass",
+            "evidence": [
+              "C9"
+            ],
+            "detail": "3α,7α-type cluster pattern"
+          },
+          {
+            "label": "Di-3,7-OH query",
+            "role": "isomer_ratio",
+            "verdict": "pass",
+            "evidence": [
+              "C8"
+            ],
+            "detail": "173/175 = 0.360 vs 0.35–0.65 required (near the floor)"
+          },
+          {
+            "label": "215 present, 213 absent",
+            "role": "dring",
+            "verdict": "neutral",
+            "evidence": [
+              "C10"
+            ],
+            "detail": "no extra D-ring unsaturation"
+          }
         ]
       },
       {
@@ -149,20 +523,72 @@
         "role": "structure",
         "detail": "what the spectrum excludes (Section 4, exclusionary table)",
         "children": [
-          {"label": "12\u03b1-/12\u03b2-OH", "role": "position_indicator", "verdict": "excluded", "evidence": ["X1", "X3", "X4"],
-           "detail": "211 absent; 173/175 too low for 12\u03b2; 243/239 absent for 12\u03b1"},
-          {"label": "3,6-(OH)2", "role": "isomer_ratio", "verdict": "excluded", "evidence": ["X2"],
-           "detail": "201/161 = 2.71, needs 0.28\u20131.12"},
-          {"label": "Monoketone mimic", "role": "cluster_ratio", "verdict": "excluded", "evidence": ["X5", "X6"],
-           "detail": "161 at 5.8% of base; neutral mass fits dihydroxy"},
-          {"label": "15-/16-OH", "role": "cargo", "verdict": "excluded", "evidence": ["X7"],
-           "detail": "208.0631 at 7.98%, below the 30% threshold"},
-          {"label": "Bile alcohol", "role": "core", "verdict": "excluded", "evidence": ["X8"],
-           "detail": "core pair and cargo ion both present"},
-          {"label": "Other OH counts / C23 / C27", "role": "core", "verdict": "excluded", "evidence": ["X10"],
-           "detail": "no 341/323, 337/319, 343/325 or C23/C27 rows"},
-          {"label": "Contaminant classes", "role": "excluded", "verdict": "excluded", "evidence": ["X9"],
-           "detail": "no PC, PEG, phthalate or acylcarnitine ions"}
+          {
+            "label": "12α-/12β-OH",
+            "role": "position_indicator",
+            "verdict": "excluded",
+            "evidence": [
+              "X1",
+              "X3",
+              "X4"
+            ],
+            "detail": "211 absent; 173/175 too low for 12β; 243/239 absent for 12α"
+          },
+          {
+            "label": "3,6-(OH)2",
+            "role": "isomer_ratio",
+            "verdict": "excluded",
+            "evidence": [
+              "X2"
+            ],
+            "detail": "201/161 = 2.71, needs 0.28–1.12"
+          },
+          {
+            "label": "Monoketone mimic",
+            "role": "cluster_ratio",
+            "verdict": "excluded",
+            "evidence": [
+              "X5",
+              "X6"
+            ],
+            "detail": "161 at 5.8% of base; neutral mass fits dihydroxy"
+          },
+          {
+            "label": "15-/16-OH",
+            "role": "cargo",
+            "verdict": "excluded",
+            "evidence": [
+              "X7"
+            ],
+            "detail": "208.0631 at 7.98%, below the 30% threshold"
+          },
+          {
+            "label": "Bile alcohol",
+            "role": "core",
+            "verdict": "excluded",
+            "evidence": [
+              "X8"
+            ],
+            "detail": "core pair and cargo ion both present"
+          },
+          {
+            "label": "Other OH counts / C23 / C27",
+            "role": "core",
+            "verdict": "excluded",
+            "evidence": [
+              "X10"
+            ],
+            "detail": "no 341/323, 337/319, 343/325 or C23/C27 rows"
+          },
+          {
+            "label": "Contaminant classes",
+            "role": "excluded",
+            "verdict": "excluded",
+            "evidence": [
+              "X9"
+            ],
+            "detail": "no PC, PEG, phthalate or acylcarnitine ions"
+          }
         ]
       }
     ]
@@ -170,8 +596,7 @@
   "decision_tree_verdict": {
     "label": "3,7-dihydroxy C24 taurine conjugate",
     "tier": "probable",
-    "detail": "TCDCA or a C3/C7 epimer \u2014 regiochemistry probable, stereochemistry unresolved (Section 6)"
+    "detail": "TCDCA or a C3/C7 epimer — regiochemistry probable, stereochemistry unresolved (Section 6)"
   },
-
   "footer_text": "Generated by the bile-acid-msms-annotation-v2 skill (deterministic MassQL pre-pass, engine cross-checked) plus literature-grounded reasoning in the referenced skill files. Source: BAXplate23_B4.mzML, scan 2588."
 }

@@ -88,9 +88,10 @@
   tbody tr:nth-child(even) { background: var(--zebra); }
   /* Narrow columns may wrap (a long "a / b" value would otherwise push the table past the page);
      multi-ion rows pass lists, drawn one value per line inside the same cell. */
-  .col-narrow { overflow-wrap: anywhere; }
+  .col-narrow { white-space: normal; }   /* wraps at spaces, e.g. after " / " -- never inside a number */
   .stack { display: block; white-space: nowrap; }
-  td { overflow-wrap: anywhere; }
+  td { overflow-wrap: break-word; }
+  td.col-source { overflow-wrap: anywhere; width: 20%; }  /* file names may break anywhere; numbers never do */
   th.col-interp { width: 30%; }
   .tier { font-weight: 700; }
   .tier-confirmed { color: var(--confirmed); }
@@ -283,7 +284,7 @@
     <tr>
       <td>{{ row.field }}</td>
       <td>{{ row.value }}</td>
-      <td>{{ row.source }}</td>
+      <td class="col-source">{{ row.source }}</td>
     </tr>
     {% endfor %}
   </tbody>
@@ -342,7 +343,7 @@
       <td class="col-narrow">{{ cell(row.calc) }}</td>
       <td class="col-narrow">{{ cell(row.ppm) }}</td>
       <td>{{ row.interpretation|safe }}</td>
-      <td>{{ row.source }}</td>
+      <td class="col-source">{{ row.source }}</td>
     </tr>
     {% endfor %}
   </tbody>
@@ -362,7 +363,7 @@
       <td class="col-narrow"><span class="ref" style="background: {{ row.color }};">{{ row.id }}</span></td>
       <td>{{ row.not_observed }}</td>
       <td>{{ row.rules_out }}</td>
-      <td>{{ row.source }}</td>
+      <td class="col-source">{{ row.source }}</td>
     </tr>
     {% endfor %}
   </tbody>
