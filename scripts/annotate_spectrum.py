@@ -5,10 +5,14 @@ Runs the core-class screening queries and the isomer catalog against one
 spectrum, walks the classification tree, and -- when the input is an mzML --
 assigns the ion form from the MS1 scan at the same retention time.
 
+    python annotate_spectrum.py --context out/context_1234.json --json-out out/prepass.json --md-out out/prepass.md
     python annotate_spectrum.py --mzml run.mzML --scan 1234
     python annotate_spectrum.py --mgf specs.mgf --scan 12
     python annotate_spectrum.py --peaks spectrum.tsv --precursor 391.2843
-    python annotate_spectrum.py --mzml run.mzML --scan 1234 --engine both
+    python annotate_spectrum.py --context out/context_1234.json --engine both   # borderline calls only
+
+--engine pure (the transparent evaluator) is the default. Use --engine both only when a tree
+call is borderline (an observed ratio within 10% of a bound) or the user asks for it.
 
 Optional GNPS2 context (a feature/quant table, library matches, a network graphml) can
 be supplied with --quant / --library-hits / --graphml. It is context only: library
@@ -527,6 +531,8 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=__doc__,
     )
     source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--context", help="context_<scan>.json written by extract_context.py (preferred: "
+                                          "the mzML is not read again)")
     source.add_argument("--mzml", help="mzML file (requires --scan; enables MS1 ion-form assignment)")
     source.add_argument("--mgf", help="MGF file (requires --scan)")
     source.add_argument("--peaks", help="TSV/CSV/whitespace peak list, or a literal peak list string")
@@ -557,7 +563,9 @@ def build_parser() -> argparse.ArgumentParser:
                         help="dust-ion intensity floor as a fraction of the base peak (default: %(default)s)")
     parser.add_argument("--rt-window", type=float, default=10.0,
                         help="retention-time window in seconds for co-eluting MS2 (default: 10)")
-    parser.add_argument("--json", dest="json_out", help="write the full JSON report here")
+    parser.add_argument("--json-out", "--json", dest="json_out", help="write the full JSON report here")
+    parser.add_argument("--md-out", dest="md_out", help="write the Markdown report here (with --json-out, "
+                                                        "one run gives both)")
     parser.add_argument("--markdown", action="store_true",
                         help="print the Markdown report instead of JSON")
     return parser
@@ -588,18 +596,31 @@ def main(argv=None) -> int:
     ms1_spectra = None
     ms2_spectra = None
 
-    if args.mzml:
+    if args.context:
+        import context_cache
+
+        cache = context_cache.ContextCache(args.context)
+        if args.scan is not None and args.scan != cache.meta["scan"]:
+            print(f"--scan {args.scan} does not match the cache (scan {cache.meta['scan']})", file=sys.stderr)
+            return 2
+        if args.rt_window != cache.meta["rt_window_seconds"]:
+            print(f"--rt-window {args.rt_window} differs from the cache's {cache.meta['rt_window_seconds']} s; "
+                  "re-run extract_context.py with that window", file=sys.stderr)
+            return 2
+        spectrum, ms1_spectra, ms2_spectra = cache.target, cache.ms1_spectra, cache.ms2_spectra
+
+    elif args.mzml:
         if args.scan is None:
             print("--scan is required with --mzml", file=sys.stderr)
             return 2
-        all_spectra = list(spectrum_io.iter_mzml(args.mzml))
-        ms1_spectra = [s for s in all_spectra if s.ms_level == 1]
-        ms2_spectra = [s for s in all_spectra if s.ms_level == 2]
-        matches = [s for s in all_spectra if s.scan == args.scan]
-        if not matches:
+        # Indexed access: only the target, the nearest MS1(s) and the MS2 scans inside the
+        # co-elution window are parsed -- the same inputs the whole-file read used to yield.
+        try:
+            with spectrum_io.IndexedMzml(args.mzml) as reader:
+                spectrum, ms1_spectra, ms2_spectra = reader.neighbourhood(args.scan, args.rt_window)
+        except KeyError:
             print(f"scan {args.scan} not found in {args.mzml}", file=sys.stderr)
             return 1
-        spectrum = matches[0]
         if spectrum.ms_level != 2:
             print(f"scan {args.scan} is an MS{spectrum.ms_level} scan; an MS2 scan is required",
                   file=sys.stderr)
@@ -648,10 +669,20 @@ def main(argv=None) -> int:
     if args.json_out:
         with open(args.json_out, "w", encoding="utf-8") as handle:
             json.dump(report, handle, indent=2)
+    if args.md_out:
+        with open(args.md_out, "w", encoding="utf-8") as handle:
+            handle.write(render_markdown(report))
 
     if args.markdown:
         print(render_markdown(report))
-    elif not args.json_out:
+    elif args.json_out or args.md_out:
+        written = " and ".join(p for p in (args.json_out, args.md_out) if p)
+        print(f"wrote {written} -- verdict {report['bile_acid_verdict']['label']}, "
+              f"core {report['core_class_screen']['hits'] or 'none'}, "
+              f"tree call {report['classification']['call'] or 'none'}"
+              + (f", engines {'agree' if report['engine_comparison']['agree'] else 'DISAGREE'}"
+                 if "engine_comparison" in report else ""))
+    else:
         print(json.dumps(report, indent=2))
 
     return exit_code

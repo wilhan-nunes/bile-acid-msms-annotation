@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Read an mzML ONCE for one MS2 scan and cache everything the later steps need.
+
+    python3 extract_context.py --mzml run.mzML --scan 5499 --out-dir out/
+
+Writes out/context_<scan>.json and out/context_<scan>.npz holding:
+
+  * the target MS2 peak list, the MS1 scan(s) nearest it and every MS2 within +/- the
+    co-elution window (the exact inputs annotate_spectrum.py uses);
+  * the MS1 scan nearest the precursor, as peaks;
+  * whole-run extracted-ion chromatograms (+/- 5 ppm) for [M+H]+, [M+NH4]+, [M+Na]+,
+    [M+K]+ and [M+H-H2O]+, with picked peaks (RT, height). M comes from the measured ion
+    form when the MS1 settles it, otherwise [M+H]+ is assumed and the cache says so;
+  * the run length, instrument model, isolation window, scan filter string, and every
+    other MS2 on the same precursor anywhere in the run.
+
+The target and its neighbourhood are fetched through the mzML index; the XICs and the
+same-precursor list come from one sequential pass. After this, nothing re-reads the mzML:
+annotate_spectrum.py --context, formula_table.py, plot_spectrum.py, adduct_context.py
+--summary and prefill_context.py all read the cache.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import sys
+import time
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import context_cache
+import ms1_context
+import spectrum_io
+
+XIC_PPM = 5.0
+SAME_PRECURSOR_TOL = 0.01          # Da, as ms1_context.coeluting_ms2
+XIC_ADDUCTS_POS = ("[M+H]+", "[M+NH4]+", "[M+Na]+", "[M+K]+", "[M+H-H2O]+")
+XIC_ADDUCTS_NEG = ("[M-H]-", "[M+Cl]-", "[M+HCOO]-")
+
+
+# --------------------------------------------------------------------------- header facts
+
+def header_facts(path: str, max_bytes: int = 400_000) -> dict:
+    """Instrument model and software from the mzML header (regex over the first bytes only)."""
+    with open(path, "rb") as handle:
+        head = handle.read(max_bytes).decode("utf-8", "replace")
+    head = head.split("<run", 1)[0]
+    facts = {"instrument_model": None, "software": None}
+    # The instrument model is the first cvParam of the CommonInstrumentParams group or of the
+    # first instrumentConfiguration, as written by msconvert / ThermoRawFileParser.
+    for block_re in (r'<referenceableParamGroup[^>]*id="CommonInstrumentParams"[^>]*>(.*?)</referenceableParamGroup>',
+                     r"<instrumentConfiguration\b[^>]*>(.*?)</instrumentConfiguration>"):
+        block = re.search(block_re, head, re.S)
+        if block:
+            names = re.findall(r'<cvParam[^>]*name="([^"]+)"', block.group(1))
+            names = [n for n in names if "serial" not in n.lower()]
+            if names:
+                facts["instrument_model"] = names[0]
+                break
+    software = re.findall(r'<software\b[^>]*id="([^"]+)"[^>]*version="([^"]+)"', head)
+    if software:
+        facts["software"] = "; ".join(f"{sid} {ver}" for sid, ver in software)
+    return facts
+
+
+def _isolation_and_filter(raw: dict) -> tuple[dict, str | None]:
+    iso = {}
+    precursors = raw.get("precursorList", {}).get("precursor", [])
+    if precursors:
+        window = precursors[0].get("isolationWindow", {})
+        for key, label in (("isolation window target m/z", "target_mz"),
+                           ("isolation window lower offset", "lower_offset"),
+                           ("isolation window upper offset", "upper_offset")):
+            if key in window:
+                iso[label] = float(window[key])
+    scans = raw.get("scanList", {}).get("scan", [])
+    filter_string = scans[0].get("filter string") if scans else None
+    return iso, filter_string
+
+
+# --------------------------------------------------------------------------- XIC peaks
+
+def pick_peaks(rt_min: np.ndarray, y: np.ndarray, rel_floor: float = 0.02,
+               min_sep_min: float = 0.1, max_peaks: int = 8) -> list:
+    """Apexes of a chromatogram: local maxima of a 3-point smoothed trace, at least
+    `rel_floor` x the trace maximum, merged when closer than `min_sep_min`. Heights are raw
+    apex intensities. Returned in RT order (the tallest `max_peaks` kept)."""
+    if y.size == 0 or not np.any(y > 0):
+        return []
+    smooth = np.convolve(y, np.ones(3) / 3.0, mode="same") if y.size >= 3 else y.copy()
+    floor = rel_floor * float(y.max())
+    cand = []
+    for i in range(y.size):
+        left = smooth[i - 1] if i > 0 else -np.inf
+        right = smooth[i + 1] if i + 1 < y.size else -np.inf
+        if smooth[i] >= left and smooth[i] > right and smooth[i] > 0:
+            lo, hi = max(0, i - 2), min(y.size, i + 3)
+            j = lo + int(np.argmax(y[lo:hi]))
+            if y[j] >= floor:
+                cand.append((float(rt_min[j]), float(y[j])))
+    cand.sort(key=lambda p: -p[1])
+    kept = []
+    for rt, h in cand:
+        if all(abs(rt - k[0]) >= min_sep_min for k in kept):
+            kept.append((rt, h))
+    kept = kept[:max_peaks]
+    return [{"rt_min": round(rt, 3), "height": h} for rt, h in sorted(kept)]
+
+
+def _xic_value(mz: np.ndarray, inten: np.ndarray, target: float, ppm: float) -> float:
+    tol = target * ppm / 1e6
+    lo, hi = np.searchsorted(mz, target - tol), np.searchsorted(mz, target + tol, side="right")
+    return float(inten[lo:hi].sum()) if hi > lo else 0.0
+
+
+# --------------------------------------------------------------------------- main work
+
+def extract(mzml_path: str, scan: int, out_dir: str, rt_window_seconds: float = 10.0) -> dict:
+    timings = {}
+    t0 = time.perf_counter()
+    with spectrum_io.IndexedMzml(mzml_path) as reader:
+        pos = reader.position_of(scan)
+        raw_target = reader.raw_at(pos)
+        target, ms1_list, ms2_list = reader.neighbourhood(scan, rt_window_seconds)
+        n_random = reader.n_parsed
+    if target.ms_level != 2:
+        raise ValueError(f"scan {scan} is an MS{target.ms_level} scan; an MS2 scan is required")
+    timings["indexed_lookup_s"] = round(time.perf_counter() - t0, 3)
+
+    isolation, filter_string = _isolation_and_filter(raw_target)
+    ion_form = ms1_context.assess_ion_form(target, ms1_list)
+    nearest = ms1_context.nearest_ms1(ms1_list, target.rt_seconds, target.scan)
+
+    if target.polarity == "negative":
+        table, labels = ms1_context.NEGATIVE_ADDUCTS, XIC_ADDUCTS_NEG
+    else:
+        table, labels = ms1_context.POSITIVE_ADDUCTS, XIC_ADDUCTS_POS
+    if ion_form.available and ion_form.best is not None:
+        basis = {"adduct": ion_form.best.adduct, "source": "measured (MS1 ion-form assessment)",
+                 "neutral_mass": ion_form.best.neutral_mass}
+    else:
+        assumed = labels[0]
+        spec = table[assumed]
+        basis = {"adduct": assumed, "source": "assumed (ion form not resolved from MS1)",
+                 "neutral_mass": target.precursor_mz * spec["z"] - spec["shift"]}
+    xic_targets = [{"label": lab, "mz": (basis["neutral_mass"] + table[lab]["shift"]) / table[lab]["z"]}
+                   for lab in labels]
+
+    # ---- one sequential pass: XICs, same-precursor MS2, run length, counts ------------
+    t1 = time.perf_counter()
+    from pyteomics import mzml
+
+    rts, traces = [], [[] for _ in xic_targets]
+    same_precursor, n_ms1, n_ms2, rt_max = [], 0, 0, 0.0
+    with mzml.read(mzml_path, use_index=False) as stream:
+        for i, raw in enumerate(stream, start=1):
+            level = int(raw.get("ms level", 1))
+            spec = spectrum_io._mzml_to_spectrum(raw, mzml_path, i)
+            if spec.rt_seconds is not None:
+                rt_max = max(rt_max, spec.rt_seconds)
+            if level == 1:
+                n_ms1 += 1
+                rts.append((spec.rt_seconds or 0.0) / 60.0)
+                for k, xt in enumerate(xic_targets):
+                    traces[k].append(_xic_value(spec.mz, spec.intensity, xt["mz"], XIC_PPM))
+            elif level == 2:
+                n_ms2 += 1
+                if (spec.scan != scan and spec.precursor_mz is not None
+                        and abs(spec.precursor_mz - target.precursor_mz) <= SAME_PRECURSOR_TOL):
+                    same_precursor.append({
+                        "scan": spec.scan,
+                        "rt_min": None if spec.rt_seconds is None else round(spec.rt_seconds / 60, 3),
+                        "precursor_mz": round(spec.precursor_mz, 5),
+                        "collision_energy": spec.collision_energy, "n_peaks": int(spec.mz.size),
+                        "base_peak_mz": spec.summary()["base_peak_mz"],
+                    })
+    timings["sequential_pass_s"] = round(time.perf_counter() - t1, 3)
+
+    rt_arr = np.asarray(rts)
+    trace_arrs = [np.asarray(t) for t in traces]
+    xic = []
+    for k, xt in enumerate(xic_targets):
+        xic.append({"label": xt["label"], "mz": round(xt["mz"], 5), "index": k,
+                    "is_precursor_form": xt["label"] == basis["adduct"],
+                    "peaks": pick_peaks(rt_arr, trace_arrs[k]),
+                    "max_height": float(trace_arrs[k].max()) if trace_arrs[k].size else 0.0})
+
+    # ---- write the cache -----------------------------------------------------------------
+    spectra = {}
+    def key_for(s, prefix):
+        k = f"{prefix}{s.scan}"
+        spectra[k] = s
+        return context_cache.spectrum_meta(s, k)
+
+    payload = {
+        "source_file": os.path.basename(mzml_path),
+        "source_path": os.path.abspath(mzml_path),
+        "scan": scan,
+        "rt_window_seconds": rt_window_seconds,
+        "target": key_for(target, "t"),
+        "ms1_spectra": [key_for(s, "a") for s in ms1_list],
+        "ms2_window": [key_for(s, "b") for s in ms2_list],
+        "nearest_ms1_scan": nearest.scan if nearest is not None else None,
+        "run": {"length_min": round(rt_max / 60.0, 3), "n_spectra": n_ms1 + n_ms2,
+                "n_ms1": n_ms1, "n_ms2": n_ms2, **header_facts(mzml_path)},
+        "isolation_window": isolation,
+        "filter_string": filter_string,
+        "ion_form": ion_form.to_dict(),
+        "xic_basis": {**basis, "neutral_mass": round(basis["neutral_mass"], 5)},
+        "xic": {"tolerance_ppm": XIC_PPM, "traces": xic},
+        "same_precursor_ms2": same_precursor,
+        "timings": {**timings, "spectra_parsed_by_index": n_random},
+    }
+    os.makedirs(out_dir, exist_ok=True)
+    json_path, npz_path = context_cache.cache_paths(out_dir, scan)
+    context_cache.save(json_path, npz_path, payload, spectra, rt_arr, trace_arrs)
+    return {"json": json_path, "npz": npz_path, **payload["timings"]}
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--mzml", required=True)
+    parser.add_argument("--scan", type=int, required=True)
+    parser.add_argument("--out-dir", default=".", help="where context_<scan>.json/.npz go (default: .)")
+    parser.add_argument("--rt-window", type=float, default=10.0,
+                        help="co-elution window in seconds (default: 10, as annotate_spectrum.py)")
+    args = parser.parse_args(argv)
+    try:
+        result = extract(args.mzml, args.scan, args.out_dir, args.rt_window)
+    except (KeyError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"wrote {result['json']} and {result['npz']} "
+          f"(indexed lookup {result['indexed_lookup_s']} s, one pass {result['sequential_pass_s']} s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

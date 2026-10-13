@@ -29,7 +29,9 @@ from __future__ import annotations
 
 import argparse
 import base64
+import glob
 import json
+import re
 import mimetypes
 import os
 import shutil
@@ -219,11 +221,36 @@ def render_html(context: dict, template_path: str = DEFAULT_TEMPLATE) -> str:
 # --------------------------------------------------------------------------- PDF
 
 
+def _playwright_chromes() -> list:
+    """Chromium builds installed by Playwright (`playwright install chromium`).
+
+    Searched under /opt/pw-browsers, $PLAYWRIGHT_BROWSERS_PATH and the per-user Playwright cache.
+    The full Chromium is preferred over headless_shell; newest build first."""
+    roots = []
+    for root in (os.environ.get("PLAYWRIGHT_BROWSERS_PATH"), "/opt/pw-browsers",
+                 os.path.expanduser("~/.cache/ms-playwright"),
+                 os.path.expanduser("~/Library/Caches/ms-playwright")):
+        if root and root not in roots and os.path.isdir(root):
+            roots.append(root)
+    full, shell = [], []
+    for root in roots:
+        full += glob.glob(os.path.join(root, "chromium-*", "chrome-linux", "chrome"))
+        full += glob.glob(os.path.join(root, "chromium-*", "chrome-linux64", "chrome"))
+        full += glob.glob(os.path.join(root, "chromium-*", "chrome-mac*", "Chromium.app", "Contents", "MacOS", "Chromium"))
+        shell += glob.glob(os.path.join(root, "chromium_headless_shell-*", "chrome-linux", "headless_shell"))
+        shell += glob.glob(os.path.join(root, "chromium_headless_shell-*", "chrome-*", "chrome-headless-shell"))
+    by_build = lambda p: [int(x) for x in re.findall(r"-(\d+)", p)[:1]] or [0]
+    return sorted(full, key=by_build, reverse=True) + sorted(shell, key=by_build, reverse=True)
+
+
 def find_chrome() -> str | None:
-    """Locate a Chrome/Chromium/Edge binary: $BILE_ACID_CHROME, then PATH, then macOS app bundles."""
+    """Locate a Chrome/Chromium/Edge binary: $BILE_ACID_CHROME, then PATH, then macOS app bundles,
+    then any Playwright-installed Chromium (so the PDF does not fall back to WeasyPrint, or fail,
+    on machines that only have Playwright's browser)."""
     candidates = [os.environ.get("BILE_ACID_CHROME")]
     candidates += [shutil.which(name) for name in CHROME_NAMES]
     candidates += list(CHROME_MAC_APPS)
+    candidates += _playwright_chromes()
     for candidate in candidates:
         if candidate and os.path.isfile(candidate) and os.access(candidate, os.X_OK):
             return candidate
