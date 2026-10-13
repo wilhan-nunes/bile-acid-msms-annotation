@@ -111,8 +111,30 @@ def tree_evidence_warnings(evidence_rows: list, tree_nodes: list) -> list:
     return []
 
 
+TODO_MARK = "TODO:"
+
+
+def find_todos(obj, path: str = "") -> list:
+    """Paths of every string that still contains 'TODO:' (keys starting with '_' are agent notes, skipped)."""
+    found = []
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            if not str(key).startswith("_"):
+                found += find_todos(value, f"{path}.{key}" if path else str(key))
+    elif isinstance(obj, list):
+        for index, value in enumerate(obj):
+            found += find_todos(value, f"{path}[{index}]")
+    elif isinstance(obj, str) and TODO_MARK in obj:
+        found.append(path)
+    return found
+
+
 def resolve_context(context: dict, palette: dict) -> dict:
     """Attach colors and evidence links from the palette; raise ContextError on any inconsistency."""
+    todos = find_todos(context)
+    if todos:
+        raise ContextError(f"{len(todos)} field(s) still marked TODO (written by prefill_context.py for you to "
+                           "fill): " + ", ".join(todos))
     roles = palette["roles"]
 
     evidence = {}
@@ -345,6 +367,68 @@ def write_pdf(html_path: str, pdf_path: str) -> str:
     )
 
 
+# --------------------------------------------------------------------------- overflow check
+
+# Letter page minus the 0.5 in @page margins, in CSS px (96/in): what the PDF lays out into.
+PRINT_CONTENT_WIDTH_PX = int((8.5 - 1.0) * 96)
+_OVERFLOW_SCRIPT = """
+<script>
+window.addEventListener('load', function () {
+  var limit = document.body.getBoundingClientRect().right + 1, out = [];
+  var sel = 'table, figure, figure img, .tree-wrap, .tree, .tree-verdict-box, .legend, pre';
+  document.querySelectorAll(sel).forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    var over = Math.max(r.right - limit, el.scrollWidth - el.clientWidth);
+    if (over > 1) {
+      var head = '', p = el;
+      while (p && !head) { p = p.previousElementSibling || p.parentElement; if (p && /^H[23]$/.test(p.tagName)) head = p.textContent.trim(); }
+      out.push({element: el.tagName.toLowerCase() + (el.className ? '.' + el.className.split(' ')[0] : ''),
+                section: head.slice(0, 60), overflow_px: Math.round(over), width_px: Math.round(r.width)});
+    }
+  });
+  var pre = document.createElement('pre'); pre.id = '__overflow__';
+  pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
+});
+</script>
+"""
+
+
+def check_overflow(chrome: str, html_path: str, timeout: float = 60.0) -> list | None:
+    """Lay the report out at the PDF's content width (print CSS applied) in headless Chrome and
+    return one warning per table / figure / tree wider than the page. None if the check could not run."""
+    with open(html_path, encoding="utf-8") as handle:
+        html = handle.read()
+    # Apply the print rules on screen so the layout matches the PDF, then add the measuring script.
+    html = html.replace("@media print {", "@media all {").replace("</body>", _OVERFLOW_SCRIPT + "</body>")
+    with tempfile.TemporaryDirectory() as tmp:
+        probe = os.path.join(tmp, "probe.html")
+        with open(probe, "w", encoding="utf-8") as handle:
+            handle.write(html)
+        cmd = [chrome, "--headless", "--disable-gpu", f"--user-data-dir={tmp}/profile",
+               f"--window-size={PRINT_CONTENT_WIDTH_PX},1200", "--hide-scrollbars",
+               "--virtual-time-budget=3000", "--dump-dom", Path(probe).resolve().as_uri()]
+        if hasattr(os, "geteuid") and os.geteuid() == 0:
+            cmd.insert(2, "--no-sandbox")
+        out_path = os.path.join(tmp, "dom.html")
+        with open(out_path, "w") as out, open(os.devnull, "w") as err:
+            proc = subprocess.Popen(cmd, stdout=out, stderr=err, start_new_session=True)
+            try:
+                proc.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                os.killpg(proc.pid, signal.SIGKILL)
+                return None
+        with open(out_path, encoding="utf-8", errors="replace") as handle:
+            dom = handle.read()
+    match = re.search(r'<pre id="__overflow__">(.*?)</pre>', dom, re.S)
+    if not match:
+        return None
+    import html as html_lib
+
+    items = json.loads(html_lib.unescape(match.group(1)))
+    return [f"{i['element']} in “{i['section'] or 'top of report'}” is {i['overflow_px']} px wider than "
+            f"the page ({i['width_px']} px vs {PRINT_CONTENT_WIDTH_PX} px)" for i in items]
+
+
 # --------------------------------------------------------------------------- CLI
 
 
@@ -356,6 +440,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--out", help="output path; its extension is ignored - writes <stem>.pdf and <stem>.html "
                                       "(default: <context stem> next to the context file)")
     parser.add_argument("--html-only", action="store_true", help="skip the PDF (the default deliverable) on purpose")
+    parser.add_argument("--no-overflow-check", action="store_true",
+                        help="skip the headless-Chrome check for tables/figures wider than the page")
     parser.add_argument("--no-embed-image", action="store_true",
                         help="leave spectrum_image_src as-is instead of inlining it as a data URI")
     return parser
@@ -393,6 +479,19 @@ def main(argv=None) -> int:
         print(f"error: {exc}\nThe HTML was kept at {html_path}, but NO PDF was produced.", file=sys.stderr)
         return 2
     print(f"wrote {pdf_path} (via {engine})")
+    if args.no_overflow_check:
+        return 0
+    chrome = find_chrome()
+    warnings = check_overflow(chrome, html_path) if chrome else None
+    if warnings is None:
+        print("overflow check: not run (needs Chrome/Chromium)" if not chrome else "overflow check: could not run")
+    elif warnings:
+        for warning in warnings:
+            print(f"overflow: {warning}")
+        print(f"overflow check: {len(warnings)} element(s) wider than the page -- shorten or split those cells "
+              "(lists in mz/pct_base/assignment/calc/ppm stack one value per line); the PDF was still written")
+    else:
+        print("overflow check: passed (no table or figure wider than the page)")
     return 0
 
 

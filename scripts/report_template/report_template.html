@@ -86,7 +86,11 @@
     vertical-align: top;
   }
   tbody tr:nth-child(even) { background: var(--zebra); }
-  .col-narrow { white-space: nowrap; }
+  /* Narrow columns may wrap (a long "a / b" value would otherwise push the table past the page);
+     multi-ion rows pass lists, drawn one value per line inside the same cell. */
+  .col-narrow { overflow-wrap: anywhere; }
+  .stack { display: block; white-space: nowrap; }
+  td { overflow-wrap: anywhere; }
   th.col-interp { width: 30%; }
   .tier { font-weight: 700; }
   .tier-confirmed { color: var(--confirmed); }
@@ -317,6 +321,7 @@
 <p class="note">{{ skeleton_note }}</p>
 {% endif %}
 
+{% macro cell(value) %}{% if value is iterable and value is not string and value is not mapping %}{% for v in value %}<span class="stack">{{ v }}</span>{% endfor %}{% else %}{{ value|replace(" / ", " /​ ") }}{% endif %}{% endmacro %}
 {% macro ref_chips(refs) %}{% for r in refs %}<span class="ref" style="background: {{ r.color }};">{{ r.id }}</span>{% endfor %}{% endmacro %}
 <h2>4. Evidence Table</h2>
 <h3>Confirmatory (positive) evidence</h3>
@@ -331,11 +336,11 @@
     {% for row in confirmatory_evidence_rows %}
     <tr>
       <td class="col-narrow"><span class="ref" style="background: {{ row.color }};">{{ row.id }}</span></td>
-      <td class="col-narrow">{{ row.mz }}</td>
-      <td class="col-narrow">{{ row.pct_base }}</td>
-      <td>{{ row.assignment }}</td>
-      <td class="col-narrow">{{ row.calc }}</td>
-      <td class="col-narrow">{{ row.ppm }}</td>
+      <td class="col-narrow">{{ cell(row.mz) }}</td>
+      <td class="col-narrow">{{ cell(row.pct_base) }}</td>
+      <td>{{ cell(row.assignment) }}</td>
+      <td class="col-narrow">{{ cell(row.calc) }}</td>
+      <td class="col-narrow">{{ cell(row.ppm) }}</td>
       <td>{{ row.interpretation|safe }}</td>
       <td>{{ row.source }}</td>
     </tr>
