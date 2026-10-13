@@ -23,6 +23,7 @@ annotate_spectrum.py --context, formula_table.py, plot_spectrum.py, adduct_conte
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import os
 import re
 import sys
@@ -119,7 +120,15 @@ def _xic_value(mz: np.ndarray, inten: np.ndarray, target: float, ppm: float) -> 
 
 # --------------------------------------------------------------------------- main work
 
-def extract(mzml_path: str, scan: int, out_dir: str, rt_window_seconds: float = 10.0) -> dict:
+def _utc_now() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def extract(mzml_path: str, scan: int, out_dir: str, rt_window_seconds: float = 10.0,
+            started_at: str | None = None) -> dict:
+    """`started_at` (UTC ISO) is when the annotation began; default: now. The report's run time
+    is measured from it."""
+    started_at = started_at or _utc_now()
     timings = {}
     t0 = time.perf_counter()
     with spectrum_io.IndexedMzml(mzml_path) as reader:
@@ -199,6 +208,7 @@ def extract(mzml_path: str, scan: int, out_dir: str, rt_window_seconds: float = 
     payload = {
         "source_file": os.path.basename(mzml_path),
         "source_path": os.path.abspath(mzml_path),
+        "started_at": started_at,
         "scan": scan,
         "rt_window_seconds": rt_window_seconds,
         "target": key_for(target, "t"),
@@ -226,11 +236,15 @@ def main(argv=None) -> int:
     parser.add_argument("--mzml", required=True)
     parser.add_argument("--scan", type=int, required=True)
     parser.add_argument("--out-dir", default=".", help="where context_<scan>.json/.npz go (default: .)")
+    parser.add_argument("--started-at", help="UTC time the annotation started, e.g. 2026-10-12T21:03:05Z "
+                                             "(default: now); the report's run time is measured from it")
     parser.add_argument("--rt-window", type=float, default=10.0,
                         help="co-elution window in seconds (default: 10, as annotate_spectrum.py)")
     args = parser.parse_args(argv)
     try:
-        result = extract(args.mzml, args.scan, args.out_dir, args.rt_window)
+        if args.started_at:
+            dt.datetime.fromisoformat(args.started_at.replace("Z", "+00:00"))  # validate early
+        result = extract(args.mzml, args.scan, args.out_dir, args.rt_window, args.started_at)
     except (KeyError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

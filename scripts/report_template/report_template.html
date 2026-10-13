@@ -271,6 +271,7 @@
 
 <h1>Bile-Acid MS/MS Annotation Report</h1>
 <p class="subtitle">{{ source_file }} &mdash; Scan {{ scan_number }} | Generated with the {{ skill_name }} skill</p>
+{% if run_time_text %}<p class="subtitle run-time">{{ run_time_text }}</p>{% endif %}
 <hr class="titlebar-rule">
 {% if pdf_href %}<p class="pdf-download"><a href="{{ pdf_href }}" download>&#8681; Download this report as PDF</a></p>{% endif %}
 
@@ -524,7 +525,7 @@
 </div>
 {% endif %}
 
-<footer>{{ footer_text }}</footer>
+<footer>{{ footer_text }}{% if run_time_text %} {{ run_time_text }}.{% endif %}</footer>
 
 </body>
 </html>

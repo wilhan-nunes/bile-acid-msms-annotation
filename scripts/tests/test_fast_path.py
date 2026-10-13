@@ -310,6 +310,35 @@ def test_overflow_check_flags_a_wide_table():
     assert warnings and "Confirmatory" in warnings[0], warnings
 
 
+# --------------------------------------------------------------------------- run time
+
+def test_run_time_is_recorded_and_printed_in_the_report():
+    import datetime as dt
+
+    s = _run_fast_path()
+    ctx = _prefill()
+    started = ctx["annotation_started_at"]
+    assert started and started.endswith("Z")
+    now = dt.datetime.fromisoformat(started.replace("Z", "+00:00")) + dt.timedelta(minutes=3, seconds=12)
+    assert render_report.run_time_text(ctx, now=now).startswith("Run time: 3 min 12 s, start to finish")
+    assert render_report.run_time_text({}).startswith("Run time: not recorded")
+    assert "1 h 0 min 5 s" in render_report.run_time_text({"annotation_started_at": "2026-10-12T10:00:00Z"},
+                                                          now=dt.datetime(2026, 10, 12, 11, 0, 5, tzinfo=dt.timezone.utc))
+    html_path = os.path.join(s["out"], "report.html")
+    if os.path.exists(html_path):            # written by the PDF test
+        with open(html_path, encoding="utf-8") as handle:
+            assert "Run time:" in handle.read() and "start to finish" in open(html_path, encoding="utf-8").read()
+
+
+def test_started_at_is_taken_from_the_command_line():
+    s = _run_fast_path()
+    out = os.path.join(s["tmp"], "out2")
+    assert extract_context.main(["--mzml", s["mzml"], "--scan", str(TARGET_SCAN), "--out-dir", out,
+                                 "--started-at", "2026-10-12T21:03:05Z"]) == 0
+    assert context_cache.ContextCache(os.path.join(out, f"context_{TARGET_SCAN}.json")).meta["started_at"] \
+        == "2026-10-12T21:03:05Z"
+
+
 # --------------------------------------------------------------------------- A: setup
 
 def test_setup_env_installs_nothing_when_all_present():

@@ -220,6 +220,28 @@ def resolve_context(context: dict, palette: dict) -> dict:
     return context
 
 
+def run_time_text(context: dict, now=None) -> str:
+    """'Run time: 3 min 12 s, start to finish (…)', from annotation_started_at to now (render time)."""
+    import datetime as dt
+
+    started = context.get("annotation_started_at")
+    if not started:
+        return "Run time: not recorded (no annotation_started_at in the context)"
+    try:
+        t0 = dt.datetime.fromisoformat(str(started).replace("Z", "+00:00"))
+    except ValueError:
+        return f"Run time: not recorded (unreadable annotation_started_at {started!r})"
+    if t0.tzinfo is None:
+        t0 = t0.replace(tzinfo=dt.timezone.utc)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    seconds = max(0, int(round((now - t0).total_seconds())))
+    hours, rest = divmod(seconds, 3600)
+    minutes, secs = divmod(rest, 60)
+    span = (f"{hours} h {minutes} min {secs} s" if hours else f"{minutes} min {secs} s" if minutes else f"{secs} s")
+    return (f"Run time: {span}, start to finish (started {t0.strftime('%Y-%m-%d %H:%M:%S')} UTC, "
+            f"report rendered {now.astimezone(dt.timezone.utc).strftime('%Y-%m-%d %H:%M:%S')} UTC)")
+
+
 def caption_warning(context: dict, base_dir: str) -> str | None:
     """plot_spectrum.py writes <png>.json with the caption that matches the drawn zoom; warn when the
     context's spectrum_caption says something else (e.g. the figure was redrawn after prefill)."""
@@ -487,6 +509,8 @@ def main(argv=None) -> int:
     except ContextError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
+    context["run_time_text"] = run_time_text(context)
+    print(context["run_time_text"])
 
     with open(html_path, "w", encoding="utf-8") as handle:
         handle.write(render_html(context, args.template))

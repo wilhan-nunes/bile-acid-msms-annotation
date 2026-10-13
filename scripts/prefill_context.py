@@ -50,7 +50,7 @@ LOW_COLLISION_ENERGY = 44.0                 # annotate_spectrum.LOW_COLLISION_EN
 BORDERLINE_FRACTION = 0.10                  # a ratio within 10 % of a bound -> run --engine both
 H2O = 18.010565
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL_NAME = "bile-acid-msms-annotation-v4"
+SKILL_NAME = "bile-acid-msms-annotation"
 QUERY_SOURCE = "scripts/rules/massql_queries.yaml — [Mohanty2026-AC]"
 CORE_SOURCE = "carbon_count_massql_table.md — [TrackSheet], [Mohanty2026-AC]"
 
@@ -544,6 +544,7 @@ def build(prepass: dict, formula: dict, cache, image_src: str, caption: str, ski
     engine = "engine cross-checked" if "engine_comparison" in prepass else "pure evaluator"
     ctx = {
         "source_file": meta["source_file"], "scan_number": meta["scan"], "skill_name": skill_name,
+        "annotation_started_at": meta.get("started_at"),
         "precursor_rows": precursor_rows(prepass, cache, formula),
         "spectrum_image_src": image_src, "spectrum_caption": caption,
         "annotation_statement_prefix": TODO + " shorthand, e.g. C24oic(OH)3-<cargo>",

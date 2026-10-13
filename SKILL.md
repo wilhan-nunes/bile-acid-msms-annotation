@@ -1,5 +1,5 @@
 ---
-name: bile-acid-msms-annotation-v4
+name: bile-acid-msms-annotation
 description: "Annotate a query MS2/MS-MS spectrum (mzML or MGF plus a scan number, a TSV of m/z + intensity, or pasted m/z/intensity pairs) suspected to be a bile acid or bile alcohol, optionally with GNPS2 context: a molecular-network graphml, library matches, and a feature (quant) table with peak areas. Library matches are hypotheses, never ground truth. Identifies hydroxylation count, conjugate/cargo type, core carbon number, and (where evidence supports it) hydroxylation position and isomer identity, using diagnostic fragment ions and ratios from peer-reviewed literature, a specialist's lab notebook, and interview transcripts. Checks the dust region (m/z 100-250) before concluding a spectrum is not a bile acid. Every claim is cited and graded by confidence; reports \"cannot determine\" rather than guessing. Use whenever the user provides bile-acid-suspected MS2 peak data and asks for structural annotation/identification."
 ---
 
@@ -43,8 +43,9 @@ Every mechanical step is a bundled script; your job is Steps 1–9 of the reason
 marked `TODO:`. Work in one output folder (`OUT`) and run from `scripts/`:
 
 ```bash
+START=$(date -u +%Y-%m-%dT%H:%M:%SZ)                # the report's run time is measured from here
 bash setup_env.sh                                   # once per session: installs only what is missing (~1 s when nothing is)
-python3 extract_context.py --mzml <file.mzML> --scan <N> --out-dir OUT      # reads the mzML ONCE -> OUT/context_<N>.json/.npz
+python3 extract_context.py --mzml <file.mzML> --scan <N> --out-dir OUT --started-at "$START"   # reads the mzML ONCE
 python3 annotate_spectrum.py --context OUT/context_<N>.json \
     --json-out OUT/prepass.json --md-out OUT/prepass.md                     # pre-pass, both outputs in one run
 python3 formula_table.py --context OUT/context_<N>.json                     # OUT/formula_table.tsv/.json (+ S near-miss, offset, 34S)
@@ -74,6 +75,10 @@ XIC peak table on their own (prefill already places both). MGF or peak-list inpu
 - `render_report.py` refuses to render while any `TODO:` remains, and after writing the PDF it
   checks every table and figure against the page width and prints any overflow — fix the cell it
   names instead of rasterizing pages to look.
+- **Run time.** The report prints how long the annotation took, start to finish: from `--started-at`
+  (or, if omitted, when `extract_context.py` started) to the moment `render_report.py` renders it.
+  Prefill copies the start into `annotation_started_at`; for MGF or peak-list input set that field
+  yourself (UTC, e.g. `2026-10-12T21:03:05Z`) when you start, or the report says "not recorded".
 - Evidence ids are stable: prefill writes `C1…`, `X1…` in a fixed order and `_next_ids` gives the
   next free id, so add rows without renumbering.
 

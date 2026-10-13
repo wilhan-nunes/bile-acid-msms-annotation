@@ -50,7 +50,7 @@ One mzML read per scan, then everything works from the cache:
 | Script | Reads | Writes |
 |---|---|---|
 | `setup_env.sh` | — | missing packages only; reports the PDF engine |
-| `extract_context.py --mzml F --scan N --out-dir OUT` | the mzML (index lookup + one sequential pass) | `OUT/context_N.json` + `.npz`: target MS2, nearest MS1(s), ±10 s MS2, whole-run ±5 ppm XICs for [M+H]+/[M+NH4]+/[M+Na]+/[M+K]+/[M+H−H2O]+ with picked peaks, run length, instrument, isolation window, filter string, same-precursor MS2 |
+| `extract_context.py --mzml F --scan N --out-dir OUT [--started-at UTC]` | the mzML (index lookup + one sequential pass) | `OUT/context_N.json` + `.npz`: target MS2, nearest MS1(s), ±10 s MS2, whole-run ±5 ppm XICs for [M+H]+/[M+NH4]+/[M+Na]+/[M+K]+/[M+H−H2O]+ with picked peaks, run length, instrument, isolation window, filter string, same-precursor MS2 |
 | `annotate_spectrum.py --context OUT/context_N.json --json-out … --md-out …` | cache | pre-pass JSON + Markdown in one run (identical to the `--mzml` result) |
 | `formula_table.py --context …` | cache | `formula_table.tsv/.json`: C/H/N≤3/O/S≤2 formula per peak (calc m/z, ppm, RDBE, parity, N/S, runner-up within 5 ppm), sulfur near-miss, shared offset, ³⁴S, ¹³C and no-formula flags |
 | `adduct_context.py --context … --summary` | cache | ammonium state + Section 4 row + Section 8 XIC rows (stdout) |
@@ -234,6 +234,9 @@ outputs (`example_rendered.pdf` / `.html`) are checked in for reference.
   in the confirmatory or exclusionary table; the verdict `tier` is one of confirmed / probable /
   tentative / unresolved. `tree_evidence_warnings()` in `render_report.py` is the hook for softer,
   judgement-based checks (printed as warnings, never blocking).
+- **Run time**: printed under the title and in the footer — from `annotation_started_at` (set by
+  `extract_context.py --started-at`, copied by prefill) to the moment of rendering; "not recorded"
+  when the context has no start time.
 - **TODO gate**: any string containing `TODO:` (outside `_`-prefixed keys) stops the render with the
   list of fields still to fill.
 - **Overflow check**: after the PDF, the HTML is laid out at the PDF's content width (print CSS

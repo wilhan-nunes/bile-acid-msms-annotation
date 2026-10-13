@@ -32,7 +32,11 @@ confidence tier, report section or section number changed; the pre-pass JSON for
 - **SKILL.md.** Fast-path block; read `references/quick_rules.md` first and open full reference
   files only for the section a call depends on; no ad hoc scripts for what the scripts cover;
   never re-read the mzML after `extract_context.py`.
-- **Tests.** `scripts/tests/test_fast_path.py` (12): indexed reads, identical pre-pass, cache
+- **Run time in the report.** `extract_context.py --started-at` (default: its own start) records when
+  the annotation began; prefill copies it to `annotation_started_at`; the renderer prints
+  "Run time: …, start to finish" under the title and in the footer.
+- **Skill name** stays `bile-acid-msms-annotation` (no version suffix); versions live in this file.
+- **Tests.** `scripts/tests/test_fast_path.py` (14): indexed reads, identical pre-pass, cache
   contents, prefill fields and TODO gate, figure axes/colors/labels, Playwright PDF + overflow.
 
 ## v3.1 — 2026-10-12 (in progress, not yet pushed)
