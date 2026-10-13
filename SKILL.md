@@ -1,5 +1,5 @@
 ---
-name: bile-acid-msms-annotation
+name: bile-acid-msms-annotation-v4
 description: "Annotate a query MS2/MS-MS spectrum (mzML or MGF plus a scan number, a TSV of m/z + intensity, or pasted m/z/intensity pairs) suspected to be a bile acid or bile alcohol, optionally with GNPS2 context: a molecular-network graphml, library matches, and a feature (quant) table with peak areas. Library matches are hypotheses, never ground truth. Identifies hydroxylation count, conjugate/cargo type, core carbon number, and (where evidence supports it) hydroxylation position and isomer identity, using diagnostic fragment ions and ratios from peer-reviewed literature, a specialist's lab notebook, and interview transcripts. Checks the dust region (m/z 100-250) before concluding a spectrum is not a bile acid. Every claim is cited and graded by confidence; reports \"cannot determine\" rather than guessing. Use whenever the user provides bile-acid-suspected MS2 peak data and asks for structural annotation/identification."
 ---
 
@@ -15,8 +15,11 @@ This skill provides **rule-based, literature- and specialist-grounded annotation
 
 ## Reference files (load on demand, not all at once)
 
+**Read `references/quick_rules.md` first.** It lists every decision rule with its threshold and the file and section it comes from. Open a full reference file **only for the section a call actually depends on** — e.g. `dust_region_rules.md` §5a when ranking cargo candidates, `stereochemistry_and_caveats.md` §2a when a 0.016–0.021 Da miss appears — rather than reading every file end to end.
+
 | File | Use for |
 |---|---|
+| `references/quick_rules.md` | **Read first.** One-page checklist of every rule: threshold + file/section to open when a call depends on it |
 | `references/citations.md` | Source tags and confidence-tier definitions — read once at the start of any annotation session |
 | `references/diagnostic_core_ions.md` | Step 1–2: confirming bile-acid core, hydroxylation count, ketone-mimicry, bile-alcohol confound |
 | `references/conjugate_fragments.md` | Step 3: taurine/glycine/amino-acid/polyamine/sulfate/glucuronide cargo identification |
@@ -34,16 +37,59 @@ This skill provides **rule-based, literature- and specialist-grounded annotation
 
 Several source documents ship alongside these: `assets/ac5c05677_si_002.xlsx` (the published MassQL query table with per-step FDR/FNR, for borderline calls), `assets/structures.pdf` (core skeleton diagrams), `assets/bax-plate-extractions/` (BAXplate sample-manifest scan + prior transcription CSVs), `assets/precursor-tables/` (precursor-mass reference-table scan + prior transcription CSVs, including the taurine-conjugate fragment ladders — see `references/citations.md`'s `[Notebook-PrecursorTables]` entry before citing), and `assets/orbitrap-library/` (two bile-acid-only Orbitrap MGF libraries, real MS2 spectra matched to the raw mzML runs — see `references/citations.md`'s `[OrbitrapLibrary]` and `[OrbitrapLibrary-RTOrder]` entries; the latter also backs the RT-order corroboration check, `references/stereochemistry_and_caveats.md` §1b). Other sources cited in `citations.md` live outside this skill and may not be present — see that file's "What ships with this skill" section before pointing a user at one.
 
-## Deterministic pre-pass — run this first
+## Fast path — run this first, in this order
+
+Every mechanical step is a bundled script; your job is Steps 1–9 of the reasoning and the fields
+marked `TODO:`. Work in one output folder (`OUT`) and run from `scripts/`:
+
+```bash
+bash setup_env.sh                                   # once per session: installs only what is missing (~1 s when nothing is)
+python3 extract_context.py --mzml <file.mzML> --scan <N> --out-dir OUT      # reads the mzML ONCE -> OUT/context_<N>.json/.npz
+python3 annotate_spectrum.py --context OUT/context_<N>.json \
+    --json-out OUT/prepass.json --md-out OUT/prepass.md                     # pre-pass, both outputs in one run
+python3 formula_table.py --context OUT/context_<N>.json                     # OUT/formula_table.tsv/.json (+ S near-miss, offset, 34S)
+python3 plot_spectrum.py --context OUT/context_<N>.json --evidence OUT/prepass.json   # OUT/spectrum_<N>.png (Section 2)
+python3 prefill_context.py --prepass OUT/prepass.json --formula OUT/formula_table.json \
+    --context OUT/context_<N>.json --out OUT/ctx.json                       # every mechanical field filled; the rest "TODO:"
+#   -> reason through Steps 1-9 below; fill ONLY the TODO fields in OUT/ctx.json and add rows from _next_ids;
+#      place every item in _agent_notes (pre-pass "unresolved" -> Section 6); then delete _agent_notes if you like
+#   -> if you highlighted new ions, redraw:  plot_spectrum.py --context ... --evidence OUT/ctx.json
+python3 report_template/render_report.py --context OUT/ctx.json --out OUT/report_<N>   # PDF + HTML + overflow check
+```
+
+`adduct_context.py --context OUT/context_<N>.json --summary` prints the ammonium state and the
+XIC peak table on their own (prefill already places both). MGF or peak-list input: run
+`annotate_spectrum.py --mgf …/--peaks …` directly — the cache, formula table and figure need an mzML.
+
+**Rules for the fast path:**
+
+- **Do not write ad hoc scripts for anything these scripts cover** — formula assignment, sulfur
+  checks, XICs, ammonium, the figure, evidence rows, the validation and parity text, rendering.
+  If a bundled script is wrong or missing something, say so and fix the script; do not work
+  around it with a one-off.
+- **Do not re-read the mzML after `extract_context.py` has run.** Everything later reads the cache.
+- **`--engine pure` is the default.** Run `annotate_spectrum.py --context … --engine both` only when a
+  tree call is borderline (an observed ratio within 10% of a bound — prefill puts a note in
+  `_agent_notes`) or when the user asks.
+- `render_report.py` refuses to render while any `TODO:` remains, and after writing the PDF it
+  checks every table and figure against the page width and prints any overflow — fix the cell it
+  names instead of rasterizing pages to look.
+- Evidence ids are stable: prefill writes `C1…`, `X1…` in a fixed order and `_next_ids` gives the
+  next free id, so add rows without renumbering.
+
+## Deterministic pre-pass — what it runs and how to read it
 
 `scripts/` executes the validated MassQL rule sets directly, so the count/class/isomer steps
 come from code rather than from reading peaks by eye. **Always run it before starting the
-reasoning workflow below**, whatever the input format:
+reasoning workflow below**, whatever the input format (the Fast path above runs it from the cache):
 
 ```bash
 cd .claude/skills/bile-acid-msms-annotation/scripts
 
-# mzML + scan number — preferred: this is the only mode that can determine the ion form
+# from the extract_context cache — preferred (the mzML is not read again)
+python3 annotate_spectrum.py --context OUT/context_<N>.json --json-out OUT/prepass.json --md-out OUT/prepass.md
+
+# mzML + scan number directly (indexed: only the scan, nearest MS1 and the ±10 s MS2 are read)
 python3 annotate_spectrum.py --mzml <file.mzML> --scan <N> --markdown
 
 # MGF + scan number
@@ -101,7 +147,8 @@ already in the catalog), step 7 (validation pass), step 8 (structural descriptio
 - A `chimeric` flag means paths in more than one hydroxylation category were satisfied —
   check the co-eluting MS2 before treating the spectrum as one compound.
 - `--engine both` cross-checks the transparent evaluator against the reference `massql`
-  engine. If it reports a disagreement, the calls are unverified — say so rather than
+  engine. Run it only for a borderline tree call (a ratio within 10% of a bound) or when the
+  user asks. If it reports a disagreement, the calls are unverified — say so rather than
   picking one engine's answer.
 
 ## Input handling
@@ -159,19 +206,19 @@ Work through these steps in order; each step's output feeds the next, and each s
 
 ## Output format — the report is a PDF built from the template
 
-**Every report uses `scripts/report_template/report_template.html` as its outline, and the deliverable is the PDF.** Do not hand-write a different layout, and do not answer with the report body pasted into chat instead of the file. Build a context JSON in the shape of `scripts/report_template/example_context.json` (a complete worked report for scan 2588) and render it:
+**Every report uses `scripts/report_template/report_template.html` as its outline, and the deliverable is the PDF.** Do not hand-write a different layout, and do not answer with the report body pasted into chat instead of the file. Start from `prefill_context.py`'s output (Fast path), which already has the shape of `scripts/report_template/example_context.json` (a complete worked report for scan 2588) with every mechanical field filled; fill the `TODO:` fields and render it. Multi-ion evidence rows give **lists** for `mz`, `pct_base`, `assignment`, `calc` and `ppm` (one value per ion, drawn stacked in one cell) instead of `a / b` strings:
 
 ```bash
 python3 scripts/report_template/render_report.py --context <ctx.json> --out <report-stem>
 # writes <report-stem>.pdf (the default deliverable) and <report-stem>.html (its source)
 ```
 
-Give the user the **PDF** path first; the HTML is the source and carries a "Download this report as PDF" link. The PDF is made by headless Chrome/Chromium (or WeasyPrint as a fallback). If no engine is available the command exits non-zero and says so — report that plainly ("PDF could not be produced: …"), never present the HTML as if it were the PDF. `--html-only` exists for deliberate opt-out only; use it only if the user asks. The renderer also rejects an inconsistent context (unknown evidence id, unknown color role, missing decision tree) instead of producing a misleading report — fix the context rather than working around the error.
+Give the user the **PDF** path first; the HTML is the source and carries a "Download this report as PDF" link. The PDF is made by headless Chrome/Chromium — found on PATH, as an app bundle, or as a Playwright-installed Chromium (`/opt/pw-browsers`, `$PLAYWRIGHT_BROWSERS_PATH`) — or WeasyPrint as a fallback. After the PDF it runs the overflow check and prints any table or figure wider than the page; fix those cells and re-render rather than inspecting pages by eye. If no engine is available the command exits non-zero and says so — report that plainly ("PDF could not be produced: …"), never present the HTML as if it were the PDF. `--html-only` exists for deliberate opt-out only; use it only if the user asks. The renderer also rejects an inconsistent context (unknown evidence id, unknown color role, missing decision tree) instead of producing a misleading report — fix the context rather than working around the error.
 
 ### Sections (numbering is fixed — Section 9 is always the decision tree)
 
 1. **Precursor / input summary** — precursor m/z, given-or-measured adduct/mode, collision energy, how each was obtained.
-2. **Annotated MS/MS spectrum** — highlighted diagnostic ions colored by palette role (below); unassigned peaks in gray.
+2. **Annotated MS/MS spectrum** — one PNG from `scripts/plot_spectrum.py`, two full-width panels stacked: **top**, the full range (lowest peak to precursor + ~20, relative intensity 0–130%) with a dotted line at the precursor, titled "Scan N, RT x min — full range, precursor m/z adduct (measured|assumed)"; **bottom**, the dust region and core pair (default m/z 95 to the upper core-pair ion + ~8; `--zoom LO HI`) on its own y scale. Highlighted ions take their role color from the palette (unassigned peaks: `unassigned_peak_color`) and carry vertical 4-decimal labels in that color; the legend lists only the roles present plus "Unassigned". `spectrum_caption` is the script's caption ("Scan N (RT …, precursor …). Top: full range. Bottom: m/z LO–HI on its own scale, where the cargo ions and the ring-derived "dust" sit. Colors follow the shared palette; gray stems are unassigned peaks.").
 3. **Proposed annotation** — class/name plus an aspect table (one call per aspect; for cargo aspects give only the call and point to the cargo-evidence rows, e.g. "see A9–A12" — the alternatives live in Section 4), each aspect with a **confidence tier**: `confirmed` (paper-validated FDR or exact-mass-verified match) / `probable` (multiple specialist-heuristic rules agree, no contradicting evidence) / `tentative` (single weak rule or partial evidence) / `unresolved` (insufficient or conflicting evidence — no annotation given).
 4. **Evidence tables** — *confirmatory* (one row per diagnostic ion/ratio: observed → calculated m/z, ppm, interpretation, source tag such as `[Mohanty2026-AC]`, `[Notebook p.21]`, `[Specialist heuristic]`) and *exclusionary* (what was not observed or failed, and what that rules out), plus a third table, **cargo evidence** (`cargo_evidence_groups`, rows `A1…`), and the step-7 validation pass. **Every row carries an `id` (`C1…` confirmatory, `X1…` exclusionary, `A1…` cargo) and a `role`.**
    The **cargo-evidence table** compiles everything about what is attached to the bile acid in one place, so cargo possibilities are not scattered between Sections 3 and 6. Organise it as one group per question the cargo raises, in order — typically (1) cargo composition (elemental formula), (2) residue bound directly to the bile acid, (3) the bond to the bile acid (C-24 amide vs ring ester), then, for multi-unit cargos, the bond between units and (5) the identity of each unresolved unit. Each group header carries the group's call and tier. Each row is one candidate with: `candidate`, `formula` (or a one-line descriptor, e.g. its count of free acidic groups for the §5a ammonium ranking), `for_text`/`for_refs` and `against_text`/`against_refs` (short reasons plus the C/X ids they rest on — the renderer rejects ids that don't exist), `status` (`supported` / `favoured` / `possible` / `disfavoured` / `unresolved`) and `tier`. **Only candidates still in play are listed: a candidate that is ruled out stays in the exclusionary table only** (the renderer rejects `status: ruled_out`), and a disfavoured candidate that becomes ruled out (e.g. the mobile phase is confirmed to contain ammonium) moves there. Use as few groups as the cargo needs — a plain taurine conjugate needs just composition and bond (see `example_context.json`); a free bile acid has no cargo table. Section 9 tree leaves may cite `A` ids.
@@ -200,7 +247,7 @@ The dust / verdict / ammonium / GNPS2 results fit the existing sections:
 
 `scripts/report_template/spectrum_palette.json` is the single source of truth for color: each ion family has a **role** (`core`, `base_peak`, `cargo`, `position_indicator`, `cluster_ratio`, `isomer_ratio`, `dring`, plus `structure` and `excluded` for scaffolding and ruled-out classes). The rules:
 
-- **Draw the Section 2 spectrum with the palette.** Color each highlighted ion by the role of the evidence row that uses it (unassigned peaks: the palette's `unassigned_peak_color`). Never invent a new color for a figure or write a hex code in a context — the renderer resolves every color from the palette, which is what keeps Sections 2, 4 and 9 matching.
+- **Draw the Section 2 spectrum with the palette** — `plot_spectrum.py` does it: each highlighted ion takes the role of the evidence row that uses it (pass the final context as `--evidence`; rows with `"in_figure": false` — dust count, ion form, precursor arithmetic — are skipped), unassigned peaks the palette's `unassigned_peak_color`. Never invent a new color for a figure or write a hex code in a context — the renderer resolves every color from the palette, which is what keeps Sections 2, 4 and 9 matching.
 - **Tag each evidence row with its `role`**; the row's `Ref` chip in Section 4 takes that color.
 - **Build the tree as root → branches → leaves**: a branch for *core identity & conjugate*, one for *hydroxylation position*, and one for *alternatives ruled out*. Each leaf is a labeled node for one key fragment or decision rationale, with a `role`, a `verdict` (`pass` ✓ supports the annotation, `excluded` ⊘ alternative ruled out — drawn dashed, `neutral` – context only, `fail` ✗ a test failed), a one-line `detail`, and an `evidence` list of the `C`/`X` ids it stands on. A node with no evidence ids is a claim with no citation — do not add one.
 - **The verdict box at the bottom of the tree carries the overall `tier`** from Section 3 — never a tier the tables don't support. Anything in Section 6's unresolved list stays unresolved in the tree; do not draw a confident leaf for it.

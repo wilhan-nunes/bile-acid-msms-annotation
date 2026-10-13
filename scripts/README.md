@@ -12,7 +12,7 @@ reports the evidence behind every match.
 ## Install
 
 ```bash
-pip install massql pyteomics pyyaml numpy pandas
+bash setup_env.sh      # checks pyteomics massql pyyaml numpy pandas jinja2 matplotlib; installs only what is missing
 ```
 
 Python 3.9: the newest `pyteomics` releases use 3.10+ syntax and fail on import; `pip install pyteomics==4.7.5` works (this is how the tests were run). The GNPS2 and dust modules need only the standard library and numpy.
@@ -42,6 +42,25 @@ the behaviour — no code change needed.
 Runs the tests and refuses to build if they fail, so a bundle can never ship a
 broken evaluator. Excludes `.git`, `__pycache__` and previous bundles. The
 result is self-contained: unpack it anywhere and the CLIs work.
+
+## Fast path (v4)
+
+One mzML read per scan, then everything works from the cache:
+
+| Script | Reads | Writes |
+|---|---|---|
+| `setup_env.sh` | — | missing packages only; reports the PDF engine |
+| `extract_context.py --mzml F --scan N --out-dir OUT` | the mzML (index lookup + one sequential pass) | `OUT/context_N.json` + `.npz`: target MS2, nearest MS1(s), ±10 s MS2, whole-run ±5 ppm XICs for [M+H]+/[M+NH4]+/[M+Na]+/[M+K]+/[M+H−H2O]+ with picked peaks, run length, instrument, isolation window, filter string, same-precursor MS2 |
+| `annotate_spectrum.py --context OUT/context_N.json --json-out … --md-out …` | cache | pre-pass JSON + Markdown in one run (identical to the `--mzml` result) |
+| `formula_table.py --context …` | cache | `formula_table.tsv/.json`: C/H/N≤3/O/S≤2 formula per peak (calc m/z, ppm, RDBE, parity, N/S, runner-up within 5 ppm), sulfur near-miss, shared offset, ³⁴S, ¹³C and no-formula flags |
+| `adduct_context.py --context … --summary` | cache | ammonium state + Section 4 row + Section 8 XIC rows (stdout) |
+| `plot_spectrum.py --context … --evidence prepass.json\|ctx.json [--zoom LO HI]` | cache | `spectrum_N.png` (two stacked panels) + `.json` sidecar with labels and caption |
+| `prefill_context.py --prepass … --formula … --context … --out ctx.json` | the three above | report context with every mechanical field filled, `TODO:` elsewhere, `_next_ids`, `_agent_notes` |
+| `report_template/render_report.py --context ctx.json --out stem` | context | PDF + HTML; refuses any `TODO:`; prints overflow warnings |
+
+`spectrum_io.IndexedMzml` gives random access through pyteomics' byte-offset index;
+`annotate_spectrum.py --mzml` uses it too, so even without the cache only the target scan, the
+nearest MS1 and the MS2 scans inside the co-elution window are parsed.
 
 ## CLIs
 
@@ -174,6 +193,7 @@ discriminate within it. The reports say so explicitly.
 ```bash
 python3 tests/test_all.py         # or: pytest tests/
 python3 tests/test_dust_gnps2.py  # dust, ammonium, GNPS2 inputs, reconciliation
+python3 tests/test_fast_path.py   # v4 fast path end to end on a synthetic mzML (indexed reads, prefill, figure, PDF)
 ```
 
 `test_all.py` (26 tests): catalog integrity, one pass/fail pair per query directive at its
@@ -203,7 +223,8 @@ writes `<report-stem>.pdf` (the default deliverable) and `<report-stem>.html`.
 outputs (`example_rendered.pdf` / `.html`) are checked in for reference.
 
 - **PDF engine**: headless Chrome/Chromium/Edge (found via `$BILE_ACID_CHROME`, `PATH`,
-  or the macOS app bundles), else WeasyPrint. With neither, the command exits 2, keeps the
+  the macOS app bundles, or a Playwright Chromium under `/opt/pw-browsers`,
+  `$PLAYWRIGHT_BROWSERS_PATH` or `~/.cache/ms-playwright`), else WeasyPrint. With neither, the command exits 2, keeps the
   HTML, and says no PDF was produced. `--html-only` opts out on purpose.
 - **Colors** come from `report_template/spectrum_palette.json` (role -> hex). The annotated
   spectrum, the `Ref` chips in the Section 4 evidence tables, and the Section 9 decision-tree
@@ -213,4 +234,10 @@ outputs (`example_rendered.pdf` / `.html`) are checked in for reference.
   in the confirmatory or exclusionary table; the verdict `tier` is one of confirmed / probable /
   tentative / unresolved. `tree_evidence_warnings()` in `render_report.py` is the hook for softer,
   judgement-based checks (printed as warnings, never blocking).
+- **TODO gate**: any string containing `TODO:` (outside `_`-prefixed keys) stops the render with the
+  list of fields still to fill.
+- **Overflow check**: after the PDF, the HTML is laid out at the PDF's content width (print CSS
+  applied) in headless Chrome and every table/figure wider than the page is printed
+  (`--no-overflow-check` to skip). Multi-ion rows pass lists for `mz`/`pct_base`/`assignment`/
+  `calc`/`ppm`; the template stacks them in one cell.
 - Tests: `python3 tests/test_report.py` (needs only jinja2).

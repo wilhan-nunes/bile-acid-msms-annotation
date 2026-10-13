@@ -221,11 +221,22 @@ def plot(cache, evidence: dict, out_png: str, zoom=None, palette_path: str = DEF
     fig.tight_layout()
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
     fig.savefig(out_png, dpi=DPI)
+    # What was actually drawn (read back from the artists, for the tests and the sidecar).
+    from matplotlib.colors import to_hex
+    drawn = set()
+    for ax in fig.axes:
+        for coll in ax.collections:
+            drawn |= {to_hex(c) for c in coll.get_colors()}
+        for line in ax.lines:
+            drawn.add(to_hex(line.get_color()))
+        for text in ax.texts:
+            drawn.add(to_hex(text.get_color()))
+    n_axes = len(fig.axes)
     plt.close(fig)
 
     unmatched = [m for m in evidence if not any(abs(mz[i] - m) <= MATCH_DA for i in roles)]
     info = {
-        "png": out_png, "n_axes": 2, "zoom": list(zoom),
+        "png": out_png, "n_axes": n_axes, "zoom": list(zoom), "drawn_colors": sorted(drawn),
         "colors_used": sorted({palette["roles"][r]["color"] for r in roles.values()}
                               | {palette["unassigned_peak_color"], struct}),
         "labels_top": [round(float(mz[i]), 4) for i in sorted(labelled, key=lambda i: mz[i])],
