@@ -159,7 +159,49 @@ corroboration (not from the expert): the ³⁴S A+2 peak at +1.9958 Da, ~4.5% pe
 ¹³C₂ (+2.0067). Existing sulfate guidance (SO3 loss, 97/80 in negative mode) is unchanged and
 cross-referenced.
 
-### Files changed (all of v3.1; full test suite: 135 passed)
+### Refinements from report reviewers (Oct 12 2026)
+
+**Source.** `[Report reviewers, Oct 12 2026]` — readers of the v3 reports.
+
+**1. Dust region at lower collision energy.** Reports had treated HCD 35 (below the NCE ≈ 44–45
+at which the dust rules were characterised) as a reason to discount the dust. New rule: always
+evaluate the dust region, at every energy. At lower energy expect fewer and weaker ions and some
+ratio shift, but still count and read them, report the hints, and state the energy next to every
+dust-based call. Lower energy is a caveat, not a tier change; lower a tier only when the dust
+evidence itself is thin. A sparse dust region at low energy is not evidence against a bile acid.
+The pre-pass now adds this caveat when the collision energy is below 44.
+
+**2. Ammonium adduct as a negative-charge consistency check.**
+- Mobile phase not stated → do not ask; assume some ammonium is present (most
+  acetonitrile-containing buffers carry some) and say it was assumed. Only a mobile phase known
+  to lack ammonium makes an absent adduct uninformative.
+- Present `[M+NH4]+` suggests a group that can carry a negative charge: free carboxylate,
+  taurine SO3⁻ (or another sulfonate), sulfate, phosphate. Absent suggests a blocked carboxylate
+  and no taurine/sulfate/phosphate.
+- A trend, used as a consistency check against the annotation: adduct absent but a free COOH,
+  sulfate or phosphate in the annotation → flag; adduct present but everything blocked → flag;
+  taurine conjugate without an adduct → note only (Notebook p.24), no flag. Flags never change a
+  tier.
+- §5a candidate ranking keeps its strength: free-acid candidates are ruled out only when ammonium
+  is confirmed; with ammonium assumed they are disfavoured.
+
+### Files changed (all of v3.1; full test suite: 141 passed)
+- `references/stereochemistry_and_caveats.md` — §4: dust always evaluated at lower collision
+  energy (caveat, not a skip or tier change); §5 pitfall updated for the assumed mobile phase.
+- `references/hydroxylation_position_rules.md` — collision-energy pointer at the top.
+- `references/dust_region_rules.md` — §5 scope (sulfonate, sulfate, phosphate), mobile phase
+  assumed when unstated, new item 5 consistency-check table; §5a table rows reworded
+  (confirmed vs assumed ammonium; no longer asks).
+- `references/conjugate_fragments.md` — §"Ammonium adducts": reviewers' refinement and taurine
+  exception.
+- `scripts/adduct_context.py` — "unknown" mobile phase reported as assumed present;
+  new `ammonium_consistency()`.
+- `scripts/annotate_spectrum.py` — low-collision-energy note; CLI help for
+  `--mobile-phase-ammonium`.
+- `scripts/tests/test_dust_gnps2.py` — 6 new tests (assumed mobile phase, consistency flags,
+  taurine note, low collision energy).
+- `references/citations.md`, `scripts/README.md`, `SKILL.md` (input handling, Step 3 collision
+  energy, pre-pass reading notes, placement table, "When to ask").
 - `references/hydroxylation_position_rules.md` — §D 209 row rewritten; new §D.1; §E item 3.
 - `references/stereochemistry_and_caveats.md` — new §2a sulfur near-miss check with the delta
   table and the ³⁴S check.

@@ -4,6 +4,8 @@ This is the hardest and most valuable part of the annotation process: localizing
 
 *Polarity scope: positive mode (see `stereochemistry_and_caveats.md` §6). For the "is this a bile acid at all?" test that runs before this file, see `dust_region_rules.md`.*
 
+*Collision energy:* the dust region is evaluated at **every** collision energy; below NCE ≈ 44–45 (e.g. HCD 35) it is read with a stated caveat, not skipped (`stereochemistry_and_caveats.md` §4).
+
 The specialist calls the low-intensity, low-m/z region (roughly **m/z 80–300** descriptively; the counting window used for the bile-acid-consistency test is **100–250**, see `dust_region_rules.md` §1) "the dust." It ranges from A-ring-only fragments (smallest) up through combined A/B/C/D-ring fragments (largest), because the steroid core fragments progressively from the D-ring end toward the A-ring end with increasing collision energy. **[Specialist heuristic — Transcript-UCSD9]**. [Mohanty2026-AC] independently formalized part of this same region into a validated MassQL decision tree using **low-intensity ion-pair intensity ratios** (ions <20 Da apart, so ratios are robust across collision energy/instrument) — this is the paper's central innovation and is the highest-confidence source in this file.
 
 ## A. The 157/159/161 fragment cluster (core diagnostic triplet)

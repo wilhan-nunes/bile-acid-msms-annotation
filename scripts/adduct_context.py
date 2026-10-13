@@ -32,7 +32,8 @@ carry a free acidic group (free -COOH, -SO3H, ...), counted on the whole intact 
   favoured      present (unless a group common to all candidates explains the adduct)
   not_affected  absent but uninformative, ambiguous, not assessable, not applicable
 
-Blocked candidates (esters, amides, lactones) move the opposite way. The inference on
+Blocked candidates (esters, amides, lactones) move the opposite way. An unstated mobile phase ("unknown") is
+assumed to contain some ammonium [report reviewers, Oct 12 2026]. The inference on
 its own is `tentative`; the §5a table gives the tier of the ranking. It never names a
 substituent -- choosing among blocked candidates needs fragment evidence.
 """
@@ -210,8 +211,9 @@ def assess_ammonium(precursor_mz: Optional[float],
             result.free_acid_candidates = ("ruled_out" if mobile_phase_ammonium == "yes" else "disfavoured")
             if mobile_phase_ammonium == "unknown":
                 result.caveats.append(
-                    "mobile-phase ammonium not stated: if the mobile phase has no ammonium source, this "
-                    "absence means nothing -- confirm before relying on it")
+                    "mobile-phase ammonium not stated: assumed present (most acetonitrile-containing "
+                    "buffers carry some) -- say so in the report; if the mobile phase in fact lacks "
+                    "ammonium, this absence means nothing")
         if quant_searchable and not ms1_searchable:
             result.caveats.append("searched the feature table only (no usable MS1)")
     else:
@@ -219,3 +221,50 @@ def assess_ammonium(precursor_mz: Optional[float],
         result.inference = ("Not assessable: no MS1 scan containing the precursor and no feature table entry "
                             "for it. Nothing is inferred from the absence of an ammonium adduct.")
     return result
+
+
+# --------------------------------------------------------------------------
+# Consistency check against the annotation (dust_region_rules.md §5 item 5)
+# [report reviewers, Oct 12 2026]: a present [M+NH4]+ suggests a group that can carry a
+# negative charge (free carboxylate, taurine SO3-, other sulfonate, sulfate, phosphate);
+# an absent one suggests none. A trend used as a consistency check, never as proof.
+# --------------------------------------------------------------------------
+
+ACIDIC_GROUPS = ("free_carboxylate", "taurine", "sulfonate", "sulfate", "phosphate")
+
+
+def ammonium_consistency(assessment: AmmoniumAssessment, acidic_groups) -> dict:
+    """Compare the ammonium state with the acidic groups in the proposed annotation.
+
+    `acidic_groups`: iterable of names from ACIDIC_GROUPS present in the annotated structure
+    (empty when every acidic group is blocked). Returns {"status", "message"} where status is
+    "flag" (inconsistency to look at), "note" (taurine exception), "consistent" or
+    "not_applicable". Never changes a tier.
+    """
+    groups = set(acidic_groups)
+    unknown = groups - set(ACIDIC_GROUPS)
+    if unknown:
+        raise ValueError(f"unknown acidic group(s) {sorted(unknown)}; use {ACIDIC_GROUPS}")
+
+    if assessment.state == "absent" and assessment.informative:
+        flagged = groups & {"free_carboxylate", "sulfonate", "sulfate", "phosphate"}
+        if flagged:
+            return {"status": "flag",
+                    "message": ("No [M+NH4]+ among the co-eluting ions, but the annotation carries "
+                                + ", ".join(sorted(flagged)) + ", which would usually show one. "
+                                "Inconsistency to look at (a trend, not proof); no tier change.")}
+        if "taurine" in groups:
+            return {"status": "note",
+                    "message": ("No [M+NH4]+ for a taurine conjugate: taurine conjugates do not always "
+                                "show NH4+ adducts (Notebook p.24). Noted, not flagged.")}
+        return {"status": "consistent",
+                "message": "No [M+NH4]+ and no free acidic group in the annotation: consistent."}
+    if assessment.state == "present":
+        if not groups:
+            return {"status": "flag",
+                    "message": ("[M+NH4]+ present, but every acidic group in the annotation is blocked. "
+                                "Inconsistency to look at (a trend, not proof); no tier change.")}
+        return {"status": "consistent",
+                "message": "[M+NH4]+ present and the annotation carries a group that can hold a negative charge."}
+    return {"status": "not_applicable",
+            "message": "Ammonium result not informative here; no consistency check."}

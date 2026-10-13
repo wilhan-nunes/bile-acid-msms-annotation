@@ -41,6 +41,10 @@ import tree_classifier
 import verdict as verdict_mod
 
 
+
+# Dust rules were characterised at NCE ~44-45; below this the dust is still read, with a caveat.
+LOW_COLLISION_ENERGY = 44.0
+
 def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
              rt_window_seconds: float = 10.0,
              gnps2: "gnps2_context.GNPS2Inputs" = None,
@@ -229,6 +233,18 @@ def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dus
             "Collision energy unknown -- the dust-region intensity ratios are "
             "collision-energy dependent, so ratio-based isomer calls carry extra uncertainty."
         )
+    else:
+        try:
+            energy = float(spectrum.collision_energy)
+        except (TypeError, ValueError):
+            energy = None
+        if energy is not None and energy < LOW_COLLISION_ENERGY:
+            notes.append(
+                f"Collision energy {energy:g} is below the NCE ~44-45 at which the dust rules were "
+                "characterised. The dust region was still evaluated: expect fewer and weaker dust ions "
+                "and some ratio shift; report what is there with this caveat. Lower energy alone does "
+                "not lower a tier (stereochemistry_and_caveats.md §4)."
+            )
 
     if verdict is not None and label == verdict_mod.UNRESOLVED:
         notes.append("Bile-acid consistency verdict: unresolved -- " + verdict.reason
@@ -531,8 +547,10 @@ def build_parser() -> argparse.ArgumentParser:
                       help="GNPS2 feature/row ID of this spectrum, if known (otherwise matched on "
                            "precursor m/z + RT)")
     parser.add_argument("--mobile-phase-ammonium", choices=["yes", "no", "unknown"], default="unknown",
-                        help="does the mobile phase supply ammonium? A missing ammonium adduct is only "
-                             "informative if it does (default: unknown, reported as a caveat)")
+                        help="does the mobile phase supply ammonium? yes = confirmed; unknown (default) = "
+                             "not stated, assumed present (most acetonitrile buffers carry some) and "
+                             "reported as assumed; no = known to lack ammonium, so a missing adduct "
+                             "means nothing")
     parser.add_argument("--dust-min-ions", type=int, default=dust_region.DustParams.min_ions,
                         help="ring-derived ions required in the dust window (default: %(default)s)")
     parser.add_argument("--dust-min-intensity", type=float, default=dust_region.DustParams.min_relative_intensity,

@@ -78,7 +78,7 @@ python annotate_spectrum.py --mgf feature.mgf --scan 122 \
 | `--library-hits` | GNPS2 library-search TSV/CSV (`query_scan`, `NAME`, `cosine`, `matched_peaks`, `ADDUCT`, …) or the older `#Scan#`/`Compound_Name`/`MQScore` layout | a hypothesis, never the annotation |
 | `--graphml` | GNPS2 network export | streamed (a real 72 MB file loads in <1 s); with a known feature only its edges are kept |
 | `--feature-id` | the spectrum's feature/row ID | otherwise matched on MGF scan number (verified against the precursor m/z), then precursor m/z + RT; ambiguity is reported, not resolved |
-| `--mobile-phase-ammonium yes\|no\|unknown` | whether the mobile phase supplies ammonium | an absent ammonium adduct is only informative if it does; also decides whether free-acid candidates are `ruled_out` (yes) or only `disfavoured` (unknown) |
+| `--mobile-phase-ammonium yes\|no\|unknown` | whether the mobile phase supplies ammonium: `yes` confirmed; `unknown` (default) = not stated, **assumed present** and reported as assumed; `no` = known to lack it | an absent adduct is uninformative only with `no`; free-acid candidates are `ruled_out` with `yes`, only `disfavoured` with `unknown` |
 | `--dust-min-ions`, `--dust-min-intensity` | dust-test parameters | defaults 7 and 0.01 (fraction of base peak) — working defaults, see `references/citations.md` |
 
 Join key (checked on one real GNPS2 job): graphml node id = quant `row ID` = library-hit `query_scan`. Adduct labels are normalised (`[M+NH3+H]1+` → `[M+NH4]+`).
@@ -138,7 +138,7 @@ Runs before any count/class/isomer call (rules: `references/dust_region_rules.md
 | Module | Does |
 |---|---|
 | `dust_region.py` | assigns C/H/N/O/S formulas to peaks in m/z 100–250 (¹³C peaks set aside first; odd-mass C/H/O ions = ring-derived; even-mass N/S ions = cargo-like; no-formula peaks = outliers); classifies the precursor free/conjugated by mass arithmetic; applies the leak-vs-cargo outlier policy; **sulfur near-miss helpers** (`swap_deltas`, `sulfur_near_miss`, `systematic_offset`, `s34_check` — `stereochemistry_and_caveats.md` §2a) |
-| `adduct_context.py` | ammonium adduct among co-eluting ions: present / absent / ambiguous / not_assessable / not_applicable (negative mode), with mobile-phase caveat, plus `free_acid_candidates` (ruled_out / disfavoured / favoured / not_affected) for ranking candidate structures, `dust_region_rules.md` §5a |
+| `adduct_context.py` | ammonium adduct among co-eluting ions: present / absent / ambiguous / not_assessable / not_applicable (negative mode), with mobile-phase caveat, plus `free_acid_candidates` (ruled_out / disfavoured / favoured / not_affected) for ranking candidate structures, `dust_region_rules.md` §5a; `ammonium_consistency()` compares the result with the annotation's acidic groups (flag / note for taurine / consistent), §5 item 5 |
 | `verdict.py` | the pair × dust decision matrix (`decide_verdict`) and the negative-mode / not-assessable gates |
 | `gnps2_io.py`, `gnps2_context.py` | parse the quant table, library hits, graphml; tie the spectrum to a feature; reconcile library hits against the verdict |
 

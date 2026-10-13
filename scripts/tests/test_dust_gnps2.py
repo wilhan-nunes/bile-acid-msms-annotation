@@ -775,3 +775,54 @@ def test_free_acid_candidates_untouched_when_absence_uninformative_or_unassessab
     blind = adduct_context.assess_ammonium(CHOLIC_MH, "positive")
     assert no_nh4.free_acid_candidates == "not_affected"
     assert blind.free_acid_candidates == "not_affected"
+
+
+# --- report reviewers, Oct 12 2026 ------------------------------------------------------
+
+def test_unstated_mobile_phase_is_assumed_to_contain_ammonium():
+    result = adduct_context.assess_ammonium(CHOLIC_MH, "positive", ms1=_ms1({CHOLIC_MH: 1e6}))
+    assert result.informative is True and result.free_acid_candidates == "disfavoured"
+    assert any("assumed present" in c for c in result.caveats)
+
+
+def _absent():
+    return adduct_context.assess_ammonium(CHOLIC_MH, "positive", ms1=_ms1({CHOLIC_MH: 1e6}))
+
+
+def _present():
+    return adduct_context.assess_ammonium(CHOLIC_MH, "positive",
+                                          ms1=_ms1({CHOLIC_MH: 1e6, CHOLIC_MH + NH3_SHIFT: 2e5}))
+
+
+def test_consistency_flags_absent_adduct_with_free_acid_sulfate_or_phosphate():
+    for group in ("free_carboxylate", "sulfate", "phosphate"):
+        assert adduct_context.ammonium_consistency(_absent(), [group])["status"] == "flag"
+
+
+def test_consistency_only_notes_a_taurine_conjugate_without_adduct():
+    result = adduct_context.ammonium_consistency(_absent(), ["taurine"])
+    assert result["status"] == "note" and "Notebook p.24" in result["message"]
+
+
+def test_consistency_flags_present_adduct_when_everything_is_blocked():
+    assert adduct_context.ammonium_consistency(_present(), [])["status"] == "flag"
+    assert adduct_context.ammonium_consistency(_present(), ["taurine"])["status"] == "consistent"
+    assert adduct_context.ammonium_consistency(_absent(), [])["status"] == "consistent"
+
+
+def test_consistency_is_silent_when_the_ammonium_result_is_not_informative():
+    no_nh4 = adduct_context.assess_ammonium(CHOLIC_MH, "positive", ms1=_ms1({CHOLIC_MH: 1e6}),
+                                            mobile_phase_ammonium="no")
+    blind = adduct_context.assess_ammonium(CHOLIC_MH, "positive")
+    assert adduct_context.ammonium_consistency(no_nh4, ["free_carboxylate"])["status"] == "not_applicable"
+    assert adduct_context.ammonium_consistency(blind, ["free_carboxylate"])["status"] == "not_applicable"
+
+
+def test_low_collision_energy_still_evaluates_the_dust_and_adds_a_caveat():
+    spectrum = _spectrum({**_ring_peaks(8), 337.2526: 5e3, 319.2420: 3e3})
+    spectrum.collision_energy = 35.0
+    assessment = dust_region.analyze_dust(spectrum)
+    assert assessment.applicable and assessment.ring_count >= 7
+    report = annotate_spectrum.annotate(spectrum, None, None)
+    assert report["dust_region"]["applicable"]
+    assert any("below the NCE ~44-45" in n and "still evaluated" in n for n in report["unresolved"])

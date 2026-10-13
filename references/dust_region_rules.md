@@ -54,11 +54,21 @@ Statement from the specialist: a carboxylate is more likely to be detected as an
 
 How the skill applies it:
 
-1. **Scope.** Applied to any acidic anionic group that could pair with NH₄⁺ — carboxylate, and for taurine conjugates the sulfonate (a skill-side generalisation, made because taurine conjugates are the ones the notebook notes forming NH₃ adducts; confirm with the specialist).
+1. **Scope.** Applied to any group that can carry a negative charge and pair with NH₄⁺: a free carboxylate, the SO₃⁻ of taurine (or another sulfonate), a sulfate, or a phosphate *(report reviewers, Oct 12 2026)*.
 2. **Where to look**, in this order: (a) the ion-form assessment says the precursor *is* `[M+NH4]+`; (b) the feature table's ion-identity annotation / correlation group; (c) a co-eluting feature at Δm/z +17.0265 above `[M+H]+` (NH₄⁺ − H⁺ = 18.0338 − 1.0073); (d) the MS1 scan at the same retention time.
 3. **Three outcomes plus one.** *Present* → an unblocked acidic group is plausible. *Absent* (and the data could have shown it) → no free carboxylic acid is expected (the group is blocked or absent); report as **tentative** on its own, and then **apply it to the candidate list (§5a)**. *Not assessable* (no MS1 and no feature table, or the precursor's own feature could not be found) → **infer nothing.** *Ambiguous* (only the lower partner at −17.0265 was found — the precursor may itself be the ammonium adduct, or the lower ion may be an in-source fragment).
-4. **Do not over-read absence.** It is only informative if the mobile phase supplied ammonium. The mobile-phase composition is a required input for this inference (`--mobile-phase-ammonium yes|no|unknown`); with `unknown` the absence is still reported but carries that caveat, and with `no` it is reported as **not informative**.
-5. **This supersedes the older "not universal" note** in `conjugate_fragments.md`: the observation that some bile acids form no ammonium salts (Notebook p.24) is still recorded there as the competing explanation, but since 2026-10-12 the specialist's general rule (free carboxylic acid → ammonium adduct seen) is the default reading, and absence is used to rank candidates (§5a).
+4. **Mobile phase.** Absence is informative only if the mobile phase supplied ammonium. When the mobile phase is **not stated, do not ask: assume it contains some ammonium** (most acetonitrile-containing LC buffers do) and say in the report that this was *assumed, not given* *(report reviewers, Oct 12 2026)*. `--mobile-phase-ammonium yes|no|unknown`: `yes` = confirmed, `unknown` = assumed present (default), `no` = known to lack ammonium → absence reported as **not informative**.
+5. **Use it as a consistency check — a trend, not a rule** *(report reviewers, Oct 12 2026)*. A present `[M+NH4]+` suggests a group that can carry a negative charge (free carboxylate, taurine SO₃⁻ or another sulfonate, sulfate, phosphate). An absent `[M+NH4]+` suggests the carboxylate is blocked (amide, ester) and the molecule lacks taurine, sulfate, phosphate or a similar acidic group. Compare this with the annotation, never as standalone proof:
+
+   | Ammonium state | Annotation | Report |
+   |---|---|---|
+   | absent (informative) | has a free COOH, a sulfate or a phosphate | **flag**: inconsistency to look at |
+   | present | every acidic group is blocked (no free COOH, no sulfonate/sulfate/phosphate) | **flag**: inconsistency to look at |
+   | absent (informative) | taurine conjugate | **note only**, no flag: "taurine conjugates do not always show NH4+ adducts" (Notebook p.24) |
+   | consistent / not informative / not assessable | any | nothing to flag |
+
+   Flags go in the report (Section 6, and the exclusionary/cargo tables where they bear on a candidate); on their own they never change a tier. `scripts/adduct_context.py: ammonium_consistency()` applies this table.
+6. **This supersedes the older "not universal" note** in `conjugate_fragments.md`: the observation that some bile acids form no ammonium salts (Notebook p.24) is still recorded there as the competing explanation, but since 2026-10-12 the specialist's general rule (free carboxylic acid → ammonium adduct seen) is the default reading, and absence is used to rank candidates (§5a).
 
 ### 5a. Using the ammonium result to rank candidate structures *(added 2026-10-12)*
 
@@ -70,8 +80,8 @@ The ammonium result is wasted if it is only reported as a stand-alone row. Whene
 
 | Ammonium state (§5) | Mobile phase | Free-acid candidates | Blocked candidates | Tier of the ranking |
 |---|---|---|---|---|
-| `absent`, informative | `yes` (ammonium present) | **ruled out** — exclusionary row in Section 4 | **favoured** | `probable` for "no free carboxylic acid"; the specific blocked candidate stays `tentative` unless other ions single it out |
-| `absent`, informative | `unknown` | **disfavoured** (exclusionary row, worded "disfavoured — would be ruled out if the mobile phase contains ammonium") | **favoured** | `tentative`; ask the user about the mobile phase (SKILL.md "When to ask") |
+| `absent`, informative | `yes` (ammonium confirmed) | **ruled out** — exclusionary row in Section 4 | **favoured** | `probable` for "no free carboxylic acid"; the specific blocked candidate stays `tentative` unless other ions single it out |
+| `absent`, informative | `unknown` (ammonium **assumed**, not stated) | **disfavoured** (worded "disfavoured — would be ruled out if the mobile phase is confirmed to contain ammonium") | **favoured** | `tentative`; say the mobile phase was assumed — do not ask |
 | `absent` | `no` | not affected | not affected | nothing inferred |
 | `present` | any | **favoured**, unless an acidic group common to *all* candidates (e.g. a taurine sulfonate, a free bile-acid C-24 COOH) already explains the adduct | disfavoured under the same proviso | `tentative` |
 | `ambiguous` / `not_assessable` | — | not affected | not affected | nothing inferred; say so in Section 6 |
