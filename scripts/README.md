@@ -137,7 +137,7 @@ Runs before any count/class/isomer call (rules: `references/dust_region_rules.md
 
 | Module | Does |
 |---|---|
-| `dust_region.py` | assigns C/H/N/O/S formulas to peaks in m/z 100–250 (¹³C peaks set aside first; odd-mass C/H/O ions = ring-derived; even-mass N/S ions = cargo-like; no-formula peaks = outliers); classifies the precursor free/conjugated by mass arithmetic; applies the leak-vs-cargo outlier policy |
+| `dust_region.py` | assigns C/H/N/O/S formulas to peaks in m/z 100–250 (¹³C peaks set aside first; odd-mass C/H/O ions = ring-derived; even-mass N/S ions = cargo-like; no-formula peaks = outliers); classifies the precursor free/conjugated by mass arithmetic; applies the leak-vs-cargo outlier policy; **sulfur near-miss helpers** (`swap_deltas`, `sulfur_near_miss`, `systematic_offset`, `s34_check` — `stereochemistry_and_caveats.md` §2a) |
 | `adduct_context.py` | ammonium adduct among co-eluting ions: present / absent / ambiguous / not_assessable / not_applicable (negative mode), with mobile-phase caveat, plus `free_acid_candidates` (ruled_out / disfavoured / favoured / not_affected) for ranking candidate structures, `dust_region_rules.md` §5a |
 | `verdict.py` | the pair × dust decision matrix (`decide_verdict`) and the negative-mode / not-assessable gates |
 | `gnps2_io.py`, `gnps2_context.py` | parse the quant table, library hits, graphml; tie the spectrum to a feature; reconcile library hits against the verdict |

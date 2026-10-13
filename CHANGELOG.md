@@ -107,7 +107,70 @@ expected if it is diet-derived.
    Seeded with LabDiet 5010 only (Fish Meal 4th, Porcine Animal Fat 10th).
 6. The same question is raised for unusual conjugates in **stomach contents** (e.g. scan 5499).
 
-### Files changed (all of v3.1; full test suite: 125 passed)
+### Rule change: m/z 209.1325 — the A/B/C five-double-bond ion
+
+**Source.** Expert interview, Oct 5 2026, reviewing the v3 report on a white-faced whistling
+duck spectrum (precursor 529.2946, `[M+NH4]+` of C26H41NO7S → 512.2648 after NH3 loss),
+annotated by the expert as a C24 monohydroxy-diketo taurine.
+
+**What the v3 report did.** It called 209.1322 the largest dust ion and repeated the notebook
+p.21 readings ("dominant in Δ1,8 bile acids", "marker for 2 OH groups in ring A", "higher in
+12α vs 12β"), then said none was validated for keto bile acids. It drew no structural conclusion.
+
+**Expert reasoning.** C16H17+ (calc. 209.1325; verified) is rings A/B/C with their two methyls
+and five conjugated C=C — almost an aromatic three-ring system, hence its size. 211.1481
+(C16H19+) is the four-C=C counterpart. For a monohydroxy-diketo bile acid, a prominent 209 means
+the OH and both ketones are in rings A/B/C. Otherwise it means two extra ring C=C in A/B/C
+(e.g. Δ1,8), which is rarer (~10% vs ~90% oxygen substituents). Its absence rules nothing out.
+
+**New rule.** `hydroxylation_position_rules.md` §D row rewritten and new §D.1 (meaning, the
+three-case table with tiers, how to report it, retired claims, duck worked example); §E points
+to it; `SKILL.md` Step 5 requires the structural reasoning in the evidence row. The
+"2 OH in ring A" and "12α vs 12β" claims are removed; `[Notebook p.21]` is kept only for the
+Δ1,8 observation. The published [Mohanty2026-AC] trihydroxy ratios using 209.132 are unchanged.
+
+### Rule change: sulfur near-miss check
+
+**Source.** Expert interview, Oct 5 2026. An unknown cargo fitted a plausible CHO formula
+(C5H6O2) but stayed "annoyingly" off; a formula search allowing sulfur (SIRIUS) gave an exact
+fit and a new structure. Cargo-retaining fragments were shifted by the same small amount.
+
+**Delta table (computed, monoisotopic; Δ = S side − CHNO side).**
+
+| Swap | Nominal | Δ (Da) | Δ ppm at m/z 100 / 300 / 500 |
+|---|---|---|---|
+| S + CH4 ↔ O3 (the expert's "sulfur = carbon, oxygen, four hydrogens") | 48 | +0.0186 | 186 / 62 / 37 |
+| S ↔ O2 | 32 | −0.0178 | 178 / 59 / 36 |
+| S + H2O ↔ C3N | 50 | −0.0204 | 204 / 68 / 41 |
+| S ↔ H2NO | 32 | −0.0416 | 416 / 139 / 83 |
+| S ↔ CH4O | 32 | −0.0541 | 541 / 180 / 108 |
+| S ↔ N2H4 | 32 | −0.0654 | 654 / 218 / 131 |
+| SO3 ↔ HPO3 (phosphate look-alike) | 80 | −0.0095 | 95 / 32 / 19 |
+
+The spoken ~0.0194 is replaced by these computed values.
+
+**New rule** (`stereochemistry_and_caveats.md` §2a): search C, H, N, O and S (and SO3) for
+cargos, conjugates and unexplained losses; a plausible CHNO formula off by 0.016–0.021 Da
+triggers a recompute with S; prefer the S formula when it fits (≤ 0.005 Da, within ±20 ppm);
+if the precursor and cargo-retaining ions share the shift while core/dust ions fit, the sulfur
+is in the cargo; never accept a CHNO cargo with an unexplained systematic error — downgrade it
+and list the S alternative; state errors in Da and ppm. Added on request as a skill-side
+corroboration (not from the expert): the ³⁴S A+2 peak at +1.9958 Da, ~4.5% per S, resolved from
+¹³C₂ (+2.0067). Existing sulfate guidance (SO3 loss, 97/80 in negative mode) is unchanged and
+cross-referenced.
+
+### Files changed (all of v3.1; full test suite: 135 passed)
+- `references/hydroxylation_position_rules.md` — §D 209 row rewritten; new §D.1; §E item 3.
+- `references/stereochemistry_and_caveats.md` — new §2a sulfur near-miss check with the delta
+  table and the ³⁴S check.
+- `references/conjugate_fragments.md` — CHNOS search for novel cargos; non-sulfate sulfur note in
+  the sulfate section; sulfur does not change nitrogen parity.
+- `scripts/dust_region.py` — `swap_deltas`, `sulfur_near_miss`, `systematic_offset`, `s34_check`.
+- `scripts/tests/test_sulfur.py` — **new**, 10 tests.
+- `scripts/README.md` — documents the sulfur helpers.
+- `references/citations.md` — `[Expert interview, Oct 5 2026]`.
+- `SKILL.md` — Step 5 (209 reasoning), Step 3 (CHNOS + sulfur check), Step 7 (sulfur window,
+  Da and ppm), reference-file table.
 - `references/source_and_diet_context.md` — **new**: when to apply the diet check, diet as an
   optional input, verified-chow table, three-part Section 7, follow-ups, scan-3407 worked example.
 - `references/nomenclature_glossary.md` — taxonomic priors point to the diet check.

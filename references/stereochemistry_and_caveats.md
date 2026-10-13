@@ -39,6 +39,36 @@ The decimal portion of an exact mass is governed almost entirely by hydrogen cou
 - **Outliers in the dust window** (a peak whose decimal fits no plausible formula, e.g. a fragment near ".6") are handled by `dust_region_rules.md` §4: excluded as a co-eluting leak when the precursor is an unconjugated bile acid, kept as a candidate cargo ion when the precursor is a conjugate.
 - **Practical rule for this skill**: any candidate fragment assignment used as annotation evidence must match the observed m/z to within the tolerance stated for that rule (typically ±0.01 Da / ±20 ppm per the MassQL queries in `hydroxylation_position_rules.md` and `carbon_count_massql_table.md`) — "close is not close enough... it has to be exact." If a peak in the query spectrum is within ~0.02–0.05 Da of a candidate diagnostic ion but not within the stated tolerance, report it as "possible but not confirmed," not as a match.
 
+## 2a. Sulfur near-miss check — a plausible CHNO formula that is "annoyingly off" *(expert interview, Oct 5 2026)*
+
+**Why.** A sulfur atom can be mimicked by carbon, hydrogen and oxygen at the same nominal mass, but never exactly: "no matter how you juggle carbon, hydrogen, oxygen, you're not going to make this tiny difference up". In the case the expert described, an unknown cargo fitted a very plausible CHO formula (C5H6O2) but stayed off by a small, stubborn amount; the formula was rightly not accepted. A formula search that allowed sulfur (SIRIUS) gave an exact fit and a new structure, and the sulfur was in the cargo.
+
+**Element set.** When assigning a formula to a cargo, a conjugate, an unexplained neutral loss, or a whole unknown precursor, search **C, H, N, O and S** (at least one S; consider SO3 / sulfate as a unit). A CHNO-only search is not enough. Existing sulfate guidance (SO3 loss −79.9568, negative-mode HSO4⁻ 97 / SO3⁻• 80) is unchanged — see `conjugate_fragments.md` §"Sulfate and glucuronide conjugates" and `literature_msms_rules.md` §2.4.
+
+**The signature deltas** (monoisotopic masses: S 31.972071, O 15.994915, C 12, H 1.007825, N 14.003074; Δ = S-containing side − CHNO side):
+
+| Swap at the same nominal mass | Nominal | Δ (Da) | Δ (ppm) at m/z 100 / 300 / 500 |
+|---|---|---|---|
+| **S + CH4 ↔ O3** — the swap the expert described ("sulfur = carbon, oxygen, four hydrogens") | 48 | **+0.0186** | 186 / 62 / 37 |
+| **S ↔ O2** — the simplest swap | 32 | **−0.0178** | 178 / 59 / 36 |
+| S + H2O ↔ C3N | 50 | −0.0204 | 204 / 68 / 41 |
+| S ↔ H2NO | 32 | −0.0416 | 416 / 139 / 83 |
+| S ↔ CH4O | 32 | −0.0541 | 541 / 180 / 108 |
+| S ↔ N2H4 | 32 | −0.0654 | 654 / 218 / 131 |
+| *SO3 ↔ HPO3 (phosphate — not CHNO, but a known sulfate look-alike)* | 80 | −0.0095 | 95 / 32 / 19 |
+
+The expert's spoken figure (~0.0194) was a quick calculator estimate; use the computed values above. The delta is **fixed in Da**, so its ppm value falls as mass rises — always state the error in **both Da and ppm** (a 0.019 Da miss is 250 ppm at m/z 75 but 38 ppm at m/z 500).
+
+**The check (apply in Step 3 and again in the Step-7 validation pass):**
+
+1. **Trigger.** The best CHNO formula is chemically plausible but misses the measured mass by **0.016–0.021 Da** — too large for the rule tolerance (±0.01 Da / ±20 ppm), too small to be a different nominal formula. Do not call this "close enough".
+2. **Recompute with sulfur**: apply S + CH4 ↔ O3 and S ↔ O2 (and S + H2O ↔ C3N) to the CHNO candidate, or rerun the formula search with S allowed. Prefer the S-containing formula when it fits within normal tolerance (≤ 0.005 Da, and well inside ±20 ppm) and is chemically sensible. `scripts/dust_region.py: sulfur_near_miss()` does this arithmetic.
+3. **Consistency across ions — where is the sulfur?** If the precursor **and the larger cargo-retaining fragments** (side-chain-intact ions, [M+H−nH2O]+ series) are all shifted by the same small delta from their CHO values, while **cargo-free ions** (the dehydrated-core pair, dust-region ring ions) match normally, the sulfur is in the **cargo**. Report it that way. ("The bigger fragment numbers were off by the same small difference, because the cargo was still attached.") `scripts/dust_region.py: systematic_offset()` sorts ions into the two groups and reports the shared offset.
+4. **Do not accept a plausible CHNO cargo that carries an unexplained systematic mass error.** Downgrade it (to `tentative` at most) and state the sulfur alternative explicitly, with both errors in Da and ppm, in the Section 4 cargo-evidence table (one row for the S formula, one for the CHNO formula).
+5. **Parity is unaffected**: sulfur does not change the nitrogen odd/even rule (§3), so an S-bearing cargo can sit on an odd-mass fragment.
+
+**³⁴S isotope corroboration** *(skill-side addition, not from the expert — grade as corroboration only)*. When MS1 is available, a sulfur atom gives an A+2 peak at **+1.9958 Da** (³⁴S − ³²S = 1.995796) at about **4.5% of the monoisotopic peak per S**. That sits **0.011 Da below** the ¹³C₂ peak (+2.0067) and 0.0085 Da below an ¹⁸O peak (+2.0042), so at Orbitrap resolution the ³⁴S line is a separate, nameable peak; its intensity alone is not diagnostic for large molecules, where ¹³C₂ is also several percent. Present at the right mass and roughly the right intensity → supports S; absent where the data could have shown it → weighs against S; no MS1 or insufficient resolution → not assessable. `scripts/dust_region.py: s34_check()` looks for it.
+
 ## 3. Odd/even mass-parity check
 
 See `conjugate_fragments.md` §"Odd/even mass-parity nitrogen check" — apply this as an early screening step, and combine with the mass-defect check above before interpreting any even-mass peak as a real nitrogen-bearing conjugate signal rather than noise.

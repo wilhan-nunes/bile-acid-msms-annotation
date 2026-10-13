@@ -394,3 +394,144 @@ def apply_outlier_policy(assessment: DustAssessment, precursor: PrecursorClass,
             entry["possible_sources"] = coeluting_features
         actions.append(entry)
     return actions
+
+
+# --------------------------------------------------------------------------
+# Sulfur near-miss check (stereochemistry_and_caveats.md §2a)
+# Expert interview, Oct 5 2026: a plausible CHNO formula that is "annoyingly off" by
+# ~0.018-0.020 Da is the signature of a sulfur atom mimicked by C/H/O.
+# --------------------------------------------------------------------------
+
+# (label, removed from the CHNO formula, added in its place); delta = added - removed.
+SULFUR_SWAPS = (
+    ("S + CH4 <-> O3", {"O": 3}, {"S": 1, "C": 1, "H": 4}),
+    ("S <-> O2", {"O": 2}, {"S": 1}),
+    ("S + H2O <-> C3N", {"C": 3, "N": 1}, {"S": 1, "H": 2, "O": 1}),
+)
+SULFUR_TRIGGER_DA = (0.016, 0.021)    # |CHNO error| window that triggers the check
+SULFUR_ACCEPT_DA = 0.005              # an S formula must fit at least this well ...
+SULFUR_ACCEPT_PPM = 20.0              # ... and within the usual ppm tolerance
+S34_SHIFT = 33.96786690 - MASS["S"]   # 1.995796
+S34_RATIO_PER_S = 0.0447              # 34S/32S natural abundance (4.25 / 94.99)
+C13_SHIFT = 1.003354835
+
+
+def _formula_mass(formula: dict) -> float:
+    return sum(MASS[el] * n for el, n in formula.items() if n)
+
+
+def _formula_label(formula: dict) -> str:
+    order = ["C", "H", "N", "O", "S"]
+    return "".join(f"{el}{formula[el] if formula[el] != 1 else ''}"
+                   for el in order if formula.get(el))
+
+
+def swap_deltas() -> list:
+    """The signature deltas (S side minus CHNO side), in Da."""
+    return [{"swap": label, "delta_da": round(_formula_mass(add) - _formula_mass(remove), 6)}
+            for label, remove, add in SULFUR_SWAPS]
+
+
+def sulfur_near_miss(observed_mass: float, chno_formula: dict, charge_electrons: int = 0) -> dict:
+    """Test whether a plausible CHNO formula's miss is the sulfur signature.
+
+    `observed_mass` and `chno_formula` must describe the same species: a neutral mass with
+    its neutral formula, or an ion m/z with the ion formula and `charge_electrons=1` for a
+    singly charged cation (one electron mass is subtracted). Errors are reported in Da and ppm.
+    """
+    def calc(formula):
+        return _formula_mass(formula) - charge_electrons * ELECTRON
+
+    chno_calc = calc(chno_formula)
+    chno_err = observed_mass - chno_calc
+    result = {
+        "chno_formula": _formula_label(chno_formula),
+        "chno_error_da": round(chno_err, 5),
+        "chno_error_ppm": round(chno_err / chno_calc * 1e6, 1),
+        "triggered": SULFUR_TRIGGER_DA[0] <= abs(chno_err) <= SULFUR_TRIGGER_DA[1],
+        "alternatives": [],
+        "best": None,
+    }
+    for label, remove, add in SULFUR_SWAPS:
+        if any(chno_formula.get(el, 0) < n for el, n in remove.items()):
+            continue
+        alt = dict(chno_formula)
+        for el, n in remove.items():
+            alt[el] = alt.get(el, 0) - n
+        for el, n in add.items():
+            alt[el] = alt.get(el, 0) + n
+        alt_calc = calc(alt)
+        err = observed_mass - alt_calc
+        ppm = err / alt_calc * 1e6
+        result["alternatives"].append({
+            "swap": label, "formula": _formula_label(alt),
+            "error_da": round(err, 5), "error_ppm": round(ppm, 1),
+            "fits": abs(err) <= SULFUR_ACCEPT_DA and abs(ppm) <= SULFUR_ACCEPT_PPM,
+        })
+    fitting = [a for a in result["alternatives"] if a["fits"]]
+    if result["triggered"] and fitting:
+        result["best"] = min(fitting, key=lambda a: abs(a["error_da"]))
+    return result
+
+
+def systematic_offset(ions: Sequence[dict], tolerance_da: float = 0.003) -> dict:
+    """Locate a shared mass offset: in the cargo, the core, or nowhere.
+
+    Each ion is {"mz", "calc" (from the CHNO assignment), "retains_cargo": bool}. If the
+    cargo-retaining ions (precursor, side-chain-intact ions) share an offset in the sulfur
+    window while the cargo-free ions (core pair, dust) fit, the sulfur is in the cargo.
+    """
+    def offsets(group):
+        return [ion["mz"] - ion["calc"] for ion in group]
+
+    cargo = offsets([i for i in ions if i.get("retains_cargo")])
+    free = offsets([i for i in ions if not i.get("retains_cargo")])
+    result = {"cargo_offsets_da": [round(x, 5) for x in cargo],
+              "cargo_free_offsets_da": [round(x, 5) for x in free],
+              "location": "none"}
+    if not cargo:
+        return result
+    mean = float(np.mean(cargo))
+    shared = all(abs(x - mean) <= tolerance_da for x in cargo)
+    in_window = SULFUR_TRIGGER_DA[0] <= abs(mean) <= SULFUR_TRIGGER_DA[1]
+    free_ok = all(abs(x) <= SULFUR_ACCEPT_DA for x in free)
+    result["shared_offset_da"] = round(mean, 5)
+    if shared and in_window and free_ok and free:
+        result["location"] = "cargo"
+    elif shared and in_window and not free:
+        result["location"] = "undetermined (no cargo-free ions to compare)"
+    elif shared and in_window:
+        result["location"] = "whole molecule or core (cargo-free ions are shifted too)"
+    return result
+
+
+def s34_check(mono_mz: float, ms1_peaks: Sequence[tuple], n_sulfur: int = 1,
+              tolerance_ppm: float = 5.0) -> dict:
+    """Look for the 34S A+2 isotope peak (+1.9958 Da) in an MS1 peak list [(mz, intensity)].
+
+    Skill-side corroboration (not from the expert): supports S when present at the right mass
+    and roughly the right intensity; the 13C2 peak sits 0.011 Da higher and is reported apart.
+    """
+    peaks = sorted(ms1_peaks)
+    def find(target):
+        tol = target * tolerance_ppm / 1e6
+        hits = [(mz, i) for mz, i in peaks if abs(mz - target) <= tol]
+        return max(hits, key=lambda p: p[1]) if hits else None
+
+    mono = find(mono_mz)
+    if mono is None:
+        return {"state": "not_assessable", "reason": "monoisotopic peak not in MS1"}
+    s34 = find(mono_mz + S34_SHIFT)
+    c13_2 = find(mono_mz + 2 * C13_SHIFT)
+    expected = S34_RATIO_PER_S * n_sulfur
+    out = {"expected_ratio": round(expected, 4),
+           "s34_mz": round(mono_mz + S34_SHIFT, 5),
+           "c13x2_peak": None if c13_2 is None else {"mz": c13_2[0], "ratio": round(c13_2[1] / mono[1], 4)}}
+    if s34 is None:
+        out["state"] = "absent"
+        out["reason"] = "no peak at the 34S position; weighs against S if the A+2 region was resolved"
+        return out
+    ratio = s34[1] / mono[1]
+    out.update({"state": "present", "observed_ratio": round(ratio, 4),
+                "consistent": 0.5 * expected <= ratio <= 2.0 * expected})
+    return out
