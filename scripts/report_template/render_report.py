@@ -220,6 +220,23 @@ def resolve_context(context: dict, palette: dict) -> dict:
     return context
 
 
+def caption_warning(context: dict, base_dir: str) -> str | None:
+    """plot_spectrum.py writes <png>.json with the caption that matches the drawn zoom; warn when the
+    context's spectrum_caption says something else (e.g. the figure was redrawn after prefill)."""
+    src = context.get("spectrum_image_src")
+    if not src or src.startswith("data:"):
+        return None
+    sidecar = os.path.splitext(src if os.path.isabs(src) else os.path.join(base_dir, src))[0] + ".json"
+    if not os.path.isfile(sidecar):
+        return None
+    with open(sidecar, encoding="utf-8") as handle:
+        drawn = json.load(handle).get("caption")
+    if drawn and context.get("spectrum_caption") != drawn:
+        return ("spectrum_caption does not match the figure (it was drawn with a different zoom); "
+                f"use: {drawn}")
+    return None
+
+
 def embed_image(context: dict, base_dir: str) -> None:
     src = context.get("spectrum_image_src")
     if not src or src.startswith("data:"):
@@ -456,8 +473,12 @@ def main(argv=None) -> int:
     stem = os.path.splitext(args.out or os.path.splitext(args.context)[0])[0]
     html_path, pdf_path = stem + ".html", stem + ".pdf"
 
+    base_dir = os.path.dirname(os.path.abspath(args.context))
+    mismatch = caption_warning(context, base_dir)
+    if mismatch:
+        print(f"warning: {mismatch}", file=sys.stderr)
     if not args.no_embed_image:
-        embed_image(context, base_dir=os.path.dirname(os.path.abspath(args.context)))
+        embed_image(context, base_dir=base_dir)
     if not args.html_only:
         context.setdefault("pdf_href", os.path.basename(pdf_path))
 

@@ -633,7 +633,9 @@ def main(argv=None) -> int:
 
         roles = mechanical_roles(prepass)
         spec = cache.target
-        caption = plot_spectrum.caption_text(cache.meta, plot_spectrum.default_zoom(spec.mz, plot_spectrum.assign_roles(spec.mz, roles)))
+        pair = plot_spectrum.load_core_pair(args.prepass)
+        caption = plot_spectrum.caption_text(
+            cache.meta, plot_spectrum.default_zoom(spec.mz, plot_spectrum.assign_roles(spec.mz, roles), pair))
     image_src = os.path.relpath(png, out_dir)
     ctx = build(prepass, formula, cache, image_src, caption, args.skill_name, args.mobile_phase_ammonium)
     with open(args.out, "w", encoding="utf-8") as h:

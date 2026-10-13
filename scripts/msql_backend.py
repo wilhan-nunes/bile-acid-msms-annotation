@@ -55,9 +55,10 @@ def run_massql(queries: dict[str, str], mgf_path: str,
     for name, query in queries.items():
         normalized = normalize_query(query)
         try:
-            # The engine prints progress ("TOTAL QUERIES ...") to stdout for every query; that
-            # noise would bury the pre-pass output, so it is swallowed here.
-            with contextlib.redirect_stdout(io.StringIO()):
+            # The engine prints progress ("TOTAL QUERIES ...") to stdout and tqdm bars to stderr for
+            # every query; that noise would bury the pre-pass output, so both are swallowed here.
+            # Real failures still surface: they raise and are reported below.
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 frame = msql_engine.process_query(
                     normalized, mgf_path, parallel=parallel, cache=cache
                 )

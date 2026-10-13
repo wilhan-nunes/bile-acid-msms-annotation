@@ -82,6 +82,24 @@ def load_evidence(path: str) -> dict:
     return mapping
 
 
+def load_core_pair(path: str) -> list:
+    """The dehydrated-core pair the zoom is anchored on: the core-class hit's two ions (pre-pass
+    JSON) or the first `core` row that lists two ions (report context). [] if there is none."""
+    with open(path, "r", encoding="utf-8") as handle:
+        data = json.load(handle)
+    if isinstance(data, dict) and "core_class_screen" in data:
+        for name in data["core_class_screen"]["hits"]:
+            return [c["matched_mz"][0] for c in data["core_class_screen"]["results"][name]["conditions"]
+                    if c.get("matched_mz")]
+        return []
+    rows = data.get("confirmatory_evidence_rows") if isinstance(data, dict) else None
+    for row in rows if isinstance(rows, list) else []:
+        values = _floats(row.get("mz"))
+        if row.get("role") == "core" and len(values) == 2:
+            return values
+    return []
+
+
 def assign_roles(mz: np.ndarray, evidence: dict) -> dict:
     """peak index -> role, matching each evidence m/z to its nearest peak within MATCH_DA."""
     roles = {}
@@ -101,8 +119,10 @@ def ion_form_text(meta: dict) -> tuple[str, str]:
     return meta["xic_basis"]["adduct"], "assumed"
 
 
-def default_zoom(mz: np.ndarray, roles: dict) -> tuple[float, float]:
-    core = [mz[i] for i, r in roles.items() if r == "core"]
+def default_zoom(mz: np.ndarray, roles: dict, core_pair=None) -> tuple[float, float]:
+    """LO = 95, HI = upper core-pair ion + 8 (rounded). Without a known pair, the highest core-role
+    ion stands in; with no core ion at all, 350."""
+    core = list(core_pair or []) or [mz[i] for i, r in roles.items() if r == "core"]
     return 95.0, float(round(max(core) + 8.0)) if core else 350.0
 
 
@@ -170,7 +190,8 @@ def _draw_panel(ax, mz, rel, roles, palette, labelled, x_range, y_top, title, fi
     ax.spines[["top", "right"]].set_visible(False)
 
 
-def plot(cache, evidence: dict, out_png: str, zoom=None, palette_path: str = DEFAULT_PALETTE) -> dict:
+def plot(cache, evidence: dict, out_png: str, zoom=None, palette_path: str = DEFAULT_PALETTE,
+         core_pair=None) -> dict:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -189,7 +210,7 @@ def plot(cache, evidence: dict, out_png: str, zoom=None, palette_path: str = DEF
     base_idx = int(np.argmax(inten)) if inten.size else None
     labelled = {i for i, r in roles.items()
                 if rel[i] >= LABEL_MIN_PCT or r in ("core", "base_peak") or i == base_idx}
-    zoom = tuple(zoom) if zoom else default_zoom(mz, roles)
+    zoom = tuple(zoom) if zoom else default_zoom(mz, roles, core_pair)
     adduct, how = ion_form_text(meta)
     precursor = meta["target"]["precursor_mz"]
     rt = (meta["target"].get("rt_seconds") or 0) / 60.0
@@ -262,7 +283,8 @@ def main(argv=None) -> int:
     cache = context_cache.ContextCache(args.context)
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(args.context)), f"spectrum_{cache.meta['scan']}.png")
     try:
-        info = plot(cache, load_evidence(args.evidence), out, args.zoom, args.palette)
+        info = plot(cache, load_evidence(args.evidence), out, args.zoom, args.palette,
+                    core_pair=load_core_pair(args.evidence))
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -270,7 +292,7 @@ def main(argv=None) -> int:
     if info["evidence_mz_without_peak"]:
         print(f"warning: evidence m/z with no peak within {MATCH_DA} Da: {info['evidence_mz_without_peak']}",
               file=sys.stderr)
-    print("caption: " + info["caption"])
+    print("caption (spectrum_caption must say exactly this): " + info["caption"])
     return 0
 
 

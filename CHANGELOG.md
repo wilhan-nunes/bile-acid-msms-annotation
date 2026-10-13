@@ -5,6 +5,36 @@ minor revisions as `vN.M`).
 Each entry records the rule change, the expert reasoning behind it, the report that
 prompted it, and the files touched.
 
+## v4 — 2026-10-13 (fast path; annotation logic unchanged)
+
+Speed and fewer retries, plus one figure change. No annotation rule, reference file, citation,
+confidence tier, report section or section number changed; the pre-pass JSON for scan 5499 of
+`20240909_Erin_CirMiceBApos_771_StomachConts_618_T8__1_.mzML` is identical to v3.1's.
+
+- **Setup.** `scripts/setup_env.sh` installs only missing packages. `render_report.py` also finds a
+  Playwright Chromium (`/opt/pw-browsers`, `$PLAYWRIGHT_BROWSERS_PATH`, `~/.cache/ms-playwright`)
+  before falling back to WeasyPrint.
+- **One mzML read.** `spectrum_io.IndexedMzml` fetches the target by id and only the nearest MS1
+  and the ±10 s MS2. `extract_context.py` writes `context_<scan>.json/.npz` (peaks, whole-run
+  ±5 ppm XICs with picked peaks, run facts, same-precursor MS2); every later script reads it.
+  `annotate_spectrum.py --context`, `--json-out` + `--md-out` in one run; massql progress output
+  silenced; `--engine pure` default, `both` only for borderline ratios.
+- **Bundled scripts** for what was improvised: `formula_table.py` (CHNOS formula per peak, sulfur
+  near-miss, shared offset, ³⁴S, ¹³C / no-formula flags), `adduct_context.py --summary`,
+  `plot_spectrum.py`, `prefill_context.py` (every mechanical report field, `TODO:` for the rest,
+  stable C/X ids, `_next_ids`, `_agent_notes`).
+- **Renderer.** Refuses any `TODO:`; prints tables/figures wider than the page after the PDF;
+  warns when `spectrum_caption` does not match the drawn figure. Template: narrow columns wrap at
+  spaces (never inside a number), Source cells may break anywhere, multi-ion rows take lists.
+- **Section 2 figure.** Two stacked full-width panels (full range; dust region + core pair on its
+  own scale), palette colors only, vertical 4-decimal labels, legend of the roles present.
+  Example PNG redrawn for scan 2588 (peaks from MassIVE MSV000097131 via the GNPS2 resolver).
+- **SKILL.md.** Fast-path block; read `references/quick_rules.md` first and open full reference
+  files only for the section a call depends on; no ad hoc scripts for what the scripts cover;
+  never re-read the mzML after `extract_context.py`.
+- **Tests.** `scripts/tests/test_fast_path.py` (12): indexed reads, identical pre-pass, cache
+  contents, prefill fields and TODO gate, figure axes/colors/labels, Playwright PDF + overflow.
+
 ## v3.1 — 2026-10-12 (in progress, not yet pushed)
 
 ### Rule change: ammonium adducts flag a free carboxylic acid — use it to rank candidates
