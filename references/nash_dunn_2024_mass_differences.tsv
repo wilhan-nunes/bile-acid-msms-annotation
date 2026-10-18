@@ -1,0 +1,272 @@
+rank	delta_exp	delta_theo	theo_source	delta_theo_paper	formula	annotation	charge	annotation_class	density	n_neg_of_64	n_pos_of_78	keep	exclude_reason	bile_acid_use	note
+1	1.0033	1.0034	paper	1.0034		Carbon (12C and 13C; M+1)	1	Isotope	48.067	49	58	1		ms1_isotope	
+2	67.9874	67.9874	formula	67.9874	CHO2Na	CHO2Na (sodium formate)	1	Neutral adduct	17.257	57	54	1		ms1_neutral_adduct	
+3	1.9971	1.9971	paper	1.9971		Chlorine (35Cl and 37Cl)	1	Isotope	16.853	56	61	1		ms1_isotope	
+4	0.5016	0.5017	paper	0.5017		13C - 12C difference	2	Multiple charge state	15.560	24	58	0	charge 2	unassigned	
+5	21.9819	21.9819	paper	21.9819		[M+H]+ - [M+Na]+ difference	1	Charged adduct	13.888	55	71	1		ms1_adduct	
+6	0.0001			Not annotated		Not annotated	Not annotated	Not annotated	10.980			0	not annotated		
+7	18.0106	18.0106	formula	18.0106	H2O	H20 (water)	1	Neutral adduct and in-source fragment and biological transformation	10.454	45	68	1		ms1_neutral_adduct;ms2_loss;network_delta	
+8	44.0263	44.0262	formula	44.0262	C2H4O	C2H4O	1	In-source fragment and biological transformation	9.576	35	57	1		ms2_loss;network_delta	
+9	135.9749	135.9748	paper	135.9748		CHO2Na + CHO2Na (sodium formate + sodium formate)	1	Neutral adduct	8.923	48	38	1		ms1_neutral_adduct	
+10	1.0021			Not annotated		Not annotated	Not annotated	Not annotated	8.452			0	not annotated		
+11	14.0156	14.0157	formula	14.0157	CH2	CH2	1	Neutral adduct and in-source fragment and biological transformation	8.071	51	67	1		ms1_neutral_adduct;ms2_loss;network_delta	
+12	2.0157	2.0157	formula	2.0157	H2	H2	1	In-source fragment and biological transformation	7.952	51	63	1		ms2_loss;network_delta	
+13	0.3343	0.3345	paper	0.3345		13C - 12C difference	3	Multiple charge state	6.699	8	32	0	charge 3	unassigned	
+14	26.0156	26.0157	formula	26.0157	C2H2	C2H2	1	In-source fragment and biological transformation	6.492	41	51	1		ms2_loss;network_delta	
+15	1.0009	1.0009	paper	1.0009 OR 1.0010		Lithium (6Li and 7Li)	1	Isotope	6.397	40	45	1		ms1_isotope	
+16	57.9586	57.9586	paper	57.9586		Na35Cl (sodium chloride)	1	Neutral adduct	6.037	38	30	1		ms1_neutral_adduct	
+17	46.0055	46.0055	formula	46.0055 (fORmic acid)	CH2O2	CH2O2 (formic acid)	1	Neutral adduct and in-source fragment and biological transformation	5.891	54	62	1		ms1_neutral_adduct;ms2_loss;network_delta	
+18	15.9740	15.9739	paper	15.9739		[M+Na]+ - [M+39K]+ difference	1	Charged adduct	5.829	42	63	1		ms1_adduct	
+19	28.0312	28.0313	formula	28.0313	C2H4	C2H4	1	In-source fragment and biological transformation	5.332	31	51	1		ms2_loss;network_delta	
+20	2.0062	2.0067	paper	2.0067		Carbon (12C+12C and 13C+13C; M+2)	1	Isotope	5.261	35	49	1		ms1_isotope	
+21	3.9941	3.9941	paper	3.9941		Chlorine (37Cl + 37Cl and 35Cl + 35Cl)	1	Isotope	5.175	42	47	1		ms1_isotope	
+22	15.9950	15.9949	formula	15.9949	O	O	1	Biological transformation	5.115	40	51	1		network_delta	
+23	10.0288	10.0288	paper	10.0288		Formate - 35Cl difference	1	Other	4.916	47	28	1		unassigned	
+24	0.9997			Not annotated		Not annotated	Not annotated	Not annotated	4.337			0	not annotated		
+25	2.0043	2.0043	paper	2.0043		Oxygen (16O and 18O)	1	Isotope	4.320	42	46	1		ms1_isotope	
+26	20.9785	20.9786	paper	20.9786		[M+H]+ - [M+Na]+ difference (-1.0034, 13C-12C difference)	1	Charged adduct	4.305	28	40	0	13C offset copy	ms1_adduct	
+26	66.9841	66.9841	paper	66.9841		Sodium formate (-1.0034, 13C-12C difference)	1	Neutral adduct	4.298	32	21	0	13C offset copy	ms1_neutral_adduct	
+28	1.9955	1.9958	paper	1.9958 (32-34S diff) OR 1.9953 (Fe isotopes)		Iron (54Fe and 56Fe) or Sulphur (32S and 34S)	1	Isotope	4.187	40	53	1		ms1_isotope	
+29	22.0134	22.0131	formula	22.0131	C2H4O	C2H4O	2	In-source fragment and biological transformation	4.149	8	25	0	charge 2	ms2_loss;network_delta	
+30	12.0000	12.0000	formula	12	C	C	1	Biological transformation	4.085	37	55	1		network_delta	
+31	4.9554	4.9554	paper	4.9554		[M+NH4] - [M+Na] difference	1	Charged adduct	4.064	11	51	1		ms1_adduct	
+32	27.9948	27.9949	formula	27.9949	CO	CO	1	In-source fragment and biological transformation	4.051	42	54	1		ms2_loss;network_delta	
+33	1.0044			Not annotated		Not annotated	Not annotated	Not annotated	4.031			0	not annotated		
+34	0.9971	0.9970	paper	0.997		Nitrogen (14N and 15N)	1	Isotope	3.967	42	40	1		ms1_isotope	
+35	17.0265	17.0265	paper	17.0265		[M+H]+ - [M+NH4]+ difference (or NH3 loss)	1	Charged adduct	3.835	17	59	1		ms1_adduct	
+36	83.9614	83.9614	paper	83.9614		CHO2K (potassium (39K) formate)	1	Neutral adduct	3.770	28	24	1		ms1_neutral_adduct	
+37	30.0106	30.0106	formula	30.0106	CH2O	CH2O	1	Biological transformation	3.692	45	46	1		network_delta	
+38	24.0000	24.0000	formula	24	C2	C2	1	Biological transformation	3.625	39	52	1		network_delta	
+39	1.9982	1.9982	paper	1.9982 OR 1.9978 OR 1.9978 OR 1.9982		41K-39K (1+) difference or Zinc (64Zn and 68Zn)	1 or 2	Isotope and multiple charge state	3.547	26	24	0	charge 1 or 2	ms1_isotope	
+40	2.0003			Not annotated		Not annotated	Not annotated	Not annotated	3.312			0	not annotated		
+41	88.0525	88.0524	formula	88.0525	C4H8O2	C4H8O2 (butanoic acid)	1	In-source fragment and biological transformation	3.261	24	39	1		ms2_loss;network_delta	
+42	0.9986	0.9984	paper	0.9984 OR 0.9988 OR 0.99885		Magnesium (24Mg and 26Mg) or Zinc (64Zn and 66Zn)	2	Isotope and multiple charge state	3.242	37	41	0	charge 2	ms1_isotope	
+43	59.9556	59.9557	paper	59.9557		Na37Cl	1	Neutral adduct	3.200	27	24	1		ms1_neutral_adduct	
+44	0.5005			Not annotated		Not annotated	Not annotated	Not annotated	3.194			0	not annotated		
+45	0.2506	0.2509	paper	0.2509		13C - 12C difference	4	Multiple charge state	3.092	5	26	0	charge 4	unassigned	
+46	42.0105	42.0106	formula	42.0106	C2H2O	C2H2O	1	Biological transformation	3.070	42	54	1		network_delta	
+47	13.9793	13.9793	paper	13.9793		O - H2 difference	1	Biological transformation	3.063	41	47	1		network_delta	
+48	203.9623	203.9622	paper	203.9622		CHO2Na + CHO2Na + CHO2Na (sodium formate + sodium formate + sodium formate)	1	Neutral adduct	3.038	36	27	1		ms1_neutral_adduct	
+49	22.9853	22.9853	paper	22.9853		[M+H]+ - [M+Na]+ difference (+1.0034, 13C-12C difference)	1	Charged adduct	3.005	20	40	0	13C offset copy	ms1_adduct	
+50	0.9952	0.9952	paper	0.9951999999999999		(12C-14N) - H difference	1	Isotope	2.951	36	32	1		ms1_isotope	
+51	41.0266	41.0265	formula	41.0266	C2H3N	C2H3N (acetonitrile)	1	Neutral adduct	2.868	16	43	1		ms1_neutral_adduct	
+52	43.9898	43.9898	formula	43.9898	CO2	CO2	1	In-source fragment and biological transformation	2.845	53	35	1		ms2_loss;network_delta	
+53	61.9705	61.9705	paper	61.9705		Na - 40Caformate difference	1	Neutral adduct	2.819	36	29	1		ms1_neutral_adduct	
+54	39.9926	39.9925	formula	39.9925	NaOH	NaOH (sodium hydroxide)	1	Neutral adduct	2.680	17	53	1		ms1_neutral_adduct	
+55	0.6687			Not annotated		Not annotated	Not annotated	Not annotated	2.674			0	not annotated		
+56	27.0190	27.0190	paper	27.019		C2H2 (+1.0034, 13C-12C difference)	1	In-source fragment and biological transformation	2.656	31	20	0	13C offset copy	ms2_loss;network_delta	
+57	271.9497	271.9496	paper	271.9496		CHO2Na + CHO2Na + CHO2Na + CHO2Na (sodium formate + sodium formate + sodium formate + sodium formate)	1	Neutral adduct	2.499	25	23	1		ms1_neutral_adduct	
+58	60.0211	60.0211	formula	60.021	C2H4O2	C2H4O2 (acetic acid)	1	Neutral adduct and in-source fragment and biological transformation	2.449	43	43	1		ms1_neutral_adduct;ms2_loss;network_delta	
+59	6.0170	6.0163	paper	6.0163		(Sodium formate + Sodium formate) - H4O4P2 difference	1	Other	2.418	33	31	1		unassigned	
+60	2.9997			Not annotated		Not annotated	Not annotated	Not annotated	2.411			0	not annotated		
+61	1.0055			Not annotated		Not annotated	Not annotated	Not annotated	2.341			0	not annotated		
+62	37.9559	37.9559	paper	37.9559		[M+H]+ - [M+K]+ difference	1	Charged adduct	2.313	20	39	1		ms1_adduct	
+63	78.0162	78.0162	paper	78.0162		Sodium formate+Sodium formate - Na35Cl difference	1	Neutral adduct	2.275	26	17	1		ms1_neutral_adduct	
+64	129.9579	129.9585	formula	129.9585	H4O4P2	H4O4P2	1	In-source fragment	2.275	32	21	1		ms2_loss	
+65	67.9864	67.9866	paper	67.9866 or 67.9868 or 67.9859		C5N2OS or CH3N3OPS or C2H4NO2P2	2	Other	2.236	37	16	0	charge 2	unassigned	
+66	21.9830			Not annotated		Not annotated	Not annotated	Not annotated	2.206			0	not annotated		
+67	7.9888	7.9888	paper	7.988773000000002		40Ca - 24Mg difference	2	Multiple charge state	2.194	11	36	0	charge 2	unassigned	
+68	55.9615	55.9616	paper	55.9616		Na35Cl - Nitrogen (14N and 15N) difference	1	Other	2.171	26	23	1		unassigned	
+69	1.0079	1.0078	paper	1.0078		H or H loss to form radical ion	1	Biological transformation and other	2.014	24	37	1		network_delta;unassigned	
+70	14.6756	14.6754	formula	14.6754	C2H4O	C2H4O	3	In-source fragment and biological transformation	1.978	1	12	0	charge 3	ms2_loss;network_delta	
+70	15.0092	15.0090	paper	15.009 OR 15.0094		(water - 13C) - (41K-39K) difference or (water - 13C) - 68Zn-64Zn difference	1	Other	1.978	3	17	1		unassigned	
+72	9.0053	9.0053	formula	9.0053	H2O	H2O	2	Neutral adduct and in-source fragment and biological transformation	1.950	8	35	0	charge 2	ms1_neutral_adduct;ms2_loss;network_delta	
+73	0.9937	0.9937	paper	0.9937		37Cl - 35Cl difference (-1.0034, 13C-12C difference)	1	Isotope	1.905	26	21	0	13C offset copy	ms1_isotope	
+74	15.9723	15.9724	paper	15.9724		40Ca - 56Fe difference	1	Isotope	1.889	27	35	1		ms1_isotope	
+74	4.0312	4.0313	paper	4.0313		H2 + H2	1	In-source fragment and biological transformation	1.886	12	24	1		ms2_loss;network_delta	
+76	0.5028			Not annotated		Not annotated	Not annotated	Not annotated	1.835			0	not annotated		
+77	0.4994	0.4993	paper	0.4993		65Cu - 64Zn difference	2	Multiple charge state	1.787	10	27	0	charge 2	unassigned	
+78	115.9172	115.9172	paper	115.9172		Na35Cl + Na35Cl (sodium chloride)	1	Neutral adduct	1.769	18	14	1		ms1_neutral_adduct	
+79	32.0263	32.0262	formula	32.0262	CH4O	CH4O (methanol)	1	Neutral adduct	1.731	13	26	1		ms1_neutral_adduct	
+80	8.0318	8.0318	paper	8.0318		Sodium formate - Na37Cl difference or 39K formate - 39K37Cl difference	1	Neutral adduct	1.705	28	14	1		ms1_neutral_adduct	
+81	21.9841	21.9843	paper	21.9843		C2-2H difference	1	Biological transformation	1.679	24	31	1		network_delta	
+81	67.9886	67.9883	formula	67.9883	C2H4N2OS2	C2H4N2OS2	2	Other	1.678	30	24	0	charge 2	unassigned	
+81	3.9952	3.9949	paper	3.9949		39K - 35Cl difference	1	Isotope	1.676	16	20	1		ms1_isotope	
+84	39.9948	39.9949	formula	39.9949	C2O	C2O	1	Biological transformation	1.662	13	31	1		network_delta	
+85	0.2004	0.2007	paper	0.2007		13C - 12C difference	5	Multiple charge state	1.643	4	21	0	charge 5	unassigned	
+86	42.0469	42.0470	formula	42.047	C3H6	C3H6	1	In-source fragment and biological transformation	1.629	12	26	1		ms2_loss;network_delta	
+87	25.0122	25.0123	paper	25.0123		C2H2 (-1.0034, 13C-12C difference)	1	In-source fragment and biological transformation	1.607	10	17	0	13C offset copy	ms2_loss;network_delta	
+88	43.0229	43.0229	paper	43.0229		C2H4O (-1.0034, 13C-12C difference)	1	In-source fragment and biological transformation	1.563	12	31	0	13C offset copy	ms2_loss;network_delta	
+88	22.5147			Not annotated		Not annotated	Not annotated	Not annotated	1.561			0	not annotated		
+90	10.9909	10.9910	paper	10.991		[M+H]+ - [M+Na]+ difference	2	Charged adduct	1.545	17	25	0	charge 2	ms1_adduct	
+91	9.9843	9.9843	paper	9.9843		C - H2 difference	1	Biological transformation	1.504	14	29	1		network_delta	
+92	68.9907	68.9908	paper	68.9908		Sodium formate (+1.0034, 13C-12C difference)	1	Neutral adduct	1.471	25	15	0	13C offset copy	ms1_neutral_adduct	
+93	36.0211	36.0211	paper	36.0211		H20+H2O (water)	1	Neutral adduct and in-source fragment and biological transformation	1.456	11	41	1		ms1_neutral_adduct;ms2_loss;network_delta	
+94	19.0138			Not annotated		Not annotated	Not annotated	Not annotated	1.453			0	not annotated		
+95	7.9863	7.9862	paper	7.9862 OR 7.9864		56Fe - 40Ca difference	2	Multiple charge state	1.433	12	34	0	charge 2	unassigned	
+96	3.0190	3.0190	paper	3.019		H2 (+1.0034, 13C-12C difference)	1	In-source fragment and biological transformation	1.409	17	20	0	13C offset copy	ms2_loss;network_delta	
+97	21.5114			Not annotated		Not annotated	Not annotated	Not annotated	1.400			0	not annotated		
+97	15.9776			Not annotated		Not annotated	Not annotated	Not annotated	1.400			0	not annotated		
+99	16.0313	16.0313	formula	16.0313	CH4	CH4	1	In-source fragment and biological transformation	1.382	15	22	1		ms2_loss;network_delta	
+100	167.9229	167.9227	paper	167.9227		CHO2K + CHO2K (potassium (39K) formate + potassium (39K) formate)	1	Neutral adduct	1.335	11	12	1		ms1_neutral_adduct	
+101	117.9142	117.9144	formula	117.9144	CHCl3	CHCl3 (chloroform)	1	Neutral adduct	1.323	17	13	1		ms1_neutral_adduct	
+101	134.9716	134.9721	formula	134.9721	C2H2NO4P	C2H2NO4P	1	Other	1.323	22	11	1		unassigned	
+103	23.0159	23.0160	paper	23.016		Acetonitrile - H2O difference	1	Neutral adduct	1.309	7	26	1		ms1_neutral_adduct	
+104	3.0085			Not annotated		Not annotated	Not annotated	Not annotated	1.290			0	not annotated		
+105	56.0625	56.0626	formula	56.0626	C4H8	C4H8	1	In-source fragment	1.266	14	20	1		ms2_loss	
+106	2.0016			Not annotated		Not annotated	Not annotated	Not annotated	1.264			0	not annotated		
+107	135.9738	135.9735	paper	135.9735 or 135.9732		CH3N3OPS or C5N2OS	1	Other	1.216	25	11	1		unassigned	
+108	21.9807			Not annotated		Not annotated	Not annotated	Not annotated	1.184			0	not annotated		
+108	45.0295	45.0296	paper	45.0296		C4H8O2  - (C2H4O - 1.0034) difference	1	Other	1.181	10	26	1		unassigned	
+110	30.0469	30.0470	formula	30.047	C2H6	C2H6	1	In-source fragment	1.168	11	11	1		ms2_loss	
+111	35.9768	35.9768	paper	35.9768		[M+Cl] + [H] difference (or H35Cl loss) or H35Cl (hydrogen chloride)	1	Charged adduct	1.165	34	9	1		ms1_adduct	
+112	2.9973	2.9971	paper	2.9971		68Zn - 65Cu difference	1	Isotope	1.153	22	30	1		ms1_isotope	
+113	58.0055	58.0055	formula	58.0055	C2H2O2	C2H2O2	1	In-source fragment and biological transformation	1.137	14	26	1		ms2_loss;network_delta	
+114	58.0420	58.0419	formula	58.0419	C3H6O	C3H6O	1	In-source fragment and biological transformation	1.093	10	18	1		ms2_loss;network_delta	
+115	2.0146			Not annotated		Not annotated	Not annotated	Not annotated	1.080			0	not annotated		
+116	14.9705	14.9706	paper	14.9706		[M+Na]+ - [M+39K]+ difference (-1.0034, 13C-12C difference)	1	Charged adduct	1.065	10	23	0	13C offset copy	ms1_adduct	
+117	1.9793	1.9792	paper	1.9792		[M+39K]+ - [M+H35Cl+H]+ difference	1	Charged adduct and Neutral adduct	1.064	11	19	1		ms1_adduct;ms1_neutral_adduct	
+117	46.0419	46.0419	formula	46.0419	C2H6O	C2H6O	1	In-source fragment and biological transformation	1.058	12	14	1		ms2_loss;network_delta	
+117	16.9901			Not annotated		Not annotated	Not annotated	Not annotated	1.057			0	not annotated		
+120	52.0313	52.0313	formula	52.0313	C4H4	C4H4	1	Other	1.048	10	16	1		unassigned	
+120	73.9326			Not annotated		Not annotated	Not annotated	Not annotated	1.046			0	not annotated		
+122	65.9904	65.9904	paper	65.9904 OR 65.9903		Sodium formate - (37Cl-35Cl) difference	1	Neutral adduct	1.045	17	16	1		ms1_neutral_adduct	
+123	0.0012	0.0011	paper	0.0011		63Cu37Cl - 65Cu35Cl difference	1	Isotope and neutral adduct	1.035	6	10	1		ms1_isotope;ms1_neutral_adduct	
+123	20.5133	20.5133	paper	20.5133		Acetonitrile	2	Neutral adduct	1.032	4	21	0	charge 2	ms1_neutral_adduct	
+123	15.9751	15.9748	paper	15.9748 OR 15.9750		41KCO2H - C2HNP difference	1	Other	1.026	15	29	1		unassigned	
+126	5.9912	5.9912	paper	5.9912		Chlorine (37Cl + 37Cl + 37Cl and 35Cl + 35Cl + 35Cl)	1	Isotope	1.023	17	14	1		ms1_isotope	
+127	0.3332			Not annotated		Not annotated	Not annotated	Not annotated	0.999			0	not annotated		
+128	2.9956			2.9956		Not annotated	Not annotated	Not annotated	0.972			0	not annotated		
+128	1.0121	1.0123	paper	1.0123		H2 (-1.0034, 13C-12C difference)	1	In-source fragment and biological transformation	0.966	10	18	0	13C offset copy	ms2_loss;network_delta	
+130	85.9597	85.9595	paper	85.9595		CHO2K (potassium (41K) formate)	1	Neutral adduct	0.964	13	9	1		ms1_neutral_adduct	
+130	18.9734	18.9733	paper	18.973275		64Zn - 26Mg difference	2	Multiple charge state	0.963	16	28	0	charge 2	unassigned	
+130	17.0072	17.0072	paper	17.0072		H20 (-1.0034, 13C-12C difference)	1	Neutral adduct and in-source fragment and biological transformation	0.956	11	28	0	13C offset copy	ms1_neutral_adduct;ms2_loss;network_delta	
+133	26.0145			Not annotated		Not annotated	Not annotated	Not annotated	0.938			0	not annotated		
+134	11.5079	11.5080	paper	11.508		Acetonitrile - water difference	2	Neutral adduct	0.920	3	20	0	charge 2	ms1_neutral_adduct	
+135	0.9924	0.9925	paper	0.9925		34S - 32S difference (-1.0034, 13C-12C difference)	1	Isotope	0.907	21	17	0	13C offset copy	ms1_isotope	
+136	50.0155	50.0157	formula	50.0157	C4H2	C4H2	1	Biological transformation	0.898	14	16	1		network_delta	
+137	15.0109	15.0109	formula	15.0109	HN	HN	1	Biological transformation	0.893	10	20	1		network_delta	
+137	0.4982			Not annotated		Not annotated	Not annotated	Not annotated	0.887			0	not annotated		
+137	20.0262	20.0262	paper	20.0262		C2H2-O - C2H6 difference	1	Other	0.886	8	12	1		unassigned	
+140	31.9898	31.9898	formula	31.9898	O2	O2	1	In-source fragment and biological transformation	0.870	12	19	1		ms2_loss;network_delta	
+141	44.0252	44.0249	formula	44.0249	H2N3	H2N3	1	Other	0.863	5	18	1		unassigned	
+141	40.0312	40.0313	formula	40.0313	C3H4	C3H4	1	In-source fragment and biological transformation	0.856	10	19	1		ms2_loss;network_delta	
+143	10.0207	10.0208	paper	10.0208		C2H2-O difference	1	Biological transformation	0.826	12	13	1		network_delta	
+144	97.9770	97.9770	paper	97.977		C2H3O2K (potassium (39K) acetate)	1	Neutral adduct	0.817	16	9	1		ms1_neutral_adduct	
+145	27.0109	27.0109	formula	27.0109	CHN	CHN	1	Biological transformation	0.813	12	22	1		network_delta	
+146	17.9727			Not annotated		Not annotated	Not annotated	Not annotated	0.792			0	not annotated		
+147	0.3354			Not annotated		Not annotated	Not annotated	Not annotated	0.781			0	not annotated		
+147	5.9587	5.9587	paper	5.9587		[M+Na]+ - [M+NH4]+ difference (+1.0034, 13C-12C difference)	1	Charged adduct	0.776	2	24	0	13C offset copy	ms1_adduct	
+149	74.0369	74.0368	formula	74.0368	C3H6O2	C3H6O2	1	In-source fragment and biological transformation	0.770	11	16	1		ms2_loss;network_delta	
+149	72.0210	72.0211	formula	72.0211	C3H4O2	C3H4O2	1	In-source fragment and biological transformation	0.769	18	20	1		ms2_loss;network_delta	
+149	72.0575	72.0575	formula	72.0211	C4H8O	C4H8O	1	Other	0.768	9	13	1		unassigned	SI theoretical 72.0211 disagrees with C4H8O; recomputed
+152	76.0192	76.0190	formula	76.0191	CH5N2P	CH5N2P	1	In-source fragment	0.753	15	12	1		ms2_loss	
+152	132.0788	132.0787	paper	132.0787		C6H12O3	1	In-source fragment	0.751	6	23	1		ms2_loss	
+154	54.0470	54.0470	formula	54.047	C4H6	C4H6	1	Other	0.744	11	11	1		unassigned	
+154	13.0122	13.0123	paper	13.0123		CH2 (-1.0034, 13C-12C difference)	1	Biological transformation	0.739	9	16	0	13C offset copy	network_delta	
+156	15.0190	15.0190	paper	15.019		CH2 (+1.0034, 13C-12C difference)	1	Biological transformation	0.727	7	17	0	13C offset copy	network_delta	
+157	162.0528	162.0529	paper	162.0529		C6H10O5 (or [C6H12O6-H2O])	1	In-source fragment and biological transformation	0.713	10	18	1		ms2_loss;network_delta	
+157	18.0299	18.0299	paper	18.0299		NH3 (+1.0034, 13C-12C difference)	1	In-source fragment and biological transformation	0.712	5	29	0	13C offset copy	ms2_loss;network_delta	
+157	62.0003	62.0004	formula	62.0004 OR 62.0003	CH2O3	CH2O3	1	In-source fragment and biological transformation	0.707	19	13	1		ms2_loss;network_delta	
+160	0.6676			Not annotated		Not annotated	Not annotated	Not annotated	0.692			0	not annotated		
+160	18.0117			Not annotated		Not annotated	Not annotated	Not annotated	0.685			0	not annotated		
+162	2.0073	2.0076	paper	2.0076		C2H2 - CH3N difference	1	Other	0.678	7	14	1		unassigned	
+162	18.0095			Not annotated		Not annotated	Not annotated	Not annotated	0.678			0	not annotated		
+162	81.9630	81.9632	paper	81.9632		[CHO2K (potassium (39K) formate) + CHO2K (potassium (39K) formate)] - [CHO2K (potassium (39K) formate)] difference	1	Neutral adduct	0.677	9	10	1		ms1_neutral_adduct	
+165	8.0051			Not annotated		Not annotated	Not annotated	Not annotated	0.665			0	not annotated		
+165	56.0262	56.0262	formula	56.0262	C3H4O	C3H4O	1	Other	0.661	13	15	1		unassigned	
+165	35.0371	35.0371	paper	35.0371		NH3 + H2O	1	In-source fragment	0.660	3	33	1		ms2_loss	
+168	77.9774	77.9776	formula	77.9776	CH2O2S	CH2O2S	1	In-source fragment	0.647	13	7	1		ms2_loss	
+169	56.9552	56.9553	paper	56.9553		Na35Cl (-1.0034, 13C-12C difference)	1	Neutral adduct	0.625	17	7	0	13C offset copy	ms1_neutral_adduct	
+169	83.9524	83.9524	paper	83.9524		H - 40Caformate difference	1	Neutral adduct	0.619	15	14	1		ms1_neutral_adduct	
+169	2.0031	2.0031	paper	2.003074		14N - 12C difference	1	Isotope	0.617	9	13	1		ms1_isotope	
+172	125.9460	125.9460	paper	125.946		Na35Cl+NaCOOH (sodium chloride + sodium formate)	1	Neutral adduct	0.599	16	14	1		ms1_neutral_adduct	
+172	13.9769			Not annotated		Not annotated	Not annotated	Not annotated	0.598			0	not annotated		
+174	135.9760	135.9760	paper	135.9760 or 135.9756 or 135.9765		C3H7P3 or CN2O6 or C2H4N2OS2	1	Other	0.576			1		unassigned	absent from SI7 (no ion mode counts)
+174	67.9853	67.9852	paper	67.9852		C2H2NO4S or C2H4NO2P2	2	Other	0.575	12	7	0	charge 2	unassigned	
+176	0.9840	0.9840	paper	0.984		O-NH	1	Biological transformation	0.575	10	14	1		network_delta	
+176	69.9845	69.9847	formula	69.9847	C2HNP	C2HNP	1	Other	0.573	20	15	1		unassigned	
+176	29.0346	29.0347	paper	29.0347		C2H4 (+1.0034, 13C-12C difference)	1	In-source fragment	0.572	7	10	0	13C offset copy	ms2_loss	
+176	44.0274			Not annotated		Not annotated	Not annotated	Not annotated	0.566			0	not annotated		
+180	6.0106	6.0106	paper	6.0106		C2H2O - CH4O2 difference or C2-H2 - CO difference	1	Other	0.563	12	14	1		unassigned	
+181	11.0322	11.0322	paper	11.0322		(Sodium formate) - Na35Cl difference (+1.0034, 13C-12C difference)	1	Neutral adduct	0.530	20	5	0	13C offset copy	ms1_neutral_adduct	
+181	34.0055	34.0055	formula	34.0055	H2O2	H2O2	1	Other	0.529	8	13	1		unassigned	
+181	43.9639			43.9639		Not annotated	Not annotated	Not annotated	0.529			0	not annotated		
+184	48.0211	48.0211	formula	48.0211	CH4O2	CH4O2	1	In-source fragment and biological transformation	0.515	7	17	1		ms2_loss;network_delta	
+184	12.0364			Not annotated		Not annotated	Not annotated	Not annotated	0.515			0	not annotated		
+184	12.0258			Not annotated		Not annotated	Not annotated	Not annotated	0.512			0	not annotated		
+187	47.0088	47.0088	paper	47.0088		CH2O2 (formic acid) (+1.0034, 13C-12C difference)	1	Neutral adduct and in-source fragment and biological transformation	0.496	18	17	0	13C offset copy	ms1_neutral_adduct;ms2_loss;network_delta	
+188	70.0419	70.0419	formula	70.0419	C4H6O	C4H6O	1	Other	0.482	8	12	1		unassigned	
+188	26.0167			Not annotated		Not annotated	Not annotated	Not annotated	0.482			0	not annotated		
+188	47.9298	47.9293	paper	47.9293		56Feformate - NH435Cl difference	1	Neutral adduct	0.476	12	14	1		ms1_neutral_adduct	
+191	82.0031	82.0031	formula	82.0031	C2H3O2Na	C2H3O2Na (sodium acetate)	1	Neutral adduct	0.467	10	15	1		ms1_neutral_adduct	
+192	89.9693	89.9693	paper	89.9693		NaCOOH +Na (sodium formate + sodium)	1	Neutral adduct	0.458	19	14	1		ms1_neutral_adduct	
+192	38.0157	38.0157	formula	38.0157	C3H2	C3H2	1	Other	0.455	10	12	1		unassigned	
+194	54.0105	54.0106	formula	54.0106	C3H2O	C3H2O	1	Other	0.453	8	12	1		unassigned	
+194	2.9990	2.9992	paper	2.9992		34S - 32S difference (+1.0034, 13C-12C difference)	1	Isotope	0.452			0	13C offset copy	ms1_isotope	absent from SI7 (no ion mode counts)
+196	45.0578	45.0578	formula	45.0578	C2H7N	C2H7N	1	Other	0.441	5	20	1		unassigned	
+196	90.0318	90.0317	paper	90.0317		Formic Acid + C2H4O	1	Other	0.438	16	10	1		unassigned	
+196	75.9295	75.9296	paper	75.9296		39K37Cl (potassium chloride)	1	Neutral adduct	0.437	11	9	1		ms1_neutral_adduct	
+199	61.9526	61.9535	paper	61.9535		[M+Na+K]+ - [M+H]+ difference	1	Charged adduct	0.428	16	10	1		ms1_adduct	
+200	25.9793	25.9792	paper	25.9792		H20-CO2 difference	1	In-source fragment and biological transformation	0.408	9	15	1		ms2_loss;network_delta	
+201	1.9944			Not annotated		Not annotated	Not annotated	Not annotated	0.396			0	not annotated		
+202	20.9796			Not annotated		Not annotated	Not annotated	Not annotated	0.388			0	not annotated		
+202	13.0317	13.0317	paper	13.0317		CH3N - O difference	1	Biological transformation	0.388	7	18	1		network_delta	
+204	57.9597			Not annotated		Not annotated	Not annotated	Not annotated	0.382			0	not annotated		
+205	2.0168			Not annotated		Not annotated	Not annotated	Not annotated	0.371			0	not annotated		
+205	3.9520	3.9520	paper	3.952		[M+Na]+ - [M+NH4]+ difference (-1.0034, 13C-12C difference)	1	Charged adduct	0.368	1	21	0	13C offset copy	ms1_adduct	
+205	14.0167			Not annotated		Not annotated	Not annotated	Not annotated	0.368			0	not annotated		
+208	5.9894			Not annotated		Not annotated	Not annotated	Not annotated	0.362			0	not annotated		
+208	4.9790	4.9789	paper	4.9789		Acetonitrile-H20 - CO difference	1	Neutral adduct and in-source fragment	0.361	5	16	1		ms1_neutral_adduct;ms2_loss	
+208	59.0371	59.0371	formula	59.0371	C2H5NO	C2H5NO	1	In-source fragment and biological transformation	0.358	3	19	1		ms2_loss;network_delta	
+208	52.0135	52.0132	paper	52.0132 or 52.0131		C3H7NOP or C7H4O	2	Other	0.355	9	12	0	charge 2	unassigned	
+212	14.3410			Not annotated		Not annotated	Not annotated	Not annotated	0.354			0	not annotated		
+212	16.0232	16.0232	paper	16.0232		NH3 (-1.0034, 13C-12C difference)	1	In-source fragment and biological transformation	0.348	5	23	0	13C offset copy	ms2_loss;network_delta	
+212	15.9939			Not annotated		Not annotated	Not annotated	Not annotated	0.346			0	not annotated		
+212	62.0368	62.0368	formula	62.0368	C2H6O2	C2H6O2	1	Other	0.346	7	11	1		unassigned	
+216	60.9671	60.9676	formula	60.9677	HN2P3	HN2P3	2	Other	0.345	14	10	0	charge 2	unassigned	
+216	3.9929	3.9929	paper	3.9929		Calcium (40Ca and 44Ca)	1	Isotope	0.341	16	16	1		ms1_isotope	
+216	11.9636			Not annotated		Not annotated	Not annotated	Not annotated	0.340			0	not annotated		
+216	74.0732	74.0732	paper	74.0732		C4H10O	1	Other	0.340	9	10	1		unassigned	
+216	45.0021	45.0021	paper	45.0021		CH2O2 (formic acid) (-1.0034, 13C-12C difference)	1	Neutral adduct and in-source fragment and biological transformation	0.338	17	13	0	13C offset copy	ms1_neutral_adduct;ms2_loss;network_delta	
+216	2.4777	2.4777	paper	2.4777		[M+NH4]+ - [M+Na]+ difference	2	Charged adduct	0.337	2	11	0	charge 2	ms1_adduct	
+216	1.0065	1.0063	paper	1.0063		Hydrogen (1H and 2H)	1	Isotope	0.336	9	17	1		ms1_isotope	
+216	3.0109	3.0109	paper	3.0109		C - HN difference	1	Other	0.336	7	15	1		unassigned	
+224	23.9989			Not annotated		Not annotated	Not annotated	Not annotated	0.335			0	not annotated		
+224	20.9293	20.9293	paper	20.9293		Ammonia - (K-H) difference	1	Other	0.330	1	18	1		unassigned	
+224	27.0277	27.0280	paper	27.028		C2H4 (-1.0034, 13C-12C difference)	1	In-source fragment and biological transformation	0.329	6	8	0	13C offset copy	ms2_loss;network_delta	
+224	43.0058	43.0058	formula	43.0058	CHNO	CHNO	1	In-source fragment and biological transformation	0.328	12	9	1		ms2_loss;network_delta	
+228	50.9973	50.9970	paper	50.9970 or 50.9976		CN3O3 or C3H2O4	2	Other	0.325	11	4	0	charge 2	unassigned	
+228	113.9201	113.9202	paper	113.9202 OR 113.9203		(2 x Na35Cl) - (37Cl-35Cl difference) difference	1	Other	0.324	13	12	1		unassigned	
+228	17.9711	17.9710	paper	17.971		39K37Cl - Na35Cl difference	1	Neutral adduct	0.319	12	16	1		ms1_neutral_adduct	
+228	251.8840	251.8839	paper	251.8839		C4HNO4P3S or C2HN4OP5 or CH6N2OP2S4 or H4N2O4P4S	1	Other	0.315	8	6	1		unassigned	
+232	16.0131	16.0127	paper	16.0127		C3H6O3 - C3H6S difference	1	Other	0.312	4	16	1		unassigned	
+232	77.9429	77.9424	formula	77.9425	OP2	OP2	1	Other	0.310	13	9	1		unassigned	
+234	29.0265	29.0265	formula	29.0266	CH3N	CH3N	1	In-source fragment and biological transformation	0.249	4	12	1		ms2_loss;network_delta	
+235	22.0123	22.0124	formula	22.0125	H2N3	H2N3	2	Other	0.230	1	10	0	charge 2	unassigned	
+235	12.9953	12.9952	paper	12.9952		N-H difference	1	Biological transformation	0.228	8	13	1		network_delta	
+237	14.9916			Not annotated		Not annotated	Not annotated	Not annotated	0.221			0	not annotated		
+237	29.9742			Not annotated		Not annotated	Not annotated	Not annotated	0.220			0	not annotated		
+237	14.0144			Not annotated		Not annotated	Not annotated	Not annotated	0.220			0	not annotated		
+237	33.9936	33.9937	paper	33.9937		Sodium Formate	2	Neutral adduct	0.217	10	10	0	charge 2	ms1_neutral_adduct	
+237	7.9900	7.9898	paper	7.9898		C4H2 - C2H2O2 difference	1	Other	0.217	3	15	1		unassigned	
+237	49.9269			Not annotated		Not annotated	Not annotated	Not annotated	0.217			0	not annotated		
+237	22.9966	22.9965	formula	22.9965	NO2	NO2	2	Other	0.216	6	15	0	charge 2	unassigned	
+244	11.0064			Not annotated		Not annotated	Not annotated	Not annotated	0.214			0	not annotated		
+244	13.0078	13.0078	formula	13.0078	CH	CH	1	Other	0.213	6	16	1		unassigned	
+244	0.0363			Not annotated		Not annotated	Not annotated	Not annotated	0.211			0	not annotated		
+244	39.0109	39.0109	formula	30.0109	C2HN	C2HN	1	Other	0.209	15	9	1		unassigned	SI theoretical 30.0109 disagrees with C2HN; recomputed
+244	22.0208			Not annotated		Not annotated	Not annotated	Not annotated	0.207			0	not annotated		
+244	8.5133	8.5133	paper	8.5133		[M+H]+ - [M+NH4]+ difference	2	Charged adduct	0.207	3	16	0	charge 2	ms1_adduct	
+244	53.0033	53.0033	paper	53.0033		CH5N2P - (Acetonitrile - H20) difference	1	Other	0.206	3	4	1		unassigned	
+251	64.9789	64.9792	formula	64.9792	H2O2P	H2O2P	1	In-source fragment	0.205	6	16	1		ms2_loss	
+251	29.3512	29.3508	formula	29.3508	C4H8O2	C4H8O2	3	Other	0.204	0	7	0	charge 3	unassigned	
+251	0.4008			Not annotated		Not annotated	Not annotated	Not annotated	0.203			0	not annotated		
+254	43.0422	43.0422	formula	43.0422	C2H5N	C2H5N	1	Other	0.110	7	13	1		unassigned	
+254	10.9967			Not annotated		Not annotated	Not annotated	Not annotated	0.108			0	not annotated		
+254	31.0422	31.0422	formula	31.0422	CH5N	CH5N	1	Other	0.108	5	8	1		unassigned	
+254	0.5040	0.5039	formula	0.5039	H	H	2	Other	0.106	3	15	0	charge 2	unassigned	
+254	3.9963	3.9966	paper	3.9966356666666676		68Zn - 56Fe difference	3	Multiple charge state	0.106			0	charge 3	unassigned	absent from SI7 (no ion mode counts)
+254	23.0759	23.0760	paper	23.076		C2H4 - (Na-NH4) difference	1	Other	0.105	1	14	1		unassigned	
+260	46.0066	46.0068	formula	46.0068	C5H2NO	C5H2NO	2	Other	0.104	1	0	0	charge 2	unassigned	
+260	55.9899	55.9898	formula	55.9898	C2O2	C2O2	1	Other	0.104	8	13	1		unassigned	
+260	24.9953			Not annotated		Not annotated	Not annotated	Not annotated	0.103			0	not annotated		
+260	66.9852	66.9852	paper	66.9852 or 66.9851		C2H3N2OPS or C6NOS	2	Other	0.103			0	charge 2	unassigned	absent from SI7 (no ion mode counts)
+260	68.0262	68.0262	formula	68.0262	C4H4O	C4H4O	1	Other	0.103	4	14	1		unassigned	
+260	15.9762			Not annotated		Not annotated	Not annotated	Not annotated	0.102			0	not annotated		
+260	28.0301			Not annotated		Not annotated	Not annotated	Not annotated	0.102			0	not annotated		
+260	19.9682			Not annotated		Not annotated	Not annotated	Not annotated	0.102			0	not annotated		
+260	0.6657	0.6657	paper	0.6657		37Cl - 35Cl difference	3	Multiple charge state	0.102	5	6	0	charge 3	unassigned	
+260	70.0782	70.0783	formula	70.0783	C5H10	C5H10	1	Other	0.101	6	9	1		unassigned	
+260	18.0469			Not annotated		Not annotated	Not annotated	Not annotated	0.101			0	not annotated		
+260	48.0576			Not annotated		Not annotated	Not annotated	Not annotated	0.100			0	not annotated		
