@@ -183,6 +183,11 @@ def precursor_rows(prepass, cache, formula) -> list:
                                + (f"; corroborated by {partners} in the same MS1" if partners else "")})
         rows.append({"field": "Neutral monoisotopic mass", "value": f"{ion['best']['neutral_mass']:.5f}",
                      "source": "from the adduct assignment"})
+    elif meta["xic_basis"]["source"].startswith("Step 0"):
+        rows.append({"field": "Ion form",
+                     "value": f"{meta['xic_basis']['adduct']} from the Step 0 ion-form screen (MS2 evidence; tentative)",
+                     "source": "ion form unresolved from MS1: " + (ion.get("reason") or "no MS1")
+                               + "; " + meta["xic_basis"]["source"]})
     else:
         rows.append({"field": "Ion form", "value": f"{meta['xic_basis']['adduct']} assumed (not measured)",
                      "source": "ion form unresolved from MS1: " + (ion.get("reason") or "no MS1")})

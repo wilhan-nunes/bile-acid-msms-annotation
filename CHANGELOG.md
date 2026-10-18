@@ -5,6 +5,59 @@ minor revisions as `vN.M`).
 Each entry records the rule change, the expert reasoning behind it, the report that
 prompted it, and the files touched.
 
+## v5 — 2026-10-18 (Step 0 screen; Na/K/dimer/negative ion forms; branch `v5`)
+
+Rule changes from the v5 draft (`temp/bile-acid-msms-annotation-v5.skill`, SKILL.md only), with
+the code it needed. The skill keeps its name; the v5 draft's `-v5` name, its short description
+and its "copy of the original skill" paragraph were not taken.
+
+- **Why.** In the 201-spectrum benchmark [Benchmark201] most missed bile acids lacked the
+  diagnostic pair because the ion was sodiated, potassiated, a dimer or negative mode, or barely
+  fragmented. A missing pair alone no longer means "not consistent".
+- **Step 0 (`scripts/core_loss_screen.py`, run inside the pre-pass).** A: neutral mass under every
+  ion form, kept when it fits a bile acid / conjugate within 8 ppm, with companion ions and MS1
+  support; a dimer needs its monomer ion. B: core neutral-loss ladder (C23–C28, 1–5 OH, ≥2 % base,
+  0.01 Da) with unrestricted C/H/N/O/S/Na/K formulas for the residual ion under each charge
+  carrier. C: negative-mode cargo anions (taurine 124.0074, glycine 74.0248). D: small losses named
+  from [NashDunn2024]. Everything from it is capped at `tentative`.
+- **Verdict.** New label `bile_acid_like_step0`: no pair and no dust but a core loss, or negative
+  mode with a core loss or cargo anion. Negative mode with neither stays `unresolved` and asks for
+  positive-mode data. "Not consistent" now also requires that Step 0 found no core loss.
+- **Ion forms.** `ms1_context` adds `[2M+H]+`, `[2M+Na]+`, `[2M-H]-`, `[2M-2H+Na]-` (and, for
+  Step 0 only, `[M+H-2H2O]+`), each with its molecule count and atoms. `extract_context.py` uses
+  the Step 0 form when the MS1 does not settle it, instead of always assuming `[M+H]+`.
+  `dust_region.classify_precursor` accepts any of these forms.
+- **Formulas.** `formula_table.py` lets fragments keep Na or K when the precursor carries it,
+  doubles the bounds for a dimer, and assigns negative ions with the electron added (it was
+  cation-only and C/H/N/O/S-only, so a sodiated cargo ion such as [tyrosine+Na]+ 204.0631 had no
+  formula). New `metal` column.
+- **References.** `references/nash_dunn_2024_mass_differences.tsv` (SI File 3, 271 rows, 150 kept;
+  two SI typos recomputed) + `scripts/build_mass_diff_table.py`; `[NashDunn2024]` and
+  `[Benchmark201]` in `citations.md`; Step 0, the 2-ion cargo rule and the caps in
+  `quick_rules.md`; the negative-mode exception in `stereochemistry_and_caveats.md` §6. Seven of
+  the draft's inline mass values are not in the paper (SO3, HPO3, malonyl, succinyl, benzoyl,
+  glutaryl, HMG) and are marked † as formula masses.
+- **SKILL.md.** Design principle (evidence → links → reasoning), Step 0, the mass-difference
+  reference, the split Step 1 row, the core-vs-cargo oxygen rule, cargo rules (a)–(c), the
+  benchmark section, Step 0 rows in "Where the new results go". "Relaxed gate" is defined as a
+  pair found only below the 5 % floor — an inference from the benchmark text; confirm with the
+  draft's author.
+- **Not done.** The report template has no Step 0 section; its results go in the existing
+  evidence rows.
+- **TODO (open after v5):**
+  - Confirm the "relaxed gate" definition (a pair found only below the 5 % floor) with the v5
+    draft's author; it is inferred from the benchmark text, not stated there.
+  - `[M+NH4]+` core loss: the ladder looks only at precursor − L, but an ammonium adduct usually
+    loses NH3 first, so add a precursor − NH3 − L rung. Orbitrap library scan 121 (m/z 529.2944)
+    is still "not consistent" for this reason.
+  - ¹³C isotope precursors: when the precursor picked is the ¹³C peak, Step 0 chooses a wrong form
+    (library scans 69 and 287 → `[M+H-2H2O]+`); detect the isotope precursor before ranking forms.
+  - Re-run [Benchmark201] once its spectra and scoring scripts are in the repository; the v5
+    numbers could not be re-checked here.
+  - Confirm which two `test_fast_path.py` tests failed before v5. 12/14 pass with v5 and 12/14
+    passed before; the two failing now are the headless-Chromium PDF / overflow tests.
+- **Tests.** `scripts/tests/test_step0.py` (13), `scripts/tests/test_mass_diff_table.py` (7).
+
 ## v4 — 2026-10-13 (fast path; annotation logic unchanged)
 
 Speed and fewer retries, plus one figure change. No annotation rule, reference file, citation,

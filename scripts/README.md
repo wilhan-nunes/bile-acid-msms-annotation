@@ -51,8 +51,10 @@ One mzML read per scan, then everything works from the cache:
 |---|---|---|
 | `setup_env.sh` | — | missing packages only; reports the PDF engine |
 | `extract_context.py --mzml F --scan N --out-dir OUT [--started-at UTC]` | the mzML (index lookup + one sequential pass) | `OUT/context_N.json` + `.npz`: target MS2, nearest MS1(s), ±10 s MS2, whole-run ±5 ppm XICs for [M+H]+/[M+NH4]+/[M+Na]+/[M+K]+/[M+H−H2O]+ with picked peaks, run length, instrument, isolation window, filter string, same-precursor MS2 |
-| `annotate_spectrum.py --context OUT/context_N.json --json-out … --md-out …` | cache | pre-pass JSON + Markdown in one run (identical to the `--mzml` result) |
-| `formula_table.py --context …` | cache | `formula_table.tsv/.json`: C/H/N≤3/O/S≤2 formula per peak (calc m/z, ppm, RDBE, parity, N/S, runner-up within 5 ppm), sulfur near-miss, shared offset, ³⁴S, ¹³C and no-formula flags |
+| `annotate_spectrum.py --context OUT/context_N.json --json-out … --md-out …` | cache | pre-pass JSON + Markdown in one run (identical to the `--mzml` result), including the Step 0 screen (`core_loss_screen`) |
+| `formula_table.py --context …` | cache | `formula_table.tsv/.json`: C/H/N≤3/O/S≤2 (+ Na/K ≤ 1 when the precursor carries the metal) formula per peak, either polarity (calc m/z, ppm, RDBE, parity, N/S, metal, runner-up within 5 ppm), sulfur near-miss, shared offset, ³⁴S, ¹³C and no-formula flags |
+| `core_loss_screen.py --context …` (or `--mgf F --scan N`, `--peaks … --precursor …`) | cache or peak list | Step 0 on its own: ranked ion forms (incl. Na/K, dimers, negative mode), core neutral-loss ladder with residual-ion formulas, cargo anions, small losses named from `references/nash_dunn_2024_mass_differences.tsv` |
+| `build_mass_diff_table.py --xlsx … --out …` | the [NashDunn2024] SI workbook | rebuilds `references/nash_dunn_2024_mass_differences.tsv` |
 | `adduct_context.py --context … --summary` | cache | ammonium state + Section 4 row + Section 8 XIC rows (stdout) |
 | `plot_spectrum.py --context … --evidence prepass.json\|ctx.json [--zoom LO HI]` | cache | `spectrum_N.png` (two stacked panels) + `.json` sidecar with labels and caption |
 | `prefill_context.py --prepass … --formula … --context … --out ctx.json` | the three above | report context with every mechanical field filled, `TODO:` elsewhere, `_next_ids`, `_agent_notes` |
@@ -123,9 +125,17 @@ adducts of the same neutral mass are present in that same MS1 scan — seeing
 `[M+H]+` and `[M+Na]+` 21.98 Da apart is real evidence; a lone ion is not.
 
 It returns `unresolved` rather than a guess when the envelope is too sparse to
-assign a charge, or when several adducts remain equally consistent. Without an
-mzML there is no MS1, so this step reports "not determined" and the skill's
-documented `[M+H]+` assumption applies instead — stated as an assumption.
+assign a charge, or when several adducts remain equally consistent. The table now
+includes `[2M+H]+`, `[2M+Na]+`, `[2M-H]-` and `[2M-2H+Na]-`; a dimer reading scores
+only when its monomer ion is also in the MS1 (its carrier partners alone mirror the
+monomer's exactly).
+
+When the MS1 does not settle the form (or there is no MS1), the Step 0 screen
+(`core_loss_screen.rank_ion_forms`) ranks the forms by whether the neutral mass fits a
+bile acid or conjugate within 8 ppm, by companion ions in the MS2 (Na⁺, K⁺, NH3 loss,
+monomer ion) and by MS1 support. `extract_context.py` uses its choice when it is the
+single fitting form, or clearly ahead of the others; otherwise `[M+H]+` (`[M-H]-`) is the
+fallback, and `xic_basis.source` says it was assumed. Every Step 0 call is `tentative` at most.
 
 ## Query semantics
 
@@ -194,6 +204,8 @@ discriminate within it. The reports say so explicitly.
 python3 tests/test_all.py         # or: pytest tests/
 python3 tests/test_dust_gnps2.py  # dust, ammonium, GNPS2 inputs, reconciliation
 python3 tests/test_fast_path.py   # v4 fast path end to end on a synthetic mzML (indexed reads, prefill, figure, PDF)
+python3 tests/test_step0.py       # Step 0 screen, Na/K/dimer ion forms, metal-bearing fragment formulas, verdict rows
+python3 tests/test_mass_diff_table.py  # the bundled [NashDunn2024] table
 ```
 
 `test_all.py` (26 tests): catalog integrity, one pass/fail pair per query directive at its

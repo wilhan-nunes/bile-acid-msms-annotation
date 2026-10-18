@@ -34,6 +34,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import adduct_context
+import core_loss_screen
 import dust_region
 import gnps2_context
 import gnps2_io
@@ -116,15 +117,17 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
     precursor_class.adduct_source = class_adduct_source
     outlier_actions = dust_region.apply_outlier_policy(dust, precursor_class, coeluting_features)
     pair_present = bool(core_hits)
+    # -- Step 0: ion-form and core neutral-loss screen (adduct-agnostic evidence) --
+    ms1 = ms1_context.nearest_ms1(ms1_spectra, spectrum.rt_seconds, spectrum.scan) if ms1_spectra else None
+    step0 = core_loss_screen.screen(spectrum, ms1, polarity)
     if polarity == "negative":
-        verdict = verdict_mod.negative_mode_verdict()
+        verdict = verdict_mod.negative_mode_verdict(step0["bile_acid_evidence"])
     elif not dust.applicable:
         verdict = verdict_mod.not_assessable_verdict(dust.reason or "dust region not assessable")
     else:
-        verdict = verdict_mod.decide_verdict(pair_present, dust.passes)
+        verdict = verdict_mod.decide_verdict(pair_present, dust.passes, step0["core_loss"]["hit"])
 
     # -- ammonium adduct among co-eluting ions -----------------------------------
-    ms1 = ms1_context.nearest_ms1(ms1_spectra, spectrum.rt_seconds, spectrum.scan) if ms1_spectra else None
     feature_for_quant = (resolution.feature_id if resolution is not None and resolution.status == "matched"
                          else None)
     ammonium = adduct_context.assess_ammonium(
@@ -149,6 +152,7 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
         "ammonium_adduct": ammonium.to_dict(),
         "gnps2": gnps2_ctx,
         "ion_form": ion_form.to_dict(),
+        "core_loss_screen": step0,
         "coeluting_ms2": coelution,
         "core_class_screen": {
             "hits": core_hits,
@@ -178,6 +182,12 @@ def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dus
                 "No core-class screening query matched. The bile-acid-like call rests on the dust region "
                 "alone (tentative at most); the bile-alcohol and non-bile-acid-steroid checks in "
                 "diagnostic_core_ions.md §3 must be done before it is reported."
+            )
+        elif label == verdict_mod.BILE_ACID_LIKE_STEP0:
+            notes.append(
+                "No core-class screening query matched. The bile-acid-like call rests on the Step 0 screen "
+                "(core neutral loss or cargo anion) and is tentative at most; check the hydroxyl count "
+                "against Step 2 and name a cargo only with >= 2 independent ions."
             )
         elif label == verdict_mod.NOT_CONSISTENT:
             notes.append(
@@ -445,6 +455,10 @@ def render_markdown(report: dict) -> str:
                 for cand in ion["candidates"][:6]:
                     lines.append(f"  - {cand['adduct']} → M = {cand['neutral_mass']} "
                                  f"({int(cand['score'])} corroborating ion(s))")
+
+    if "core_loss_screen" in report:
+        lines.append("\n## Step 0: ion-form and core neutral-loss screen\n")
+        lines.extend(f"- {line}" for line in core_loss_screen.summary_lines(report["core_loss_screen"]))
 
     co = report["coeluting_ms2"]
     lines.append("\n## Co-eluting MS2\n")

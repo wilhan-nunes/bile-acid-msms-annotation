@@ -116,6 +116,8 @@ def ion_form_text(meta: dict) -> tuple[str, str]:
     ion = meta.get("ion_form") or {}
     if ion.get("available") and ion.get("best"):
         return ion["best"]["adduct"], "measured"
+    if meta["xic_basis"]["source"].startswith("Step 0"):
+        return meta["xic_basis"]["adduct"], "Step 0 screen, tentative"
     return meta["xic_basis"]["adduct"], "assumed"
 
 

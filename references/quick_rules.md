@@ -8,6 +8,19 @@ reference file, the reference file wins — fix this page.
 Tiers: `confirmed` (paper-validated FDR or exact-mass-verified) › `probable` › `tentative` ›
 `unresolved` (`SKILL.md` §Output format). Mass errors are always stated in Da **and** ppm.
 
+## Step 0 — ion form and core neutral loss (run inside the pre-pass: `core_loss_screen`)
+
+| Rule | Threshold / action | Source |
+|---|---|---|
+| Ion forms tried | [M+H]+, [M+H−H2O]+, [M+H−2H2O]+, [M+NH4]+, [M+Na]+, [M+K]+, [2M+H]+, [2M+Na]+; negative [M−H]−, [2M−H]−, [2M−2H+Na]− | `SKILL.md` Step 0 A |
+| Form fits | neutral mass = free bile acid or known conjugate within **8 ppm**; companions Na⁺ **22.9892**, K⁺ **38.9632**, NH3 loss **17.0265**; a dimer counts only with its monomer ion seen | `SKILL.md` Step 0 A |
+| No silent [M+H]+ | MS1 unresolved → use the Step 0 form only if it is the single fitting form or ahead on companions/MS1; else report the ranked list and say [M+H]+ is the fallback | `SKILL.md` Step 0 A; Input handling 2 |
+| Core loss ladder | fragment at precursor − L, L = C(c)H(40+2(c−24))O(2+n) − H2O, c 23–28, n 1–5; C24: **358.2872 / 374.2821 / 390.2770 / 406.2719** (1–4 OH); hit ≥ **2%** base within **0.01 Da** (lower than the pair's 5% — deliberate) | `SKILL.md` Step 0 B |
+| Residual ion | cargo-retaining; unrestricted C/H/N/O/S (+Na/K) formula under [X+H]+ / [X+NH4]+ / [X+Na]+ / [X+K]+ / [X−H]−; strongest rung first, others as alternatives | `SKILL.md` Step 0 B |
+| Negative mode | core loss and cargo anions taurine **124.0074**, glycine **74.0248** still apply; "not consistent" only if both fail | `SKILL.md` Step 0 C |
+| Mass differences | name a difference from `nash_dunn_2024_mass_differences.tsv` (`keep` = 1) within **5 ppm** of the larger mass; list every row in tolerance; isobaric rows together | `SKILL.md` §Mass difference reference; `citations.md` [NashDunn2024] |
+| Cap | every call resting on Step 0 (form, ladder, anion, mass difference) **≤ tentative** | `SKILL.md` §Calibration; `citations.md` [Benchmark201] |
+
 ## Step 1 — is there any bile-acid evidence?
 
 | Rule | Threshold / action | Source |
@@ -19,7 +32,9 @@ Tiers: `confirmed` (paper-validated FDR or exact-mass-verified) › `probable` �
 | Pair + dust | bile acid, normal tiers | `dust_region_rules.md` §3 |
 | Pair, no dust | still a bile acid; dust-ratio position calls `unresolved` | `dust_region_rules.md` §3 |
 | No pair, dust passes | bile-acid-like, **≤ tentative**; run bile-alcohol + non-BA-steroid checks first | `dust_region_rules.md` §3; `diagnostic_core_ions.md` §3 |
-| No pair, no dust | say exactly: "The data are not consistent with anything we know about bile acids at the moment." No structure | `dust_region_rules.md` §3 |
+| No pair, no dust, Step 0 core loss | bile-acid-like from the neutral loss (`bile_acid_like_step0`), **≤ tentative** | `SKILL.md` Step 1; `dust_region_rules.md` §3 |
+| No pair, no dust, no core loss | say exactly: "The data are not consistent with anything we know about bile acids at the moment." No structure | `dust_region_rules.md` §3 |
+| Dust alone | ring ions are not bile-acid-specific — a lead to test, not a call | `SKILL.md` Step 1 |
 | Mass-defect outlier | no C/H/N/O/S formula → leak if precursor unconjugated; candidate cargo ion if conjugated; unresolved if unknown | `dust_region_rules.md` §4 |
 | Contaminant classes | PC/lysoPC 86/104/125/184; phthalate 149/167; PEG 44.026 series; acylcarnitine 85 | `nomenclature_glossary.md` §Non-bile-acid contaminants |
 | Bile alcohol | ring ladder without core pair + cargo; 133.1105 McLafferty ion is a bile-alcohol marker | `diagnostic_core_ions.md` §3; `hydroxylation_position_rules.md` §D |
@@ -43,7 +58,9 @@ Tiers: `confirmed` (paper-validated FDR or exact-mass-verified) › `probable` �
 | Parity | 0 or 2 N → odd nominal mass; 1 or 3 N → even; S does not change parity | `conjugate_fragments.md` §Parity |
 | Sulfate / glucuronide | SO3H loss −79.96; glucuronide 113 ion; confirm by precursor arithmetic | `conjugate_fragments.md` §Sulfate |
 | Free acid | no cargo ions → lower confidence by default; tri 355, di 357.2788 side-chain ions | `conjugate_fragments.md` §Free |
-| Element set | fit unknown cargo with **C, H, N, O and S** | `stereochemistry_and_caveats.md` §2a |
+| Element set | fit unknown cargo with **C, H, N, O and S** (+ Na/K when the precursor carries the metal) | `stereochemistry_and_caveats.md` §2a; `SKILL.md` Step 0 B |
+| Naming a cargo | needs **≥ 2 independent ions**; one weak ion or a ladder residual alone → report the formula, identity `unresolved`; absent expected cargo ions count against the call | `SKILL.md` Step 3 cargo rules (b)–(c) |
+| Oxygen on core or cargo | isobaric pairs (e.g. tetra-OH + Phe vs tri-OH + Tyr): a cargo ion carrying the extra O places it; otherwise state both | `SKILL.md` Step 2 |
 | Sulfur near-miss | best CHNO off by **0.016–0.021 Da** → try S + CH4↔O3 (+0.0186), S↔O2 (−0.0178), S + H2O↔C3N (−0.0204); accept S if ≤0.005 Da and ≤20 ppm; never accept a CHNO cargo with a systematic error | `stereochemistry_and_caveats.md` §2a |
 | Where is the S | precursor + cargo-retaining ions share the offset, cargo-free ions fit → S in cargo | `stereochemistry_and_caveats.md` §2a item 3 |
 | ³⁴S | A+2 at **+1.9958**, ~4.5% per S, 0.011 Da below ¹³C₂ — corroboration only | `stereochemistry_and_caveats.md` §2a |
@@ -80,7 +97,7 @@ Tiers: `confirmed` (paper-validated FDR or exact-mass-verified) › `probable` �
 | RT order | same FILENAME only; corroboration only, never raises a tier | `stereochemistry_and_caveats.md` §1b |
 | Evidence tolerance | within the rule's tolerance (typically **±0.01 Da / ±20 ppm**); 0.02–0.05 Da off = "possible, not confirmed" | `stereochemistry_and_caveats.md` §2 |
 | Collision energy | dust always read; below NCE **44–45** add a caveat; lower a tier only if the dust evidence itself is thin | `stereochemistry_and_caveats.md` §4 |
-| Negative mode | every rule unvalidated; cap `tentative`; never "not a bile acid" | `stereochemistry_and_caveats.md` §6 |
+| Negative mode | every positive-derived rule unvalidated; cap `tentative`; Step 0 core loss / cargo anion → `bile_acid_like_step0`; neither → `unresolved`, ask for positive-mode data | `stereochemistry_and_caveats.md` §6; `SKILL.md` Step 0 C |
 | Library matches | hypotheses; compare after Steps 1–8; cosine never raises a tier; conflicts → Unresolved | `SKILL.md` Step 9 |
 | Section 7 | host prior / expected producer / plausible route; diet missing for an atypical compound → say so, don't ask | `source_and_diet_context.md` §2–3 |
 | Borderline tree ratio | within 10% of a bound → run `--engine both`, state the margin | `SKILL.md` §Fast path |

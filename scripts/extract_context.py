@@ -34,6 +34,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import context_cache
+import core_loss_screen
 import ms1_context
 import spectrum_io
 
@@ -148,15 +149,21 @@ def extract(mzml_path: str, scan: int, out_dir: str, rt_window_seconds: float = 
         table, labels = ms1_context.NEGATIVE_ADDUCTS, XIC_ADDUCTS_NEG
     else:
         table, labels = ms1_context.POSITIVE_ADDUCTS, XIC_ADDUCTS_POS
+    step0 = core_loss_screen.rank_ion_forms(target, nearest, target.polarity)
     if ion_form.available and ion_form.best is not None:
         basis = {"adduct": ion_form.best.adduct, "source": "measured (MS1 ion-form assessment)",
                  "neutral_mass": ion_form.best.neutral_mass}
+    elif step0["chosen"] is not None:
+        # Step 0 A: the single form whose neutral mass fits a bile acid (tentative, MS2 evidence).
+        spec = ms1_context.all_ion_forms()[step0["chosen"]]
+        basis = {"adduct": step0["chosen"], "source": f"Step 0 ion-form screen ({step0['reason']}; tentative)",
+                 "neutral_mass": ms1_context.neutral_mass(target.precursor_mz, spec)}
     else:
         assumed = labels[0]
         spec = table[assumed]
-        basis = {"adduct": assumed, "source": "assumed (ion form not resolved from MS1)",
-                 "neutral_mass": target.precursor_mz * spec["z"] - spec["shift"]}
-    xic_targets = [{"label": lab, "mz": (basis["neutral_mass"] + table[lab]["shift"]) / table[lab]["z"]}
+        basis = {"adduct": assumed, "source": f"assumed (ion form not resolved from MS1; Step 0: {step0['reason']})",
+                 "neutral_mass": ms1_context.neutral_mass(target.precursor_mz, spec)}
+    xic_targets = [{"label": lab, "mz": ms1_context.ion_mz(basis["neutral_mass"], table[lab])}
                    for lab in labels]
 
     # ---- one sequential pass: XICs, same-precursor MS2, run length, counts ------------

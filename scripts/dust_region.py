@@ -51,6 +51,8 @@ MASS = {
     "N": 14.0030740048,
     "O": 15.99491461956,
     "S": 31.97207100,
+    "Na": 22.9897692809,    # sodiated / potassiated ions (formula_table.py, core_loss_screen.py)
+    "K": 38.96370668,
 }
 ELECTRON = 0.00054857990946
 PROTON = 1.00727646677
@@ -324,20 +326,22 @@ def classify_precursor(precursor_mz: Optional[float], adduct: Optional[str] = No
     if precursor_mz is None:
         return PrecursorClass("unknown", False, reason="no precursor m/z")
 
+    import ms1_context   # local: ms1_context is a sibling module with no dependency on this one
+
     if adduct is not None:
-        if adduct not in POSITIVE_SHIFTS:
+        forms = ms1_context.all_ion_forms()
+        if adduct not in forms:
             return PrecursorClass("unknown", False,
-                                  reason=f"adduct {adduct} is not in the positive-mode table used here")
-        hypotheses = {adduct: POSITIVE_SHIFTS[adduct]}
+                                  reason=f"adduct {adduct} is not in the ion-form tables used here")
+        hypotheses = {adduct: ms1_context.neutral_mass(precursor_mz, forms[adduct])}
         assumed = False
     else:
-        hypotheses = dict(POSITIVE_SHIFTS)
+        hypotheses = {name: precursor_mz - shift for name, shift in POSITIVE_SHIFTS.items()}
         assumed = True
 
     ladder = free_bile_acid_ladder()
     matches = []
-    for adduct_name, shift in hypotheses.items():
-        neutral = precursor_mz - shift
+    for adduct_name, neutral in hypotheses.items():
         for ladder_name, free_mass in ladder:
             if abs(neutral - free_mass) <= tolerance_da:
                 matches.append({"adduct": adduct_name, "neutral_mass": round(neutral, 4),
@@ -421,7 +425,7 @@ def _formula_mass(formula: dict) -> float:
 
 
 def _formula_label(formula: dict) -> str:
-    order = ["C", "H", "N", "O", "S"]
+    order = ["C", "H", "N", "O", "S", "Na", "K"]
     return "".join(f"{el}{formula[el] if formula[el] != 1 else ''}"
                    for el in order if formula.get(el))
 

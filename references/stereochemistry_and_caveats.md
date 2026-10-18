@@ -107,3 +107,5 @@ Diagnostic ions in this skill's reference files were characterized primarily at 
 
 **Consequence for annotation:** when the input polarity is negative, the pre-pass still runs and reports what it finds, but (i) every positive-derived rule that fires is labelled "unvalidated in negative mode", (ii) the overall confidence is capped at `tentative`, and (iii) a bile-acid-consistency verdict of "not consistent" is worded as "no *positive-mode-derived* rule applies", not as a statement about the compound. If polarity is unknown and cannot be inferred, ask (`SKILL.md`, "When to ask the user").
 
+**Step 0 exception (`SKILL.md` Step 0 C, [Benchmark201]):** two checks do not depend on the positive-mode rules and are run in negative mode by `scripts/core_loss_screen.py`: the dehydrated-core neutral loss (the loss is neutral, so it is adduct-agnostic) and the cargo anions taurine 124.0074 / glycine 74.0248. With either, the verdict is `bile_acid_like_step0`, `tentative` at most. With neither, it stays `unresolved`, and the user is asked whether positive-mode data exist.
+

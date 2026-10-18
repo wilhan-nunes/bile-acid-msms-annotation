@@ -1,9 +1,12 @@
 """Bile-acid consistency verdict -- the decision matrix from references/dust_region_rules.md §3.
 
-This is the one place that turns two facts into a call:
+This is the one place that turns these facts into a call:
 
     pair_present  -- a core-class screening query fired (the dehydrated-core ion pair)
     dust_passes   -- >= min_ions odd-mass ring-derived ions in the dust window
+    step0_hit     -- the Step 0 screen (core_loss_screen.py) found a core neutral loss or, in
+                     negative mode, a cargo anion: bile-acid evidence that does not depend on the
+                     ion form, capped at `tentative` [Benchmark201]
 
 The surrounding gates (negative mode, dust not assessable) live in `annotate_spectrum.py`
 and are NOT decided here: `decide_verdict` is only called when the dust could be assessed.
@@ -20,6 +23,7 @@ NOT_CONSISTENT_MESSAGE = "The data are not consistent with anything we know abou
 # Labels other modules key on (library reconciliation, report rendering, tests).
 BILE_ACID = "bile_acid"
 BILE_ACID_LIKE_DUST_ONLY = "bile_acid_like_dust_only"
+BILE_ACID_LIKE_STEP0 = "bile_acid_like_step0"
 NOT_CONSISTENT = "not_consistent"
 UNRESOLVED = "unresolved"
 
@@ -38,15 +42,17 @@ class Verdict:
         return dict(self.__dict__)
 
 
-def decide_verdict(pair_present: bool, dust_passes: bool) -> Verdict:
-    """The four-row matrix. Called only when the dust region could be assessed.
+def decide_verdict(pair_present: bool, dust_passes: bool, step0_hit: bool = False) -> Verdict:
+    """The decision matrix. Called only when the dust region could be assessed.
 
-    Rows (dust_region_rules.md §3):
+    Rows (dust_region_rules.md §3; the last row split by SKILL.md Step 0):
       pair present, dust passes   -> bile acid; graded by the normal tiers
       pair present, dust fails    -> STILL a bile acid; dust-ratio rules cannot fire
       pair absent,  dust passes   -> bile-acid-like from dust alone; at most 'tentative';
                                      bile-alcohol / non-bile-acid-steroid checks required
-      pair absent,  dust fails    -> NOT_CONSISTENT_MESSAGE; no structure proposed
+      pair absent,  dust fails,
+        Step 0 core loss found    -> bile-acid-like from the core neutral loss; at most 'tentative'
+        no core loss              -> NOT_CONSISTENT_MESSAGE; no structure proposed
     """
     if pair_present and dust_passes:
         return Verdict(
@@ -74,23 +80,49 @@ def decide_verdict(pair_present: bool, dust_passes: bool) -> Verdict:
                 "hydroxylation_position_rules.md §D last rows)",
             ],
         )
+    if step0_hit:
+        return step0_verdict("no core-class screening query matched and the dust region does not pass, but "
+                             "the Step 0 screen found a dehydrated-core neutral loss")
     return Verdict(
         label=NOT_CONSISTENT,
         max_tier="unresolved",
-        reason="no core-class screening query matched and the dust region does not pass; no structure proposed",
+        reason=("no core-class screening query matched, the dust region does not pass and the Step 0 screen "
+                "found no core neutral loss; no structure proposed"),
         message=NOT_CONSISTENT_MESSAGE,
     )
 
 
-def negative_mode_verdict() -> Verdict:
-    """Gate: the specialist's rules were built in positive mode and are not applied silently."""
+def step0_verdict(reason: str) -> Verdict:
+    """Bile-acid-like on Step 0 evidence alone (core neutral loss or cargo anion)."""
+    return Verdict(
+        label=BILE_ACID_LIKE_STEP0,
+        max_tier="tentative",
+        reason=reason + "; every call resting on it is capped at 'tentative' [Benchmark201]",
+        required_checks=[
+            "hydroxyl count from the core-loss rung cross-checked against Step 2 (a disagreement is a conflict)",
+            "cargo named only when >= 2 independent ions support it (SKILL.md Step 3, cargo rule b)",
+        ],
+    )
+
+
+def negative_mode_verdict(step0_hit: bool = False) -> Verdict:
+    """Gate: the specialist's rules were built in positive mode and are not applied silently.
+
+    The Step 0 core loss and the cargo anions do apply in negative mode; with either, the
+    spectrum is bile-acid-like at 'tentative' at most. With neither, the call stays unresolved
+    (and the user is asked whether positive-mode data exist), never 'not a bile acid'."""
+    if step0_hit:
+        return step0_verdict("negative-mode input: the positive-mode pair, dust and ammonium rules do not "
+                             "apply, but the Step 0 screen found a core neutral loss or a cargo anion")
     return Verdict(
         label=UNRESOLVED,
         max_tier="tentative",
         reason=("negative-mode input: the core-pair, dust and ammonium rules were derived in positive mode "
-                "and are not validated here"),
+                "and are not validated here, and the Step 0 screen found neither a core neutral loss nor a "
+                "cargo anion"),
         message=("No positive-mode-derived rule applies to this spectrum. This is a statement about the "
                  "rules, not about the compound."),
+        required_checks=["ask the user whether positive-mode data exist for this feature"],
     )
 
 

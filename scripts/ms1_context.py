@@ -25,24 +25,49 @@ ISOTOPE_SPACING = 1.0033548
 PROTON = 1.00727646
 ELECTRON = 0.00054858
 
-# Adduct definitions: neutral M is recovered as (mz * z - shift) for the given
-# charge. `partner` names another adduct whose presence in the same MS1 scan
-# corroborates the assignment.
+# Adduct definitions: m/z = (n * M + shift) / z, so neutral M = (mz * z - shift) / n.
+# `n` is the number of molecules (2 for a dimer) and `atoms` the elements the adduct adds to
+# (or, when negative, removes from) the n molecules -- formula_table.py bounds fragment
+# formulas with them.
 POSITIVE_ADDUCTS = {
-    "[M+H]+": {"shift": PROTON, "z": 1},
-    "[M+NH4]+": {"shift": 18.033823, "z": 1},
-    "[M+Na]+": {"shift": 22.989218, "z": 1},
-    "[M+K]+": {"shift": 38.963158, "z": 1},
-    "[M+H-H2O]+": {"shift": PROTON - 18.010565, "z": 1},
-    "[M+2H]2+": {"shift": 2 * PROTON, "z": 2},
+    "[M+H]+": {"shift": PROTON, "z": 1, "n": 1, "atoms": {"H": 1}},
+    "[M+NH4]+": {"shift": 18.033823, "z": 1, "n": 1, "atoms": {"N": 1, "H": 4}},
+    "[M+Na]+": {"shift": 22.989218, "z": 1, "n": 1, "atoms": {"Na": 1}},
+    "[M+K]+": {"shift": 38.963158, "z": 1, "n": 1, "atoms": {"K": 1}},
+    "[M+H-H2O]+": {"shift": PROTON - 18.010565, "z": 1, "n": 1, "atoms": {"H": -1, "O": -1}},
+    "[M+2H]2+": {"shift": 2 * PROTON, "z": 2, "n": 1, "atoms": {"H": 2}},
+    "[2M+H]+": {"shift": PROTON, "z": 1, "n": 2, "atoms": {"H": 1}},
+    "[2M+Na]+": {"shift": 22.989218, "z": 1, "n": 2, "atoms": {"Na": 1}},
 }
 
 NEGATIVE_ADDUCTS = {
-    "[M-H]-": {"shift": -PROTON, "z": 1},
-    "[M+Cl]-": {"shift": 34.969402 - ELECTRON, "z": 1},
-    "[M+HCOO]-": {"shift": 44.998201, "z": 1},
-    "[M-2H]2-": {"shift": -2 * PROTON, "z": 2},
+    "[M-H]-": {"shift": -PROTON, "z": 1, "n": 1, "atoms": {"H": -1}},
+    "[M+Cl]-": {"shift": 34.969402 - ELECTRON, "z": 1, "n": 1, "atoms": {"Cl": 1}},
+    "[M+HCOO]-": {"shift": 44.998201, "z": 1, "n": 1, "atoms": {"C": 1, "H": 1, "O": 2}},
+    "[M-2H]2-": {"shift": -2 * PROTON, "z": 2, "n": 1, "atoms": {"H": -2}},
+    "[2M-H]-": {"shift": -PROTON, "z": 1, "n": 2, "atoms": {"H": -1}},
+    "[2M-2H+Na]-": {"shift": 22.989218 - 2 * PROTON, "z": 1, "n": 2, "atoms": {"H": -2, "Na": 1}},
 }
+
+# Forms the Step 0 ion-form screen (core_loss_screen.py) also tries, but which are not scored
+# against the MS1: [M+H-2H2O]+ would tie with [M+H-H2O]+ whenever in-source water loss is
+# seen, which is most bile-acid spectra.
+EXTRA_POSITIVE_FORMS = {
+    "[M+H-2H2O]+": {"shift": PROTON - 2 * 18.010565, "z": 1, "n": 1, "atoms": {"H": -3, "O": -2}},
+}
+
+
+def all_ion_forms() -> dict:
+    """Every ion form any module may be handed, both polarities."""
+    return {**POSITIVE_ADDUCTS, **EXTRA_POSITIVE_FORMS, **NEGATIVE_ADDUCTS}
+
+
+def neutral_mass(mz: float, spec: dict) -> float:
+    return (mz * spec["z"] - spec["shift"]) / spec.get("n", 1)
+
+
+def ion_mz(neutral: float, spec: dict) -> float:
+    return (spec.get("n", 1) * neutral + spec["shift"]) / spec["z"]
 
 
 @dataclass
@@ -198,14 +223,14 @@ def candidate_adducts(ms1: Spectrum, precursor_mz: float, charge: Optional[int],
             continue
 
         # The shift already accounts for every added/removed atom, so
-        # m/z = (M + shift) / z  =>  M = m/z * z - shift.
-        neutral = precursor_mz * spec["z"] - spec["shift"]
+        # m/z = (n M + shift) / z  =>  M = (m/z * z - shift) / n.
+        neutral = neutral_mass(precursor_mz, spec)
 
         corroborating = []
         for other_name, other_spec in table.items():
             if other_name == name:
                 continue
-            other_mz = (neutral + other_spec["shift"]) / other_spec["z"]
+            other_mz = ion_mz(neutral, other_spec)
             hit = _find_peak(ms1, other_mz, mz_tolerance)
             if hit is not None:
                 corroborating.append({
@@ -215,12 +240,19 @@ def candidate_adducts(ms1: Spectrum, precursor_mz: float, charge: Optional[int],
                     "intensity": hit[1],
                 })
 
+        # A dimer whose monomer ions are all absent is not corroborated: [2M+H]+ / [2M+Na]+
+        # 21.98 Da apart mirror [M+H]+ / [M+Na]+ exactly, so carrier partners alone cannot
+        # separate the two readings.
+        score = float(len(corroborating))
+        if spec.get("n", 1) == 2 and not any(table[c["adduct"]].get("n", 1) == 1 for c in corroborating):
+            score = 0.0
+
         candidates.append(AdductCandidate(
             adduct=name,
             charge=spec["z"],
             neutral_mass=neutral,
             corroborating_ions=corroborating,
-            score=float(len(corroborating)),
+            score=score,
         ))
 
     candidates.sort(key=lambda c: (-c.score, c.adduct != "[M+H]+", c.adduct != "[M-H]-"))

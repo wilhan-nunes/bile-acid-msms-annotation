@@ -75,6 +75,8 @@ Everything else cited below (the papers, the Hagey volumes, other notebook scans
 - **[Structures]** — `assets/structures.pdf` (**bundled with this skill**; originally at the top level of `ba-agent/`): generic bile-acid-core skeleton diagrams (C23, C24, C24-alkamine, 3-aceto-C24-dihydroxy/C26, C27, C28 side-chain variants) with substitutable-position key (X1–X5 = H/OH, R = OH/Tau/Gly/amine).
 - **[TrackSheet]** — `BA track sheet - PostMN MassQL table.tsv` (now at `scripts/rules/` inside this skill; originally at the top level of `ba-agent/`): 25-row MassQL query table extending the [Mohanty2026-AC] hydroxylation-count queries across the full C23–C29 homolog series (nonhydroxy through pentahydroxy), plus C24-alkylamine and C28-alcohol query families.
 
+- **[Benchmark201]** — regression benchmark of 201 GNPS library spectra (101 bile acids, 100 non-bile acids; ground truth from the library structures, scored only after annotation, library names never used as evidence), reported with the v5 rule draft (2026-10-17) in `SKILL.md` §"Calibration and regression benchmark". Source of the Step 0 core-loss support (18/27 sodiated and negative-mode monomers, all with the right OH count; 0/10 negative-mode dimers and [M+K]+), the ≥ 2-ion cargo rule and the `tentative` caps. **Not peer-reviewed, and not bundled:** the spectra and scoring scripts are not in this repository, so its numbers cannot be re-checked here. Rules derived on it have not been validated on a hold-out set.
+
 ## Confidence tiers used throughout these reference files
 
 - **Confirmed (paper-validated)** — reported with FDR/FNR or exact-mass verification in [Mohanty2026-AC] or [Mohanty2024-Cell], or RDKit-verified in [Notebook].

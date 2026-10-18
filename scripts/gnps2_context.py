@@ -50,7 +50,8 @@ def _reconcile(verdict_label: str, name_claims_bile_acid: Optional[bool]) -> tup
     """(outcome, plain-language meaning) for one library hit against the skill's verdict."""
     if name_claims_bile_acid is None:
         return "no_library_name", "the library hit carries no compound name"
-    skill_bile_acid = verdict_label in (verdict_mod.BILE_ACID, verdict_mod.BILE_ACID_LIKE_DUST_ONLY)
+    skill_bile_acid = verdict_label in (verdict_mod.BILE_ACID, verdict_mod.BILE_ACID_LIKE_DUST_ONLY,
+                                        verdict_mod.BILE_ACID_LIKE_STEP0)
     if verdict_label == verdict_mod.UNRESOLVED:
         return "cannot_reconcile", ("the skill's own verdict is unresolved, so there is nothing to agree or "
                                     "disagree with")
