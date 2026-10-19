@@ -21,6 +21,7 @@ MassQL query pattern (C24 trihydroxy example, from [Mohanty2026-AC]/[TrackSheet]
 ```
 QUERY scaninfo(MS2DATA) WHERE MS2PROD=337.25:TOLERANCEMZ=0.01:INTENSITYPERCENT=5 AND MS2PROD=319.24:TOLERANCEMZ=0.01:INTENSITYPERCENT=5
 ```
+As published. The pre-pass runs the six C24 pair queries with `INTENSITYPERCENT=1` **[Adaptation-2026-10-18]**; a pair that passes only below 5 % is a relaxed-gate pass, `tentative` at most.
 
 **Confound — ketones mimic +1 apparent hydroxylation:** losing a ketone (as part of the ring-stripping cascade) removes **two** double bonds' worth of unsaturation capacity vs. one for a hydroxyl, so a dihydroxy-monoketone bile acid gives the trihydroxy-pattern ion pair (337/319), a trihydroxy-monoketone gives the tetrahydroxy pattern (335/317), etc. **Disambiguate using the precursor/intact mass**: a ketone-bearing compound will be 2 Da lighter than a true higher-hydroxylation compound at the same apparent core-pair reading, because ketone formation costs 4 H relative to two hydroxyls, vs. a genuine extra OH costing 2 H. Always cross-check with `hydroxylation_position_rules.md` §"Ketone vs. hydroxyl disambiguation" before finalizing hydroxylation count. **[Specialist heuristic, corroborated by Mohanty2026-AC's monoketone-vs-dihydroxy 161.132 filtering step]**
 

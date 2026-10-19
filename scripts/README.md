@@ -206,6 +206,7 @@ python3 tests/test_dust_gnps2.py  # dust, ammonium, GNPS2 inputs, reconciliation
 python3 tests/test_fast_path.py   # v4 fast path end to end on a synthetic mzML (indexed reads, prefill, figure, PDF)
 python3 tests/test_step0.py       # Step 0 screen, Na/K/dimer ion forms, metal-bearing fragment formulas, verdict rows
 python3 tests/test_any_input.py   # MGF, unlabelled peak list and pasted text each reach the PDF through the fast path
+python3 tests/test_pair_floor.py   # the adapted 1 % C24 core-pair floor and the relaxed-gate cap
 python3 tests/test_mass_diff_table.py  # the bundled [NashDunn2024] table
 ```
 

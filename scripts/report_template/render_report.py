@@ -286,7 +286,9 @@ def _playwright_chromes() -> list:
     """Chromium builds installed by Playwright (`playwright install chromium`).
 
     Searched under /opt/pw-browsers, $PLAYWRIGHT_BROWSERS_PATH and the per-user Playwright cache.
-    The full Chromium is preferred over headless_shell; newest build first."""
+    headless_shell is preferred over the full Chromium: it is built for --print-to-pdf, and the full
+    build can start but never write the PDF in sandboxed shells (each attempt then waits out the
+    timeout). Newest build first."""
     roots = []
     for root in (os.environ.get("PLAYWRIGHT_BROWSERS_PATH"), "/opt/pw-browsers",
                  os.path.expanduser("~/.cache/ms-playwright"),
@@ -301,7 +303,7 @@ def _playwright_chromes() -> list:
         shell += glob.glob(os.path.join(root, "chromium_headless_shell-*", "chrome-linux", "headless_shell"))
         shell += glob.glob(os.path.join(root, "chromium_headless_shell-*", "chrome-*", "chrome-headless-shell"))
     by_build = lambda p: [int(x) for x in re.findall(r"-(\d+)", p)[:1]] or [0]
-    return sorted(full, key=by_build, reverse=True) + sorted(shell, key=by_build, reverse=True)
+    return sorted(shell, key=by_build, reverse=True) + sorted(full, key=by_build, reverse=True)
 
 
 def find_chrome() -> str | None:

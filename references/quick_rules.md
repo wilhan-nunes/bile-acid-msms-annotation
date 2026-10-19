@@ -25,7 +25,8 @@ Tiers: `confirmed` (paper-validated FDR or exact-mass-verified) › `probable` �
 
 | Rule | Threshold / action | Source |
 |---|---|---|
-| Core pair present | a core-class query fires (pair ±0.01 Da, ≥5% base) | `diagnostic_core_ions.md` §1 |
+| Core pair present | a core-class query fires (pair ±0.01 Da, ≥**1%** base for the C24 pairs — adapted from the published ≥5%) | `diagnostic_core_ions.md` §1; `citations.md` [Adaptation-2026-10-18] |
+| Relaxed-gate pass | a C24 pair that passes at 1% but not at the published 5% (`pair_gate: relaxed`) → **≤ tentative**; state each ion's intensity; the published FDR/FNR do not apply | `citations.md` [Adaptation-2026-10-18]; `SKILL.md` §Calibration |
 | Dust passes | ≥ **7** odd-mass C/H/O ring ions in m/z **100–250**, ≥1% base (¹³C peaks set aside first) | `dust_region_rules.md` §1–2 |
 | ¹³C isotope peak | +1.0034 above a stronger ion, ≤0.6× its intensity → not a fragment | `dust_region_rules.md` §2 step 0 |
 | Even-mass dust ion | fits only with N (±S) → cargo-like, not counted, → Step 3 | `dust_region_rules.md` §2 |

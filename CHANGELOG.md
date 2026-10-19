@@ -51,11 +51,25 @@ and its "copy of the original skill" paragraph were not taken.
   `annotate_spectrum.py --context` on an MGF cache keeps the MGF scan for the GNPS2 join. Tests:
   `scripts/tests/test_any_input.py` (7) — MGF, unlabelled peak-list file and pasted text each reach
   a PDF; the MGF cache gives the same pre-pass as the direct MGF read.
+- **Core-pair floor 5 % → 1 % ([Adaptation-2026-10-18], skill owner).** The six C24 pair queries
+  run with `INTENSITYPERCENT=1`; `query_catalog.py` applies it at load time and the rule file keeps
+  the published 5 % (`load_core_screen_queries(published=True)`). The pre-pass records
+  `bile_acid_verdict.pair_gate` (`published` / `relaxed`); a relaxed-only pass is capped at
+  `tentative`, and prefill's core row names the adapted floor. On the 323 library spectra: 4 verdicts
+  changed (dust-only → bile acid, tentative) and 10 cholic-acid [M+NH4]+ spectra gained the C24
+  trihydroxy hit next to the C24-alkylamine one. Tests: `scripts/tests/test_pair_floor.py` (6).
+- **PDF engine order.** `render_report.py` now prefers Playwright's `chrome-headless-shell` over the
+  full Chromium. In sandboxed shells the full build starts but never writes the PDF, so each render
+  waited the 120 s timeout plus 60 s for the overflow check before falling back to WeasyPrint (and
+  the overflow check could not run). The headless shell writes the PDF in ~2 s and runs the overflow
+  check. `test_fast_path.py` now passes 14/14; its two PDF/overflow failures were this.
 - **Not done.** The report template has no Step 0 section; its results go in the existing
   evidence rows.
 - **TODO (open after v5):**
-  - Confirm the "relaxed gate" definition (a pair found only below the 5 % floor) with the v5
-    draft's author; it is inferred from the benchmark text, not stated there.
+  - Other 5 % floors were left as published: the C27 core ion (`C27 - Monohydroxy` …
+    `Pentahydroxy`) and `Dihydroxy_stage2`. The tree's stage-1 queries use 2 %, so a C24 pair between
+    1 % and 2 % passes the screen but cannot enter the tree. Decide whether these follow the 1 %.
+  - Measure the false-positive rate of the 1 % floor on a non-bile-acid set ([Benchmark201] gap list).
   - `[M+NH4]+` core loss: the ladder looks only at precursor − L, but an ammonium adduct usually
     loses NH3 first, so add a precursor − NH3 − L rung. Orbitrap library scan 121 (m/z 529.2944)
     is still "not consistent" for this reason.
@@ -63,13 +77,8 @@ and its "copy of the original skill" paragraph were not taken.
     (library scans 69 and 287 → `[M+H-2H2O]+`); detect the isotope precursor before ranking forms.
   - Re-run [Benchmark201] once its spectra and scoring scripts are in the repository; the v5
     numbers could not be re-checked here.
-  - Headless Chrome on this machine never finishes `--print-to-pdf`, so every render waits the
-    120 s timeout and then uses WeasyPrint (and the overflow check cannot run). Find out why, or
-    shorten the wait when Chrome has written nothing.
   - MGF `RETENTION_TIME=` (minutes, as in the bundled Orbitrap library) is not read — only
     `RTINSECONDS=` — so those entries report "RT not recorded".
-  - Confirm which two `test_fast_path.py` tests failed before v5. 12/14 pass with v5 and 12/14
-    passed before; the two failing now are the headless-Chromium PDF / overflow tests.
 - **Tests.** `scripts/tests/test_step0.py` (13), `scripts/tests/test_mass_diff_table.py` (7).
 
 ## v4 — 2026-10-13 (fast path; annotation logic unchanged)

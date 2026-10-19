@@ -4,6 +4,8 @@ This is the one place that turns these facts into a call:
 
     pair_present  -- a core-class screening query fired (the dehydrated-core ion pair)
     dust_passes   -- >= min_ions odd-mass ring-derived ions in the dust window
+    pair_relaxed  -- the pair passed only under the adapted 1 % floor, not the published 5 %
+                     ([Adaptation-2026-10-18]): a "relaxed gate" pass, capped at `tentative`
     step0_hit     -- the Step 0 screen (core_loss_screen.py) found a core neutral loss or, in
                      negative mode, a cargo anion: bile-acid evidence that does not depend on the
                      ion form, capped at `tentative` [Benchmark201]
@@ -42,7 +44,8 @@ class Verdict:
         return dict(self.__dict__)
 
 
-def decide_verdict(pair_present: bool, dust_passes: bool, step0_hit: bool = False) -> Verdict:
+def decide_verdict(pair_present: bool, dust_passes: bool, step0_hit: bool = False,
+                   pair_relaxed: bool = False) -> Verdict:
     """The decision matrix. Called only when the dust region could be assessed.
 
     Rows (dust_region_rules.md §3; the last row split by SKILL.md Step 0):
@@ -53,7 +56,21 @@ def decide_verdict(pair_present: bool, dust_passes: bool, step0_hit: bool = Fals
       pair absent,  dust fails,
         Step 0 core loss found    -> bile-acid-like from the core neutral loss; at most 'tentative'
         no core loss              -> NOT_CONSISTENT_MESSAGE; no structure proposed
+
+    A pair that passes only below the published 5 % floor (pair_relaxed) keeps its row but is
+    capped at 'tentative': the published FDR/FNR do not cover it.
     """
+    verdict = _decide(pair_present, dust_passes, step0_hit)
+    if pair_present and pair_relaxed:
+        verdict.max_tier = cap_tier("tentative", verdict)
+        verdict.reason += ("; the pair passed only under the adapted 1 % floor (published floor 5 %), a "
+                           "relaxed-gate pass capped at 'tentative' [Adaptation-2026-10-18]")
+        verdict.required_checks.append("state each pair ion's intensity and that the published 5 % floor "
+                                       "was not met; the published FDR does not apply")
+    return verdict
+
+
+def _decide(pair_present: bool, dust_passes: bool, step0_hit: bool) -> Verdict:
     if pair_present and dust_passes:
         return Verdict(
             label=BILE_ACID,

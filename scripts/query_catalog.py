@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import os
+import re
 from functools import lru_cache
 from typing import Optional
 
@@ -23,6 +24,26 @@ RULES_DIR = os.path.join(SCRIPTS_DIR, "rules")
 
 ISOMER_QUERIES_FILENAME = "massql_queries.yaml"
 CORE_SCREEN_FILENAME = "BA track sheet - PostMN MassQL table.tsv"
+
+# Adaptation of the published C24 core-pair queries ([TrackSheet] rows, from [Mohanty2026-AC]),
+# decided by the skill owner on 2026-10-18 ([Adaptation-2026-10-18]): the intensity floor on both
+# ions is lowered from INTENSITYPERCENT=5 to 1. The rule file keeps the published 5 %; the
+# adaptation is applied here, at load time, so the original reference stays verbatim. The
+# published FDR/FNR were measured at 5 %, so a pair that passes only below 5 % is a "relaxed gate"
+# pass and is capped at `tentative` (verdict.py; [Benchmark201]: pair gate ~30 % sensitive at 5 %,
+# ~51 % at 1 %, false-positive rate at 1 % not measured).
+PUBLISHED_PAIR_FLOOR_PCT = 5.0
+ADAPTED_PAIR_FLOOR_PCT = 1.0
+PAIR_FLOOR_ADAPTED = ("C24 - Nonhydroxy", "C24 - Monohydroxy", "C24 - Dihydroxy", "C24 - Trihydroxy",
+                      "C24 - Tetrahydroxy", "C24 - Pentahydroxy")
+_FLOOR_RE = re.compile(r"INTENSITYPERCENT=5(?![0-9.])")
+
+
+def adapt_pair_floor(name: str, query: str) -> str:
+    """The query as executed: the published one, with the [Adaptation-2026-10-18] floor applied."""
+    if name not in PAIR_FLOOR_ADAPTED:
+        return query
+    return _FLOOR_RE.sub(f"INTENSITYPERCENT={ADAPTED_PAIR_FLOOR_PCT:g}", query)
 
 
 def resolve_rule_file(filename: str) -> str:
@@ -56,11 +77,13 @@ def load_isomer_queries(path: Optional[str] = None) -> dict[str, str]:
 
 
 @lru_cache(maxsize=None)
-def load_core_screen_queries(path: Optional[str] = None) -> dict[str, str]:
+def load_core_screen_queries(path: Optional[str] = None, published: bool = False) -> dict[str, str]:
     """Core-carbon/hydroxylation-class screening queries from the track sheet.
 
     These are the broad screen (C23/C24/C27/aceto/C24-alkylamine/C28-alcohol)
     used to decide whether a scan is worth full isomer interrogation at all.
+    The C24 pair queries are returned with the [Adaptation-2026-10-18] 1 % floor;
+    `published=True` returns the table exactly as written.
     """
     path = path or resolve_rule_file(CORE_SCREEN_FILENAME)
     queries: dict[str, str] = {}
@@ -69,7 +92,8 @@ def load_core_screen_queries(path: Optional[str] = None) -> dict[str, str]:
             name = (row.get("Bile acid core") or "").strip()
             query = (row.get("Query") or "").strip()
             if name and query:
-                queries[name] = normalize_query(query)
+                query = normalize_query(query)
+                queries[name] = query if published else adapt_pair_floor(name, query)
 
     if not queries:
         raise ValueError(f"no queries parsed from {path}")

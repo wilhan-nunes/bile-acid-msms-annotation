@@ -275,8 +275,14 @@ def confirmatory_rows(prepass, cache, formula, published, notes) -> list:
             "calc": [f4(r["calc_mz"]) if r and "calc_mz" in r else "—" for r in assigned],
             "ppm": [ppm_s(r["ppm"]) if r and "ppm" in r else "—" for r in assigned],
             "interpretation": f"Core-class query <strong>{name}</strong> passed: dehydrated-core pair present "
-                              f"(query targets {', '.join(f'{t:g}' for t, _, _, _ in ions)}, ±0.01 Da)",
-            "source": CORE_SOURCE})
+                              f"(query targets {', '.join(f'{t:g}' for t, _, _, _ in ions)}, ±0.01 Da"
+                              + (f", ≥{query_catalog.ADAPTED_PAIR_FLOOR_PCT:g}% each — floor adapted from the "
+                                 f"published {query_catalog.PUBLISHED_PAIR_FLOOR_PCT:g}%"
+                                 + ("; <em>passes only under the adapted floor (relaxed gate, ≤ tentative)</em>"
+                                    if min(p for _, _, p, _ in ions) < query_catalog.PUBLISHED_PAIR_FLOOR_PCT else "")
+                                 if name in query_catalog.PAIR_FLOOR_ADAPTED else "") + ")",
+            "source": CORE_SOURCE + ("; floor 5 % → 1 % [Adaptation-2026-10-18]"
+                                     if name in query_catalog.PAIR_FLOOR_ADAPTED else "")})
     # C2: dust count
     dust = prepass["dust_region"]
     if dust["applicable"]:

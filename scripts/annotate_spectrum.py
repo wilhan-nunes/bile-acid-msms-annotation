@@ -117,6 +117,7 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
     precursor_class.adduct_source = class_adduct_source
     outlier_actions = dust_region.apply_outlier_policy(dust, precursor_class, coeluting_features)
     pair_present = bool(core_hits)
+    pair_gate = _pair_gate(core_hits, core_results)
     # -- Step 0: ion-form and core neutral-loss screen (adduct-agnostic evidence) --
     ms1 = ms1_context.nearest_ms1(ms1_spectra, spectrum.rt_seconds, spectrum.scan) if ms1_spectra else None
     step0 = core_loss_screen.screen(spectrum, ms1, polarity)
@@ -125,7 +126,8 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
     elif not dust.applicable:
         verdict = verdict_mod.not_assessable_verdict(dust.reason or "dust region not assessable")
     else:
-        verdict = verdict_mod.decide_verdict(pair_present, dust.passes, step0["core_loss"]["hit"])
+        verdict = verdict_mod.decide_verdict(pair_present, dust.passes, step0["core_loss"]["hit"],
+                                             pair_relaxed=pair_gate == "relaxed")
 
     # -- ammonium adduct among co-eluting ions -----------------------------------
     feature_for_quant = (resolution.feature_id if resolution is not None and resolution.status == "matched"
@@ -144,6 +146,7 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
         "bile_acid_verdict": {
             **verdict.to_dict(),
             "diagnostic_pair_present": pair_present,
+            "pair_gate": pair_gate,
             "dust_passes": dust.passes if dust.applicable else None,
             "core_class_hits": core_hits,
         },
@@ -168,6 +171,22 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
                                   outlier_actions=outlier_actions, gnps2_ctx=gnps2_ctx),
     }
     return report
+
+
+def _pair_gate(core_hits, core_results) -> str | None:
+    """'published' when some core hit meets the published 5 % floor on every ion (or is a query the
+    adaptation does not touch), 'relaxed' when every hit needs the adapted 1 % floor
+    ([Adaptation-2026-10-18]), None when no core query passed."""
+    if not core_hits:
+        return None
+    for name in core_hits:
+        if name not in query_catalog.PAIR_FLOOR_ADAPTED:
+            return "published"
+        pcts = [c["matched_intensity_percent"] for c in core_results[name].to_dict()["conditions"]
+                if c["kind"] != "MS2PREC" and c["matched_mz"]]
+        if pcts and min(pcts) >= query_catalog.PUBLISHED_PAIR_FLOOR_PCT:
+            return "published"
+    return "relaxed"
 
 
 def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dust=None,
@@ -260,6 +279,10 @@ def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dus
                 "not lower a tier (stereochemistry_and_caveats.md §4)."
             )
 
+    if verdict is not None and core_hits and "adapted 1 % floor" in verdict.reason:
+        notes.append("The diagnostic pair passed only under the adapted 1 % floor; the published floor is "
+                     "5 % ([Adaptation-2026-10-18]). Relaxed-gate pass: tentative at most, and the published "
+                     "FDR/FNR do not apply.")
     if verdict is not None and label == verdict_mod.UNRESOLVED:
         notes.append("Bile-acid consistency verdict: unresolved -- " + verdict.reason
                      + (". " + verdict.message if verdict.message else "."))

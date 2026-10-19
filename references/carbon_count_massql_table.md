@@ -6,6 +6,11 @@ Confidence: **[TrackSheet]**, an internal lab query table without a published FD
 
 ## C24 series (standard cholanic-acid core)
 
+The pre-pass executes these six queries with a **1 %** floor on both ions, not the 5 % written below
+(**[Adaptation-2026-10-18]**, applied in `scripts/query_catalog.py`; the rule file is unchanged). A pair
+that passes only between 1 % and 5 % is a relaxed-gate pass: `tentative` at most, and the published
+FDR/FNR, measured at 5 %, do not apply to it.
+
 | Class | Product ion 1 | Product ion 2 | Tolerance / intensity |
 |---|---|---|---|
 | Nonhydroxy | 343.30 | 325.29 | ±0.01 Da, ≥5% intensity each |
