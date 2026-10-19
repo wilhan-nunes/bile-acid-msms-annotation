@@ -34,6 +34,8 @@ for required in "scripts/rules/massql_queries.yaml" \
                 "scripts/gnps2_io.py" \
                 "scripts/gnps2_context.py" \
                 "references/dust_region_rules.md" \
+                "references/specialist_quotes.json" \
+                "scripts/specialist_quotes.py" \
                 "SKILL.md"; do
   if [ ! -f "$SKILL_DIR/$required" ]; then
     echo "ERROR: missing required file $required" >&2
@@ -49,7 +51,7 @@ if [ "$desc_len" -lt 0 ] || [ "$desc_len" -gt 1024 ]; then
 fi
 
 echo "Running tests before bundling..."
-for suite in test_all.py test_report.py test_dust_gnps2.py; do
+for suite in test_all.py test_report.py test_dust_gnps2.py test_quotes.py; do
   if log="$(python3 "$SCRIPTS_DIR/tests/$suite" 2>&1)"; then
     echo "  $suite passed"
   else

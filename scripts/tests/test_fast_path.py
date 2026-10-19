@@ -210,6 +210,23 @@ def test_prefill_fills_every_mechanical_field():
     assert "Collision energy 35" in ctx["collision_energy_note"]
 
 
+def test_prefill_rows_carry_the_specialist_quotes_and_tags():
+    ctx = _prefill()
+    rows = ctx["confirmatory_evidence_rows"]
+    assert rows[0]["quote_ids"] == ["core_pair"]
+    assert "the more hydroxyls, the smaller the number" in rows[0]["interpretation"]
+    assert "[Transcript-UCSD9]" in rows[0]["source"]
+    dust = next(r for r in rows if str(r["mz"]).endswith("ring ions"))
+    assert "the dust tells you where the things are attached" in dust["interpretation"]
+    taurine = [r for r in rows if "126.0219" in r["mz"]]
+    assert taurine and all("a dead giveaway" in r["interpretation"] and "[Notebook p.16]" in r["source"]
+                           for r in taurine)
+    absent = next(r for r in ctx["exclusionary_evidence_rows"] if "[M+NH4]+" in r["not_observed"])
+    assert "What we don't see is informative as well." in absent["rules_out"]
+    ketone = next(r for r in ctx["exclusionary_evidence_rows"] if "309.2570" in r["not_observed"])
+    assert "big 309" in ketone["rules_out"] and "[Notebook p.28/31]" in ketone["source"]
+
+
 def test_prefill_marks_exactly_the_judgment_fields_todo():
     todos = set(prefill_context.find_todos(_prefill()))
     judgment = {t for t in todos if not t.startswith(("confirmatory_evidence_rows", "tree_stall_section"))}

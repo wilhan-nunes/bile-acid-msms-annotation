@@ -63,6 +63,19 @@ and its "copy of the original skill" paragraph were not taken.
   waited the 120 s timeout plus 60 s for the overflow check before falling back to WeasyPrint (and
   the overflow check could not run). The headless shell writes the PDF in ~2 s and runs the overflow
   check. `test_fast_path.py` now passes 14/14; its two PDF/overflow failures were this.
+- **Specialist quotes back in the evidence rows.** The v3 reports quoted the specialist in the
+  Section 4 rows with transcript/notebook tags (Taurine cargo — “a dead giveaway”, 201 —
+  “keno always has a nice 201”, `[Transcript-UCSD9]`, `[Notebook p.24/26]`). The v4 fast path
+  dropped them: `prefill_context.py` cites reference files only, and rows were written from that.
+  New `references/specialist_quotes.json` (26 quotes, each verbatim from a reference file, with
+  that file's tags) and `scripts/specialist_quotes.py`, which attaches them by row kind (core pair,
+  dust, precursor arithmetic, ammonium absent), by ion (126.0219, 90.0550, 201.1638, 201/211,
+  208.0638 at ≥ 30 % in confirmatory rows, 309.2577, 480.2778) or by a row's `quote_ids`.
+  Prefill attaches them to its rows; `render_report.py` attaches them again before rendering, so
+  rows written by hand get them too (idempotent; an unknown id is a ContextError). The 90 and 480
+  masses are formula masses for the references' nominal values. Tests:
+  `scripts/tests/test_quotes.py` (9; includes the word-for-word check against the reference files),
+  plus one in `test_fast_path.py` (now 15).
 - **Not done.** The report template has no Step 0 section; its results go in the existing
   evidence rows.
 - **TODO (open after v5):**

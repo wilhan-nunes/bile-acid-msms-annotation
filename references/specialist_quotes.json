@@ -1,0 +1,175 @@
+{
+  "_about": "The specialist's own words, copied verbatim from the reference file named in `ref`, with the transcript/notebook tags that file gives them. scripts/specialist_quotes.py attaches them to Section 4 evidence rows: by ion (`ions`, all within `tol` Da of an m/z in the row), by row kind (`kind`, set by prefill_context.py), or by id (a row's `quote_ids`). `tables` limits where an entry may attach automatically; `min_pct` (confirmatory only) is the %base the matched ion must reach. Entries with neither `ions` nor `kind` attach only by id. tests/test_quotes.py checks every quote against its `ref` file, so edit the reference first, then this file.",
+  "quotes": [
+    {
+      "id": "taurine_126",
+      "ions": [126.0219], "tol": 0.001, "tables": ["confirmatory"],
+      "quote": "a dead giveaway... when you see that, that's a natural bile acid.",
+      "tags": ["[Notebook p.16]", "[Transcript-STE004/UCSD9]"],
+      "ref": "conjugate_fragments.md"
+    },
+    {
+      "id": "alanine_90",
+      "ions": [90.0550], "tol": 0.002, "tables": ["confirmatory"],
+      "quote": "a big 90... a giveaway for alanine.",
+      "tags": ["[Transcript-STE0xx]"],
+      "ref": "conjugate_fragments.md",
+      "note": "The reference gives the nominal 90; 90.0550 is alanine's [M+H]+ (C3H8NO2+)."
+    },
+    {
+      "id": "keno_201",
+      "ions": [201.1638], "tol": 0.01, "tables": ["confirmatory"],
+      "quote": "keno always has a nice 201",
+      "tags": ["[Notebook p.14]", "[Transcript-STE0xx]"],
+      "ref": "hydroxylation_position_rules.md"
+    },
+    {
+      "id": "big_small_201",
+      "ions": [201.1638, 211.1481], "tol": 0.01, "tables": ["confirmatory", "exclusionary"],
+      "quote": "a big 201 would mean it's a 3,7 [substitution]... a small 201 is dihydroxy [3,12, i.e. missing the 7-position].",
+      "tags": ["[Specialist heuristic]", "[Mohanty2026-AC]"],
+      "ref": "hydroxylation_position_rules.md"
+    },
+    {
+      "id": "dring_208",
+      "ions": [208.0638], "tol": 0.003, "tables": ["confirmatory", "exclusionary"], "min_pct": 30,
+      "quote": "when greater than 30% relative intensity, it's an unstable D-ring [substituent] — a warning that [the extra OH/ketone is] probably on 15 or 16.",
+      "tags": ["[Notebook p.21, verified]"],
+      "ref": "hydroxylation_position_rules.md"
+    },
+    {
+      "id": "ketone12_309",
+      "ions": [309.2577], "tol": 0.01, "tables": ["confirmatory", "exclusionary"],
+      "quote": "big 309, it's a 12-ketone due to C-ring stabilization",
+      "tags": ["[Notebook p.28/31]"],
+      "ref": "hydroxylation_position_rules.md"
+    },
+    {
+      "id": "umbrella_480",
+      "ions": [480.2778], "tol": 0.01, "tables": ["confirmatory"],
+      "quote": "Usually when you see still one hydroxyl attached... first assumption is it is a 12.",
+      "tags": ["[Transcript]", "[Notebook p.26]"],
+      "ref": "hydroxylation_position_rules.md",
+      "note": "The reference gives the nominal 480; 480.2778 is C26H42NO5S+, the taurine-trihydroxy ion with one OH left."
+    },
+    {
+      "id": "core_pair",
+      "kind": "core_pair", "tables": ["confirmatory"],
+      "quote": "the more hydroxyls, the smaller the number",
+      "tags": ["[Transcript-UCSD9]"],
+      "ref": "diagnostic_core_ions.md"
+    },
+    {
+      "id": "dust_where_not_stereo",
+      "kind": "dust", "tables": ["confirmatory"],
+      "quote": "the dust tells you where the things are attached. It doesn't tell you... if it was alpha or beta.",
+      "tags": ["[Transcript-UCSDxx]"],
+      "ref": "stereochemistry_and_caveats.md"
+    },
+    {
+      "id": "exact_not_close",
+      "kind": "precursor_arithmetic", "tables": ["confirmatory"],
+      "quote": "close is not close enough... it has to be exact.",
+      "tags": ["[Specialist heuristic]"],
+      "ref": "stereochemistry_and_caveats.md"
+    },
+    {
+      "id": "ammonium_absent",
+      "kind": "ammonium_absent", "tables": ["exclusionary"],
+      "quote": "What we don't see is informative as well.",
+      "tags": ["[Specialist heuristic]"],
+      "ref": "dust_region_rules.md"
+    },
+    {
+      "id": "taurine_no_nh4",
+      "quote": "taurine conjugates do not always show NH4+ adducts",
+      "tags": ["[Notebook p.24]"],
+      "ref": "dust_region_rules.md"
+    },
+    {
+      "id": "ketone_vs_double_bond",
+      "quote": "I can't tell a double bond from a ketone, but it's definitely not two hydroxy groups",
+      "tags": ["[Specialist heuristic]"],
+      "ref": "hydroxylation_position_rules.md"
+    },
+    {
+      "id": "no_159_from_cd",
+      "quote": "the core pattern w/o any 159 from C&D rings.",
+      "tags": ["[Notebook p.14]"],
+      "ref": "hydroxylation_position_rules.md"
+    },
+    {
+      "id": "dring_fragile",
+      "quote": "if there was something on the D-ring then [the] D-ring becomes more fragile than normal... it'll break unusual.",
+      "tags": ["[Notebook p.25]"],
+      "ref": "hydroxylation_position_rules.md"
+    },
+    {
+      "id": "home_free_209",
+      "quote": "you're home free",
+      "tags": ["[Expert interview, Oct 5 2026]"],
+      "ref": "hydroxylation_position_rules.md",
+      "note": "Only for a monohydroxy-diketo call with a prominent 209.1325 (§D.1)."
+    },
+    {
+      "id": "cargo_energy",
+      "quote": "the cargo takes a lot of the energy and gives you big fragments",
+      "tags": ["[Specialist heuristic]"],
+      "ref": "conjugate_fragments.md"
+    },
+    {
+      "id": "putrescine_all_same",
+      "quote": "once you see one putrescine you've seen them all",
+      "tags": ["[Specialist heuristic]", "[Mohanty2024-Cell]"],
+      "ref": "conjugate_fragments.md"
+    },
+    {
+      "id": "sulfate_parent",
+      "quote": "Sulfated bile acids look like their non-sulfated parent, but at a much faster RT.",
+      "tags": ["[Notebook p.45]"],
+      "ref": "conjugate_fragments.md"
+    },
+    {
+      "id": "glucuronide_no_fragments",
+      "quote": "the sugar shows no fragments. Possible exception, a tiny 149.0986.",
+      "tags": ["[Notebook p.45–46]"],
+      "ref": "conjugate_fragments.md"
+    },
+    {
+      "id": "free_acid_few_standards",
+      "quote": "I don't have numbers for free... nobody's run any free bile acids",
+      "tags": ["[Specialist heuristic]"],
+      "ref": "conjugate_fragments.md"
+    },
+    {
+      "id": "beta_faster",
+      "quote": "Beta is faster than alpha... not a guaranteed clue",
+      "tags": ["[Specialist heuristic]"],
+      "ref": "stereochemistry_and_caveats.md"
+    },
+    {
+      "id": "still_learning",
+      "quote": "these are where I'm still learning. I don't have enough standards to prove all these things.",
+      "tags": ["[Specialist heuristic]"],
+      "ref": "stereochemistry_and_caveats.md"
+    },
+    {
+      "id": "too_much_energy",
+      "quote": "if you went to 80, you would just get dust",
+      "tags": ["[Specialist heuristic]"],
+      "ref": "stereochemistry_and_caveats.md"
+    },
+    {
+      "id": "sulfur_cannot_juggle",
+      "quote": "no matter how you juggle carbon, hydrogen, oxygen, you're not going to make this tiny difference up",
+      "tags": ["[Expert interview, Oct 5 2026]"],
+      "ref": "stereochemistry_and_caveats.md"
+    },
+    {
+      "id": "frogs_different",
+      "quote": "Frogs are a very different world from everybody else",
+      "tags": ["[Specialist heuristic]"],
+      "ref": "stereochemistry_and_caveats.md"
+    }
+  ]
+}

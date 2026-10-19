@@ -58,7 +58,8 @@ One mzML read per scan, then everything works from the cache:
 | `adduct_context.py --context … --summary` | cache | ammonium state + Section 4 row + Section 8 XIC rows (stdout) |
 | `plot_spectrum.py --context … --evidence prepass.json\|ctx.json [--zoom LO HI]` | cache | `spectrum_N.png` (two stacked panels) + `.json` sidecar with labels and caption |
 | `prefill_context.py --prepass … --formula … --context … --out ctx.json` | the three above | report context with every mechanical field filled, `TODO:` elsewhere, `_next_ids`, `_agent_notes` |
-| `report_template/render_report.py --context ctx.json --out stem` | context | PDF + HTML; refuses any `TODO:`; prints overflow warnings |
+| `specialist_quotes.py --context ctx.json` | context | lists the specialist quote + tags each Section 4 row gets (prefill and the renderer attach them) |
+| `report_template/render_report.py --context ctx.json --out stem` | context | PDF + HTML; attaches specialist quotes; refuses any `TODO:`; prints overflow warnings |
 
 `spectrum_io.IndexedMzml` gives random access through pyteomics' byte-offset index;
 `annotate_spectrum.py --mzml` uses it too, so even without the cache only the target scan, the

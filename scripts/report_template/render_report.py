@@ -21,6 +21,10 @@ only useful if it stays traceable to the rest of the report:
   * colors are never written in the context - they are resolved from the palette,
     the same palette the annotated spectrum in Section 2 must be drawn with.
 
+Before rendering, every confirmatory and exclusionary row gets the specialist quote and the
+transcript/notebook tags that fit it (scripts/specialist_quotes.py), so a row written by hand
+carries them as the prefilled rows do.
+
 `spectrum_image_src` should point at the annotated-spectrum PNG for that scan; by
 default it is embedded as a base64 data URI so the HTML is a single portable file.
 """
@@ -45,6 +49,9 @@ from pathlib import Path
 import jinja2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+
+import specialist_quotes  # noqa: E402
 DEFAULT_TEMPLATE = os.path.join(HERE, "report_template.html")
 DEFAULT_PALETTE = os.path.join(HERE, "spectrum_palette.json")
 
@@ -136,6 +143,10 @@ def resolve_context(context: dict, palette: dict) -> dict:
         raise ContextError(f"{len(todos)} field(s) still marked TODO (written by prefill_context.py for you to "
                            "fill): " + ", ".join(todos))
     roles = palette["roles"]
+    try:
+        specialist_quotes.attach_all(context)
+    except KeyError as exc:
+        raise ContextError(str(exc.args[0])) from None
 
     evidence = {}
     for table in EVIDENCE_TABLES:

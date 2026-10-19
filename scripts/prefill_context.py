@@ -44,6 +44,7 @@ import adduct_context
 import context_cache
 import msql_eval
 import query_catalog
+import specialist_quotes
 
 TODO = "TODO:"
 LOW_COLLISION_ENERGY = 44.0                 # annotate_spectrum.LOW_COLLISION_ENERGY
@@ -283,6 +284,7 @@ def confirmatory_rows(prepass, cache, formula, published, notes) -> list:
                                  if name in query_catalog.PAIR_FLOOR_ADAPTED else "") + ")",
             "source": CORE_SOURCE + ("; floor 5 % → 1 % [Adaptation-2026-10-18]"
                                      if name in query_catalog.PAIR_FLOOR_ADAPTED else "")})
+        rows[-1]["_quote_kind"] = "core_pair"
     # C2: dust count
     dust = prepass["dust_region"]
     if dust["applicable"]:
@@ -300,6 +302,7 @@ def confirmatory_rows(prepass, cache, formula, published, notes) -> list:
                                   + ", ".join(f"{i['mz']:.4f}" for i in dust["nitrogen_sulfur_ions"])
                                   if dust["nitrogen_sulfur_ions"] else "")),
             "source": "dust_region_rules.md — [Specialist heuristic — Revision-2026-09-21]"})
+        rows[-1]["_quote_kind"] = "dust"
     # C3: ion form
     ion = prepass["ion_form"]
     if ion["available"] and ion["best"]:
@@ -369,7 +372,9 @@ def confirmatory_rows(prepass, cache, formula, published, notes) -> list:
                                   "choose — the fragment evidence must. " if len(cands) > 1 else "")
                                + TODO + " say which candidate the fragments support and why."),
             "source": "precursor arithmetic (formula_table.py)"})
+        rows[-1]["_quote_kind"] = "precursor_arithmetic"
     for i, row in enumerate(rows, start=1):
+        specialist_quotes.attach(row, "confirmatory", kind=row.pop("_quote_kind", None))
         row["id"] = f"C{i}"
         rows[i - 1] = {"id": row.pop("id"), **row}
     return rows
@@ -429,8 +434,12 @@ def exclusionary_rows(prepass, cache, formula, published, ammonium_row, notes) -
         rows.append({"role": "excluded", "not_observed": text + f" (±{CONTAMINANT_TOL_DA} Da, ≥{CONTAMINANT_MIN_PCT:g}% base)",
                      "rules_out": "Those non-bile-acid contaminant classes", "source": "nomenclature_glossary.md"})
     if ammonium_row["table"] == "exclusionary":
-        rows.append(ammonium_row["row"])
+        rows.append(dict(ammonium_row["row"]))
+        if not ammonium_row["row"]["rules_out"].startswith("Nothing"):
+            specialist_quotes.attach(rows[-1], "exclusionary", kind="ammonium_absent")
     for i, row in enumerate(rows, start=1):
+        if "quote_ids" not in row:
+            specialist_quotes.attach(row, "exclusionary")
         rows[i - 1] = {"id": f"X{i}", **row}
     return rows
 
