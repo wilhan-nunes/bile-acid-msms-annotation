@@ -55,7 +55,9 @@ marked `TODO:`. Work in one output folder (`OUT`) and run from `scripts/`:
 ```bash
 START=$(date -u +%Y-%m-%dT%H:%M:%SZ)                # the report's run time is measured from here
 bash setup_env.sh                                   # once per session: installs only what is missing (~1 s when nothing is)
-python3 extract_context.py --mzml <file.mzML> --scan <N> --out-dir OUT --started-at "$START"   # reads the mzML ONCE
+python3 extract_context.py --mzml <file.mzML> --scan <N> --out-dir OUT --started-at "$START"   # reads the input ONCE
+#   MGF:        extract_context.py --mgf <file.mgf> --scan <N> ...
+#   peak list:  extract_context.py --peaks <file-or-pasted-text> [--precursor <mz>] [--polarity …] [--scan <label>] ...
 python3 annotate_spectrum.py --context OUT/context_<N>.json \
     --json-out OUT/prepass.json --md-out OUT/prepass.md                     # pre-pass, both outputs in one run
 python3 formula_table.py --context OUT/context_<N>.json                     # OUT/formula_table.tsv/.json (+ S near-miss, offset, 34S)
@@ -69,8 +71,11 @@ python3 report_template/render_report.py --context OUT/ctx.json --out OUT/report
 ```
 
 `adduct_context.py --context OUT/context_<N>.json --summary` prints the ammonium state and the
-XIC peak table on their own (prefill already places both). MGF or peak-list input: run
-`annotate_spectrum.py --mgf …/--peaks …` directly — the cache, formula table and figure need an mzML.
+XIC peak table on their own (prefill already places both). **Every input takes this same path to
+the PDF** — mzML, MGF entry, peak-list file or pasted text. What an MGF or peak list cannot carry
+is reported as unavailable, never invented: no MS1 (ion form from Step 0 or assumed; no ³⁴S check),
+no chromatograms (Section 8 says so), no run facts; a peak list with no precursor label uses its
+highest m/z peak, and Section 1 says that was assumed — ask for the precursor if it matters.
 
 **Step 0 runs inside the pre-pass** (ion form and core neutral loss screen, below): `annotate_spectrum.py` writes it to `prepass.json` → `core_loss_screen` and to the "Step 0" section of `prepass.md`, and `extract_context.py` already used its ion-form choice when the MS1 did not settle the form (`xic_basis.source` says which). Read it before Step 1: it decides which ion form the later steps assume and whether a missing diagnostic pair means "not consistent".
 
@@ -89,8 +94,7 @@ XIC peak table on their own (prefill already places both). MGF or peak-list inpu
   names instead of rasterizing pages to look.
 - **Run time.** The report prints how long the annotation took, start to finish: from `--started-at`
   (or, if omitted, when `extract_context.py` started) to the moment `render_report.py` renders it.
-  Prefill copies the start into `annotation_started_at`; for MGF or peak-list input set that field
-  yourself (UTC, e.g. `2026-10-12T21:03:05Z`) when you start, or the report says "not recorded".
+  Prefill copies the start into `annotation_started_at`, for every input type.
 - Evidence ids are stable: prefill writes `C1…`, `X1…` in a fixed order and `_next_ids` gives the
   next free id, so add rows without renumbering.
 

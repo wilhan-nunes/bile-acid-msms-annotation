@@ -42,6 +42,15 @@ and its "copy of the original skill" paragraph were not taken.
   benchmark section, Step 0 rows in "Where the new results go". "Relaxed gate" is defined as a
   pair found only below the 5 % floor — an inference from the benchmark text; confirm with the
   draft's author.
+- **Every input reaches the PDF.** `extract_context.py` also takes `--mgf F --scan N` and
+  `--peaks P` (file or pasted text, `--precursor`, `--polarity`, `--scan` label), writing the same
+  cache with no MS1, no XICs and empty run facts, each recorded with its reason. A peak list with no
+  precursor label uses its highest m/z peak and Section 1 says so. `prefill_context.py` labels the
+  sources by input (mzML / MGF entry / peak list), writes "not recorded" for a missing RT and one
+  Section 8 row saying chromatograms are unavailable; `plot_spectrum.py` prints "RT not recorded";
+  `annotate_spectrum.py --context` on an MGF cache keeps the MGF scan for the GNPS2 join. Tests:
+  `scripts/tests/test_any_input.py` (7) — MGF, unlabelled peak-list file and pasted text each reach
+  a PDF; the MGF cache gives the same pre-pass as the direct MGF read.
 - **Not done.** The report template has no Step 0 section; its results go in the existing
   evidence rows.
 - **TODO (open after v5):**
@@ -54,6 +63,11 @@ and its "copy of the original skill" paragraph were not taken.
     (library scans 69 and 287 → `[M+H-2H2O]+`); detect the isotope precursor before ranking forms.
   - Re-run [Benchmark201] once its spectra and scoring scripts are in the repository; the v5
     numbers could not be re-checked here.
+  - Headless Chrome on this machine never finishes `--print-to-pdf`, so every render waits the
+    120 s timeout and then uses WeasyPrint (and the overflow check cannot run). Find out why, or
+    shorten the wait when Chrome has written nothing.
+  - MGF `RETENTION_TIME=` (minutes, as in the bundled Orbitrap library) is not read — only
+    `RTINSECONDS=` — so those entries report "RT not recorded".
   - Confirm which two `test_fast_path.py` tests failed before v5. 12/14 pass with v5 and 12/14
     passed before; the two failing now are the headless-Chromium PDF / overflow tests.
 - **Tests.** `scripts/tests/test_step0.py` (13), `scripts/tests/test_mass_diff_table.py` (7).

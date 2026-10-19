@@ -128,11 +128,15 @@ def default_zoom(mz: np.ndarray, roles: dict, core_pair=None) -> tuple[float, fl
     return 95.0, float(round(max(core) + 8.0)) if core else 350.0
 
 
+def rt_text(target: dict) -> str:
+    rt = target.get("rt_seconds")
+    return f"RT {rt / 60.0:.2f} min" if rt is not None else "RT not recorded"
+
+
 def caption_text(meta: dict, zoom: tuple) -> str:
     adduct, how = ion_form_text(meta)
     t = meta["target"]
-    rt = (t.get("rt_seconds") or 0) / 60.0
-    return (f"Scan {t['scan']} (RT {rt:.2f} min, precursor {t['precursor_mz']:.4f} {adduct}). "
+    return (f"Scan {t['scan']} ({rt_text(t)}, precursor {t['precursor_mz']:.4f} {adduct}). "
             f"Top: full range. Bottom: m/z {zoom[0]:g}–{zoom[1]:g} on its own scale, where the cargo ions "
             "and the ring-derived “dust” sit. Colors follow the shared palette; gray stems are "
             "unassigned peaks.")
@@ -215,13 +219,12 @@ def plot(cache, evidence: dict, out_png: str, zoom=None, palette_path: str = DEF
     zoom = tuple(zoom) if zoom else default_zoom(mz, roles, core_pair)
     adduct, how = ion_form_text(meta)
     precursor = meta["target"]["precursor_mz"]
-    rt = (meta["target"].get("rt_seconds") or 0) / 60.0
 
     fig, (top, bottom) = plt.subplots(2, 1, figsize=FIGSIZE, dpi=DPI)
     width_px = FIGSIZE[0] * DPI
     x_full = (float(mz.min()) - 5 if mz.size else 50.0, precursor + 20)
     _draw_panel(top, mz, rel, roles, palette, labelled, x_full, 130.0,
-                f"Scan {meta['scan']}, RT {rt:.2f} min — full range, precursor {precursor:.4f} {adduct} ({how})",
+                f"Scan {meta['scan']}, {rt_text(meta['target'])} — full range, precursor {precursor:.4f} {adduct} ({how})",
                 width_px)
     struct = palette["roles"]["structure"]["color"]
     top.axvline(precursor, color=struct, linestyle=":", linewidth=1.2, zorder=0)

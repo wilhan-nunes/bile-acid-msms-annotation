@@ -1,7 +1,18 @@
 #!/usr/bin/env python3
-"""Read an mzML ONCE for one MS2 scan and cache everything the later steps need.
+"""Read the input ONCE for one MS2 spectrum and cache everything the later steps need.
 
     python3 extract_context.py --mzml run.mzML --scan 5499 --out-dir out/
+    python3 extract_context.py --mgf features.mgf --scan 12 --out-dir out/
+    python3 extract_context.py --peaks spectrum.tsv --precursor 516.2985 --out-dir out/
+
+Every input gets the same cache, so the whole fast path -- annotate_spectrum.py --context,
+formula_table.py, plot_spectrum.py, prefill_context.py and the PDF -- runs for an MGF entry or
+a bare peak list exactly as for an mzML scan. What an input does not carry is recorded as
+unavailable, never filled in: an MGF or peak list has no MS1 (so the ion form comes from the
+Step 0 screen or is assumed, and there is no ³⁴S check), no chromatograms (Section 8 says so),
+and no run facts. A peak list without a precursor label uses its highest m/z peak, and says so.
+
+For an mzML the cache holds:
 
 Writes out/context_<scan>.json and out/context_<scan>.npz holding:
 
@@ -125,6 +136,27 @@ def _utc_now() -> str:
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _basis(target, ion_form, nearest) -> dict:
+    """M for the XICs and the formula table: the measured ion form, else the Step 0 choice, else
+    the [M+H]+ / [M-H]- fallback, with `source` saying which."""
+    if target.polarity == "negative":
+        table, labels = ms1_context.NEGATIVE_ADDUCTS, XIC_ADDUCTS_NEG
+    else:
+        table, labels = ms1_context.POSITIVE_ADDUCTS, XIC_ADDUCTS_POS
+    step0 = core_loss_screen.rank_ion_forms(target, nearest, target.polarity)
+    if ion_form.available and ion_form.best is not None:
+        return {"adduct": ion_form.best.adduct, "source": "measured (MS1 ion-form assessment)",
+                "neutral_mass": ion_form.best.neutral_mass}
+    if step0["chosen"] is not None:
+        # Step 0 A: the single form whose neutral mass fits a bile acid (tentative, MS2 evidence).
+        spec = ms1_context.all_ion_forms()[step0["chosen"]]
+        return {"adduct": step0["chosen"], "source": f"Step 0 ion-form screen ({step0['reason']}; tentative)",
+                "neutral_mass": ms1_context.neutral_mass(target.precursor_mz, spec)}
+    assumed = labels[0]
+    return {"adduct": assumed, "source": f"assumed (ion form not resolved from MS1; Step 0: {step0['reason']})",
+            "neutral_mass": ms1_context.neutral_mass(target.precursor_mz, table[assumed])}
+
+
 def extract(mzml_path: str, scan: int, out_dir: str, rt_window_seconds: float = 10.0,
             started_at: str | None = None) -> dict:
     """`started_at` (UTC ISO) is when the annotation began; default: now. The report's run time
@@ -149,20 +181,7 @@ def extract(mzml_path: str, scan: int, out_dir: str, rt_window_seconds: float = 
         table, labels = ms1_context.NEGATIVE_ADDUCTS, XIC_ADDUCTS_NEG
     else:
         table, labels = ms1_context.POSITIVE_ADDUCTS, XIC_ADDUCTS_POS
-    step0 = core_loss_screen.rank_ion_forms(target, nearest, target.polarity)
-    if ion_form.available and ion_form.best is not None:
-        basis = {"adduct": ion_form.best.adduct, "source": "measured (MS1 ion-form assessment)",
-                 "neutral_mass": ion_form.best.neutral_mass}
-    elif step0["chosen"] is not None:
-        # Step 0 A: the single form whose neutral mass fits a bile acid (tentative, MS2 evidence).
-        spec = ms1_context.all_ion_forms()[step0["chosen"]]
-        basis = {"adduct": step0["chosen"], "source": f"Step 0 ion-form screen ({step0['reason']}; tentative)",
-                 "neutral_mass": ms1_context.neutral_mass(target.precursor_mz, spec)}
-    else:
-        assumed = labels[0]
-        spec = table[assumed]
-        basis = {"adduct": assumed, "source": f"assumed (ion form not resolved from MS1; Step 0: {step0['reason']})",
-                 "neutral_mass": ms1_context.neutral_mass(target.precursor_mz, spec)}
+    basis = _basis(target, ion_form, nearest)
     xic_targets = [{"label": lab, "mz": ms1_context.ion_mz(basis["neutral_mass"], table[lab])}
                    for lab in labels]
 
@@ -213,6 +232,7 @@ def extract(mzml_path: str, scan: int, out_dir: str, rt_window_seconds: float = 
         return context_cache.spectrum_meta(s, k)
 
     payload = {
+        "input": "mzml",
         "source_file": os.path.basename(mzml_path),
         "source_path": os.path.abspath(mzml_path),
         "started_at": started_at,
@@ -238,10 +258,94 @@ def extract(mzml_path: str, scan: int, out_dir: str, rt_window_seconds: float = 
     return {"json": json_path, "npz": npz_path, **payload["timings"]}
 
 
+INPUT_LABELS = {"mzml": "mzML", "mgf": "MGF entry", "peaks": "peak list"}
+
+
+def extract_spectrum(target, input_kind: str, source_file: str, source_path: str | None, out_dir: str,
+                     others=(), rt_window_seconds: float = 10.0, started_at: str | None = None) -> dict:
+    """The cache for an input without MS1 (an MGF entry or a bare peak list).
+
+    `others` are the other spectra of the same file (MGF): the ones inside the co-elution window
+    become ms2_window, the ones on the same precursor anywhere in the file same_precursor_ms2.
+    Everything the input cannot provide is stored as unavailable with the reason."""
+    started_at = started_at or _utc_now()
+    label = INPUT_LABELS[input_kind]
+    if target.scan is None:
+        target.scan = 1
+    if target.mz.size == 0:
+        raise ValueError(f"the {label} has no peaks")
+    precursor_source = "labelled in the input"
+    if target.precursor_mz is None:
+        target.precursor_mz = float(target.mz.max())
+        precursor_source = ("highest m/z peak (no precursor label in the input) -- an assumption; "
+                            "give --precursor if it is known")
+    ion_form = ms1_context.IonFormAssessment(
+        available=False, precursor_mz=target.precursor_mz,
+        reason=f"no MS1 data in this input ({label}) -- the ion form cannot be measured")
+    basis = _basis(target, ion_form, None)
+
+    ms2_list, same_precursor = [], []
+    for spec in others:
+        if spec.scan == target.scan or spec.ms_level != 2:
+            continue
+        if (target.rt_seconds is not None and spec.rt_seconds is not None
+                and abs(spec.rt_seconds - target.rt_seconds) <= rt_window_seconds):
+            ms2_list.append(spec)
+        if spec.precursor_mz is not None and abs(spec.precursor_mz - target.precursor_mz) <= SAME_PRECURSOR_TOL:
+            same_precursor.append({
+                "scan": spec.scan,
+                "rt_min": None if spec.rt_seconds is None else round(spec.rt_seconds / 60, 3),
+                "precursor_mz": round(spec.precursor_mz, 5),
+                "collision_energy": spec.collision_energy, "n_peaks": int(spec.mz.size),
+                "base_peak_mz": spec.summary()["base_peak_mz"],
+            })
+
+    spectra = {}
+    def key_for(s, prefix):
+        k = f"{prefix}{s.scan}"
+        spectra[k] = s
+        return context_cache.spectrum_meta(s, k)
+
+    payload = {
+        "input": input_kind,
+        "source_file": source_file,
+        "source_path": source_path,
+        "started_at": started_at,
+        "scan": target.scan,
+        "rt_window_seconds": rt_window_seconds,
+        "precursor_source": precursor_source,
+        "target": key_for(target, "t"),
+        "ms1_spectra": [],
+        "ms2_window": [key_for(s, "b") for s in ms2_list],
+        "nearest_ms1_scan": None,
+        "run": {"length_min": None, "n_spectra": (len(list(others)) or 1) if input_kind == "mgf" else 1,
+                "n_ms1": 0, "n_ms2": None, "instrument_model": None, "software": None},
+        "isolation_window": {},
+        "filter_string": None,
+        "ion_form": ion_form.to_dict(),
+        "xic_basis": {**basis, "neutral_mass": round(basis["neutral_mass"], 5)},
+        "xic": {"tolerance_ppm": XIC_PPM, "traces": [], "available": False,
+                "reason": f"no MS1 scans in this input ({label}), so no extracted-ion chromatograms"},
+        "same_precursor_ms2": same_precursor,
+        "timings": {},
+    }
+    os.makedirs(out_dir, exist_ok=True)
+    json_path, npz_path = context_cache.cache_paths(out_dir, target.scan)
+    context_cache.save(json_path, npz_path, payload, spectra)
+    return {"json": json_path, "npz": npz_path}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--mzml", required=True)
-    parser.add_argument("--scan", type=int, required=True)
+    src = parser.add_mutually_exclusive_group(required=True)
+    src.add_argument("--mzml")
+    src.add_argument("--mgf")
+    src.add_argument("--peaks", help="two-column m/z + intensity list: a file, or the pasted text itself")
+    parser.add_argument("--scan", type=int, help="required with --mzml and --mgf; with --peaks, the label for "
+                                                 "the cache and report (default 1)")
+    parser.add_argument("--precursor", type=float, help="with --peaks: the precursor m/z (else a PEPMASS=/"
+                                                        "precursor: line, else the highest m/z peak)")
+    parser.add_argument("--polarity", choices=["positive", "negative"], help="with --peaks, if not in the list")
     parser.add_argument("--out-dir", default=".", help="where context_<scan>.json/.npz go (default: .)")
     parser.add_argument("--started-at", help="UTC time the annotation started, e.g. 2026-10-12T21:03:05Z "
                                              "(default: now); the report's run time is measured from it")
@@ -251,12 +355,33 @@ def main(argv=None) -> int:
     try:
         if args.started_at:
             dt.datetime.fromisoformat(args.started_at.replace("Z", "+00:00"))  # validate early
-        result = extract(args.mzml, args.scan, args.out_dir, args.rt_window, args.started_at)
+        if args.mzml:
+            if args.scan is None:
+                parser.error("--scan is required with --mzml")
+            result = extract(args.mzml, args.scan, args.out_dir, args.rt_window, args.started_at)
+            print(f"wrote {result['json']} and {result['npz']} "
+                  f"(indexed lookup {result['indexed_lookup_s']} s, one pass {result['sequential_pass_s']} s)")
+            return 0
+        if args.mgf:
+            if args.scan is None:
+                parser.error("--scan is required with --mgf")
+            others = list(spectrum_io.iter_mgf(args.mgf))
+            target = next((s for s in others if s.scan == args.scan), None)
+            if target is None:
+                raise KeyError(f"scan {args.scan} not found in {args.mgf}")
+            result = extract_spectrum(target, "mgf", os.path.basename(args.mgf), os.path.abspath(args.mgf),
+                                      args.out_dir, others, args.rt_window, args.started_at)
+        else:
+            target = spectrum_io.load_peaklist(args.peaks, precursor_mz=args.precursor, polarity=args.polarity)
+            target.scan = args.scan or 1
+            is_file = os.path.exists(args.peaks)
+            result = extract_spectrum(target, "peaks", os.path.basename(args.peaks) if is_file else "pasted peak list",
+                                      os.path.abspath(args.peaks) if is_file else None,
+                                      args.out_dir, (), args.rt_window, args.started_at)
     except (KeyError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    print(f"wrote {result['json']} and {result['npz']} "
-          f"(indexed lookup {result['indexed_lookup_s']} s, one pass {result['sequential_pass_s']} s)")
+    print(f"wrote {result['json']} and {result['npz']}")
     return 0
 
 

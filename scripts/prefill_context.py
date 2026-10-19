@@ -172,9 +172,20 @@ def mechanical_roles(prepass: dict) -> dict:
 
 # --------------------------------------------------------------------------- sections
 
+INPUT_LABELS = {"mzml": "mzML", "mgf": "MGF entry", "peaks": "peak list"}
+
+
+def input_label(meta: dict) -> str:
+    return INPUT_LABELS.get(meta.get("input", "mzml"), "input")
+
+
 def precursor_rows(prepass, cache, formula) -> list:
     meta, info, ion = cache.meta, prepass["input"], prepass["ion_form"]
-    rows = [{"field": "Precursor m/z", "value": f"{info['precursor_mz']:.5f}", "source": "mzML scan header"}]
+    kind, label = meta.get("input", "mzml"), input_label(meta)
+    precursor_source = {"mzml": "mzML scan header", "mgf": "MGF PEPMASS"}.get(kind, "peak list")
+    if meta.get("precursor_source") and meta["precursor_source"] != "labelled in the input":
+        precursor_source = meta["precursor_source"]
+    rows = [{"field": "Precursor m/z", "value": f"{info['precursor_mz']:.5f}", "source": precursor_source}]
     if ion["available"] and ion["best"]:
         partners = ", ".join(f"{c['adduct']} {c['observed_mz']:.5f}" for c in ion["best"]["corroborating_ions"])
         rows.append({"field": "Ion form",
@@ -199,13 +210,18 @@ def precursor_rows(prepass, cache, formula) -> list:
                               + (f"; also within 5 ppm: {alt}" if alt else ""),
                      "source": "formula_table.py (mass alone does not choose among these)"})
     run = meta["run"]
-    rows.append({"field": "Retention time", "value": f"{info['rt_minutes']:.3f} min ({run['length_min']:.1f} min total run)",
-                 "source": "mzML"})
+    if info["rt_minutes"] is None:
+        rt_value = f"not recorded in this {label}"
+    elif run.get("length_min") is None:
+        rt_value = f"{info['rt_minutes']:.3f} min (run length not available from this {label})"
+    else:
+        rt_value = f"{info['rt_minutes']:.3f} min ({run['length_min']:.1f} min total run)"
+    rows.append({"field": "Retention time", "value": rt_value, "source": label})
     ce = info["collision_energy"]
     rows.append({"field": "Polarity / collision energy",
                  "value": f"{info['polarity'] or 'not stated'} ESI / "
                           + (f"HCD {ce:g}" if ce is not None else "collision energy not stated"),
-                 "source": "mzML" + (f"; filter: {meta['filter_string']}" if meta.get("filter_string") else "")})
+                 "source": label + (f"; filter: {meta['filter_string']}" if meta.get("filter_string") else "")})
     if run.get("instrument_model"):
         rows.append({"field": "Instrument", "value": run["instrument_model"]
                      + (f" ({run['software']})" if run.get("software") else ""), "source": "mzML header"})
@@ -222,13 +238,19 @@ def precursor_rows(prepass, cache, formula) -> list:
                      "value": f"{centre:.3f} −{lo:g}/+{hi:g} Da; {n_inside} MS1 ion(s) ≥1% inside it",
                      "source": f"mzML; MS1 scan {ms1.scan if ms1 is not None else '—'}"})
     rows.append({"field": "Peaks in MS2", "value": f"{info['n_peaks']}; base peak {info['base_peak_mz']:.4f}",
-                 "source": "mzML"})
+                 "source": label})
     same = meta.get("same_precursor_ms2", [])
-    rows.append({"field": "Other MS2 on this precursor (whole run)",
-                 "value": ("none" if not same else
-                           ", ".join(f"scan {s['scan']} @ {s['rt_min']} min" for s in same[:6])
-                           + (f" (+{len(same) - 6} more)" if len(same) > 6 else "")),
-                 "source": "extract_context.py"})
+    if kind == "peaks":
+        rows.append({"field": "Other MS2 on this precursor", "value": "not available (a single peak list)",
+                     "source": "extract_context.py"})
+    else:
+        rows.append({"field": "Other MS2 on this precursor (whole run)" if kind == "mzml"
+                              else "Other MS2 on this precursor (whole file)",
+                     "value": ("none" if not same else
+                               ", ".join(f"scan {s['scan']}" + (f" @ {s['rt_min']} min" if s["rt_min"] is not None else "")
+                                         for s in same[:6])
+                               + (f" (+{len(same) - 6} more)" if len(same) > 6 else "")),
+                     "source": "extract_context.py"})
     if "engine_comparison" in prepass:
         cmp_ = prepass["engine_comparison"]
         rows.append({"field": "Engine cross-check",
@@ -432,8 +454,10 @@ def validation_texts(formula, confirmatory) -> tuple[str, str]:
     ambiguous = [r for r in formula["rows"] if r.get("second_formula")]
     near = [n for n in formula["sulfur_near_miss"] if n.get("triggered")]
     s34 = formula["s34_check"]
-    text = (f"Every peak was re-checked against an elemental formula (C, H, N ≤3, O, S ≤2; even-electron "
-            f"cation, electron mass applied): {s['n_assigned']} of {s['n_peaks']} fit within ±{formula['tolerance_ppm']:g} ppm "
+    metals = [m for m, (_, hi) in formula["element_limits"].items() if m in ("Na", "K") and hi]
+    text = (f"Every peak was re-checked against an elemental formula (C, H, N ≤3, O, S ≤2"
+            + "".join(f", {m} ≤1" for m in metals)
+            + f"; even-electron ion, electron mass applied): {s['n_assigned']} of {s['n_peaks']} fit within ±{formula['tolerance_ppm']:g} ppm "
             f"(largest |error| {s['max_abs_ppm_assigned']:.1f} ppm"
             + (f"; ions used as evidence above: ≤{max(used):.1f} ppm" if used else "") + "). "
             + (f"{s['n_isotope_peaks']} peak(s) are ¹³C isotope peaks of a stronger ion and are not fragments. "
@@ -570,14 +594,7 @@ def build(prepass: dict, formula: dict, cache, image_src: str, caption: str, ski
                                  {"part": "Expected producer", "finding": TODO + " (source_and_diet_context.md §3)", "source": ""},
                                  {"part": "Plausible route", "finding": TODO + " diet-derived plausible / diet checked, no match / diet not provided", "source": "source_and_diet_context.md §3"}],
         "species_context_followups": TODO + " list of follow-ups that would test the route, or []",
-        "chromatography_intro": f"Extracted-ion chromatograms (±{meta['xic']['tolerance_ppm']:g} ppm) over the whole "
-                                f"{meta['run']['length_min']:.1f}-min run, for M = {meta['xic_basis']['neutral_mass']:.5f} "
-                                f"({meta['xic_basis']['adduct']}, {meta['xic_basis']['source']}):",
-        "chromatography_rows": summary["chromatography_rows"],
-        "chromatography_note": ("Supporting orientation only: retention time alone identifies nothing "
-                                "(stereochemistry_and_caveats.md). "
-                                + (f"{len(meta['same_precursor_ms2'])} other MS2 scan(s) were acquired on this precursor in the run."
-                                   if meta["same_precursor_ms2"] else "No other MS2 was acquired on this precursor in the run.")),
+        **chromatography_section(meta, summary),
         "decision_tree": TODO + " root → branches (core identity & conjugate / hydroxylation position / "
                                 "alternatives ruled out) → leaves citing C/X/A ids",
         "decision_tree_verdict": TODO + " {label, tier, detail}; tier = the Section 3 overall tier",
@@ -595,6 +612,36 @@ def build(prepass: dict, formula: dict, cache, image_src: str, caption: str, ski
     if stall:
         ctx["tree_stall_section"] = stall
     return ctx
+
+
+def chromatography_section(meta: dict, summary: dict) -> dict:
+    """Section 8. An input without MS1 (MGF entry, peak list) gets one row saying so -- never an
+    empty table and never invented traces."""
+    note = "Supporting orientation only: retention time alone identifies nothing (stereochemistry_and_caveats.md). "
+    xic = meta["xic"]
+    if xic.get("available", True) and xic["traces"]:
+        return {
+            "chromatography_intro": f"Extracted-ion chromatograms (±{xic['tolerance_ppm']:g} ppm) over the whole "
+                                    f"{meta['run']['length_min']:.1f}-min run, for M = {meta['xic_basis']['neutral_mass']:.5f} "
+                                    f"({meta['xic_basis']['adduct']}, {meta['xic_basis']['source']}):",
+            "chromatography_rows": summary["chromatography_rows"],
+            "chromatography_note": note + (
+                f"{len(meta['same_precursor_ms2'])} other MS2 scan(s) were acquired on this precursor in the run."
+                if meta["same_precursor_ms2"] else "No other MS2 was acquired on this precursor in the run."),
+        }
+    label = input_label(meta)
+    rt = meta["target"].get("rt_seconds")
+    same = meta.get("same_precursor_ms2", [])
+    return {
+        "chromatography_intro": (f"No chromatographic data: {xic.get('reason') or 'no MS1 scans in this input'}. "
+                                 "Supply the mzML and scan number for Section 8."),
+        "chromatography_rows": [{"trace": "—", "peaks": f"not available for {'an' if label[0] in 'aeiouAEIOUM' else 'a'} {label}"
+                                 + (f" (the spectrum's retention time is {rt / 60.0:.2f} min)" if rt is not None else "")}],
+        "chromatography_note": note + (
+            "" if meta.get("input") == "peaks" else
+            f"{len(same)} other MS2 entr{'y' if len(same) == 1 else 'ies'} in this file share the precursor."
+            if same else "No other MS2 entry in this file shares the precursor."),
+    }
 
 
 def find_todos(obj, path="") -> list:

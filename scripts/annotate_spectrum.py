@@ -622,6 +622,7 @@ def main(argv=None) -> int:
                   "re-run extract_context.py with that window", file=sys.stderr)
             return 2
         spectrum, ms1_spectra, ms2_spectra = cache.target, cache.ms1_spectra, cache.ms2_spectra
+        cache_input = cache.meta.get("input", "mzml")
 
     elif args.mzml:
         if args.scan is None:
@@ -661,7 +662,7 @@ def main(argv=None) -> int:
     report = annotate(
         spectrum, ms1_spectra, ms2_spectra, rt_window_seconds=args.rt_window, gnps2=gnps2,
         mobile_phase_ammonium=args.mobile_phase_ammonium,
-        mgf_scan=args.scan if args.mgf else None,
+        mgf_scan=args.scan if args.mgf else (spectrum.scan if args.context and cache_input == "mgf" else None),
         dust_params=dust_region.DustParams(min_ions=args.dust_min_ions,
                                            min_relative_intensity=args.dust_min_intensity))
 

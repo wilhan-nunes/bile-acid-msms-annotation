@@ -50,7 +50,7 @@ One mzML read per scan, then everything works from the cache:
 | Script | Reads | Writes |
 |---|---|---|
 | `setup_env.sh` | — | missing packages only; reports the PDF engine |
-| `extract_context.py --mzml F --scan N --out-dir OUT [--started-at UTC]` | the mzML (index lookup + one sequential pass) | `OUT/context_N.json` + `.npz`: target MS2, nearest MS1(s), ±10 s MS2, whole-run ±5 ppm XICs for [M+H]+/[M+NH4]+/[M+Na]+/[M+K]+/[M+H−H2O]+ with picked peaks, run length, instrument, isolation window, filter string, same-precursor MS2 |
+| `extract_context.py --mzml F --scan N --out-dir OUT [--started-at UTC]` (or `--mgf F --scan N`, or `--peaks P [--precursor X] [--polarity …] [--scan LABEL]`) | the mzML (index lookup + one sequential pass), or the MGF / peak list; an input without MS1 gets the same cache with the MS1, XICs and run facts marked unavailable | `OUT/context_N.json` + `.npz`: target MS2, nearest MS1(s), ±10 s MS2, whole-run ±5 ppm XICs for [M+H]+/[M+NH4]+/[M+Na]+/[M+K]+/[M+H−H2O]+ with picked peaks, run length, instrument, isolation window, filter string, same-precursor MS2 |
 | `annotate_spectrum.py --context OUT/context_N.json --json-out … --md-out …` | cache | pre-pass JSON + Markdown in one run (identical to the `--mzml` result), including the Step 0 screen (`core_loss_screen`) |
 | `formula_table.py --context …` | cache | `formula_table.tsv/.json`: C/H/N≤3/O/S≤2 (+ Na/K ≤ 1 when the precursor carries the metal) formula per peak, either polarity (calc m/z, ppm, RDBE, parity, N/S, metal, runner-up within 5 ppm), sulfur near-miss, shared offset, ³⁴S, ¹³C and no-formula flags |
 | `core_loss_screen.py --context …` (or `--mgf F --scan N`, `--peaks … --precursor …`) | cache or peak list | Step 0 on its own: ranked ion forms (incl. Na/K, dimers, negative mode), core neutral-loss ladder with residual-ion formulas, cargo anions, small losses named from `references/nash_dunn_2024_mass_differences.tsv` |
@@ -205,6 +205,7 @@ python3 tests/test_all.py         # or: pytest tests/
 python3 tests/test_dust_gnps2.py  # dust, ammonium, GNPS2 inputs, reconciliation
 python3 tests/test_fast_path.py   # v4 fast path end to end on a synthetic mzML (indexed reads, prefill, figure, PDF)
 python3 tests/test_step0.py       # Step 0 screen, Na/K/dimer ion forms, metal-bearing fragment formulas, verdict rows
+python3 tests/test_any_input.py   # MGF, unlabelled peak list and pasted text each reach the PDF through the fast path
 python3 tests/test_mass_diff_table.py  # the bundled [NashDunn2024] table
 ```
 
