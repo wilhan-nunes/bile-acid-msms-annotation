@@ -19,6 +19,7 @@ declare -A PKGS=(
   [pandas]=pandas
   [jinja2]=jinja2
   [matplotlib]=matplotlib
+  [rdkit]=rdkit
 )
 
 missing=()
@@ -30,7 +31,7 @@ for pip_name in "${!PKGS[@]}"; do
 done
 
 if [ ${#missing[@]} -eq 0 ]; then
-  echo "setup_env: all packages present (pyteomics massql pyyaml numpy pandas jinja2 matplotlib)"
+  echo "setup_env: all packages present (pyteomics massql pyyaml numpy pandas jinja2 matplotlib rdkit)"
 else
   echo "setup_env: installing missing: ${missing[*]}"
   if ! "$PY" -m pip install --quiet --break-system-packages "${missing[@]}"; then

@@ -163,7 +163,7 @@ def _run_main(extra_args, fake_write_pdf):
             with open(context_path, "w", encoding="utf-8") as handle:
                 json.dump(_context(), handle)
             code = render_report.main(["--context", context_path, "--out", os.path.join(tmp, "report"),
-                                       "--no-embed-image", *extra_args])
+                                       "--no-embed-image", "--no-pubchem", *extra_args])
             files = sorted(os.listdir(tmp))
             html = open(os.path.join(tmp, "report.html"), encoding="utf-8").read() if "report.html" in files else ""
     finally:

@@ -5,6 +5,73 @@ minor revisions as `vN.M`).
 Each entry records the rule change, the expert reasoning behind it, the report that
 prompted it, and the files touched.
 
+## v5.1 — 2026-10-20 (Section 10: proposed final structures; annotation logic unchanged)
+
+A new step after the reasoning, Step 11, required in every report. Nothing in the pre-pass,
+Sections 1–9, the evidence rows or the tiers changed; Section 10 reads the finished calls and
+feeds nothing back.
+
+- **Why.** The user asked for the proposed final structures as drawn chemical structures at the
+  end of the report, always in the standard bile-acid orientation, with names standardized by
+  the `metabolite-annotation-cleanup` skill, in that table only.
+- **`scripts/final_structures.py`.** Reads `final_structures` (one `{name, smiles, tier,
+  differs_by}` per candidate still in play) from the filled context and adds RDKit facts
+  (formula, monoisotopic mass, InChIKey), an optional mass check against the cache's
+  `xic_basis.neutral_mass` (`--cache`, 10 ppm, warning only), the standardized name, and an
+  inline SVG. The ABCD core is pinned to a fixed template (ring A lower left, D upper right,
+  C18/C19 up, side chain to the right) matched with an any-bond-order SMARTS, so ketones, Δ bonds,
+  5α/5β, C23–C27 side chains and bile alcohols all match; a non-steroid falls back to RDKit's
+  default layout with a note.
+- **Naming.** The cleanup skill is vendored unchanged in `scripts/metabolite_annotation_cleanup/`
+  (Python only; its `SKILL.md` is the `README.md`; its three test suites pass there). The cascade
+  cleans the proposed name; PubChem is queried by the structure's InChIKey/SMILES; the cleanup
+  skill's display chain picks the label. The PubChem title is used only for a structure match
+  with every stereocentre defined whose record lists the proposed name among its synonyms: in
+  testing, the flat cholic-acid record is titled "Ox bile extract" and the 3β-epimer of TCDCA
+  "Ursodeoxycholic Acid impurity 101". Otherwise the cleaned label stays and the note says why.
+  `--no-pubchem` cleans offline. The tier is copied and never changed.
+- **Template.** Section 10 after the Section 9 verdict box.
+- **Required in every report.** In the first claude.ai test runs Section 10 was left out, because
+  Step 11 was optional and nothing enforced it. Now `prefill_context.py` writes
+  `final_structures` as a `TODO:` (so the TODO gate blocks rendering until the reasoning fills it),
+  `render_report.py` rejects a context without it, and `[]` is accepted only with
+  `final_structures_reason`, which Section 10 prints ("No structure is drawn: …"). When the
+  entries were filled but `final_structures.py` was not run, `render_report.py` draws them itself
+  (`--no-pubchem` to name them offline), without the `--cache` mass check. It runs the script as a
+  child process: importing WeasyPrint after RDKit in one process crashes with a segmentation fault
+  (found when the report tests first rendered structures), and WeasyPrint is the PDF fallback where
+  no Chrome is installed. `example_context.json` now carries Section 10 entries (inputs only).
+- **Partial structures.** When the reasoning supports a structure but not every aspect of it,
+  Section 10 still draws it: the claimable skeleton in `smiles`, undefined stereocentres as wavy
+  bonds, `unplaced` substituents (counted, not placed) listed under the drawing with their
+  possible rings or positions shaded in the `position_indicator` colour and added to the formula
+  and mass, `tentative_parts` (e.g. a formula-only cargo) highlighted in their role colour, and
+  `not_resolved` / `assumed` lists in the Notes. A partial skeleton gets no InChIKey and no
+  PubChem lookup. Insufficient evidence makes a partial structure, not an empty section.
+- **Environment.** `rdkit` added to `requirements.txt` and `setup_env.sh`.
+- **Version in the name.** SKILL.md's frontmatter is now `name: bile-acid-msms-annotation-v5.1`,
+  so the installed skill shows its release (this reverses v5's "the skill keeps its name").
+  `prefill_context.py` reads the name from that frontmatter, so the report footer names the
+  release that produced it. The folder and the bundle stay `bile-acid-msms-annotation`.
+- **Repository README.** `README.md`: what the skill does, how to build the zip, how to install it
+  in Claude (claude.ai upload, Claude Code skills folder), and how to use and test it.
+- **Tests.** `scripts/tests/test_final_structures.py` (23), added to `bundle_skill.sh`;
+  `test_fast_path.py` and `test_any_input.py` count `final_structures` among the judgment TODOs.
+- **TODO (next iteration):**
+  - **Bundle by allowlist.** `bundle_skill.sh` excludes by pattern, and `scripts/.pytest_cache/`
+    slipped in. Switch to a list of what ships, then unzip the bundle and run the test suites from
+    that copy, so a runtime file left off the list fails the build instead of shipping. Leave out
+    what the skill never reads: `assets/session-transcripts/*/transcript.json` (8.9 MB) and
+    `frames/` (8.5 MB; keep `curated_notes.md` and the README), `example_rendered.pdf/.html`,
+    `.gitignore`, `scripts/transcription/`, `bundle_skill.sh`. That takes the zip from ~27 MB to ~9 MB.
+  - **Source documents from the GitHub repository.** Every reference that says a source file
+    "ships with" / is "bundled with" the skill (SKILL.md's source-documents paragraph,
+    `references/citations.md` "What ships with this skill", `core_structure_reference.md`,
+    `stereochemistry_and_caveats.md`'s session-transcript row, `assets/session-transcripts/README.md`)
+    should say it is available in https://github.com/wilhan-nunes/bile-acid-msms-annotation
+    instead, for the files the allowlist drops, starting with the scanned PDFs in
+    `assets/precursor-tables/` and `assets/bax-plate-extractions/` (5.3 MB) if they go too.
+
 ## v5 — 2026-10-18 (Step 0 screen; Na/K/dimer/negative ion forms; branch `v5`)
 
 Rule changes from the v5 draft (`temp/bile-acid-msms-annotation-v5.skill`, SKILL.md only), with

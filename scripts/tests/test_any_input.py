@@ -40,7 +40,7 @@ RING = [105.0699, 107.0855, 119.0855, 121.1012, 133.1012, 135.1168, 145.1012, 14
 JUDGMENT_TODO = {"annotation_statement_prefix", "annotation_statement_desc", "annotation_statement_name",
                  "annotation_statement_suffix", "aspect_rows", "skeleton_note", "cargo_evidence_groups",
                  "unresolved_aspects", "species_context_text", "species_context_followups", "decision_tree",
-                 "decision_tree_verdict"}
+                 "decision_tree_verdict", "final_structures"}
 
 
 def _target(scan=12) -> Spectrum:
@@ -120,6 +120,7 @@ def _fill(ctx: dict) -> dict:
         "decision_tree": {"label": "MS2", "role": "structure", "children": [
             {"label": "Evidence", "role": "structure", "verdict": "neutral", "evidence": ["C1"]}]},
         "decision_tree_verdict": {"label": "test", "tier": "tentative"},
+        "final_structures": [], "final_structures_reason": "test",
     })
     ctx["species_context_rows"][1]["finding"] = "Typical for the host."
     ctx["species_context_rows"][2]["finding"] = "Not needed."

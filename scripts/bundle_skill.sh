@@ -36,6 +36,9 @@ for required in "scripts/rules/massql_queries.yaml" \
                 "references/dust_region_rules.md" \
                 "references/specialist_quotes.json" \
                 "scripts/specialist_quotes.py" \
+                "scripts/final_structures.py" \
+                "scripts/metabolite_annotation_cleanup/annotation_rules.py" \
+                "scripts/metabolite_annotation_cleanup/pubchem_enrich.py" \
                 "SKILL.md"; do
   if [ ! -f "$SKILL_DIR/$required" ]; then
     echo "ERROR: missing required file $required" >&2
@@ -51,7 +54,7 @@ if [ "$desc_len" -lt 0 ] || [ "$desc_len" -gt 1024 ]; then
 fi
 
 echo "Running tests before bundling..."
-for suite in test_all.py test_report.py test_dust_gnps2.py test_quotes.py; do
+for suite in test_all.py test_report.py test_dust_gnps2.py test_quotes.py test_final_structures.py; do
   if log="$(python3 "$SCRIPTS_DIR/tests/$suite" 2>&1)"; then
     echo "  $suite passed"
   else
@@ -61,11 +64,13 @@ for suite in test_all.py test_report.py test_dust_gnps2.py test_quotes.py; do
   fi
 done
 
-# Papers/ and the prompt/notes files are source material, not read at runtime.
+# Papers/ and the prompt/notes files are source material, not read at runtime; temp/ and
+# test_reports/ are local scratch (both gitignored).
 rm -f "$OUT"
 ( cd "$SKILLS_PARENT" && zip -r -q "$OUT" "$SKILL_NAME" \
     -x "*/.git/*" "*/__pycache__/*" "*.pyc" "*/.DS_Store" "*.zip" "*.skill" \
-       "$SKILL_NAME/Papers/*" "$SKILL_NAME/prompt_for_*.md" "$SKILL_NAME/references_update.txt" )
+       "$SKILL_NAME/Papers/*" "$SKILL_NAME/prompt_for_*.md" "$SKILL_NAME/references_update.txt" \
+       "$SKILL_NAME/temp/*" "$SKILL_NAME/test_reports/*" )
 
 echo "Wrote $OUT"
 unzip -l "$OUT" | tail -1

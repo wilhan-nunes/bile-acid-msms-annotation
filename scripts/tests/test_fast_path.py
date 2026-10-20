@@ -182,7 +182,7 @@ TODO_FIELDS = {"annotation_statement_prefix", "annotation_statement_desc", "anno
                "annotation_statement_suffix", "aspect_rows", "skeleton_note", "cargo_evidence_groups",
                "unresolved_aspects", "species_context_text", "species_context_rows[1].finding",
                "species_context_rows[2].finding", "species_context_followups", "decision_tree",
-               "decision_tree_verdict"}
+               "decision_tree_verdict", "final_structures"}
 
 
 def _prefill() -> dict:
@@ -272,6 +272,7 @@ def _filled_context() -> dict:
         "decision_tree": {"label": "MS2", "role": "structure", "children": [
             {"label": "Core pair", "role": "core", "verdict": "pass", "evidence": ["C1"]}]},
         "decision_tree_verdict": {"label": "test", "tier": "tentative"},
+        "final_structures": [], "final_structures_reason": "test",
     })
     ctx["species_context_rows"][1]["finding"] = "Typical for the host."
     ctx["species_context_rows"][2]["finding"] = "Not needed."

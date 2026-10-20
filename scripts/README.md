@@ -12,7 +12,7 @@ reports the evidence behind every match.
 ## Install
 
 ```bash
-bash setup_env.sh      # checks pyteomics massql pyyaml numpy pandas jinja2 matplotlib; installs only what is missing
+bash setup_env.sh      # checks pyteomics massql pyyaml numpy pandas jinja2 matplotlib rdkit; installs only what is missing
 ```
 
 Python 3.9: the newest `pyteomics` releases use 3.10+ syntax and fail on import; `pip install pyteomics==4.7.5` works (this is how the tests were run). The GNPS2 and dust modules need only the standard library and numpy.
@@ -259,3 +259,14 @@ outputs (`example_rendered.pdf` / `.html`) are checked in for reference.
   (`--no-overflow-check` to skip). Multi-ion rows pass lists for `mz`/`pct_base`/`assignment`/
   `calc`/`ppm`; the template stacks them in one cell.
 - Tests: `python3 tests/test_report.py` (needs only jinja2).
+
+## Section 10: proposed final structures (optional)
+
+`final_structures.py --context OUT/ctx.json [--cache OUT/context_<N>.json] [--no-pubchem]` draws
+each entry of the context's `final_structures` with RDKit (ABCD core pinned to the standard
+bile-acid orientation) and standardizes its name with the vendored `metabolite_annotation_cleanup/`
+(cleaning cascade, PubChem lookup by structure, display chain). It runs after the reasoning and
+before `render_report.py`, feeds nothing back into any earlier step, and never changes a tier.
+The vendored folder is a byte-for-byte copy of the cleanup skill's Python code: do not edit it
+here; replace it from a new release of that skill and rerun its tests
+(`metabolite_annotation_cleanup/test_*.py`).

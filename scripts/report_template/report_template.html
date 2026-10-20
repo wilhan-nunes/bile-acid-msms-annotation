@@ -252,6 +252,19 @@
   .tree-verdict-box .verdict-title { font-size: 14px; font-weight: 700; }
   .tree-verdict-box .verdict-detail { margin-top: 4px; color: var(--text); font-weight: 400; font-size: 12.5px; }
 
+  /* Section 10 — Proposed final structures (every report; scripts/final_structures.py) */
+  table.structures td { vertical-align: middle; }
+  table.structures td.structure { width: 44%; padding: 2px; text-align: center; background: #fff; }
+  table.structures td.structure svg { display: block; margin: 0 auto; height: auto; }
+  table.structures .std-name { font-weight: 700; }
+  table.structures .as-proposed, table.structures .facts { display: block; color: var(--muted); font-size: 12px; }
+  table.structures .facts { overflow-wrap: anywhere; }
+  table.structures .flag { display: block; color: var(--tentative); font-size: 12px; }
+  table.structures .partial { display: inline-block; margin-top: 2px; padding: 0 6px; border: 1px dashed var(--muted); border-radius: 8px; color: var(--muted); font-size: 11px; }
+  table.structures .key { display: block; font-size: 12px; }
+  table.structures .key .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; opacity: 0.6; }
+  table.structures ul.open { margin: 2px 0 0; padding-left: 16px; font-size: 12px; }
+
   /* PDF / print: this is what the default PDF deliverable is rendered with. */
   @page { size: Letter; margin: 0.5in; }
   @media print {
@@ -523,6 +536,44 @@
   <div class="verdict-title" style="color: var(--{{ decision_tree_verdict.tier }});">{{ decision_tree_verdict.label }} <span class="tier tier-{{ decision_tree_verdict.tier }}">({{ decision_tree_verdict.tier|capitalize }})</span></div>
   {% if decision_tree_verdict.detail %}<div class="verdict-detail">{{ decision_tree_verdict.detail|safe }}</div>{% endif %}
 </div>
+{% endif %}
+
+<h2 class="page-start">10. Proposed Final Structures</h2>
+{% if final_structures %}
+<p class="note">One row per structure the reasoning in Sections 3&ndash;9 still supports, drawn with RDKit with the ABCD rings in the standard bile-acid orientation. A partial structure draws only what the evidence claims: wavy bonds mark stereocentres that are not resolved, substituents that are counted but not placed are listed under the drawing and their possible rings shaded, and a highlighted unit is weaker than the rest (the Notes say why). The Tier column is copied from the reasoning. Names are standardized with the metabolite-annotation-cleanup rules (PubChem&rsquo;s title when the exact, stereo-defined structure&rsquo;s record lists the proposed name; otherwise the cleaned label); standardization never changes a tier.</p>
+<table class="structures">
+  <thead>
+    <tr><th>Structure</th><th>Name</th><th>Tier</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+    {% for s in final_structures %}
+    <tr>
+      <td class="structure">{% if s.svg %}{{ s.svg|safe }}{% else %}<span class="flag">not drawn &mdash; run final_structures.py</span>{% endif %}</td>
+      <td>
+        <span class="std-name">{{ s.display_name or s.name }}</span>
+        {% if s.display_name and s.display_name != s.name %}<span class="as-proposed">as proposed: {{ s.name }}</span>{% endif %}
+        {% if s.representation == "partial" %}<span class="partial">partial structure</span>{% endif %}
+        {% if s.formula %}<span class="facts">{{ s.formula }} &middot; {{ "%.5f"|format(s.monoisotopic_mass) }} Da</span>{% endif %}
+        {% if s.formula_drawn %}<span class="facts">drawn skeleton: {{ s.formula_drawn }}</span>{% endif %}
+        {% if s.inchikey %}<span class="facts">{{ s.inchikey }}</span>{% endif %}
+      </td>
+      <td class="tier tier-{{ s.tier }}">{{ s.tier|capitalize }}</td>
+      <td>
+        {% if s.differs_by %}<span>{{ s.differs_by }}</span>{% endif %}
+        {% for k in s.drawing_key or [] %}<span class="key">{% if k.color %}<span class="swatch" style="background: {{ k.color }};"></span>{% endif %}{{ k.text }}</span>{% endfor %}
+        {% if s.not_resolved %}<span class="facts">Not resolved:</span><ul class="open">{% for item in s.not_resolved %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+        {% if s.assumed %}<span class="facts">Assumed, not shown by this spectrum:</span><ul class="open">{% for item in s.assumed %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+        {% if s.naming_note %}<span class="facts">Name: {{ s.naming_note }}</span>{% endif %}
+        {% if s.orientation and s.orientation != "standard ABCD" %}<span class="flag">Layout: {{ s.orientation }}</span>{% endif %}
+        {% if s.mass_check %}<span class="flag">{{ s.mass_check }}</span>{% endif %}
+        {% if s.name_conflict %}<span class="flag">{{ s.name_conflict }}</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="note">No structure is drawn: {{ final_structures_reason }}</p>
 {% endif %}
 
 <footer>{{ footer_text }}{% if run_time_text %} {{ run_time_text }}.{% endif %}</footer>

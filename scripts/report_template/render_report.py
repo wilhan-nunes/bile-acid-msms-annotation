@@ -19,7 +19,9 @@ only useful if it stays traceable to the rest of the report:
   * every decision_tree node has a `role`, and every id in its `evidence` list
     exists in one of the two evidence tables;
   * colors are never written in the context - they are resolved from the palette,
-    the same palette the annotated spectrum in Section 2 must be drawn with.
+    the same palette the annotated spectrum in Section 2 must be drawn with;
+  * `final_structures` (Section 10) is present: a list of structures, or [] with
+    `final_structures_reason`. Entries final_structures.py has not drawn yet are drawn here.
 
 Before rendering, every confirmatory and exclusionary row gets the specialist quote and the
 transcript/notebook tags that fit it (scripts/specialist_quotes.py), so a row written by hand
@@ -142,6 +144,15 @@ def resolve_context(context: dict, palette: dict) -> dict:
     if todos:
         raise ContextError(f"{len(todos)} field(s) still marked TODO (written by prefill_context.py for you to "
                            "fill): " + ", ".join(todos))
+    # Section 10 (SKILL.md Step 11) is part of every report: the structures the reasoning supports,
+    # or the reason none can be drawn.
+    structures = context.get("final_structures")
+    if not isinstance(structures, list):
+        raise ContextError("final_structures is required: Section 10 is part of every report. Give one entry per "
+                           "structure still in play, a partial structure when no compound can be named (SKILL.md "
+                           "Step 11), or [] with final_structures_reason saying why no structure can be drawn")
+    if not structures and not str(context.get("final_structures_reason") or "").strip():
+        raise ContextError("final_structures is []: give final_structures_reason, saying why no structure can be drawn")
     roles = palette["roles"]
     try:
         specialist_quotes.attach_all(context)
@@ -279,6 +290,34 @@ def embed_image(context: dict, base_dir: str) -> None:
     with open(image_path, "rb") as handle:
         encoded = base64.b64encode(handle.read()).decode("ascii")
     context["spectrum_image_src"] = f"data:{mime or 'image/png'};base64,{encoded}"
+
+
+def draw_final_structures(context: dict, base_dir: str, lookup: bool = True) -> None:
+    """Run final_structures.py on Section 10 entries it has not processed yet, so a report never goes
+    out with its structures undrawn. Raises ContextError on a bad entry.
+
+    It runs in a child process: RDKit and WeasyPrint load conflicting native libraries, and importing
+    WeasyPrint after RDKit in one process crashes it (segmentation fault)."""
+    structures = context.get("final_structures")
+    if not isinstance(structures, list) or all(isinstance(s, dict) and s.get("svg") for s in structures):
+        return
+    script = os.path.join(os.path.dirname(HERE), "final_structures.py")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "structures.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"final_structures": structures}, handle, ensure_ascii=False)
+        cmd = [sys.executable, script, "--context", path,
+               "--pubchem-cache", os.path.join(base_dir, "pubchem_cache.json")] + ([] if lookup else ["--no-pubchem"])
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise ContextError("final_structures: " + (proc.stderr.strip() or proc.stdout.strip())
+                               .removeprefix("error: "))
+        with open(path, encoding="utf-8") as handle:
+            context["final_structures"] = json.load(handle)["final_structures"]
+    print(f"final_structures: drew {len(structures)} structure(s) for Section 10 (final_structures.py had not run; "
+          "run it with --cache to check each mass against the precursor)")
+    if proc.stderr.strip():
+        print(proc.stderr.strip(), file=sys.stderr)
 
 
 def render_html(context: dict, template_path: str = DEFAULT_TEMPLATE) -> str:
@@ -494,6 +533,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--html-only", action="store_true", help="skip the PDF (the default deliverable) on purpose")
     parser.add_argument("--no-overflow-check", action="store_true",
                         help="skip the headless-Chrome check for tables/figures wider than the page")
+    parser.add_argument("--no-pubchem", action="store_true",
+                        help="when Section 10 structures are drawn here, standardize their names offline")
     parser.add_argument("--no-embed-image", action="store_true",
                         help="leave spectrum_image_src as-is instead of inlining it as a data URI")
     return parser
@@ -519,6 +560,7 @@ def main(argv=None) -> int:
 
     try:
         resolve_context(context, load_palette(args.palette))
+        draw_final_structures(context, base_dir, lookup=not args.no_pubchem)   # only once the context is valid
     except ContextError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
