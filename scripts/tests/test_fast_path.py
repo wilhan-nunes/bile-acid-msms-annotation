@@ -300,7 +300,7 @@ def test_pdf_renders_with_playwright_chromium_and_overflow_passes():
         with open(ctx_path, "w") as handle:
             json.dump(_filled_context(), handle)
         stem = os.path.join(s["out"], "report")
-        assert render_report.main(["--context", ctx_path, "--out", stem]) == 0
+        assert render_report.main(["--context", ctx_path, "--out", stem, "--pdf"]) == 0
         with open(stem + ".pdf", "rb") as handle:
             assert handle.read(5) == b"%PDF-"
         assert render_report.check_overflow(chrome, stem + ".html") == []

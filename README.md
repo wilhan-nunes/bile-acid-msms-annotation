@@ -16,7 +16,8 @@ release, why, and the open TODOs.
 
 ## What you get
 
-Each annotation is a PDF report (with its HTML source) in ten fixed sections:
+Each annotation is an HTML report (a PDF on request) in ten fixed sections, eleven with a network
+graphml:
 
 1. Precursor and input summary
 2. Annotated MS/MS spectrum, coloured by ion family
@@ -29,6 +30,10 @@ Each annotation is a PDF report (with its HTML source) in ten fixed sections:
 9. Diagnostic decision tree, every node citing its evidence rows
 10. Proposed final structures, drawn with RDKit in the standard bile-acid orientation, with
     standardized names; partial structures mark what the evidence cannot place
+11. Network analogs (only when a graphml is supplied)
+
+Each section is collapsible: 1, 2, 3, 9 and 10 are open by default, the rest closed. Printing
+and the PDF show every section.
 
 ## Install it in Claude
 
@@ -61,8 +66,8 @@ cd ~/.claude/skills/bile-acid-msms-annotation/scripts && bash setup_env.sh
 ```
 
 `setup_env.sh` installs only the missing Python packages and reports which PDF engine will be used
-(headless Chrome/Chromium, or WeasyPrint as the fallback). Start a new Claude Code session and the
-skill is picked up.
+(headless Chrome/Chromium, or WeasyPrint as the fallback; needed only for `--pdf`). Start a new
+Claude Code session and the skill is picked up.
 
 ## Use it
 
@@ -78,8 +83,8 @@ unavailable, never invented. The skill asks only when the precursor, ion mode or
 inferred and the answer would change the interpretation. Give the animals' diet if a compound may
 be diet-derived; the skill will not ask for it.
 
-With a network graphml, the report adds a table of network analogs: every node in the query's
-component, the mass difference to each, read from the graphml's node m/z, and the candidate
+With a network graphml, the report adds a table of network analogs (Section 11): every node in the
+query's component, the mass difference to each, read from the graphml's node m/z, and the candidate
 modifications for that difference from the delta tables (bile-acid shifts, [NashDunn2024] and the
 suspect-library deltas of [Bittremieux2023]). These rows are context, never evidence, and the
 renderer refuses a report that states a network value not read from the file.
@@ -102,7 +107,7 @@ python3 prefill_context.py --prepass OUT/prepass.json --formula OUT/formula_tabl
     --context OUT/context_<N>.json --out OUT/ctx.json
 # fill the "TODO:" fields in OUT/ctx.json (the reasoning: SKILL.md Steps 1-11), then
 python3 final_structures.py --context OUT/ctx.json --cache OUT/context_<N>.json
-python3 report_template/render_report.py --context OUT/ctx.json --out OUT/report_<N>
+python3 report_template/render_report.py --context OUT/ctx.json --out OUT/report_<N>   # OUT/report_<N>.html; add --pdf for a PDF too
 ```
 
 The renderer refuses a context with any `TODO:` left, or with an inconsistent decision tree, rather
@@ -127,7 +132,7 @@ for t in tests/test_*.py; do python3 "$t"; done
 ```
 
 The tests use synthetic spectra and the worked example in `scripts/report_template/`; they need no
-network. The real-PDF tests run when Chrome/Chromium or WeasyPrint is installed and print SKIP
+network. The real-PDF (`--pdf`) tests run when Chrome/Chromium or WeasyPrint is installed and print SKIP
 otherwise.
 
 ## Repository layout

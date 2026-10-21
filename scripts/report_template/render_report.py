@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Render report_template.html against a JSON context and produce the PDF report.
+"""Render report_template.html against a JSON context and produce the HTML report.
 
-    python render_report.py --context example_context.json --out example_report
+    python render_report.py --context example_context.json --out example_report [--pdf]
 
-This writes example_report.pdf (the default deliverable) and example_report.html
-(its source). The PDF is rendered from the HTML by headless Chrome/Chromium, with
-WeasyPrint as a fallback; if neither is available the command fails loudly, keeps
-the HTML, and exits non-zero rather than quietly handing back HTML only.
-Pass --html-only to skip the PDF on purpose.
+This writes example_report.html (the default deliverable; Sections 1-3, 9 and 10 open,
+the rest collapsed). With --pdf it also writes example_report.pdf, on demand, from a copy
+with every section expanded: rendered by headless Chrome/Chromium, with WeasyPrint as a
+fallback; if neither is available the command fails loudly, keeps the HTML, and exits
+non-zero rather than quietly handing back HTML only.
 
 The context JSON schema is documented by example_context.json. Three things in it
 are checked before anything is rendered, because the Section 9 decision tree is
@@ -22,7 +22,7 @@ only useful if it stays traceable to the rest of the report:
     the same palette the annotated spectrum in Section 2 must be drawn with;
   * `final_structures` (Section 10) is present: a list of structures, or [] with
     `final_structures_reason`. Entries final_structures.py has not drawn yet are drawn here.
-  * when a graphml was supplied, the Section 8 analog table (`network_analogs`, N1..) is present,
+  * when a graphml was supplied, the Section 11 analog table (`network_analogs`, N1..) is present,
     every cited N id exists, no network value in the text is typed in by hand, and every N row
     still matches the graphml, which is read again (scripts/network_check.py). Tree nodes may
     cite N ids only with verdict `neutral`: network analogs are context, never evidence.
@@ -483,6 +483,7 @@ PRINT_CONTENT_WIDTH_PX = int((8.5 - 1.0) * 96)
 _OVERFLOW_SCRIPT = """
 <script>
 window.addEventListener('load', function () {
+  document.querySelectorAll('details').forEach(function (d) { d.open = true; });  // measure collapsed sections too
   var limit = document.body.getBoundingClientRect().right + 1, out = [];
   var sel = 'table, figure, figure img, .tree-wrap, .tree, .tree-verdict-box, .legend, pre';
   document.querySelectorAll(sel).forEach(function (el) {
@@ -490,7 +491,7 @@ window.addEventListener('load', function () {
     var over = Math.max(r.right - limit, el.scrollWidth - el.clientWidth);
     if (over > 1) {
       var head = '', p = el;
-      while (p && !head) { p = p.previousElementSibling || p.parentElement; if (p && /^H[23]$/.test(p.tagName)) head = p.textContent.trim(); }
+      while (p && !head) { p = p.previousElementSibling || p.parentElement; if (p && /^(H[23]|SUMMARY)$/.test(p.tagName)) head = p.textContent.trim(); }
       out.push({element: el.tagName.toLowerCase() + (el.className ? '.' + el.className.split(' ')[0] : ''),
                 section: head.slice(0, 60), overflow_px: Math.round(over), width_px: Math.round(r.width)});
     }
@@ -546,16 +547,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--template", default=DEFAULT_TEMPLATE)
     parser.add_argument("--palette", default=DEFAULT_PALETTE, help="role -> color palette shared with the spectrum plot")
     parser.add_argument("--context", required=True, help="JSON file matching example_context.json's schema")
-    parser.add_argument("--out", help="output path; its extension is ignored - writes <stem>.pdf and <stem>.html "
-                                      "(default: <context stem> next to the context file)")
-    parser.add_argument("--html-only", action="store_true", help="skip the PDF (the default deliverable) on purpose")
+    parser.add_argument("--out", help="output path; its extension is ignored - writes <stem>.html, and <stem>.pdf "
+                                      "with --pdf (default: <context stem> next to the context file)")
+    parser.add_argument("--pdf", action="store_true",
+                        help="also write <stem>.pdf (on demand; the HTML is the default deliverable)")
+    parser.add_argument("--html-only", action="store_true", help=argparse.SUPPRESS)  # no-op: HTML only is the default
     parser.add_argument("--no-overflow-check", action="store_true",
                         help="skip the headless-Chrome check for tables/figures wider than the page")
     parser.add_argument("--no-pubchem", action="store_true",
                         help="when Section 10 structures are drawn here, standardize their names offline")
     parser.add_argument("--no-embed-image", action="store_true",
                         help="leave spectrum_image_src as-is instead of inlining it as a data URI")
-    parser.add_argument("--graphml", help="the network graphml, when it has moved since prefill (the Section 8 "
+    parser.add_argument("--graphml", help="the network graphml, when it has moved since prefill (the Section 11 "
                                           "analog rows are checked against it)")
     return parser
 
@@ -575,7 +578,7 @@ def main(argv=None) -> int:
         print(f"warning: {mismatch}", file=sys.stderr)
     if not args.no_embed_image:
         embed_image(context, base_dir=base_dir)
-    if not args.html_only:
+    if args.pdf:
         context.setdefault("pdf_href", os.path.basename(pdf_path))
 
     try:
@@ -595,18 +598,26 @@ def main(argv=None) -> int:
         handle.write(render_html(context, args.template))
     print(f"wrote {html_path}")
 
-    if args.html_only:
+    if not args.pdf:
         return 0
+    # The PDF and the overflow check use a copy with every section expanded (a collapsed <details>
+    # would print as a bare heading), written next to the HTML so relative paths resolve the same.
+    expanded_path = stem + ".expanded.html"
     try:
-        engine = write_pdf(html_path, pdf_path)
-    except PdfEngineError as exc:
-        print(f"error: {exc}\nThe HTML was kept at {html_path}, but NO PDF was produced.", file=sys.stderr)
-        return 2
-    print(f"wrote {pdf_path} (via {engine})")
-    if args.no_overflow_check:
-        return 0
-    chrome = find_chrome()
-    warnings = check_overflow(chrome, html_path) if chrome else None
+        with open(expanded_path, "w", encoding="utf-8") as handle:
+            handle.write(render_html(dict(context, expand_all=True), args.template))
+        try:
+            engine = write_pdf(expanded_path, pdf_path)
+        except PdfEngineError as exc:
+            print(f"error: {exc}\nThe HTML was kept at {html_path}, but NO PDF was produced.", file=sys.stderr)
+            return 2
+        print(f"wrote {pdf_path} (via {engine})")
+        if args.no_overflow_check:
+            return 0
+        chrome = find_chrome()
+        warnings = check_overflow(chrome, expanded_path) if chrome else None
+    finally:
+        os.remove(expanded_path)
     if warnings is None:
         print("overflow check: not run (needs Chrome/Chromium)" if not chrome else "overflow check: could not run")
     elif warnings:

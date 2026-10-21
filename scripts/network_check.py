@@ -47,7 +47,7 @@ def _short(text: Optional[str], n: int = PDF_NAME_CHARS) -> Optional[str]:
 
 
 def context_block(prepass: dict, todo: str) -> Optional[dict]:
-    """ctx keys for Section 8's analog table, or None when no graphml was supplied.
+    """ctx keys for Section 11's analog table, or None when no graphml was supplied.
 
     Rows shown in the PDF: every library-annotated node and every direct neighbour; the index
     (used by the render-time checks) holds every row of the component."""

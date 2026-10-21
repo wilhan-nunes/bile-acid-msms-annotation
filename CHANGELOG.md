@@ -5,6 +5,30 @@ minor revisions as `vN.M`).
 Each entry records the rule change, the expert reasoning behind it, the report that
 prompted it, and the files touched.
 
+## v5.3 — 2026-10-20 (HTML report by default; collapsible sections; Section 11 network analogs; annotation logic unchanged)
+
+Presentation only: the pre-pass, the evidence rows, the tiers, the tree and Sections 1–10 are
+unchanged.
+
+- **HTML by default, PDF on request.** `render_report.py --context … --out <stem>` writes only
+  `<stem>.html` and exits 0; validation, quote attachment, the `TODO:` gate and the network checks
+  are unchanged. `--pdf` also writes `<stem>.pdf` with the same engines (headless
+  Chrome/Chromium/headless_shell, WeasyPrint fallback) and the same no-engine behaviour (exit 2,
+  HTML kept), then runs the overflow check (`--no-overflow-check` still skips it). The PDF is
+  rendered from a fully expanded copy of the HTML, and the "Download this report as PDF" link
+  appears only when `--pdf` was used. `--html-only` is accepted as a hidden no-op. The agent gives
+  the user the HTML path and makes the PDF only when asked.
+- **Collapsible sections.** Each section is a `<details>` element: 1, 2, 3, 9 and 10 open by
+  default, 4–8 and 11 closed. Browser printing expands them all; the PDF always shows every
+  section.
+- **Section 11, Network analogs.** The `network_analogs` table (rows `N1…`, graphml only) moves out
+  of Section 8 into its own Section 11, "Network analogs (graphml; hypotheses about relatedness,
+  not evidence)", after Section 10, closed by default. Section 8 is chromatography only. A report
+  has 10 sections without a graphml and 11 with one. Tree nodes still cite `N` ids only as
+  `neutral`.
+- **Docs.** SKILL.md (fast path, rules, network enforcement, Steps 9–10, "Output format",
+  Sections list, "Where the new results go"), `README.md`, `scripts/README.md`.
+
 ## v5.2 — 2026-10-20 (network analogs and delta tables; graphml path only)
 
 Nothing changes when no graphml is supplied: on scan 1228 (`BAXplate23_C10.mzML`),

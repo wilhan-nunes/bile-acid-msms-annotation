@@ -49,6 +49,23 @@
     padding-bottom: 4px;
     margin: 36px 0 14px;
   }
+  /* Every section is a <details>: 1-3, 9 and 10 open by default, the rest collapsed. The summary
+     carries the h2 rule and margins, plus a disclosure marker on screen. */
+  details.section > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    cursor: pointer;
+    list-style: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin: 36px 0 14px;
+  }
+  details.section > summary::-webkit-details-marker { display: none; }
+  details.section > summary::before { content: "\25B8"; color: var(--heading-blue); font-size: 14px; }
+  details.section[open] > summary::before { content: "\25BE"; }
+  details.section:not([open]) > summary { margin-bottom: 0; }
+  details.section > summary h2 { margin: 0; padding: 0; border: 0; }
   h3 {
     color: var(--heading-blue);
     font-size: 15px;
@@ -265,15 +282,17 @@
   table.structures .key .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; opacity: 0.6; }
   table.structures ul.open { margin: 2px 0 0; padding-left: 16px; font-size: 12px; }
 
-  /* PDF / print: this is what the default PDF deliverable is rendered with. */
+  /* PDF / print: the PDF (on demand, --pdf) is rendered with these rules, from a copy with every
+     section expanded; a browser print expands them too (script at the end of the body). */
   @page { size: Letter; margin: 0.5in; }
   @media print {
     body { max-width: none; padding: 0; font-size: 12.5px; }
     .pdf-download { display: none; }
-    h2 { break-after: avoid; }
+    h2, summary { break-after: avoid; }
+    details.section > summary::before { display: none; }
     thead { display: table-header-group; }
     tr, figure, .legend, .tree-verdict-box, .leaf { break-inside: avoid; }
-    h2.page-start { break-before: page; }
+    details.page-start { break-before: page; }
     th, td { padding: 5px 7px; }
     footer { margin-top: 16px; }
     .tree-wrap { overflow: visible; zoom: 0.82; }
@@ -288,7 +307,7 @@
 <hr class="titlebar-rule">
 {% if pdf_href %}<p class="pdf-download"><a href="{{ pdf_href }}" download>&#8681; Download this report as PDF</a></p>{% endif %}
 
-<h2>1. Precursor / Input Summary</h2>
+<details class="section" open><summary><h2>1. Precursor / Input Summary</h2></summary>
 <table>
   <thead>
     <tr><th>Field</th><th>Value</th><th>How obtained</th></tr>
@@ -306,14 +325,16 @@
 {% if collision_energy_note %}
 <p class="caveat">{{ collision_energy_note|safe }}</p>
 {% endif %}
+</details>
 
-<h2>2. Annotated MS/MS Spectrum</h2>
+<details class="section" open><summary><h2>2. Annotated MS/MS Spectrum</h2></summary>
 <figure>
   <img src="{{ spectrum_image_src }}" alt="Annotated MS/MS spectrum, scan {{ scan_number }}">
   <figcaption>{{ spectrum_caption|safe }}</figcaption>
 </figure>
+</details>
 
-<h2>3. Proposed Annotation</h2>
+<details class="section" open><summary><h2>3. Proposed Annotation</h2></summary>
 <p>
   {{ annotation_statement_prefix }} &mdash; {{ annotation_statement_desc }} &mdash; i.e.
   <strong>{{ annotation_statement_name }}</strong> {{ annotation_statement_suffix }}
@@ -335,10 +356,11 @@
 {% if skeleton_note %}
 <p class="note">{{ skeleton_note }}</p>
 {% endif %}
+</details>
 
 {% macro cell(value) %}{% if value is iterable and value is not string and value is not mapping %}{% for v in value %}<span class="stack">{{ v }}</span>{% endfor %}{% else %}{{ value|replace(" / ", " /​ ") }}{% endif %}{% endmacro %}
 {% macro ref_chips(refs) %}{% for r in refs %}<span class="ref" style="background: {{ r.color }};">{{ r.id }}</span>{% endfor %}{% endmacro %}
-<h2>4. Evidence Table</h2>
+<details class="section"{% if expand_all %} open{% endif %}><summary><h2>4. Evidence Table</h2></summary>
 <h3>Confirmatory (positive) evidence</h3>
 <table>
   <thead>
@@ -414,9 +436,11 @@
 <h3>Step-7 validation pass</h3>
 {% if validation_pass_text %}<p>{{ validation_pass_text|safe }}</p>{% endif %}
 {% if parity_check_text %}<p>{{ parity_check_text|safe }}</p>{% endif %}
+</details>
 
+<details class="section"{% if expand_all %} open{% endif %}>
 {% if tree_stall_section %}
-<h2>5. Why the Automated Tree Stalled at &ldquo;{{ tree_stall_section.terminal_bin }}&rdquo;</h2>
+<summary><h2>5. Why the Automated Tree Stalled at &ldquo;{{ tree_stall_section.terminal_bin }}&rdquo;</h2></summary>
 <p>{{ tree_stall_section.intro|safe }}</p>
 <ul class="bullets">
   {% for bullet in tree_stall_section.bullets %}
@@ -425,18 +449,20 @@
 </ul>
 <p>{{ tree_stall_section.conclusion|safe }}</p>
 {% else %}
-<h2>5. Automated Tree Outcome</h2>
+<summary><h2>5. Automated Tree Outcome</h2></summary>
 <p>{{ tree_outcome_text|default("The automated MassQL tree ran to a terminal bin without stalling; the bin reached and its published FDR (where applicable) are reported in Section 3.")|safe }}</p>
 {% endif %}
+</details>
 
-<h2>6. Unresolved Aspects</h2>
+<details class="section"{% if expand_all %} open{% endif %}><summary><h2>6. Unresolved Aspects</h2></summary>
 <ol class="unresolved">
   {% for item in unresolved_aspects %}
   <li><strong>{{ item.title }}</strong> {{ item.text|safe }}</li>
   {% endfor %}
 </ol>
+</details>
 
-<h2>7. Species / Taxonomic Context</h2>
+<details class="section"{% if expand_all %} open{% endif %}><summary><h2>7. Species / Taxonomic Context</h2></summary>
 {% if species_context_text %}<p>{{ species_context_text|safe }}</p>{% endif %}
 {% if species_context_rows %}
 <table>
@@ -462,8 +488,9 @@
   {% endfor %}
 </ul>
 {% endif %}
+</details>
 
-<h2>8. Chromatographic Context (Supporting, Not Evidence)</h2>
+<details class="section"{% if expand_all %} open{% endif %}><summary><h2>8. Chromatographic Context (Supporting, Not Evidence)</h2></summary>
 <p>{{ chromatography_intro }}</p>
 <table>
   <thead>
@@ -481,35 +508,7 @@
 {% if chromatography_note %}
 <p class="note">{{ chromatography_note|safe }}</p>
 {% endif %}
-{% if network_analogs %}
-<h3>Network analogs (graphml; hypotheses about relatedness, not evidence)</h3>
-<p>{{ network_analogs.intro }}</p>
-{% if network_analogs.computed %}
-<table class="analogs">
-  <thead>
-    <tr><th>Ref</th><th>Node</th><th>m/z</th><th>Hops</th><th>Cosine</th><th>&Delta; query&minus;node (Da)</th>
-        <th>Candidates (delta tables)</th><th class="col-interp">Implication</th></tr>
-  </thead>
-  <tbody>
-    {% for row in network_analogs.rows %}
-    <tr>
-      <td class="col-narrow"><span class="ref" style="background: {{ network_chip_color }};">{{ row.id }}</span></td>
-      <td>{{ row.node_id }}<br><span class="footnote">{{ row.library_name }}</span></td>
-      <td>{{ row.mz }}</td>
-      <td>{{ row.hops }}</td>
-      <td>{{ row.cosine }}</td>
-      <td>{{ row.delta }}{% if row.best_err_ppm != "—" %}<br><span class="footnote">first candidate {{ row.best_err_ppm }} ppm</span>{% endif %}</td>
-      <td>{% for c in row.candidates %}{{ c }}{% if not loop.last %}<br>{% endif %}{% endfor %}
-          {% for h in row.hop_candidates %}<br><span class="footnote">&#8627; {{ h }}</span>{% endfor %}</td>
-      <td>{{ row.implication }}{% if row.ion_form_flag %}<br><span class="footnote">{{ row.ion_form_flag }}</span>{% endif %}</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
-<p>{{ network_analogs.reading|safe }}</p>
-<p class="note">{{ network_analogs.footer }}</p>
-{% endif %}
-{% endif %}
+</details>
 
 
 {% macro node_box(node) %}
@@ -546,8 +545,8 @@
 </li>
 {% endmacro %}
 
-<h2 class="page-start">9. Diagnostic Decision Tree</h2>
-<p class="note">Each node's accent color is the color of the corresponding ion family highlighted in the Section 2 spectrum. The numbered chips (C = confirmatory, X = exclusionary, A = cargo evidence) are the Ref column of the Section 4 evidence tables, so every node traces back to its ions, mass errors and sources{% if network_analogs and network_analogs.computed %}; N chips are Section 8 network analogs, cited only by context (&ndash;) nodes{% endif %}.</p>
+<details class="section page-start" open><summary><h2>9. Diagnostic Decision Tree</h2></summary>
+<p class="note">Each node's accent color is the color of the corresponding ion family highlighted in the Section 2 spectrum. The numbered chips (C = confirmatory, X = exclusionary, A = cargo evidence) are the Ref column of the Section 4 evidence tables, so every node traces back to its ions, mass errors and sources{% if network_analogs and network_analogs.computed %}; N chips are Section 11 network analogs, cited only by context (&ndash;) nodes{% endif %}.</p>
 <div class="legend">
   {% for item in tree_legend %}
   <span class="legend-item"><span class="swatch" style="background: {{ item.color }};"></span>{{ item.label }}</span>
@@ -566,8 +565,9 @@
   {% if decision_tree_verdict.detail %}<div class="verdict-detail">{{ decision_tree_verdict.detail|safe }}</div>{% endif %}
 </div>
 {% endif %}
+</details>
 
-<h2 class="page-start">10. Proposed Final Structures</h2>
+<details class="section page-start" open><summary><h2>10. Proposed Final Structures</h2></summary>
 {% if final_structures %}
 <p class="note">One row per structure the reasoning in Sections 3&ndash;9 still supports, drawn with RDKit with the ABCD rings in the standard bile-acid orientation. A partial structure draws only what the evidence claims: wavy bonds mark stereocentres that are not resolved, substituents that are counted but not placed are listed under the drawing and their possible rings shaded, and a highlighted unit is weaker than the rest (the Notes say why). The Tier column is copied from the reasoning. Names are standardized with the metabolite-annotation-cleanup rules (PubChem&rsquo;s title when the exact, stereo-defined structure&rsquo;s record lists the proposed name; otherwise the cleaned label); standardization never changes a tier.</p>
 <table class="structures">
@@ -604,8 +604,51 @@
 {% else %}
 <p class="note">No structure is drawn: {{ final_structures_reason }}</p>
 {% endif %}
+</details>
+
+{% if network_analogs %}
+<details class="section"{% if expand_all %} open{% endif %}><summary><h2>11. Network Analogs (graphml; hypotheses about relatedness, not evidence)</h2></summary>
+<p>{{ network_analogs.intro }}</p>
+{% if network_analogs.computed %}
+<table class="analogs">
+  <thead>
+    <tr><th>Ref</th><th>Node</th><th>m/z</th><th>Hops</th><th>Cosine</th><th>&Delta; query&minus;node (Da)</th>
+        <th>Candidates (delta tables)</th><th class="col-interp">Implication</th></tr>
+  </thead>
+  <tbody>
+    {% for row in network_analogs.rows %}
+    <tr>
+      <td class="col-narrow"><span class="ref" style="background: {{ network_chip_color }};">{{ row.id }}</span></td>
+      <td>{{ row.node_id }}<br><span class="footnote">{{ row.library_name }}</span></td>
+      <td>{{ row.mz }}</td>
+      <td>{{ row.hops }}</td>
+      <td>{{ row.cosine }}</td>
+      <td>{{ row.delta }}{% if row.best_err_ppm != "—" %}<br><span class="footnote">first candidate {{ row.best_err_ppm }} ppm</span>{% endif %}</td>
+      <td>{% for c in row.candidates %}{{ c }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+          {% for h in row.hop_candidates %}<br><span class="footnote">&#8627; {{ h }}</span>{% endfor %}</td>
+      <td>{{ row.implication }}{% if row.ion_form_flag %}<br><span class="footnote">{{ row.ion_form_flag }}</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>{{ network_analogs.reading|safe }}</p>
+<p class="note">{{ network_analogs.footer }}</p>
+{% endif %}
+</details>
+{% endif %}
 
 <footer>{{ footer_text }}{% if run_time_text %} {{ run_time_text }}.{% endif %}</footer>
+<script>
+  // Printing from the browser: expand every collapsed section, then restore it afterwards.
+  (function () {
+    var closed = [];
+    window.addEventListener('beforeprint', function () {
+      closed = [].filter.call(document.querySelectorAll('details.section'), function (d) { return !d.open; });
+      closed.forEach(function (d) { d.open = true; });
+    });
+    window.addEventListener('afterprint', function () { closed.forEach(function (d) { d.open = false; }); closed = []; });
+  })();
+</script>
 
 </body>
 </html>

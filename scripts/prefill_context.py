@@ -650,7 +650,7 @@ def build(prepass: dict, formula: dict, cache, image_src: str, caption: str, ski
         block = network["network_analogs"]
         if block["computed"]:
             notes.append(
-                f"Network analogs N1–N{block['n_total']} (Section 8) come from {block['graphml']}; the numbers are "
+                f"Network analogs N1–N{block['n_total']} (Section 11) come from {block['graphml']}; the numbers are "
                 "locked. Every statement about a neighbour, edge or Δ cites an N id; before proposing a "
                 "modification that implies a mass shift, run delta_lookup.py --hypothesis <name|formula|mass> "
                 "--prepass prepass.json and cite the result; a miss goes to Section 6. Fill network_analogs.reading. "

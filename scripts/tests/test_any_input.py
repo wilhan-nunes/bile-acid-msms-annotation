@@ -205,7 +205,7 @@ def test_pdf_is_written_for_every_input():
         with open(ctx_path, "w") as h:
             json.dump(_fill(_inputs()[name]["ctx"]), h)
         stem = os.path.join(out, "report")
-        assert render_report.main(["--context", ctx_path, "--out", stem]) == 0, name
+        assert render_report.main(["--context", ctx_path, "--out", stem, "--pdf"]) == 0, name
         with open(stem + ".pdf", "rb") as h:
             assert h.read(5) == b"%PDF-", name
 

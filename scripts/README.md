@@ -49,7 +49,7 @@ One mzML read per scan, then everything works from the cache:
 
 | Script | Reads | Writes |
 |---|---|---|
-| `setup_env.sh` | — | missing packages only; reports the PDF engine |
+| `setup_env.sh` | — | missing packages only; reports the PDF engine (used only with `--pdf`) |
 | `extract_context.py --mzml F --scan N --out-dir OUT [--started-at UTC]` (or `--mgf F --scan N`, or `--peaks P [--precursor X] [--polarity …] [--scan LABEL]`) | the mzML (index lookup + one sequential pass), or the MGF / peak list; an input without MS1 gets the same cache with the MS1, XICs and run facts marked unavailable | `OUT/context_N.json` + `.npz`: target MS2, nearest MS1(s), ±10 s MS2, whole-run ±5 ppm XICs for [M+H]+/[M+NH4]+/[M+Na]+/[M+K]+/[M+H−H2O]+ with picked peaks, run length, instrument, isolation window, filter string, same-precursor MS2 |
 | `annotate_spectrum.py --context OUT/context_N.json --json-out … --md-out …` | cache | pre-pass JSON + Markdown in one run (identical to the `--mzml` result), including the Step 0 screen (`core_loss_screen`) |
 | `formula_table.py --context …` | cache | `formula_table.tsv/.json`: C/H/N≤3/O/S≤2 (+ Na/K ≤ 1 when the precursor carries the metal) formula per peak, either polarity (calc m/z, ppm, RDBE, parity, N/S, metal, runner-up within 5 ppm), sulfur near-miss, shared offset, ³⁴S, ¹³C and no-formula flags |
@@ -59,7 +59,7 @@ One mzML read per scan, then everything works from the cache:
 | `plot_spectrum.py --context … --evidence prepass.json\|ctx.json [--zoom LO HI]` | cache | `spectrum_N.png` (two stacked panels) + `.json` sidecar with labels and caption |
 | `prefill_context.py --prepass … --formula … --context … --out ctx.json` | the three above | report context with every mechanical field filled, `TODO:` elsewhere, `_next_ids`, `_agent_notes` |
 | `specialist_quotes.py --context ctx.json` | context | lists the specialist quote + tags each Section 4 row gets (prefill and the renderer attach them) |
-| `report_template/render_report.py --context ctx.json --out stem` | context | PDF + HTML; attaches specialist quotes; refuses any `TODO:`; prints overflow warnings |
+| `report_template/render_report.py --context ctx.json --out stem [--pdf]` | context | HTML (PDF with `--pdf`); attaches specialist quotes; refuses any `TODO:`; prints overflow warnings (with `--pdf`) |
 
 `spectrum_io.IndexedMzml` gives random access through pyteomics' byte-offset index;
 `annotate_spectrum.py --mzml` uses it too, so even without the cache only the target scan, the
@@ -135,7 +135,7 @@ A negative Δ matches the addition tables as `reverse`. `--hypothesis` reads onl
 and says so explicitly when nothing matches. Rebuild the suspect tables with
 `build_suspect_delta_tables.py MOESM4.csv MOESM5.csv MOESM6.csv ../references/suspect_library_deltas`.
 
-`prefill_context.py` copies the table into `network_analogs` (Section 8; rows `N1…`, numbers
+`prefill_context.py` copies the table into `network_analogs` (Section 11; rows `N1…`, numbers
 locked; `reading` is the one `TODO:`). `render_report.py` (`network_check.py`) refuses the report
 when:
 - the block is missing;
@@ -244,9 +244,9 @@ discriminate within it. The reports say so explicitly.
 ```bash
 python3 tests/test_all.py         # or: pytest tests/
 python3 tests/test_dust_gnps2.py  # dust, ammonium, GNPS2 inputs, reconciliation
-python3 tests/test_fast_path.py   # v4 fast path end to end on a synthetic mzML (indexed reads, prefill, figure, PDF)
+python3 tests/test_fast_path.py   # v4 fast path end to end on a synthetic mzML (indexed reads, prefill, figure, report)
 python3 tests/test_step0.py       # Step 0 screen, Na/K/dimer ion forms, metal-bearing fragment formulas, verdict rows
-python3 tests/test_any_input.py   # MGF, unlabelled peak list and pasted text each reach the PDF through the fast path
+python3 tests/test_any_input.py   # MGF, unlabelled peak list and pasted text each reach the report through the fast path
 python3 tests/test_pair_floor.py   # the adapted 1 % C24 core-pair floor and the relaxed-gate cap
 python3 tests/test_mass_diff_table.py  # the bundled [NashDunn2024] table
 python3 tests/test_delta_lookup.py     # delta tables, four-source lookup, reverse/mirror, --hypothesis
@@ -267,7 +267,7 @@ plumbing, and scan-number mapping — they do **not** validate that the rules
 themselves make the right biological call. Validation against a real acquisition
 with known standards is still outstanding.
 
-## Reports (PDF by default)
+## Reports (HTML by default, PDF on request)
 
 Every annotation report is rendered from `report_template/report_template.html`:
 
@@ -275,14 +275,16 @@ Every annotation report is rendered from `report_template/report_template.html`:
 python3 report_template/render_report.py --context <ctx.json> --out <report-stem>
 ```
 
-writes `<report-stem>.pdf` (the default deliverable) and `<report-stem>.html`.
+writes `<report-stem>.html`, the deliverable. Add `--pdf` only when a PDF is asked for: it also
+writes `<report-stem>.pdf`, rendered from a fully expanded copy of the HTML, and adds a "Download
+this report as PDF" link to the HTML.
 `report_template/example_context.json` is a complete worked context; its rendered
 outputs (`example_rendered.pdf` / `.html`) are checked in for reference.
 
-- **PDF engine**: headless Chrome/Chromium/Edge (found via `$BILE_ACID_CHROME`, `PATH`,
+- **PDF engine** (`--pdf` only): headless Chrome/Chromium/Edge (found via `$BILE_ACID_CHROME`, `PATH`,
   the macOS app bundles, or a Playwright Chromium under `/opt/pw-browsers`,
   `$PLAYWRIGHT_BROWSERS_PATH` or `~/.cache/ms-playwright`), else WeasyPrint. With neither, the command exits 2, keeps the
-  HTML, and says no PDF was produced. `--html-only` opts out on purpose.
+  HTML, and says no PDF was produced. `--html-only` is still accepted and does nothing.
 - **Colors** come from `report_template/spectrum_palette.json` (role -> hex). The annotated
   spectrum, the `Ref` chips in the Section 4 evidence tables, and the Section 9 decision-tree
   nodes all use it, so they cannot drift apart. Contexts name roles, never hex codes.
@@ -296,8 +298,11 @@ outputs (`example_rendered.pdf` / `.html`) are checked in for reference.
   when the context has no start time.
 - **TODO gate**: any string containing `TODO:` (outside `_`-prefixed keys) stops the render with the
   list of fields still to fill.
-- **Overflow check**: after the PDF, the HTML is laid out at the PDF's content width (print CSS
-  applied) in headless Chrome and every table/figure wider than the page is printed
+- **Sections**: each is a collapsible `<details>`; 1, 2, 3, 9 and 10 open by default, 4–8 and 11
+  closed. Section 8 is chromatography only; Section 11 (network analogs) exists only with a
+  graphml. Browser printing and the PDF expand every section.
+- **Overflow check** (with `--pdf`): after the PDF, the HTML is laid out at the PDF's content
+  width (print CSS applied) in headless Chrome and every table/figure wider than the page is printed
   (`--no-overflow-check` to skip). Multi-ion rows pass lists for `mz`/`pct_base`/`assignment`/
   `calc`/`ppm`; the template stacks them in one cell.
 - Tests: `python3 tests/test_report.py` (needs only jinja2).
