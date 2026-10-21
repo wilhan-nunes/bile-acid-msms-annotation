@@ -26,6 +26,8 @@ only useful if it stays traceable to the rest of the report:
     every cited N id exists, no network value in the text is typed in by hand, and every N row
     still matches the graphml, which is read again (scripts/network_check.py). Tree nodes may
     cite N ids only with verdict `neutral`: network analogs are context, never evidence.
+  * an id cited in prose as `[#C3]` exists; it renders as a chip linking to its row, as the
+    tree and cargo chips do.
 
 Before rendering, every confirmatory and exclusionary row gets the specialist quote and the
 transcript/notebook tags that fit it (scripts/specialist_quotes.py), so a row written by hand
@@ -67,6 +69,9 @@ SPECIES_CONTEXT_PARTS = ("Host prior", "Expected producer", "Plausible route")
 # Ruled-out candidates are deliberately absent: they belong in the exclusionary table only.
 CARGO_STATUSES = ("supported", "favoured", "possible", "disfavoured", "unresolved")
 EVIDENCE_TABLES = ("confirmatory_evidence_rows", "exclusionary_evidence_rows")
+# An evidence id cited in prose, e.g. "see [#A1]–[#A2]"; rendered as a chip linking to its row.
+# Bare "C3" stays text: it is as often carbon 3 as row C3.
+CITE_RE = re.compile(r"\[#([CXAN]\d+)\]")
 
 CHROME_NAMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge")
 CHROME_MAC_APPS = (
@@ -238,6 +243,13 @@ def resolve_context(context: dict, palette: dict) -> dict:
                                  for ref in node.get("evidence", [])]
         used_roles.add(node["role"])
 
+    cite_colors = {ref: row["color"] for ref, row in evidence.items()}
+    cite_colors.update({ref: network_color for ref in network_ids})
+    unknown = sorted(set(CITE_RE.findall(json.dumps(context, ensure_ascii=False))) - set(cite_colors))
+    if unknown:
+        raise ContextError(f"[#…] citations name evidence ids that are in no table: {unknown}")
+    context["cite_colors"] = cite_colors
+
     # Section 7 (source_and_diet_context.md §3): host prior / expected producer / plausible route
     parts = [row.get("part") for row in context.get("species_context_rows", [])]
     for index, row in enumerate(context.get("species_context_rows", [])):
@@ -344,7 +356,10 @@ def render_html(context: dict, template_path: str = DEFAULT_TEMPLATE) -> str:
         autoescape=jinja2.select_autoescape(["html"]),
         undefined=jinja2.StrictUndefined if os.environ.get("REPORT_STRICT") else jinja2.Undefined,
     )
-    return env.get_template(os.path.basename(template_path)).render(**context)
+    html = env.get_template(os.path.basename(template_path)).render(**context)
+    colors = context.get("cite_colors") or {}
+    return CITE_RE.sub(lambda m: f'<a class="ref" href="#ev-{m.group(1)}" style="background: {colors[m.group(1)]};">'
+                                 f"{m.group(1)}</a>" if m.group(1) in colors else m.group(0), html)
 
 
 # --------------------------------------------------------------------------- PDF

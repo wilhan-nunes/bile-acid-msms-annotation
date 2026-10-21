@@ -1,5 +1,5 @@
 ---
-name: bile-acid-msms-annotation-v5.3
+name: bile-acid-msms-annotation-v5.4
 description: "Annotate a query MS2/MS-MS spectrum (mzML or MGF plus a scan number, a TSV of m/z + intensity, or pasted m/z/intensity pairs) suspected to be a bile acid or bile alcohol, optionally with GNPS2 context: a molecular-network graphml, library matches, and a feature (quant) table with peak areas. Library matches are hypotheses, never ground truth. Identifies hydroxylation count, conjugate/cargo type, core carbon number, and (where evidence supports it) hydroxylation position and isomer identity, using diagnostic fragment ions and ratios from peer-reviewed literature, a specialist's lab notebook, and interview transcripts. Checks the dust region (m/z 100-250) and screens sodiated, potassiated, dimer and negative-mode ions for a core neutral loss before concluding a spectrum is not a bile acid. Every claim is cited and graded by confidence; reports \"cannot determine\" rather than guessing. Use whenever the user provides bile-acid-suspected MS2 peak data and asks for structural annotation/identification."
 ---
 
@@ -109,6 +109,9 @@ highest m/z peak, and Section 1 says that was assumed — ask for the precursor 
   Prefill copies the start into `annotation_started_at`, for every input type.
 - Evidence ids are stable: prefill writes `C1…`, `X1…` in a fixed order and `_next_ids` gives the
   next free id, so add rows without renumbering.
+- **Cite ids in prose as `[#C3]`** (`see [#A1]–[#A2]`, `excluded by [#X3]`, `[#N2]`): each renders
+  as a chip linking to its row, and an id in no table stops the render. A bare `C3` stays plain
+  text, so carbon positions and core sizes (`C3`, `C24`) are never linked by mistake.
 - **Keep the specialist's voice in the evidence rows.** Prefill appends the matching quote and its
   transcript/notebook tags to each row it writes (`quote_ids` records which), and `render_report.py`
   does the same for rows you add, matching by ion (taurine 126.0219, 201, 201/211, 208 ≥ 30 %, 309,

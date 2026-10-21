@@ -257,6 +257,23 @@ def test_sections_are_collapsible_and_network_analogs_is_section_11():
     assert 11 not in _sections(render_report.render_html(context))
 
 
+def test_every_cited_id_links_to_the_row_that_defines_it():
+    html = render_report.render_html(_resolved())
+    anchors = set(re.findall(r'<tr id="ev-([CXA]\d+)"', html))
+    links = re.findall(r'<a class="ref" href="#ev-([CXAN]\d+)"', html)
+    assert {"C1", "X1", "A1"} <= anchors and links and set(links) <= anchors
+    # "[#A1]–[#A2]" in the Section 3 call became chips; bare ids such as "C3" (carbon 3) stay text
+    assert re.search(r'see <a class="ref" href="#ev-A1"[^>]*>A1</a>–<a class="ref" href="#ev-A2"', html)
+    assert "[#" not in html and "at C3 and C7" in html
+
+
+def test_prose_citation_of_an_unknown_id_is_an_error():
+    context = _context()
+    context["unresolved_aspects"][0]["text"] += " See [#C99]."
+    assert "C99" in _raises(render_report.ContextError, render_report.resolve_context,
+                            context, render_report.load_palette())
+
+
 # --------------------------------------------------------------------------
 # Section 4: cargo-evidence table (v3.1)
 # --------------------------------------------------------------------------
@@ -300,6 +317,8 @@ def test_tree_may_cite_cargo_rows():
 def test_report_without_cargo_groups_still_renders():
     context = _context()
     del context["cargo_evidence_groups"]
+    for row in context["aspect_rows"]:   # the Section 3 call cites the removed A rows
+        row["call"] = row["call"].replace(" — see [#A1]–[#A2]", "")
     html = render_report.render_html(render_report.resolve_context(context, render_report.load_palette()))
     assert 'id="cargo"' not in html and "Step-7 validation pass" in html
 

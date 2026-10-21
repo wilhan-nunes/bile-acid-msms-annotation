@@ -301,6 +301,10 @@ outputs (`example_rendered.pdf` / `.html`) are checked in for reference.
 - **Sections**: each is a collapsible `<details>`; 1, 2, 3, 9 and 10 open by default, 4–8 and 11
   closed. Section 8 is chromatography only; Section 11 (network analogs) exists only with a
   graphml. Browser printing and the PDF expand every section.
+- **Evidence-id links**: each C/X/A/N row carries an `ev-<id>` anchor; tree and cargo chips and
+  `[#C3]`-style citations in prose link to it (an unknown `[#…]` id is a `ContextError`). Clicking
+  opens the row's section, scrolls to and flashes the row, and adds a ↩ that returns to the chip
+  that was clicked (hidden in print).
 - **Overflow check** (with `--pdf`): after the PDF, the HTML is laid out at the PDF's content
   width (print CSS applied) in headless Chrome and every table/figure wider than the page is printed
   (`--no-overflow-check` to skip). Multi-ion rows pass lists for `mz`/`pct_base`/`assignment`/

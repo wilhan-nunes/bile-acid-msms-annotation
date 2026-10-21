@@ -188,6 +188,20 @@
     white-space: nowrap;
   }
 
+  /* Evidence-id links: a chip that cites a row jumps to it; the row then offers a way back. */
+  a.ref { text-decoration: none; cursor: pointer; }
+  a.ref:hover { filter: brightness(1.15); box-shadow: 0 0 0 2px rgba(31, 78, 120, 0.25); }
+  @keyframes ev-flash { from { background: #fff3b0; } to { background: transparent; } }
+  tr.ev-flash > td { animation: ev-flash 2.4s ease-out; }
+  @keyframes ev-ring { from { box-shadow: 0 0 0 4px #f0c000; } to { box-shadow: 0 0 0 4px rgba(240, 192, 0, 0); } }
+  .ev-flash-chip { animation: ev-ring 2.4s ease-out; }
+  .ref-back {
+    display: inline-block; margin-left: 2px; padding: 0 5px; border: 1px solid var(--border);
+    border-radius: 8px; background: #fff; color: var(--heading-blue); font-size: 12px;
+    line-height: 16px; cursor: pointer; vertical-align: 1px;
+  }
+  .ref-back:hover { background: var(--heading-blue); color: #fff; }
+
   /* Decision tree: root and branches use a plain nested-list org chart; the leaves
      under each branch stack vertically so the tree stays inside one page width. */
   .tree-wrap { overflow-x: auto; padding: 4px 0 12px; }
@@ -287,7 +301,7 @@
   @page { size: Letter; margin: 0.5in; }
   @media print {
     body { max-width: none; padding: 0; font-size: 12.5px; }
-    .pdf-download { display: none; }
+    .pdf-download, .ref-back { display: none; }
     h2, summary { break-after: avoid; }
     details.section > summary::before { display: none; }
     thead { display: table-header-group; }
@@ -413,7 +427,7 @@
     
     <tr>
       <td>Conjugate / cargo</td>
-      <td>Taurine, amide-linked at the side-chain carboxyl — see A1–A2</td>
+      <td>Taurine, amide-linked at the side-chain carboxyl — see <a class="ref" href="#ev-A1" style="background: #c03828;">A1</a>–<a class="ref" href="#ev-A2" style="background: #c03828;">A2</a></td>
       <td class="tier tier-confirmed">Confirmed</td>
     </tr>
     
@@ -449,7 +463,7 @@
   </thead>
   <tbody>
     
-    <tr>
+    <tr id="ev-C1">
       <td class="col-narrow"><span class="ref" style="background: #d05000;">C1</span></td>
       <td class="col-narrow">339.2675</td>
       <td class="col-narrow">15.91</td>
@@ -460,7 +474,7 @@
       <td class="col-source">diagnostic_core_ions.md §1 — [TrackSheet], [Mohanty2026-AC]</td>
     </tr>
     
-    <tr>
+    <tr id="ev-C2">
       <td class="col-narrow"><span class="ref" style="background: #d05000;">C2</span></td>
       <td class="col-narrow">321.2566</td>
       <td class="col-narrow">8.13</td>
@@ -471,7 +485,7 @@
       <td class="col-source">carbon_count_massql_table.md C24 row</td>
     </tr>
     
-    <tr>
+    <tr id="ev-C3">
       <td class="col-narrow"><span class="ref" style="background: #20a860;">C3</span></td>
       <td class="col-narrow">464.2822</td>
       <td class="col-narrow">100</td>
@@ -482,7 +496,7 @@
       <td class="col-source">diagnostic_core_ions.md §2 — [Transcript-UCSD9], [Notebook p.24/26]</td>
     </tr>
     
-    <tr>
+    <tr id="ev-C4">
       <td class="col-narrow"><span class="ref" style="background: #c03828;">C4</span></td>
       <td class="col-narrow">126.0220</td>
       <td class="col-narrow">28.96</td>
@@ -493,7 +507,7 @@
       <td class="col-source">conjugate_fragments.md — [Notebook p.16], [Transcript-STE004/UCSD9]</td>
     </tr>
     
-    <tr>
+    <tr id="ev-C5">
       <td class="col-narrow"><span class="ref" style="background: #c03828;">C5</span></td>
       <td class="col-narrow">208.0631</td>
       <td class="col-narrow">7.98</td>
@@ -504,7 +518,7 @@
       <td class="col-source">hydroxylation_position_rules.md §C — [Notebook p.21, verified]</td>
     </tr>
     
-    <tr>
+    <tr id="ev-C6">
       <td class="col-narrow"><span class="ref" style="background: #c03828;">C6</span></td>
       <td class="col-narrow">148.0037*</td>
       <td class="col-narrow">100*</td>
@@ -515,7 +529,7 @@
       <td class="col-source">arithmetic check, this analysis</td>
     </tr>
     
-    <tr>
+    <tr id="ev-C7">
       <td class="col-narrow"><span class="ref" style="background: #10a080;">C7</span></td>
       <td class="col-narrow">201.1633</td>
       <td class="col-narrow">15.79</td>
@@ -526,7 +540,7 @@
       <td class="col-source">hydroxylation_position_rules.md §B — [Mohanty2026-AC], [Notebook p.14], [Transcript-STE0xx]</td>
     </tr>
     
-    <tr>
+    <tr id="ev-C8">
       <td class="col-narrow"><span class="ref" style="background: #2880b8;">C8</span></td>
       <td class="col-narrow"><span class="stack">175.1476</span><span class="stack">173.1322</span></td>
       <td class="col-narrow"><span class="stack">6.45</span><span class="stack">2.32</span></td>
@@ -537,7 +551,7 @@
       <td class="col-source">massql_queries.yaml — [Mohanty2026-AC]</td>
     </tr>
     
-    <tr>
+    <tr id="ev-C9">
       <td class="col-narrow"><span class="ref" style="background: #8840a8;">C9</span></td>
       <td class="col-narrow"><span class="stack">161.1319</span><span class="stack">159.1162</span></td>
       <td class="col-narrow"><span class="stack">5.83</span><span class="stack">5.44</span></td>
@@ -548,7 +562,7 @@
       <td class="col-source">hydroxylation_position_rules.md §A — [Notebook p.14]</td>
     </tr>
     
-    <tr>
+    <tr id="ev-C10">
       <td class="col-narrow"><span class="ref" style="background: #788888;">C10</span></td>
       <td class="col-narrow">215.1793</td>
       <td class="col-narrow">9.54</td>
@@ -559,7 +573,7 @@
       <td class="col-source">§D 199/213/215 rule — [Transcript-STE003]</td>
     </tr>
     
-    <tr>
+    <tr id="ev-C11">
       <td class="col-narrow"><span class="ref" style="background: #1b3a5c;">C11</span></td>
       <td class="col-narrow">499.29702 (neutral)</td>
       <td class="col-narrow">—</td>
@@ -583,70 +597,70 @@
   </thead>
   <tbody>
     
-    <tr>
+    <tr id="ev-X1">
       <td class="col-narrow"><span class="ref" style="background: #10a080;">X1</span></td>
       <td>211.1481 (C16H19+) below detection floor while 201.163 is at 15.79% (201:211 &gt; 12:1)</td>
       <td>12α-OH. Paper reference: TCDCA (7α) ≈ 4:1 in favour of 201; TDCA (12α) ≈ 1:2 the other way — “a big 201 would mean it&#39;s a 3,7 [substitution]... a small 201 is dihydroxy [3,12, i.e. missing the 7-position].”</td>
       <td class="col-source">hydroxylation_position_rules.md §B — [Mohanty2026-AC], [Specialist heuristic]</td>
     </tr>
     
-    <tr>
+    <tr id="ev-X2">
       <td class="col-narrow"><span class="ref" style="background: #2880b8;">X2</span></td>
       <td>Di-3,6-OH query failed: 201/161 = 2.71 vs required 0.7±60% (0.28–1.12)</td>
       <td>3,6-(OH)2 (hyo-/murideoxycholate type)</td>
       <td class="col-source">massql_queries.yaml</td>
     </tr>
     
-    <tr>
+    <tr id="ev-X3">
       <td class="col-narrow"><span class="ref" style="background: #2880b8;">X3</span></td>
       <td>Di-3,12b-OH|Di-7,12b-OH failed: 173/175 = 0.360 vs required 1.0±20%</td>
       <td>Both 12β bins</td>
       <td class="col-source">massql_queries.yaml</td>
     </tr>
     
-    <tr>
+    <tr id="ev-X4">
       <td class="col-narrow"><span class="ref" style="background: #2880b8;">X4</span></td>
       <td>Di-3,12a-OH, Di-7,12a-OH failed: 243.1743 and 239.1794 both absent</td>
       <td>Both 12α bins</td>
       <td class="col-source">massql_queries.yaml</td>
     </tr>
     
-    <tr>
+    <tr id="ev-X5">
       <td class="col-narrow"><span class="ref" style="background: #8840a8;">X5</span></td>
       <td>Di-1-ketone failed: 161.132 at 5.8% of base, not ≥95%</td>
       <td>Monoketone mimicking dihydroxy</td>
       <td class="col-source">hydroxylation_position_rules.md §B step 2</td>
     </tr>
     
-    <tr>
+    <tr id="ev-X6">
       <td class="col-narrow"><span class="ref" style="background: #1b3a5c;">X6</span></td>
       <td>Neutral mass fits C26H45NO6S at +0.5 ppm; a monohydroxy-monoketone-taurine (C26H43NO6S, 497.281) would be 2 Da lighter</td>
       <td>Ketone-mimicry confound — independently and decisively</td>
       <td class="col-source">diagnostic_core_ions.md §1</td>
     </tr>
     
-    <tr>
+    <tr id="ev-X7">
       <td class="col-narrow"><span class="ref" style="background: #c03828;">X7</span></td>
       <td>208.0631 at 7.98%, far below the &gt;30% threshold</td>
       <td>15-/16-hydroxylation (unstable D-ring) — “when greater than 30% relative intensity, it&#39;s an unstable D-ring [substituent] — a warning that [the extra OH/ketone is] probably on 15 or 16.”</td>
       <td class="col-source">§C — [Notebook p.21]</td>
     </tr>
     
-    <tr>
+    <tr id="ev-X8">
       <td class="col-narrow"><span class="ref" style="background: #d05000;">X8</span></td>
       <td>Core pair and cargo ion both present; 133.1010 (C10H13+, ordinary ring ion) present but 133.1105 absent</td>
       <td>Bile alcohol</td>
       <td class="col-source">diagnostic_core_ions.md §3, [Notebook p.40]</td>
     </tr>
     
-    <tr>
+    <tr id="ev-X9">
       <td class="col-narrow"><span class="ref" style="background: #5a5a5a;">X9</span></td>
       <td>No 86/104/125/184 (PC-lysoPC), no 44-Da repeat series (PEG), no 149.0233/167.034 (phthalate — 149.1324 present is C11H17+, a ring ion), no 85.028 (acylcarnitine)</td>
       <td>Non-bile-acid contaminant classes</td>
       <td class="col-source">nomenclature_glossary.md</td>
     </tr>
     
-    <tr>
+    <tr id="ev-X10">
       <td class="col-narrow"><span class="ref" style="background: #d05000;">X10</span></td>
       <td>341.28/323.27, 337.25/319.24, 343.30/325.29 all absent; C23 (325.25/307.24) and C27 (381.32) rows absent</td>
       <td>Mono-, tri-, nonhydroxy; C23 and C27 cores</td>
@@ -669,10 +683,10 @@
     
     <tr><td colspan="6" class="cargo-question">1. Cargo composition<span class="question-call">&rarr; C2H7NO3S, taurine (confirmed)</span></td></tr>
     
-    <tr class="row-supported">
+    <tr id="ev-A1" class="row-supported">
       <td class="col-narrow"><span class="ref" style="background: #c03828;">A1</span></td>
       <td><span class="candidate">Taurine</span><span class="formula">C2H7NO3S; neutral − dihydroxy C24 acid + H2O</span></td>
-      <td><span class="why">Exact mass +0.5 ppm; free taurine ion 126.0220 and its sodiated form 148.0037; the base peak still carries N+S</span><span class="refs"><span class="ref" style="background: #1b3a5c;">C11</span><span class="ref" style="background: #c03828;">C4</span><span class="ref" style="background: #c03828;">C6</span><span class="ref" style="background: #20a860;">C3</span></span></td>
+      <td><span class="why">Exact mass +0.5 ppm; free taurine ion 126.0220 and its sodiated form 148.0037; the base peak still carries N+S</span><span class="refs"><a class="ref" href="#ev-C11" style="background: #1b3a5c;">C11</a><a class="ref" href="#ev-C4" style="background: #c03828;">C4</a><a class="ref" href="#ev-C6" style="background: #c03828;">C6</a><a class="ref" href="#ev-C3" style="background: #20a860;">C3</a></span></td>
       <td>&mdash;</td>
       <td><span class="status status-supported">Supported</span></td>
       <td class="tier tier-confirmed">Confirmed</td>
@@ -681,10 +695,10 @@
     
     <tr><td colspan="6" class="cargo-question">2. Bond between the bile acid and taurine<span class="question-call">&rarr; amide at C-24 (confirmed)</span></td></tr>
     
-    <tr class="row-supported">
+    <tr id="ev-A2" class="row-supported">
       <td class="col-narrow"><span class="ref" style="background: #c03828;">A2</span></td>
       <td><span class="candidate">Amide at the side-chain carboxyl (C-24)</span><span class="formula">N-acyl taurine</span></td>
-      <td><span class="why">Pent-2-enoyl-taurine amide ion 208.0631 (side-chain amidate fragment)</span><span class="refs"><span class="ref" style="background: #c03828;">C5</span></span></td>
+      <td><span class="why">Pent-2-enoyl-taurine amide ion 208.0631 (side-chain amidate fragment)</span><span class="refs"><a class="ref" href="#ev-C5" style="background: #c03828;">C5</a></span></td>
       <td>&mdash;</td>
       <td><span class="status status-supported">Supported</span></td>
       <td class="tier tier-confirmed">Confirmed</td>
@@ -869,7 +883,7 @@
     <span>C24 dihydroxy core pair</span>
   </div>
   <div class="node-detail">339.2675 / 321.2566 (C24H35O+ / C24H33+)</div>
-  <div class="node-refs"><span class="ref" style="background: #d05000;">C1</span><span class="ref" style="background: #d05000;">C2</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-C1" style="background: #d05000;">C1</a><a class="ref" href="#ev-C2" style="background: #d05000;">C2</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box" style="border-left-color: #20a860;">
@@ -879,7 +893,7 @@
     <span>Base peak keeps N+S</span>
   </div>
   <div class="node-detail">464.2822 [M+H-2H2O]+ → taurine still attached</div>
-  <div class="node-refs"><span class="ref" style="background: #20a860;">C3</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-C3" style="background: #20a860;">C3</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box" style="border-left-color: #c03828;">
@@ -889,7 +903,7 @@
     <span>Taurine cargo</span>
   </div>
   <div class="node-detail">126.0220 + 208.0631; 148.0037 from the [M+Na]+ MS2</div>
-  <div class="node-refs"><span class="ref" style="background: #c03828;">C4</span><span class="ref" style="background: #c03828;">C5</span><span class="ref" style="background: #c03828;">C6</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-C4" style="background: #c03828;">C4</a><a class="ref" href="#ev-C5" style="background: #c03828;">C5</a><a class="ref" href="#ev-C6" style="background: #c03828;">C6</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box" style="border-left-color: #1b3a5c;">
@@ -899,7 +913,7 @@
     <span>Exact mass C26H45NO6S</span>
   </div>
   <div class="node-detail">+0.5 ppm; a keto-taurine would be 2 Da lighter</div>
-  <div class="node-refs"><span class="ref" style="background: #1b3a5c;">C11</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-C11" style="background: #1b3a5c;">C11</a></div>
 </div>
 </div>
     </div>
@@ -931,7 +945,7 @@
     <span>201 large, 211 absent</span>
   </div>
   <div class="node-detail">7-substituted; 201:211 > 12:1</div>
-  <div class="node-refs"><span class="ref" style="background: #10a080;">C7</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-C7" style="background: #10a080;">C7</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box" style="border-left-color: #8840a8;">
@@ -941,7 +955,7 @@
     <span>159/161 ≈ 0.93</span>
   </div>
   <div class="node-detail">3α,7α-type cluster pattern</div>
-  <div class="node-refs"><span class="ref" style="background: #8840a8;">C9</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-C9" style="background: #8840a8;">C9</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box" style="border-left-color: #2880b8;">
@@ -951,7 +965,7 @@
     <span>Di-3,7-OH query</span>
   </div>
   <div class="node-detail">173/175 = 0.360 vs 0.35–0.65 required (near the floor)</div>
-  <div class="node-refs"><span class="ref" style="background: #2880b8;">C8</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-C8" style="background: #2880b8;">C8</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box" style="border-left-color: #788888;">
@@ -961,7 +975,7 @@
     <span>215 present, 213 absent</span>
   </div>
   <div class="node-detail">no extra D-ring unsaturation</div>
-  <div class="node-refs"><span class="ref" style="background: #788888;">C10</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-C10" style="background: #788888;">C10</a></div>
 </div>
 </div>
     </div>
@@ -993,7 +1007,7 @@
     <span>12α-/12β-OH</span>
   </div>
   <div class="node-detail">211 absent; 173/175 too low for 12β; 243/239 absent for 12α</div>
-  <div class="node-refs"><span class="ref" style="background: #10a080;">X1</span><span class="ref" style="background: #2880b8;">X3</span><span class="ref" style="background: #2880b8;">X4</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-X1" style="background: #10a080;">X1</a><a class="ref" href="#ev-X3" style="background: #2880b8;">X3</a><a class="ref" href="#ev-X4" style="background: #2880b8;">X4</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box node-excluded" style="border-left-color: #2880b8;">
@@ -1003,7 +1017,7 @@
     <span>3,6-(OH)2</span>
   </div>
   <div class="node-detail">201/161 = 2.71, needs 0.28–1.12</div>
-  <div class="node-refs"><span class="ref" style="background: #2880b8;">X2</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-X2" style="background: #2880b8;">X2</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box node-excluded" style="border-left-color: #8840a8;">
@@ -1013,7 +1027,7 @@
     <span>Monoketone mimic</span>
   </div>
   <div class="node-detail">161 at 5.8% of base; neutral mass fits dihydroxy</div>
-  <div class="node-refs"><span class="ref" style="background: #8840a8;">X5</span><span class="ref" style="background: #1b3a5c;">X6</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-X5" style="background: #8840a8;">X5</a><a class="ref" href="#ev-X6" style="background: #1b3a5c;">X6</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box node-excluded" style="border-left-color: #c03828;">
@@ -1023,7 +1037,7 @@
     <span>15-/16-OH</span>
   </div>
   <div class="node-detail">208.0631 at 7.98%, below the 30% threshold</div>
-  <div class="node-refs"><span class="ref" style="background: #c03828;">X7</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-X7" style="background: #c03828;">X7</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box node-excluded" style="border-left-color: #d05000;">
@@ -1033,7 +1047,7 @@
     <span>Bile alcohol</span>
   </div>
   <div class="node-detail">core pair and cargo ion both present</div>
-  <div class="node-refs"><span class="ref" style="background: #d05000;">X8</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-X8" style="background: #d05000;">X8</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box node-excluded" style="border-left-color: #d05000;">
@@ -1043,7 +1057,7 @@
     <span>Other OH counts / C23 / C27</span>
   </div>
   <div class="node-detail">no 341/323, 337/319, 343/325 or C23/C27 rows</div>
-  <div class="node-refs"><span class="ref" style="background: #d05000;">X10</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-X10" style="background: #d05000;">X10</a></div>
 </div>
 </div><div class="leaf">
 <div class="node-box node-excluded" style="border-left-color: #5a5a5a;">
@@ -1053,7 +1067,7 @@
     <span>Contaminant classes</span>
   </div>
   <div class="node-detail">no PC, PEG, phthalate or acylcarnitine ions</div>
-  <div class="node-refs"><span class="ref" style="background: #5a5a5a;">X9</span></div>
+  <div class="node-refs"><a class="ref" href="#ev-X9" style="background: #5a5a5a;">X9</a></div>
 </div>
 </div>
     </div>
@@ -2664,6 +2678,45 @@ L 73.7 129.3
       closed.forEach(function (d) { d.open = true; });
     });
     window.addEventListener('afterprint', function () { closed.forEach(function (d) { d.open = false; }); closed = []; });
+  })();
+
+  // Evidence-id links: open the section that holds the row, scroll to it, flash it, and put a
+  // return icon on it that scrolls back to the chip that was clicked.
+  (function () {
+    function reveal(el) {
+      for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    }
+    function flash(el, cls) {
+      el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    }
+    function go(id, from) {
+      var row = document.getElementById(id);
+      if (!row) return;
+      reveal(row);
+      row.scrollIntoView({behavior: 'smooth', block: 'center'});
+      flash(row, 'ev-flash');
+      var old = row.querySelector('.ref-back');
+      if (old) old.remove();
+      if (!from) return;
+      var back = document.createElement('button');
+      back.type = 'button'; back.className = 'ref-back'; back.textContent = '\u21A9';
+      back.title = 'Back to where this was cited';
+      back.addEventListener('click', function () {
+        reveal(from);
+        from.scrollIntoView({behavior: 'smooth', block: 'center'});
+        flash(from, 'ev-flash-chip');
+        back.remove();
+      });
+      row.querySelector('td').appendChild(back);
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a.ref[href^="#ev-"]');
+      if (!a) return;
+      e.preventDefault();
+      history.replaceState(null, '', a.getAttribute('href'));
+      go(a.getAttribute('href').slice(1), a);
+    });
+    if (/^#ev-/.test(location.hash)) go(location.hash.slice(1), null);   // a shared link to one row
   })();
 </script>
 

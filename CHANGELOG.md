@@ -5,6 +5,23 @@ minor revisions as `vN.M`).
 Each entry records the rule change, the expert reasoning behind it, the report that
 prompted it, and the files touched.
 
+## v5.4 — 2026-10-21 (clickable evidence ids; annotation logic unchanged)
+
+Presentation only, like v5.3.
+
+- **Every cited id links to its row.** C/X/A/N rows carry an `ev-<id>` anchor; the Section 9 tree
+  chips, the cargo table's for/against chips and ids cited in prose link to it. Clicking opens the
+  row's collapsed section, scrolls to the row and flashes it, and puts a ↩ on the row that returns
+  to the exact chip clicked. A `#ev-C3` URL opens on that row. Links survive into the PDF; the ↩
+  is hidden in print.
+- **Prose citations are explicit: `[#C3]`.** A bare `C3` is as often carbon 3 (or `C24` a core
+  size, `X1` a skeleton slot) as an evidence id, so only the marker is linked. `render_report.py`
+  rejects a `[#…]` id that is in no table. `example_context.json` shows it in the Section 3
+  cargo call (`see [#A1]–[#A2]`).
+- **Files.** `report_template.html`, `render_report.py` (`CITE_RE`, check in `resolve_context`,
+  chips in `render_html`), `tests/test_report.py` (+2), `example_context.json`, regenerated
+  example HTML/PDF, SKILL.md (evidence-id rule), `scripts/README.md`.
+
 ## v5.3 — 2026-10-20 (HTML report by default; collapsible sections; Section 11 network analogs; annotation logic unchanged)
 
 Presentation only: the pre-pass, the evidence rows, the tiers, the tree and Sections 1–10 are
