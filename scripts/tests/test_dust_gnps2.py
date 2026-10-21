@@ -491,10 +491,12 @@ def test_graphml_nodes_edges_and_library_columns():
     assert network.library_hit(2) is None                                    # N/A -> no library match
 
 
-def test_graphml_focus_keeps_only_edges_touching_the_focus_node():
+def test_graphml_focus_keeps_only_the_focus_component_edges():
+    # node 3 is alone in component 8; its one edge (to node 4, component 7) is kept, component 7's are not
     with tempfile.TemporaryDirectory() as tmp:
         network = gnps2_io.load_graphml(_graphml_file(tmp), focus_ids=[3])
     assert len(network.nodes) == 4 and len(network.edges) == 1 and network.edges_filtered is True
+    assert network.focus_scope == "component"
 
 
 def test_graphml_that_is_not_xml_raises():

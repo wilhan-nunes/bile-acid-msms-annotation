@@ -5,6 +5,84 @@ minor revisions as `vN.M`).
 Each entry records the rule change, the expert reasoning behind it, the report that
 prompted it, and the files touched.
 
+## v5.2 — 2026-10-20 (network analogs and delta tables; graphml path only)
+
+Nothing changes when no graphml is supplied: on scan 1228 (`BAXplate23_C10.mzML`),
+`prepass.json` and `prepass.md` from this version match v5.1 exactly, and Step 0 D and the
+[NashDunn2024] reference are untouched.
+
+- **Why.** The user asked for three things. First, use every available delta table when reasoning
+  about a mass-shift hypothesis (e.g. "is the 79.957 of a sulfation consistent with what is
+  observed?"), but only when a graphml is supplied. Second, a summary of every possible analog in
+  the network during the reasoning. Third, network values must come from the graphml, never assumed.
+- **What the code did before.**
+  - The fast path never passed `--graphml`, and prefill and the renderer never read the network.
+  - Only 8 direct neighbours were kept.
+  - The loader read only `cosine_score`/`mass_difference`/`Compound_Name`/`Smiles`. A real
+    Cytoscape re-export (`car_plusrise/PlusRise_network.graphml`) uses
+    `deltamz`/`EdgeScore`/`library_compound_name`/`library_SMILES`, so it yielded no deltas, no
+    cosines and no library names, with no warning.
+  - The stored edge delta has an inconsistent sign: on that file, 40 of the component's 84 edges
+    disagree with m/z(source) − m/z(target).
+- **Delta tables.**
+  - `references/suspect_library_deltas/`: the [Bittremieux2023] suspect-library deltas (1,350
+    observed with counts, 1,527 curated), built by `scripts/build_suspect_delta_tables.py`.
+  - `references/bile_acid_deltas.tsv`: the skill's own bile-acid layer, 51 rows with masses
+    computed from the formulas. It covers amidations (taurine, glycine, the amino acids,
+    polyamines), SO3 next to HPO3, glucuronide, hexose, core and acyl shifts, and ion-form
+    differences. It fills gaps such as taurine +107.004, which the suspect table lists (count 56)
+    without a rationale.
+- **`scripts/delta_lookup.py`.**
+  - One lookup over the bile-acid layer, [NashDunn2024] and both [Bittremieux2023] tables.
+  - A negative Δ matches the addition tables as `reverse`, with the formula flipped.
+  - Residue swaps are kept out of the labels.
+  - `--hypothesis <name|formula|mass> --prepass` lists every network analog whose total Δ, or any
+    far hop (each listed once), matches the modification. A miss is stated explicitly.
+- **`gnps2_io.py`.**
+  - Attribute aliases, with `fields_used` recording which names were read.
+  - Feature ids found in `name`/`shared name` (Cytoscape SUID node ids).
+  - With a focus, the focus node's whole component is kept.
+  - `Network.signed_delta` computes Δ from the node m/z. The stored value is checked for magnitude
+    and sign, never used.
+  - `mass_data` is `nodes` / `edges_only` / `none`.
+- **`scripts/network_analogs.py`.** Every node of the component, each with:
+  - the shortest path (ties broken by the highest minimum cosine);
+  - Δ = query m/z − node m/z, and each hop named;
+  - candidates and the candidate query formula (library SMILES via RDKit + Δ formula);
+  - an ion-form flag and an implication line.
+
+  The pre-pass writes it to `prepass.json` (`gnps2.network.analogs`) and `prepass.md`. All direct
+  neighbours are now listed, with Δ from the node m/z.
+- **Report.**
+  - Section 8 gets a "Network analogs" table (rows `N1…`: library-annotated nodes and direct
+    neighbours; the rest stay in `prepass.md`), a footer on sign convention, fields read and
+    flipped edges, and the agent's `network_analogs.reading`, the one `TODO:`.
+  - Tree nodes may cite `N` ids only with verdict `neutral`.
+- **Enforcement (`scripts/network_check.py`, run by `render_report.py`).** The renderer refuses:
+  - a missing analog block;
+  - an unknown `N` id;
+  - an edited `N` row;
+  - an `N` row that differs from the graphml, which is read again (`--graphml` when it has moved);
+  - a decimal number in network prose that is not an extracted value, a table value or an
+    evidence m/z.
+- **Docs.** SKILL.md has a new subsection, "Delta mass reference and network analogs (graphml
+  supplied only)", plus graphml hooks in the fast path, Steps 2, 3 and 9, the GNPS2 inputs table
+  and "Where the new results go". Also updated: `quick_rules.md` (new table), `citations.md`
+  (`[Bittremieux2023]`, `[skill]` layer), `scripts/README.md` and `README.md`.
+- **Tests.**
+  - `tests/test_delta_lookup.py` (14) and `tests/test_network_analogs.py` (20, with a
+    Cytoscape-style fixture whose stored sign is flipped), both added to `bundle_skill.sh`.
+  - `test_dust_gnps2.py`'s focus test was renamed for the component semantics.
+- **End-to-end check.** On a real 38-node component (`PlusRise_network.graphml`, scan 12910, a
+  carnitine, not a bile acid), the run went from extract, pre-pass with the graphml and prefill to
+  a PDF with the Section 8 table and no overflow. The renderer refused five tampered contexts:
+  an invented Δ, an unknown `N` id, an edited row, an `N` id on a `pass` node, and a deleted block.
+- **Not validated.** No benchmark spectrum carries a network, so the [Benchmark201] numbers do not
+  cover this path. Every network-derived statement is capped at `tentative` and never changes a
+  verdict or tier.
+- **Not done:** `example_context.json` has no analog block. It is a real worked report (scan 2588)
+  without a network, and a made-up network does not belong in it; prefill writes the block.
+
 ## v5.1 — 2026-10-20 (Section 10: proposed final structures; annotation logic unchanged)
 
 A new step after the reasoning, Step 11, required in every report. Nothing in the pre-pass,

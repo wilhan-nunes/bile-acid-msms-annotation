@@ -22,6 +22,10 @@ only useful if it stays traceable to the rest of the report:
     the same palette the annotated spectrum in Section 2 must be drawn with;
   * `final_structures` (Section 10) is present: a list of structures, or [] with
     `final_structures_reason`. Entries final_structures.py has not drawn yet are drawn here.
+  * when a graphml was supplied, the Section 8 analog table (`network_analogs`, N1..) is present,
+    every cited N id exists, no network value in the text is typed in by hand, and every N row
+    still matches the graphml, which is read again (scripts/network_check.py). Tree nodes may
+    cite N ids only with verdict `neutral`: network analogs are context, never evidence.
 
 Before rendering, every confirmatory and exclusionary row gets the specialist quote and the
 transcript/notebook tags that fit it (scripts/specialist_quotes.py), so a row written by hand
@@ -53,6 +57,7 @@ import jinja2
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
+import network_check  # noqa: E402
 import specialist_quotes  # noqa: E402
 DEFAULT_TEMPLATE = os.path.join(HERE, "report_template.html")
 DEFAULT_PALETTE = os.path.join(HERE, "spectrum_palette.json")
@@ -208,16 +213,29 @@ def resolve_context(context: dict, palette: dict) -> dict:
             "See example_context.json for the shape."
         )
 
+    try:
+        network_check.validate(context)
+    except network_check.NetworkContextError as exc:
+        raise ContextError(str(exc)) from None
+    network_ids = set(((context.get("network_analogs") or {}).get("index") or {}))
+    network_color = _role_color(roles, "structure", "network analog chips")
+    context["network_chip_color"] = network_color
+
     used_roles = {row["role"] for row in evidence.values()}
     for node in _walk(tree):
         where = f"decision_tree node {node.get('label')!r}"
         if "role" not in node:
             raise ContextError(f"{where}: missing required field 'role'")
         node["color"] = _role_color(roles, node["role"], where)
-        unknown = [ref for ref in node.get("evidence", []) if ref not in evidence]
+        cited_n = [ref for ref in node.get("evidence", []) if ref in network_ids]
+        if cited_n and node.get("verdict") != "neutral":
+            raise ContextError(f"{where}: cites network analogs {cited_n}, which are context only; such a node "
+                               "must have verdict 'neutral'")
+        unknown = [ref for ref in node.get("evidence", []) if ref not in evidence and ref not in network_ids]
         if unknown:
             raise ContextError(f"{where}: cites evidence ids that are in neither table: {unknown}")
-        node["evidence_refs"] = [{"id": ref, "color": evidence[ref]["color"]} for ref in node.get("evidence", [])]
+        node["evidence_refs"] = [{"id": ref, "color": network_color if ref in network_ids else evidence[ref]["color"]}
+                                 for ref in node.get("evidence", [])]
         used_roles.add(node["role"])
 
     # Section 7 (source_and_diet_context.md §3): host prior / expected producer / plausible route
@@ -537,6 +555,8 @@ def build_parser() -> argparse.ArgumentParser:
                         help="when Section 10 structures are drawn here, standardize their names offline")
     parser.add_argument("--no-embed-image", action="store_true",
                         help="leave spectrum_image_src as-is instead of inlining it as a data URI")
+    parser.add_argument("--graphml", help="the network graphml, when it has moved since prefill (the Section 8 "
+                                          "analog rows are checked against it)")
     return parser
 
 
@@ -560,6 +580,10 @@ def main(argv=None) -> int:
 
     try:
         resolve_context(context, load_palette(args.palette))
+        try:
+            network_check.recheck_graphml(context, args.graphml)
+        except (network_check.NetworkContextError, network_check.gnps2_io.InputFormatError) as exc:
+            raise ContextError(str(exc)) from None
         draw_final_structures(context, base_dir, lookup=not args.no_pubchem)   # only once the context is valid
     except ContextError as exc:
         print(f"error: {exc}", file=sys.stderr)

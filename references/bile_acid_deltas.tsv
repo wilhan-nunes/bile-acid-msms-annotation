@@ -1,0 +1,52 @@
+delta_theo	formula	name	aliases	kind	source	note
+2.01565	+H2	reduction (+H2)	H2;reduction;saturation;keto to hydroxyl	core	formula; diagnostic_core_ions.md	keto -> hydroxyl or a saturated C=C; the reverse is oxidation / desaturation
+13.97926	+O -H2	oxo in place of CH2	oxo;keto at CH2	core	formula; SKILL.md Delta mass reference	a ketone where the other compound has CH2
+14.01565	+CH2	CH2 homolog (core length or methyl)	CH2;methyl;methylation;homolog	core	formula; carbon_count_massql_table.md	side-chain length (C23 vs C24 vs C25) or a methyl ester; see the -14.0201 homolog rule
+15.97394	+K -Na	[M+K]+ vs [M+Na]+	K-Na	ion_form	[NashDunn2024]	same molecule, different ion form
+15.99491	+O	hydroxylation	hydroxyl;hydroxylation;OH;oxidation (O)	core	formula; diagnostic_core_ions.md	an added hydroxyl on the core or the cargo; place it with the cargo ions (SKILL.md Step 2)
+17.02655	+NH3	[M+NH4]+ vs [M+H]+	NH3;ammonium adduct;NH4-H	ion_form	[NashDunn2024]; dust_region_rules.md §5	same molecule, different ion form
+18.01056	+H2O	hydration (+H2O)	H2O;hydration;water	core	formula	the reverse is dehydration, also an in-source loss
+18.01056	+H2O	[M+H]+ vs [M+H-H2O]+	in-source water loss	ion_form	[NashDunn2024]	same molecule, the other node an in-source water-loss ion (listed with hydration above)
+21.98194	+Na -H	[M+Na]+ vs [M+H]+	Na-H;sodium adduct;sodiated	ion_form	[NashDunn2024]	same molecule, different ion form: query sodiated, node protonated
+28.03130	+C2H4	C2H4 homolog	C2H4;ethyl;dimethyl	core	formula	two CH2 (e.g. C22 vs C24, or an ethyl ester); isobaric with CO at 0.036 Da only
+37.95588	+K -H	[M+K]+ vs [M+H]+	K-H;potassium adduct;potassiated	ion_form	[NashDunn2024]	same molecule, different ion form
+42.01056	+C2H2O	acetylation	acetyl;acetylation;C2H2O	acyl	formula; SKILL.md Delta mass reference	isobaric with C3H6 at 0.036 Da
+42.04695	+C3H6	C3H6 homolog (C24 vs C27)	C3H6;C27 side chain	core	formula; core_structure_reference.md	C24 acid vs C27 acid at equal OH count
+56.02621	+C3H4O	propionylation	propionyl	acyl	[NashDunn2024]; SKILL.md Delta mass reference	acyl names are mass equivalents only
+57.02146	+C2H3NO	glycine conjugation	glycine;glycine amidation;glyco;G	amidation	[Specialist heuristic]; conjugate_fragments.md	amide to C-24 (amine - H2O); isobaric with a CH2-shorter core + alanine (report together)
+68.02621	+C4H4O	crotonylation	crotonyl	acyl	[NashDunn2024]	
+70.04186	+C4H6O	butyrylation	butyryl	acyl	[NashDunn2024]	
+70.08948	+C4H10N2 -O	putrescine conjugation	putrescine	amidation	[Mohanty2024-Cell]; conjugate_fragments.md	amide to C-24 (amine - H2O)
+71.03711	+C3H5NO	alanine conjugation	alanine;Ala	amidation	[Specialist heuristic]; conjugate_fragments.md	amide to C-24 (amine - H2O)
+72.02113	+C3H4O2	lactylation	lactyl	acyl	[NashDunn2024]	
+79.95681	+SO3	sulfation	sulfate;sulfation;sulphate;sulfonation;SO3;O-sulfonation	sulfation	[Notebook p.45]; conjugate_fragments.md	ring O-sulfate; 0.0095 Da below phosphorylation (stereochemistry_and_caveats.md §2a)
+79.96633	+HPO3	phosphorylation	phosphate;phosphorylation;HPO3	phosphorylation	formula; stereochemistry_and_caveats.md §2a	listed as the contrast to sulfation; not a known bile-acid modification
+84.10513	+C5H12N2 -O	cadaverine conjugation	cadaverine	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+86.00039	+C3H2O3	malonylation	malonyl	acyl	formula; SKILL.md Delta mass reference	
+87.03203	+C3H5NO2	serine conjugation	serine;Ser	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+97.05276	+C5H7NO	proline conjugation	proline;Pro	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+99.06841	+C5H9NO	valine conjugation	valine;Val	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+100.01604	+C4H4O3	succinylation	succinyl	acyl	formula; SKILL.md Delta mass reference	
+101.04768	+C4H7NO2	threonine conjugation	threonine;Thr	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+103.00918	+C3H5NOS	cysteine conjugation	cysteine;Cys	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+104.02621	+C7H4O	benzoylation	benzoyl	acyl	formula; SKILL.md Delta mass reference	
+107.00410	+C2H5NO2S	taurine conjugation	taurine;taurine amidation;tauro;T	amidation	[Notebook p.16]; conjugate_fragments.md	amide to C-24 (amine - H2O); the commonest mammalian cargo; [Bittremieux2023] lists +107.004 (count 56) with no rationale
+112.10005	+C6H12N2	N-acetylputrescine conjugation	N-acetylputrescine;acetylputrescine	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+113.08406	+C6H11NO	leucine/isoleucine conjugation	leucine;isoleucine;Leu;Ile	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O); Leu and Ile are isobaric
+114.03169	+C5H6O3	glutarylation	glutaryl	acyl	formula; SKILL.md Delta mass reference	
+114.04293	+C4H6N2O2	asparagine conjugation	asparagine;Asn	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+114.07931	+C5H10N2O	ornithine conjugation	ornithine;Orn	amidation	[Specialist heuristic, low confidence]; conjugate_fragments.md	amide to C-24 (amine - H2O)
+115.02694	+C4H5NO3	aspartate conjugation	aspartate;aspartic acid;Asp	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+128.05858	+C5H8N2O2	glutamine conjugation	glutamine;Gln	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+128.09496	+C6H12N2O	lysine conjugation	lysine;Lys	amidation	[Specialist heuristic]; conjugate_fragments.md	amide to C-24 (amine - H2O); not isobaric with Gln at 0.005 Da (128.0586)
+129.04259	+C5H7NO3	glutamate conjugation	glutamate;glutamic acid;Glu	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+131.04048	+C5H9NOS	methionine conjugation	methionine;Met	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+137.05891	+C6H7N3O	histidine conjugation	histidine;His	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+144.04226	+C6H8O4	HMG ester	HMG;hydroxymethylglutaryl	acyl	formula; SKILL.md Delta mass reference	
+147.06841	+C9H9NO	phenylalanine conjugation	phenylalanine;Phe	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O); tetra-OH core + Phe is isobaric with tri-OH core + Tyr (SKILL.md Step 2)
+156.10111	+C6H12N4O	arginine conjugation	arginine;Arg	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+162.05282	+C6H10O5	hexosylation	hexose;glucoside;glucosidation;glycosylation	glycosylation	formula; SKILL.md Delta mass reference	
+163.06333	+C9H9NO2	tyrosine conjugation	tyrosine;Tyr	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+176.03209	+C6H8O6	glucuronidation	glucuronide;glucuronidation;glucuronic acid	glycosylation	[Notebook p.45-46]; conjugate_fragments.md	
+186.07931	+C11H10N2O	tryptophan conjugation	tryptophan;Trp	amidation	[Mohanty2024-Cell]	amide to C-24 (amine - H2O)
+203.07937	+C8H13NO5	N-acetylhexosamine	GlcNAc;N-acetylglucosamine;HexNAc	glycosylation	formula	

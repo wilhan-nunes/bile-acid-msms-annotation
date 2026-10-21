@@ -98,12 +98,52 @@ python annotate_spectrum.py --mgf feature.mgf --scan 122 \
 |---|---|---|
 | `--quant` | MZmine/IIMN feature table (`row ID`, `row m/z`, `row retention time`, `… Peak area`) or the aligned-features CSV | RT is in **minutes**. Optional columns used when present: `best ion`/`adduct`, `neutral M mass`/`parent_mass`, `correlation group ID`, `is_isf`, `isf_parent_id` |
 | `--library-hits` | GNPS2 library-search TSV/CSV (`query_scan`, `NAME`, `cosine`, `matched_peaks`, `ADDUCT`, …) or the older `#Scan#`/`Compound_Name`/`MQScore` layout | a hypothesis, never the annotation |
-| `--graphml` | GNPS2 network export | streamed (a real 72 MB file loads in <1 s); with a known feature only its edges are kept |
+| `--graphml` | GNPS2, classic GNPS or Cytoscape-re-exported network | streamed (a real 72 MB file loads in <1 s); with a known feature only its component's edges are kept. Attribute names are read by alias (`mass_difference`/`DeltaMZ`/`deltamz`, `cosine_score`/`EdgeScore`/`score`, `Compound_Name`/`library_compound_name`, `Smiles`/`library_SMILES`, …) and recorded in `fields_used`; a feature id kept in `name`/`shared name` (Cytoscape SUID node ids) is found too |
 | `--feature-id` | the spectrum's feature/row ID | otherwise matched on MGF scan number (verified against the precursor m/z), then precursor m/z + RT; ambiguity is reported, not resolved |
 | `--mobile-phase-ammonium yes\|no\|unknown` | whether the mobile phase supplies ammonium: `yes` confirmed; `unknown` (default) = not stated, **assumed present** and reported as assumed; `no` = known to lack it | an absent adduct is uninformative only with `no`; free-acid candidates are `ruled_out` with `yes`, only `disfavoured` with `unknown` |
 | `--dust-min-ions`, `--dust-min-intensity` | dust-test parameters | defaults 7 and 0.01 (fraction of base peak) — working defaults, see `references/citations.md` |
 
 Join key (checked on one real GNPS2 job): graphml node id = quant `row ID` = library-hit `query_scan`. Adduct labels are normalised (`[M+NH3+H]1+` → `[M+NH4]+`).
+
+### Network analogs and delta lookup (graphml only)
+
+With `--graphml`, the pre-pass adds `gnps2.network.analogs` to `prepass.json` and a "Network
+analogs" section to `prepass.md` (`network_analogs.py`). It lists every node of the query's
+component with:
+- the shortest path, and the cosine (direct edge, or the path minimum);
+- **Δ = query m/z − node m/z** from the graphml node values, with each hop named separately;
+- the candidates from the delta tables, the candidate query formula (library SMILES + Δ formula,
+  when RDKit is present), and an ion-form flag.
+
+Stored edge deltas are a check only. Their sign is not consistent between exports (40 of 84 edges
+had the opposite sign on one real Cytoscape file), so the counts of disagreeing and flipped edges
+are reported.
+
+```bash
+python3 network_analogs.py --graphml network.graphml --feature-id 1234 --markdown   # standalone
+python3 delta_lookup.py 79.957 -14.016                                              # name deltas (Da)
+python3 delta_lookup.py --hypothesis sulfation --prepass OUT/prepass.json           # vs the analogs
+```
+
+`delta_lookup.py` searches four sources in this order:
+1. `references/bile_acid_deltas.tsv` (the skill's own bile-acid shifts);
+2. `[NashDunn2024]`;
+3. `[Bittremieux2023]` observed suspect deltas (`references/suspect_library_deltas/delta_masses.tsv`);
+4. `[Bittremieux2023]` curated modifications.
+
+A negative Δ matches the addition tables as `reverse`. `--hypothesis` reads only the analog table
+and says so explicitly when nothing matches. Rebuild the suspect tables with
+`build_suspect_delta_tables.py MOESM4.csv MOESM5.csv MOESM6.csv ../references/suspect_library_deltas`.
+
+`prefill_context.py` copies the table into `network_analogs` (Section 8; rows `N1…`, numbers
+locked; `reading` is the one `TODO:`). `render_report.py` (`network_check.py`) refuses the report
+when:
+- the block is missing;
+- an `N` id does not exist;
+- an `N` row no longer matches the graphml, which is read again (`--graphml` if it moved);
+- network prose carries a number that was not extracted.
+
+Without a graphml none of this runs, and Step 0 D is unchanged.
 
 ### Batch screen
 
@@ -209,6 +249,8 @@ python3 tests/test_step0.py       # Step 0 screen, Na/K/dimer ion forms, metal-b
 python3 tests/test_any_input.py   # MGF, unlabelled peak list and pasted text each reach the PDF through the fast path
 python3 tests/test_pair_floor.py   # the adapted 1 % C24 core-pair floor and the relaxed-gate cap
 python3 tests/test_mass_diff_table.py  # the bundled [NashDunn2024] table
+python3 tests/test_delta_lookup.py     # delta tables, four-source lookup, reverse/mirror, --hypothesis
+python3 tests/test_network_analogs.py  # graphml aliases, signed deltas, component paths, analog table, render-time checks
 ```
 
 `test_all.py` (26 tests): catalog integrity, one pass/fail pair per query directive at its

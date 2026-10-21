@@ -78,6 +78,12 @@ unavailable, never invented. The skill asks only when the precursor, ion mode or
 inferred and the answer would change the interpretation. Give the animals' diet if a compound may
 be diet-derived; the skill will not ask for it.
 
+With a network graphml, the report adds a table of network analogs: every node in the query's
+component, the mass difference to each, read from the graphml's node m/z, and the candidate
+modifications for that difference from the delta tables (bile-acid shifts, [NashDunn2024] and the
+suspect-library deltas of [Bittremieux2023]). These rows are context, never evidence, and the
+renderer refuses a report that states a network value not read from the file.
+
 ## Run it without Claude
 
 The mechanical steps are plain scripts (`scripts/README.md` documents each one):
@@ -87,6 +93,9 @@ cd scripts
 bash setup_env.sh
 python3 extract_context.py --mzml <file.mzML> --scan <N> --out-dir OUT
 python3 annotate_spectrum.py --context OUT/context_<N>.json --json-out OUT/prepass.json --md-out OUT/prepass.md
+#   with GNPS2 files: add --graphml <network.graphml> [--feature-id N] [--quant ...] [--library-hits ...],
+#   then check a proposed modification against the network analogs:
+#   python3 delta_lookup.py --hypothesis sulfation --prepass OUT/prepass.json
 python3 formula_table.py --context OUT/context_<N>.json
 python3 plot_spectrum.py --context OUT/context_<N>.json --evidence OUT/prepass.json
 python3 prefill_context.py --prepass OUT/prepass.json --formula OUT/formula_table.json \
@@ -103,7 +112,7 @@ than produce a misleading report.
 
 ```bash
 bash scripts/bundle_skill.sh                     # writes ../bile-acid-msms-annotation.zip
-bash scripts/bundle_skill.sh "$PWD/bile-acid-msms-annotation-v5.1.zip"
+bash scripts/bundle_skill.sh "$PWD/bile-acid-msms-annotation-v5.2.zip"
 ```
 
 It checks that the required files are present and that the `SKILL.md` description fits Claude's

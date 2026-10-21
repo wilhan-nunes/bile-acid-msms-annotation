@@ -21,6 +21,17 @@ Tiers: `confirmed` (paper-validated FDR or exact-mass-verified) › `probable` �
 | Mass differences | name a difference from `nash_dunn_2024_mass_differences.tsv` (`keep` = 1) within **5 ppm** of the larger mass; list every row in tolerance; isobaric rows together | `SKILL.md` §Mass difference reference; `citations.md` [NashDunn2024] |
 | Cap | every call resting on Step 0 (form, ladder, anion, mass difference) **≤ tentative** | `SKILL.md` §Calibration; `citations.md` [Benchmark201] |
 
+## Network analogs and deltas (only when a graphml is supplied; pre-pass `gnps2.network.analogs`)
+
+| Rule | Threshold / action | Source |
+|---|---|---|
+| Δ from the file | Δ = query m/z − node m/z, **both from the graphml nodes**; the edge's stored delta is a check only (its sign is unreliable); never compute or type a network Δ by hand | `SKILL.md` §Delta mass reference and network analogs |
+| Scope | every node of the query's component, shortest path, each hop named; PDF shows library-annotated nodes + direct neighbours (`N1…`), the rest in `prepass.md` | same |
+| Naming a Δ | `delta_lookup.py`: bile-acid layer › [NashDunn2024] › [Bittremieux2023] observed › curated, within **0.005 Da**; a negative Δ matches additions as `reverse`; residue swaps are peptides only; a count is frequency, not proof | same; `citations.md` [Bittremieux2023] |
+| Hypothesis check | before any call implying a mass shift (sulfate, glucuronide, conjugate, OH, keto, CH2): `delta_lookup.py --hypothesis <x> --prepass OUT/prepass.json`; a match is context, a miss goes to Section 6 | same |
+| Cap | network rows are context: **≤ tentative**, never raise a tier; tree nodes cite `N` ids only as `neutral` | same |
+| Enforced | the renderer refuses a missing analog block, an unknown `N` id, an `N` row that differs from the graphml, or a non-extracted number in network prose | `scripts/network_check.py` |
+
 ## Step 1 — is there any bile-acid evidence?
 
 | Rule | Threshold / action | Source |

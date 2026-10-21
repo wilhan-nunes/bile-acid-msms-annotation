@@ -33,6 +33,12 @@ for required in "scripts/rules/massql_queries.yaml" \
                 "scripts/verdict.py" \
                 "scripts/gnps2_io.py" \
                 "scripts/gnps2_context.py" \
+                "scripts/delta_lookup.py" \
+                "scripts/network_analogs.py" \
+                "scripts/network_check.py" \
+                "references/bile_acid_deltas.tsv" \
+                "references/suspect_library_deltas/delta_masses.tsv" \
+                "references/suspect_library_deltas/curated_modifications.tsv" \
                 "references/dust_region_rules.md" \
                 "references/specialist_quotes.json" \
                 "scripts/specialist_quotes.py" \
@@ -54,7 +60,8 @@ if [ "$desc_len" -lt 0 ] || [ "$desc_len" -gt 1024 ]; then
 fi
 
 echo "Running tests before bundling..."
-for suite in test_all.py test_report.py test_dust_gnps2.py test_quotes.py test_final_structures.py; do
+for suite in test_all.py test_report.py test_dust_gnps2.py test_quotes.py test_final_structures.py \
+             test_delta_lookup.py test_network_analogs.py; do
   if log="$(python3 "$SCRIPTS_DIR/tests/$suite" 2>&1)"; then
     echo "  $suite passed"
   else

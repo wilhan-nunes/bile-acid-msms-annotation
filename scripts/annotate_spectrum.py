@@ -40,6 +40,7 @@ import gnps2_context
 import gnps2_io
 import ms1_context
 import msql_eval
+import network_analogs
 import query_catalog
 import spectrum_io
 import tree_classifier
@@ -139,7 +140,8 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
 
     gnps2_ctx = gnps2_context.build_gnps2_context(
         gnps2, spectrum, verdict, ion_form_adduct=ion_form_adduct,
-        skill_isomer_call=classification.call, mgf_scan=mgf_scan, resolution=resolution)
+        skill_isomer_call=classification.call, mgf_scan=mgf_scan, resolution=resolution,
+        query_ion_form=ion_form_adduct or step0["ion_forms"].get("chosen"))
 
     report = {
         "input": spectrum.summary(),
@@ -416,8 +418,9 @@ def _render_verdict_sections(report: dict) -> list[str]:
             lines.append(f"- Network: component {network['node']['component']} "
                          f"({network['component_size']} nodes), {network['n_neighbours']} neighbour(s)")
             for neighbour in network["neighbours"][:5]:
+                delta = "—" if neighbour["delta"] is None else f"{neighbour['delta']:+.4f}"
                 lines.append(f"  - node {neighbour['node_id']}: cosine {neighbour['cosine']}, "
-                             f"Δm/z {neighbour['mass_difference']}, library name {neighbour['library_name'] or '—'}")
+                             f"Δ (query − node, from node m/z) {delta}, library name {neighbour['library_name'] or '—'}")
         elif network:
             lines.append(f"- Network: {network['reason']}")
         library = gnps2.get("library")
@@ -429,6 +432,9 @@ def _render_verdict_sections(report: dict) -> list[str]:
                 lines.append(f"  - **{hit['name']}** — cosine {hit['cosine']}, {hit['matched_peaks']} shared peaks, "
                              f"adduct {hit['adduct'] or '—'} → **{hit['reconciliation']}**: "
                              f"{hit['reconciliation_meaning']}")
+        if network and network["available"]:
+            lines.append("")
+            lines += network_analogs.markdown_lines(network["analogs"])
     return lines
 
 

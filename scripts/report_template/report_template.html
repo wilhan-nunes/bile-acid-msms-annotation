@@ -481,6 +481,35 @@
 {% if chromatography_note %}
 <p class="note">{{ chromatography_note|safe }}</p>
 {% endif %}
+{% if network_analogs %}
+<h3>Network analogs (graphml; hypotheses about relatedness, not evidence)</h3>
+<p>{{ network_analogs.intro }}</p>
+{% if network_analogs.computed %}
+<table class="analogs">
+  <thead>
+    <tr><th>Ref</th><th>Node</th><th>m/z</th><th>Hops</th><th>Cosine</th><th>&Delta; query&minus;node (Da)</th>
+        <th>Candidates (delta tables)</th><th class="col-interp">Implication</th></tr>
+  </thead>
+  <tbody>
+    {% for row in network_analogs.rows %}
+    <tr>
+      <td class="col-narrow"><span class="ref" style="background: {{ network_chip_color }};">{{ row.id }}</span></td>
+      <td>{{ row.node_id }}<br><span class="footnote">{{ row.library_name }}</span></td>
+      <td>{{ row.mz }}</td>
+      <td>{{ row.hops }}</td>
+      <td>{{ row.cosine }}</td>
+      <td>{{ row.delta }}{% if row.best_err_ppm != "—" %}<br><span class="footnote">first candidate {{ row.best_err_ppm }} ppm</span>{% endif %}</td>
+      <td>{% for c in row.candidates %}{{ c }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+          {% for h in row.hop_candidates %}<br><span class="footnote">&#8627; {{ h }}</span>{% endfor %}</td>
+      <td>{{ row.implication }}{% if row.ion_form_flag %}<br><span class="footnote">{{ row.ion_form_flag }}</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>{{ network_analogs.reading|safe }}</p>
+<p class="note">{{ network_analogs.footer }}</p>
+{% endif %}
+{% endif %}
 
 
 {% macro node_box(node) %}
@@ -518,7 +547,7 @@
 {% endmacro %}
 
 <h2 class="page-start">9. Diagnostic Decision Tree</h2>
-<p class="note">Each node's accent color is the color of the corresponding ion family highlighted in the Section 2 spectrum. The numbered chips (C = confirmatory, X = exclusionary, A = cargo evidence) are the Ref column of the Section 4 evidence tables, so every node traces back to its ions, mass errors and sources.</p>
+<p class="note">Each node's accent color is the color of the corresponding ion family highlighted in the Section 2 spectrum. The numbered chips (C = confirmatory, X = exclusionary, A = cargo evidence) are the Ref column of the Section 4 evidence tables, so every node traces back to its ions, mass errors and sources{% if network_analogs and network_analogs.computed %}; N chips are Section 8 network analogs, cited only by context (&ndash;) nodes{% endif %}.</p>
 <div class="legend">
   {% for item in tree_legend %}
   <span class="legend-item"><span class="swatch" style="background: {{ item.color }};"></span>{{ item.label }}</span>

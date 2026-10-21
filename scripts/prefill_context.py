@@ -43,6 +43,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import adduct_context
 import context_cache
 import msql_eval
+import network_check
 import query_catalog
 import specialist_quotes
 
@@ -54,7 +55,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def _skill_name(default: str = "bile-acid-msms-annotation") -> str:
-    """The versioned name from SKILL.md's frontmatter (e.g. bile-acid-msms-annotation-v5.1), so the
+    """The versioned name from SKILL.md's frontmatter (e.g. bile-acid-msms-annotation-v5.2), so the
     report footer names the release that produced it."""
     try:
         with open(os.path.join(os.path.dirname(HERE), "SKILL.md"), encoding="utf-8") as handle:
@@ -643,6 +644,19 @@ def build(prepass: dict, formula: dict, cache, image_src: str, caption: str, ski
             "energy alone does not lower a tier (stereochemistry_and_caveats.md §4).")
     if stall:
         ctx["tree_stall_section"] = stall
+    network = network_check.context_block(prepass, TODO)
+    if network:
+        ctx.update(network)
+        block = network["network_analogs"]
+        if block["computed"]:
+            notes.append(
+                f"Network analogs N1–N{block['n_total']} (Section 8) come from {block['graphml']}; the numbers are "
+                "locked. Every statement about a neighbour, edge or Δ cites an N id; before proposing a "
+                "modification that implies a mass shift, run delta_lookup.py --hypothesis <name|formula|mass> "
+                "--prepass prepass.json and cite the result; a miss goes to Section 6. Fill network_analogs.reading. "
+                "Tree nodes may cite N ids only with verdict 'neutral'.")
+        else:
+            notes.append(f"Network: {block['reason']} → Section 6; make no network statement.")
     return ctx
 
 
