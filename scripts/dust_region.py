@@ -558,6 +558,7 @@ def classify_precursor(precursor_mz: Optional[float], adduct: Optional[str] = No
     if hinted:
         for m in matches:
             m["core_agrees_with_hint"] = core_agrees(m["core"], core_hint)
+        matches.sort(key=lambda m: not m["core_agrees_with_hint"])   # stable: agreeing readings first
 
     isobaric = any(m.get("isobaric_with_free_acid") for m in matches)
     kinds = {("conjugated" if m["cargo"] else "unconjugated") for m in matches}
@@ -587,6 +588,10 @@ def classify_precursor(precursor_mz: Optional[float], adduct: Optional[str] = No
         return PrecursorClass("unknown", assumed, reason=base, **common)
 
     notes = []
+    agreeing_readings = [f"{m['adduct']} {m['core']}" + (f" + {m['cargo']}" if m["cargo"] else "")
+                         for m in matches if hinted and m["core_agrees_with_hint"]]
+    if agreeing_readings:
+        notes.append("the core hint agrees with " + "; ".join(agreeing_readings))
     if isobaric:
         notes.append("a C/H/O cargo is a CH2/O/H2 combination, so the same composition is also a free acid "
                      "(free_acid_reading)")

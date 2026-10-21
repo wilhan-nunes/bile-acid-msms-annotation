@@ -5,6 +5,65 @@ minor revisions as `vN.M`).
 Each entry records the rule change, the expert reasoning behind it, the report that
 prompted it, and the files touched.
 
+## v5.5 — 2026-10-21 (a relaxed gate never stops the analysis; open-ended cargo reasoning)
+
+The v5 TODOs 3 and 4. Both rules existed in part; the code and the wording still let the agent stop
+at a relaxed core call or treat the cargo list as closed.
+
+- **A relaxed-gate pass caps the core call only.** A C24 pair that clears only the adapted 1 % floor
+  ([Adaptation-2026-10-18]) still caps the bile-acid call and the overall / verdict-box tier at
+  `tentative`, but no longer reads as a cap on every later step.
+  - `verdict.py`: new `cap_scope` (`"core_call"` for a relaxed pass). The reason and the
+    `required_checks` say Steps 2–10 continue, each later claim graded on its own evidence; the
+    `cap_tier` docstring matches.
+  - `annotate_spectrum.py`: the relaxed note is keyed on `pair_gate == "relaxed"`, not on the reason
+    text. When no tree path is satisfied and the weakest pair ion is under 5 % (the stage1 queries
+    need ≥ 2 %, `Dihydroxy_stage2` ≥ 5 %), the note names those floors and sends the agent to the
+    Step 5 fingerprint / dust-ratio fallback instead of "no isomer bin". prepass.md says "core-call
+    confidence ceiling". The published MassQL floors are unchanged.
+  - `prefill_context.py`: the core row and the `aspect_rows` / `decision_tree_verdict` TODOs state
+    the scope. SKILL.md Step 1, Step 5 ("an unsatisfied tree never skips this step"), Calibration
+    and "Where the new results go"; `quick_rules.md`.
+- **Cargo reasoning is open-ended; `references/bile_acid_deltas.tsv` is the one cargo list.**
+  - `dust_region.CARGO_DELTAS` is built from the TSV's 39 cargo rows (amidation, sulfation,
+    phosphorylation, glycosylation, acyl), up from 9 hard-coded ones; the old 9 are the fallback
+    when the file is missing. Old names kept (`sulfate`, `glucuronide`, `ornithine (low
+    confidence)` with a `low_confidence` flag). The Step 0 ion-form fit uses the same set.
+  - **C/H/O cargos are isobaric with free acids.** Acyl, hexose and glucuronide are CH2/O/H2 sums,
+    so the same composition is a free acid: such matches carry `isobaric_with_free_acid` and a
+    `free_acid_reading`, and the free-vs-conjugated conflict rule makes them `ambiguous`, never a
+    silent `unconjugated`.
+  - **Core hint.** `classify_precursor(core_hint=…)` takes the carbon / hydroxyl count of the core
+    pair hit (or the Step 0 ladder rung). Each match records `core_agrees_with_hint`; agreeing
+    readings sort first and are named in the reason; for an ambiguous class the hint fills
+    `preferred`. The hint never sets the status.
+  - **New status `conjugated_unlisted`.** No TSV row fits, but precursor − a hint-consistent core
+    leaves a 40–500 Da residual with a C/H/N/O/S formula (≤ 3 mDa, RDBE ≥ 0). Each
+    `residual_candidates` entry gives the core, residual, formulas with ppm, the nearest TSV rows,
+    pairs of listed cargos that sum to it, and other-table names. Without a hint the residuals are
+    listed and the status stays `unknown`; when the hint disagrees with every listed match they are
+    listed next to the matches. `apply_outlier_policy` routes `conjugated_unlisted` outliers to
+    `candidate_cargo_ion`.
+  - prepass.md shows the hint, the isobaric flag and the residuals; prefill's agent notes list the
+    `candidate_cargo_ion` outliers and residuals with "reason beyond the table".
+  - SKILL.md: the TSV is Step 3's cargo vocabulary in every report (the network tables stay
+    graphml-only; `delta_lookup.py <mass>` works without a graphml); new Step 3 paragraph "Cargos
+    beyond the table" (other amino acids / peptides, amines, sugars, acyl / ester and multi-unit
+    cargos, unusual adducts and in-source losses); a formula-only cargo is `tentative` at most and
+    naming one still needs ≥ 2 independent ions. `conjugate_fragments.md` ("Cargos not in this
+    table"), `dust_region_rules.md` §4, `quick_rules.md`, `citations.md`, `scripts/README.md`.
+  - **Expect more coincidental matches.** With 39 cargos, about 9 % of random precursors in m/z
+    350–800 match something under the three assumed adducts (about 4.5 % with one measured adduct),
+    and with a hint almost any residual ≥ 40 Da has some formula — which is why a residual is a
+    hypothesis for Step 3, not a call.
+- **Tests.** `test_pair_floor.py` (+3: scope, relaxed spectrum keeps every pre-pass output, the
+  1.5 % fallback note); `test_any_input.py` (+1: a pasted peak list with the pair at 3 % renders a
+  report with a partial Section 10 structure); `test_dust_gnps2.py` (+6: TSV source, Tyr-CA,
+  `conjugated_unlisted` with and without a hint, isobaric flag, prepass end to end). Two existing
+  expectations changed because the larger list adds real matches: 466.3150 [M+H]+ also fits serine /
+  threonine on C23 / C22 cores, and 390.3003 [M+NH4]+ is now `ambiguous` (C22 + acetyl = a free C24
+  acid). All 13 suites pass (258 tests).
+
 ## v5.4 — 2026-10-21 (clickable evidence ids; annotation logic unchanged)
 
 Presentation only, like v5.3.
@@ -190,6 +249,7 @@ feeds nothing back.
     should say it is available in https://github.com/wilhan-nunes/bile-acid-msms-annotation
     instead, for the files the allowlist drops, starting with the scanned PDFs in
     `assets/precursor-tables/` and `assets/bax-plate-extractions/` (5.3 MB) if they go too.
+  - (Items 3–4, relaxed gate and open-ended cargo, done in v5.5.)
 
 ## v5 — 2026-10-18 (Step 0 screen; Na/K/dimer/negative ion forms; branch `v5`)
 
