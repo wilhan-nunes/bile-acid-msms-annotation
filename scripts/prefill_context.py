@@ -595,6 +595,27 @@ def build(prepass: dict, formula: dict, cache, image_src: str, caption: str, ski
     if dust.get("nitrogen_sulfur_ions"):
         notes.append("Cargo-like ions to identify in Step 3 (with formula_table.tsv): "
                      + ", ".join(f"{i['mz']:.4f} ({i['formula']})" for i in dust["nitrogen_sulfur_ions"]))
+    cargo_outliers = [a for a in dust.get("outlier_actions") or [] if a["action"] == "candidate_cargo_ion"]
+    if cargo_outliers:
+        notes.append("Candidate cargo ions (mass-defect outliers kept because the precursor reads as a conjugate), "
+                     "to test in Step 3: " + ", ".join(f"{a['mz']:.4f}" for a in cargo_outliers))
+    pclass = dust.get("precursor_class") or {}
+    residuals = pclass.get("residual_candidates") or []
+    if residuals:
+        notes.append(
+            f"Precursor class {pclass['status']}: precursor − core leaves a residual in no row of "
+            "references/bile_acid_deltas.tsv — "
+            + "; ".join(f"{c['core']} + {c['residual_da']} Da ({', '.join(f['formula'] for f in c['formulas'][:2])})"
+                        for c in residuals[:4])
+            + ". Reason beyond the table in Step 3 (other amino acids/peptides, amines, sugars, acyl/ester, "
+              "multi-unit cargos, adducts/in-source losses; delta_lookup.py <mass>); name an identity only "
+              "with ≥ 2 independent ions, else report the formula, tentative.")
+    if pclass.get("isobaric_with_free_acid"):
+        notes.append("A C/H/O cargo reading (acyl, hexose, glucuronide) fits the precursor: the same composition "
+                     "is a free acid (free_acid_reading in prepass.json). Settle it with the core pair / Step 0 "
+                     "ladder and cargo ions, not by default"
+                     + (f"; the core hint favours the {pclass['preferred']} reading." if pclass.get("preferred")
+                        else "."))
     info = prepass["input"]
     ce = info["collision_energy"]
     stall = tree_stall(prepass, formula, cache)

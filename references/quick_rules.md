@@ -47,7 +47,7 @@ Tiers: `confirmed` (paper-validated FDR or exact-mass-verified) › `probable` �
 | No pair, no dust, Step 0 core loss | bile-acid-like from the neutral loss (`bile_acid_like_step0`), **≤ tentative** | `SKILL.md` Step 1; `dust_region_rules.md` §3 |
 | No pair, no dust, no core loss | say exactly: "The data are not consistent with anything we know about bile acids at the moment." No structure | `dust_region_rules.md` §3 |
 | Dust alone | ring ions are not bile-acid-specific — a lead to test, not a call | `SKILL.md` Step 1 |
-| Mass-defect outlier | no C/H/N/O/S formula → leak if precursor unconjugated; candidate cargo ion if conjugated; unresolved if unknown | `dust_region_rules.md` §4 |
+| Mass-defect outlier | no C/H/N/O/S formula → leak if precursor unconjugated; candidate cargo ion if conjugated (listed cargo or `conjugated_unlisted`); unresolved if unknown/ambiguous | `dust_region_rules.md` §4 |
 | Contaminant classes | PC/lysoPC 86/104/125/184; phthalate 149/167; PEG 44.026 series; acylcarnitine 85 | `nomenclature_glossary.md` §Non-bile-acid contaminants |
 | Bile alcohol | ring ladder without core pair + cargo; 133.1105 McLafferty ion is a bile-alcohol marker | `diagnostic_core_ions.md` §3; `hydroxylation_position_rules.md` §D |
 
@@ -65,13 +65,16 @@ Tiers: `confirmed` (paper-validated FDR or exact-mass-verified) › `probable` �
 
 | Rule | Threshold / action | Source |
 |---|---|---|
-| Cargo ions | taurine **126.0225**; glycine 76.04 / 158; alanine 90; lysine 84/130; putrescine 172/128/154 | `conjugate_fragments.md` §Amino-acid |
+| Cargo ions | taurine **126.0225**; glycine 76.04 / 158; alanine 90; lysine 84/130; putrescine 172/128/154 — one input, not the boundary | `conjugate_fragments.md` §Amino-acid |
+| Cargo list | `references/bile_acid_deltas.tsv` cargo rows (39) = the known cargos, every report; a cargo mass in no row is reasoned about openly (peptides, amines, sugars, acyl/esters, multi-unit, adducts/in-source losses) with formula, parity, fragments, `delta_lookup.py <mass>`, [NashDunn2024] | `SKILL.md` Step 3 "Cargos beyond the table"; `conjugate_fragments.md` §Cargos not in this table |
+| `conjugated_unlisted` | no listed match; precursor − a core agreeing with the core pair / Step 0 ladder leaves ≥ 40 Da in no row with a C/H/N/O/S formula (≤ 3 mDa, RDBE ≥ 0) → `residual_candidates`; no hint → listed, class `unknown` | `dust_region_rules.md` §4 |
+| `isobaric_with_free_acid` | a C/H/O cargo (acyl, hexose, glucuronide) = a free-acid composition; `ambiguous` when that acid is on the ladder; `preferred` is a record, not a call | `dust_region_rules.md` §4 |
 | Amidate confirmation | fragment = precursor − free bile-acid mass | `conjugate_fragments.md` §Amino-acid |
 | Parity | 0 or 2 N → odd nominal mass; 1 or 3 N → even; S does not change parity | `conjugate_fragments.md` §Parity |
 | Sulfate / glucuronide | SO3H loss −79.96; glucuronide 113 ion; confirm by precursor arithmetic | `conjugate_fragments.md` §Sulfate |
 | Free acid | no cargo ions → lower confidence by default; tri 355, di 357.2788 side-chain ions | `conjugate_fragments.md` §Free |
 | Element set | fit unknown cargo with **C, H, N, O and S** (+ Na/K when the precursor carries the metal) | `stereochemistry_and_caveats.md` §2a; `SKILL.md` Step 0 B |
-| Naming a cargo | needs **≥ 2 independent ions**; one weak ion or a ladder residual alone → report the formula, identity `unresolved`; absent expected cargo ions count against the call | `SKILL.md` Step 3 cargo rules (b)–(c) |
+| Naming a cargo | needs **≥ 2 independent ions** (listed or not); one weak ion or a ladder residual alone → report the formula, identity `unresolved`; absent expected cargo ions count against the call | `SKILL.md` Step 3 cargo rules (b)–(c) |
 | Oxygen on core or cargo | isobaric pairs (e.g. tetra-OH + Phe vs tri-OH + Tyr): a cargo ion carrying the extra O places it; otherwise state both | `SKILL.md` Step 2 |
 | Sulfur near-miss | best CHNO off by **0.016–0.021 Da** → try S + CH4↔O3 (+0.0186), S↔O2 (−0.0178), S + H2O↔C3N (−0.0204); accept S if ≤0.005 Da and ≤20 ppm; never accept a CHNO cargo with a systematic error | `stereochemistry_and_caveats.md` §2a |
 | Where is the S | precursor + cargo-retaining ions share the offset, cargo-free ions fit → S in cargo | `stereochemistry_and_caveats.md` §2a item 3 |

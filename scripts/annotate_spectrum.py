@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -50,6 +51,29 @@ import verdict as verdict_mod
 
 # Dust rules were characterised at NCE ~44-45; below this the dust is still read, with a caveat.
 LOW_COLLISION_ENERGY = 44.0
+
+_CORE_HIT_RE = re.compile(r"^C(\d+) - (Non|Mono|Di|Tri|Tetra|Penta)hydroxy$")
+_OH_WORDS = {"Non": 0, "Mono": 1, "Di": 2, "Tri": 3, "Tetra": 4, "Penta": 5}
+
+
+def _core_hint(core_hits, step0) -> list | None:
+    """What the core-class queries (C23/C24/C27 x n-hydroxy) or, failing them, the Step 0 core-loss
+    ladder say about the core: [{carbons, hydroxyls, source}], for dust_region.classify_precursor.
+    Alkylamine, aceto and bile-alcohol queries are not acid cores and give no hint."""
+    hints = []
+    for name in core_hits:
+        m = _CORE_HIT_RE.match(name)
+        if m:
+            hints.append({"carbons": int(m.group(1)), "hydroxyls": _OH_WORDS[m.group(2)],
+                          "source": f"core pair {name}"})
+    if not hints:
+        best = (step0.get("core_loss") or {}).get("best")
+        if best:
+            hints.append({"carbons": best["carbons"], "hydroxyls": best["hydroxyls"],
+                          "source": f"Step 0 core loss C{best['carbons']} {best['hydroxyls']} OH "
+                                    f"(residual {best['observed_mz']})"})
+    return hints or None
+
 
 def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
              rt_window_seconds: float = 10.0,
@@ -114,14 +138,15 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
         table_row = gnps2.quant.by_id(resolution.feature_id)
         if table_row is not None and table_row.best_ion:
             class_adduct, class_adduct_source = table_row.best_ion, "feature-table ion-identity annotation"
-    precursor_class = dust_region.classify_precursor(spectrum.precursor_mz, class_adduct)
+    # -- Step 0: ion-form and core neutral-loss screen (adduct-agnostic evidence) --
+    ms1 = ms1_context.nearest_ms1(ms1_spectra, spectrum.rt_seconds, spectrum.scan) if ms1_spectra else None
+    step0 = core_loss_screen.screen(spectrum, ms1, polarity)
+    precursor_class = dust_region.classify_precursor(spectrum.precursor_mz, class_adduct,
+                                                     core_hint=_core_hint(core_hits, step0))
     precursor_class.adduct_source = class_adduct_source
     outlier_actions = dust_region.apply_outlier_policy(dust, precursor_class, coeluting_features)
     pair_present = bool(core_hits)
     pair_gate = _pair_gate(core_hits, core_results)
-    # -- Step 0: ion-form and core neutral-loss screen (adduct-agnostic evidence) --
-    ms1 = ms1_context.nearest_ms1(ms1_spectra, spectrum.rt_seconds, spectrum.scan) if ms1_spectra else None
-    step0 = core_loss_screen.screen(spectrum, ms1, polarity)
     if polarity == "negative":
         verdict = verdict_mod.negative_mode_verdict(step0["bile_acid_evidence"])
     elif not dust.applicable:
@@ -372,7 +397,29 @@ def _render_verdict_sections(report: dict) -> list[str]:
                  + (f" — {precursor['reason']}" if precursor["reason"] else ""))
     for match in precursor["matches"][:4]:
         lines.append(f"  - {match['adduct']}: {match['core']}" + (f" + {match['cargo']}" if match["cargo"] else "")
-                     + f" (Δ {match['error_da']} Da)")
+                     + f" (Δ {match['error_da']} Da)"
+                     + (f"; same composition as free {match['free_acid_reading']}"
+                        if match.get("isobaric_with_free_acid") else "")
+                     + ("; core agrees with the hint" if match.get("core_agrees_with_hint") else ""))
+    if len(precursor["matches"]) > 4:
+        lines.append(f"  - … {len(precursor['matches']) - 4} more in prepass.json")
+    if precursor.get("core_hint"):
+        lines.append("- Core hint: " + "; ".join(
+            f"C{h.get('carbons') or '?'}, {h.get('hydroxyls') if h.get('hydroxyls') is not None else '?'} OH "
+            f"({h.get('source', '')})" for h in precursor["core_hint"]))
+    if precursor.get("residual_candidates"):
+        lines.append("- Residual = precursor − core, a cargo **not in** `references/bile_acid_deltas.tsv` "
+                     "(reason about it in Step 3; the table names cargos, it does not bound them):")
+        for cand in precursor["residual_candidates"][:6]:
+            formulas = ", ".join(f"{f['formula']} ({f['ppm']:+.1f} ppm)" for f in cand["formulas"][:3])
+            nearest = ", ".join(f"{n['cargo']} ({n['diff_da']:+.4f})" for n in cand["nearest_listed"])
+            extra = ""
+            if cand.get("listed_pairs"):
+                extra += "; two listed cargos: " + ", ".join(cand["listed_pairs"])
+            if cand.get("other_tables"):
+                extra += "; other tables: " + "; ".join(cand["other_tables"][:3])
+            lines.append(f"  - {cand['adduct']}: {cand['core']} + {cand['residual_da']} Da → {formulas}; "
+                         f"nearest listed: {nearest}{extra}")
     for action in dust["outlier_actions"]:
         lines.append(f"- Outlier m/z {action['mz']}: **{action['action'].replace('_', ' ')}** — {action['why']}")
 

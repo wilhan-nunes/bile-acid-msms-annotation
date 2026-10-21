@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Name a mass difference between two network nodes from every delta table the skill ships.
+"""Name a mass difference (two network nodes, or a cargo mass) from every delta table the skill ships.
 
     python3 delta_lookup.py 79.957 -14.016                    # look up deltas (Da)
     python3 delta_lookup.py 107.004 --tol 0.003 --max 8
     python3 delta_lookup.py --hypothesis SO3 --prepass OUT/prepass.json
     python3 delta_lookup.py --hypothesis glucuronidation --prepass OUT/prepass.json
 
-Used ONLY on the network path, when a graphml was supplied (SKILL.md, "Delta mass reference");
-the no-network workflow and Step 0 D (core_loss_screen.small_losses) do not call it.
+Mass lookup needs no graphml: Step 3 uses it on any report to name a cargo mass (precursor - core,
+a ladder residual, a cargo-retaining fragment), and dust_region.classify_precursor calls `lookup()`
+for its unlisted-cargo residuals. Hypothesis mode needs the graphml's analog table (SKILL.md, "Delta
+mass reference"). Step 0 D (core_loss_screen.small_losses) reads [NashDunn2024] directly.
 
 Sign: delta = query (unknown) minus the other node, the convention of [Bittremieux2023]
 (suspect minus library-annotated compound). Positive = the query is heavier.

@@ -255,10 +255,11 @@ def test_taurocholic_acid_is_conjugated_with_taurine():
 
 
 def test_isobaric_glycine_and_alanine_conjugates_are_both_listed():
-    """C24 + glycine and C23 + alanine have the same mass; neither may be silently chosen."""
+    """C24 + glycine and C23 + alanine have the same mass; neither may be silently chosen.
+    The TSV cargo list adds the same composition as C23(OH)2 + serine and C22(OH)2 + threonine."""
     result = dust_region.classify_precursor(466.3150, "[M+H]+")
     assert result.status == "conjugated"
-    assert {m["cargo"] for m in result.matches} == {"glycine", "alanine"}
+    assert {m["cargo"] for m in result.matches} == {"glycine", "alanine", "serine", "threonine"}
 
 
 def test_measured_adduct_is_used_not_guessed():
@@ -276,8 +277,88 @@ def test_free_versus_conjugated_disagreement_across_adducts_is_ambiguous():
     result = dust_region.classify_precursor(390.3003)
     assert result.status == "ambiguous"
     assert {("conjugated" if m["cargo"] else "unconjugated") for m in result.matches} == {"conjugated", "unconjugated"}
-    # and the same mass with a measured adduct is decided
-    assert dust_region.classify_precursor(390.3003, "[M+NH4]+").status == "unconjugated"
+    # a measured adduct removes the [M+H]+ glycine reading; what is left is a free C24 acid and the
+    # same composition read as a C/H/O (acetyl) cargo, which stays ambiguous and is flagged as such
+    measured = dust_region.classify_precursor(390.3003, "[M+NH4]+")
+    assert {m["adduct"] for m in measured.matches} == {"[M+NH4]+"}
+    assert measured.status == "ambiguous" and measured.isobaric_with_free_acid
+    assert all(m.get("isobaric_with_free_acid") for m in measured.matches if m["cargo"])
+
+
+TRIHYDROXY_C24 = {"carbons": 24, "hydroxyls": 3, "source": "core pair C24 - Trihydroxy"}
+UNLISTED_RESIDUAL = 185.1164    # C8H15N3O2: in no row of bile_acid_deltas.tsv
+
+
+def test_cargo_list_comes_from_the_delta_table():
+    assert len(dust_region.CARGO_DELTAS) >= 39
+    for name in ("taurine", "glycine", "sulfate", "glucuronide", "ornithine (low confidence)", "tyrosine",
+                 "hexosylation", "acetylation", "phosphorylation"):
+        assert name in dust_region.CARGO_DELTAS, name
+    assert dust_region.CARGO_TABLE["ornithine (low confidence)"]["low_confidence"]
+    assert abs(dust_region.CARGO_DELTAS["taurine"] - 107.00410) < 1e-4
+
+
+def test_tyrosine_conjugate_is_now_conjugated():
+    result = dust_region.classify_precursor(CHOLIC_MH + 163.0633, "[M+H]+")
+    assert result.status == "conjugated"
+    assert ("C24oic(OH)3", "tyrosine") in {(m["core"], m["cargo"]) for m in result.matches}
+    # the isobaric tetrahydroxy + phenylalanine reading is listed too (SKILL.md Step 2)
+    assert ("C24oic(OH)4", "phenylalanine") in {(m["core"], m["cargo"]) for m in result.matches}
+
+
+def test_unlisted_cargo_with_a_core_hint_is_conjugated_unlisted():
+    mz = CHOLIC_MH + UNLISTED_RESIDUAL
+    result = dust_region.classify_precursor(mz, "[M+H]+", core_hint=TRIHYDROXY_C24)
+    assert result.status == "conjugated_unlisted" and not result.matches
+    top = result.residual_candidates[0]
+    assert top["core"] == "C24oic(OH)3" and abs(top["residual_da"] - UNLISTED_RESIDUAL) < 0.002
+    assert "C8H15N3O2" in [f["formula"] for f in top["formulas"]]
+    assert all(abs(f["err_mda"]) <= 3 for c in result.residual_candidates for f in c["formulas"])
+    assert top["nearest_listed"] and "listed_pairs" in top
+    serialized = json.loads(json.dumps(result.to_dict()))
+    assert serialized["residual_candidates"] and serialized["core_hint"] == TRIHYDROXY_C24
+    assessment = dust_region.analyze_dust(_spectrum({**_ring_peaks(7), 155.6: 5e3}, precursor=mz))
+    actions = dust_region.apply_outlier_policy(assessment, result)
+    assert [a["action"] for a in actions] == ["candidate_cargo_ion"]
+    assert "not in references/bile_acid_deltas.tsv" in actions[0]["why"]
+
+
+def test_unlisted_cargo_without_a_hint_lists_residuals_but_stays_unknown():
+    mz = CHOLIC_MH + UNLISTED_RESIDUAL
+    result = dust_region.classify_precursor(mz, "[M+H]+")
+    assert result.status == "unknown"
+    assert any(c["core"] == "C24oic(OH)3" for c in result.residual_candidates)
+    assert {int(c["core"][1:3]) for c in result.residual_candidates} <= set(dust_region.NO_HINT_CORES)
+    assessment = dust_region.analyze_dust(_spectrum({**_ring_peaks(7), 155.6: 5e3}, precursor=mz))
+    assert [a["action"] for a in dust_region.apply_outlier_policy(assessment, result)] == ["unresolved"]
+
+
+def test_prepass_passes_the_core_pair_as_hint_and_shows_the_residuals():
+    mz = CHOLIC_MH + UNLISTED_RESIDUAL
+    spectrum = _spectrum({**_ring_peaks(8), 337.2526: 5e3, 319.2420: 3e3, 155.6: 2e3}, precursor=mz)
+    report = annotate_spectrum.annotate(spectrum, None, None)
+    pclass = report["dust_region"]["precursor_class"]
+    assert any(h["carbons"] == 24 and h["hydroxyls"] == 3 for h in pclass["core_hint"] or []), pclass["core_hint"]
+    assert pclass["residual_candidates"]
+    md = annotate_spectrum.render_markdown(report)
+    assert "not in** `references/bile_acid_deltas.tsv`" in md and "Core hint" in md
+
+
+def test_cho_cargo_matches_are_flagged_isobaric_and_never_silently_free():
+    hexose = dust_region.classify_precursor(CHOLIC_MH + 162.0528, "[M+H]+")
+    hex_match = [m for m in hexose.matches if m["cargo"] == "hexosylation"]
+    assert hex_match and hex_match[0]["isobaric_with_free_acid"] and hex_match[0]["free_acid_reading"]
+    assert hexose.isobaric_with_free_acid and hexose.status != "unconjugated"
+
+    acetyl = dust_region.classify_precursor(CHOLIC_MH + 42.0106, "[M+H]+")
+    assert acetyl.status == "ambiguous" and acetyl.isobaric_with_free_acid
+    assert ("C24oic(OH)3", "acetylation") in {(m["core"], m["cargo"]) for m in acetyl.matches}
+    assert any(m["cargo"] is None for m in acetyl.matches)
+    assert acetyl.preferred is None
+    # a trihydroxy C24 core pair favours the acetyl-cholic reading, recorded but not decided
+    hinted = dust_region.classify_precursor(CHOLIC_MH + 42.0106, "[M+H]+", core_hint=TRIHYDROXY_C24)
+    assert hinted.status == "ambiguous" and hinted.preferred == "conjugated"
+    assert any(m["cargo"] is None for m in hinted.matches)
 
 
 def test_outlier_excluded_as_leak_for_an_unconjugated_precursor():
