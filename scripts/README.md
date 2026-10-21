@@ -105,7 +105,7 @@ python annotate_spectrum.py --mgf feature.mgf --scan 122 \
 
 Join key (checked on one real GNPS2 job): graphml node id = quant `row ID` = library-hit `query_scan`. Adduct labels are normalised (`[M+NH3+H]1+` → `[M+NH4]+`).
 
-### Network analogs and delta lookup (graphml only)
+### Network analogs (graphml only) and delta lookup
 
 With `--graphml`, the pre-pass adds `gnps2.network.analogs` to `prepass.json` and a "Network
 analogs" section to `prepass.md` (`network_analogs.py`). It lists every node of the query's
@@ -143,7 +143,7 @@ when:
 - an `N` row no longer matches the graphml, which is read again (`--graphml` if it moved);
 - network prose carries a number that was not extracted.
 
-Without a graphml none of this runs, and Step 0 D is unchanged.
+Without a graphml the analog table and `--hypothesis` do not run, and Step 0 D is unchanged; `delta_lookup.py <mass>` works on any input (Step 3 uses it to name a cargo mass).
 
 ### Batch screen
 
@@ -207,7 +207,7 @@ Runs before any count/class/isomer call (rules: `references/dust_region_rules.md
 
 | Module | Does |
 |---|---|
-| `dust_region.py` | assigns C/H/N/O/S formulas to peaks in m/z 100–250 (¹³C peaks set aside first; odd-mass C/H/O ions = ring-derived; even-mass N/S ions = cargo-like; no-formula peaks = outliers); classifies the precursor free/conjugated by mass arithmetic; applies the leak-vs-cargo outlier policy; **sulfur near-miss helpers** (`swap_deltas`, `sulfur_near_miss`, `systematic_offset`, `s34_check` — `stereochemistry_and_caveats.md` §2a) |
+| `dust_region.py` | assigns C/H/N/O/S formulas to peaks in m/z 100–250 (¹³C peaks set aside first; odd-mass C/H/O ions = ring-derived; even-mass N/S ions = cargo-like; no-formula peaks = outliers); classifies the precursor free/conjugated by mass arithmetic against the cargo rows of `references/bile_acid_deltas.tsv` (a `core_hint` from the core pair / Step 0 ladder allows `conjugated_unlisted` with `residual_candidates` for a cargo not in it; C/H/O cargos are flagged `isobaric_with_free_acid`); applies the leak-vs-cargo outlier policy; **sulfur near-miss helpers** (`swap_deltas`, `sulfur_near_miss`, `systematic_offset`, `s34_check` — `stereochemistry_and_caveats.md` §2a) |
 | `adduct_context.py` | ammonium adduct among co-eluting ions: present / absent / ambiguous / not_assessable / not_applicable (negative mode), with mobile-phase caveat, plus `free_acid_candidates` (ruled_out / disfavoured / favoured / not_affected) for ranking candidate structures, `dust_region_rules.md` §5a; `ammonium_consistency()` compares the result with the annotation's acidic groups (flag / note for taurine / consistent), §5 item 5 |
 | `verdict.py` | the pair × dust decision matrix (`decide_verdict`) and the negative-mode / not-assessable gates |
 | `gnps2_io.py`, `gnps2_context.py` | parse the quant table, library hits, graphml; tie the spectrum to a feature; reconcile library hits against the verdict |

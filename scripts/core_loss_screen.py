@@ -13,7 +13,8 @@ sodiated, potassiated, dimers, negative mode or barely fragmented, and then the 
 is simply absent. This screen looks for bile-acid evidence that does not depend on the ion form:
 
   A. Ion forms. The neutral mass under every form in ms1_context (plus [M+H-2H2O]+), kept when
-     it fits a free bile acid or a known conjugate within 8 ppm, with companion ions (Na+ / K+
+     it fits a free bile acid or a listed conjugate (dust_region.CARGO_DELTAS, the cargo rows of
+     references/bile_acid_deltas.tsv) within 8 ppm, with companion ions (Na+ / K+
      in the MS2, the NH3 loss for [M+NH4]+, the monomer ion for a dimer) and MS1 corroboration.
      A dimer counts only when its monomer ion is seen. One form is chosen only when it is the
      single form that fits, or the fitting forms are separated by companions / MS1; otherwise
