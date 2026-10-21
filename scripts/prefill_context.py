@@ -293,7 +293,8 @@ def confirmatory_rows(prepass, cache, formula, published, notes) -> list:
                               f"(query targets {', '.join(f'{t:g}' for t, _, _, _ in ions)}, ±0.01 Da"
                               + (f", ≥{query_catalog.ADAPTED_PAIR_FLOOR_PCT:g}% each — floor adapted from the "
                                  f"published {query_catalog.PUBLISHED_PAIR_FLOOR_PCT:g}%"
-                                 + ("; <em>passes only under the adapted floor (relaxed gate, ≤ tentative)</em>"
+                                 + ("; <em>passes only under the adapted floor (relaxed gate): core call and "
+                                    "overall tier ≤ tentative; later steps graded on their own evidence</em>"
                                     if min(p for _, _, p, _ in ions) < query_catalog.PUBLISHED_PAIR_FLOOR_PCT else "")
                                  if name in query_catalog.PAIR_FLOOR_ADAPTED else "") + ")",
             "source": CORE_SOURCE + ("; floor 5 % → 1 % [Adaptation-2026-10-18]"
@@ -609,9 +610,13 @@ def build(prepass: dict, formula: dict, cache, image_src: str, caption: str, ski
         "annotation_statement_desc": TODO + " one-line description",
         "annotation_statement_name": TODO + " name, or the most specific defensible class",
         "annotation_statement_suffix": TODO + " qualifier (isomers / epimers still possible)",
-        "aspect_rows": TODO + " one {aspect, call, tier} per aspect; the bile-acid row may not exceed "
-                              f"max_tier '{prepass['bile_acid_verdict']['max_tier']}' (verdict "
-                              f"{prepass['bile_acid_verdict']['label']})",
+        "aspect_rows": TODO + " one {aspect, call, tier} per aspect; the bile-acid (core) row and the overall "
+                              f"tier may not exceed max_tier '{prepass['bile_acid_verdict']['max_tier']}' (verdict "
+                              f"{prepass['bile_acid_verdict']['label']})"
+                              + ("; relaxed-gate pass: that cap is the core call's only — the hydroxyl-count, "
+                                 "cargo, carbon-number and position rows are still filled, each graded on its "
+                                 "own evidence, and the analysis continues through Section 10"
+                                 if prepass["bile_acid_verdict"].get("cap_scope") == "core_call" else ""),
         "skeleton_note": TODO + " skeleton family from core_structure_reference.md, or delete this key",
         "confirmatory_evidence_rows": confirm,
         "exclusionary_evidence_rows": exclude,
@@ -626,7 +631,10 @@ def build(prepass: dict, formula: dict, cache, image_src: str, caption: str, ski
         **chromatography_section(meta, summary),
         "decision_tree": TODO + " root → branches (core identity & conjugate / hydroxylation position / "
                                 "alternatives ruled out) → leaves citing C/X/A ids",
-        "decision_tree_verdict": TODO + " {label, tier, detail}; tier = the Section 3 overall tier",
+        "decision_tree_verdict": TODO + " {label, tier, detail}; tier = the Section 3 overall tier"
+                                        + (" (≤ tentative: the relaxed-gate pass caps the core call and overall "
+                                           "tier; the branches below it are graded on their own evidence)"
+                                           if prepass["bile_acid_verdict"].get("cap_scope") == "core_call" else ""),
         "final_structures": TODO + " Section 10 (SKILL.md Step 11), required: one {name, smiles, tier, differs_by} "
                                    "per structure still in play, or one partial structure (unplaced, tentative_parts, "
                                    "not_resolved, assumed) when no compound can be named; [] only when there is no "

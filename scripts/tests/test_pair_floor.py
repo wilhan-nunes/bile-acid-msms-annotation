@@ -2,7 +2,8 @@
 """Tests for the [Adaptation-2026-10-18] core-pair floor (C24 pair queries: 5 % -> 1 %).
 
 The rule file keeps the published 5 %; query_catalog applies 1 % at load time. A pair between 1 %
-and 5 % passes but is a relaxed-gate pass, capped at `tentative`. Synthetic spectra validate the
+and 5 % passes but is a relaxed-gate pass: the core call and overall tier are capped at `tentative`
+(cap_scope "core_call") and every later step still runs. Synthetic spectra validate the
 plumbing, not the biology. Run with pytest or directly: `python3 tests/test_pair_floor.py`.
 """
 
@@ -61,7 +62,35 @@ def test_pair_between_one_and_five_percent_passes_but_is_capped():
     v = report["bile_acid_verdict"]
     assert "C24 - Trihydroxy" in v["core_class_hits"]
     assert v["pair_gate"] == "relaxed" and v["label"] == verdict_mod.BILE_ACID and v["max_tier"] == "tentative"
-    assert any("adapted 1 % floor" in n for n in report["unresolved"])
+    assert v["cap_scope"] == "core_call"
+    assert "core (bile-acid) call and the overall / verdict-box tier" in v["reason"]
+    assert "Steps 2-10" in v["reason"] and "graded on its own evidence" in v["reason"]
+    assert any("core call and overall tier only" in c for c in v["required_checks"])
+    note = next(n for n in report["unresolved"] if "adapted 1 % floor" in n)
+    assert "does not stop the analysis" in note and "each graded on its own evidence" in note
+
+
+def test_published_gate_pass_has_no_cap_scope():
+    assert annotate_spectrum.annotate(_spectrum(10.0))["bile_acid_verdict"]["cap_scope"] is None
+
+
+def test_relaxed_gate_pass_does_not_stop_later_steps():
+    report = annotate_spectrum.annotate(_spectrum(3.0))
+    assert report["classification"]["matched"], "the position tree still runs on a relaxed-gate pass"
+    assert report["classification"]["call"] == "Trihydroxy_stage2"
+    assert "core_loss" in report["core_loss_screen"] and "ion_forms" in report["core_loss_screen"]
+    assert report["dust_region"]["applicable"] and report["dust_region"]["ring_ion_count"] >= 7
+    md = annotate_spectrum.render_markdown(report)
+    assert "core-call confidence ceiling" in md and "Steps 2-10 continue" in md
+    assert "Pair gate: **relaxed**" in md
+
+
+def test_relaxed_pair_below_the_tree_floors_points_to_the_fallback():
+    report = annotate_spectrum.annotate(_spectrum(1.5))   # passes the 1 % core floor, not the 2 % stage1
+    assert report["bile_acid_verdict"]["pair_gate"] == "relaxed" and not report["classification"]["matched"]
+    note = next(n for n in report["unresolved"] if "No classification-tree path" in n)
+    assert "fingerprint / dust-ratio fallback" in note and "SKILL.md Step 5" in note
+    assert "no isomer bin can be assigned" not in note
 
 
 def test_pair_below_one_percent_does_not_pass():

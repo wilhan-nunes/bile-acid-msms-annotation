@@ -11,6 +11,9 @@ For an MGF entry, a peak-list file with no precursor label, and pasted peak-list
   * render_report.py writes a PDF once the TODO fields are filled (skipped only when this
     machine has no PDF engine at all).
 
+A relaxed-gate pair (3 % of base) also runs end to end to an HTML report with a Section 10 structure:
+the cap is on the core call only, and no later step is skipped.
+
 The mzML path is covered by test_fast_path.py. Synthetic spectra validate the plumbing, not the biology.
 """
 
@@ -208,6 +211,50 @@ def test_pdf_is_written_for_every_input():
         assert render_report.main(["--context", ctx_path, "--out", stem, "--pdf"]) == 0, name
         with open(stem + ".pdf", "rb") as h:
             assert h.read(5) == b"%PDF-", name
+
+
+TAURO_TRIHYDROXY_SKELETON = ("C[C@H](CCC(=O)NCCS(=O)(=O)O)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CCC4"
+                             "[C@@]3(CCCC4)C)C")
+
+
+def test_relaxed_gate_pair_reaches_a_rendered_report_with_a_final_structure():
+    """A pair at 3 % of base (adapted 1 % floor met, published 5 % not) runs the whole fast path:
+    the cap is on the core call only, and Section 10 still carries a (partial) structure."""
+    out = tempfile.mkdtemp(prefix="relaxed_gate_")
+    peaks = {mz: 6e3 + 300 * i for i, mz in enumerate(RING)}
+    peaks.update({337.2526: 3.0e3, 319.2420: 3.0e3, 126.0219: 4.0e4, 462.2673: 1.0e5})
+    pasted = f"PEPMASS={PRECURSOR}\npolarity: positive\n" + "".join(f"{m} {peaks[m]}\n" for m in sorted(peaks))
+    run = _fast_path(out, 5, "--peaks", pasted, "--scan", "5")
+    verdict = run["prepass"]["bile_acid_verdict"]
+    assert verdict["pair_gate"] == "relaxed" and verdict["max_tier"] == "tentative"
+    assert verdict["cap_scope"] == "core_call"
+    assert run["prepass"]["classification"]["matched"], "the position tree still runs"
+    assert "graded on its own evidence" in run["ctx"]["aspect_rows"]
+    assert "relaxed-gate pass caps the core call" in run["ctx"]["decision_tree_verdict"]
+
+    ctx = _fill(run["ctx"])
+    ctx["aspect_rows"] = [{"aspect": "Bile acid", "call": "Yes (relaxed-gate pair)", "tier": "tentative"},
+                          {"aspect": "Hydroxyl count", "call": "3", "tier": "tentative"},
+                          {"aspect": "Cargo", "call": "taurine", "tier": "tentative"}]
+    ctx["final_structures"] = [{
+        "name": "taurine conjugate of a trihydroxy C24 acid", "smiles": TAURO_TRIHYDROXY_SKELETON,
+        "tier": "tentative", "unplaced": [{"group": "OH", "count": 3}],
+        "not_resolved": ["ring positions of the three OH (relaxed-gate pair; tree stopped at stage2)"],
+        "assumed": ["conserved backbone stereochemistry"]}]
+    ctx.pop("final_structures_reason", None)
+    assert not prefill_context.find_todos(ctx), prefill_context.find_todos(ctx)
+    ctx_path = os.path.join(out, "ctx_filled.json")
+    with open(ctx_path, "w") as h:
+        json.dump(ctx, h)
+    _run("final_structures.py", "--context", ctx_path, "--cache", os.path.join(out, "context_5.json"),
+         "--no-pubchem")
+    stem = os.path.join(out, "report")
+    assert render_report.main(["--context", ctx_path, "--out", stem, "--no-embed-image", "--no-pubchem"]) == 0
+    with open(stem + ".html", encoding="utf-8") as h:
+        html = h.read()
+    section = html.split("10. Proposed Final Structures")[1]
+    assert "<svg" in section and "taurine conjugate of a trihydroxy C24 acid" in section
+    assert "partial structure" in section and "C26H45NO7S" in section
 
 
 if __name__ == "__main__":

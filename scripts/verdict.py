@@ -5,7 +5,9 @@ This is the one place that turns these facts into a call:
     pair_present  -- a core-class screening query fired (the dehydrated-core ion pair)
     dust_passes   -- >= min_ions odd-mass ring-derived ions in the dust window
     pair_relaxed  -- the pair passed only under the adapted 1 % floor, not the published 5 %
-                     ([Adaptation-2026-10-18]): a "relaxed gate" pass, capped at `tentative`
+                     ([Adaptation-2026-10-18]): a "relaxed gate" pass. The core call and the
+                     overall tier are capped at `tentative` (cap_scope "core_call"); Steps 2-10
+                     still run and each later claim is graded on its own evidence
     step0_hit     -- the Step 0 screen (core_loss_screen.py) found a core neutral loss or, in
                      negative mode, a cargo anion: bile-acid evidence that does not depend on the
                      ion form, capped at `tentative` [Benchmark201]
@@ -39,6 +41,10 @@ class Verdict:
     reason: str
     required_checks: list = field(default_factory=list)   # must be done before reporting
     message: Optional[str] = None   # verbatim wording for the report, when the rule fixes one
+    # What max_tier caps. None: the verdict's own ceiling, applied as cap_tier documents.
+    # "core_call": a relaxed-gate pass -- only the core (bile-acid) call and the overall /
+    # verdict-box tier; Steps 2-10 continue and are graded on their own evidence.
+    cap_scope: Optional[str] = None
 
     def to_dict(self) -> dict:
         return dict(self.__dict__)
@@ -57,16 +63,25 @@ def decide_verdict(pair_present: bool, dust_passes: bool, step0_hit: bool = Fals
         Step 0 core loss found    -> bile-acid-like from the core neutral loss; at most 'tentative'
         no core loss              -> NOT_CONSISTENT_MESSAGE; no structure proposed
 
-    A pair that passes only below the published 5 % floor (pair_relaxed) keeps its row but is
-    capped at 'tentative': the published FDR/FNR do not cover it.
+    A pair that passes only below the published 5 % floor (pair_relaxed) keeps its row; the core
+    call and the overall tier are capped at 'tentative' (the published FDR/FNR do not cover it),
+    and nothing else changes: the analysis continues through Steps 2-10 as after a published-floor
+    pass (cap_scope "core_call").
     """
     verdict = _decide(pair_present, dust_passes, step0_hit)
     if pair_present and pair_relaxed:
         verdict.max_tier = cap_tier("tentative", verdict)
+        verdict.cap_scope = "core_call"
         verdict.reason += ("; the pair passed only under the adapted 1 % floor (published floor 5 %), a "
-                           "relaxed-gate pass capped at 'tentative' [Adaptation-2026-10-18]")
+                           "relaxed-gate pass: the core (bile-acid) call and the overall / verdict-box tier "
+                           "are capped at 'tentative' [Adaptation-2026-10-18]. Nothing is skipped: Steps 2-10 "
+                           "(hydroxyl count, cargo, carbon number, position tree or fingerprint / dust-ratio "
+                           "fallback, Section 10 final structures) continue exactly as after a published-floor "
+                           "pass, each later claim graded on its own evidence")
         verdict.required_checks.append("state each pair ion's intensity and that the published 5 % floor "
-                                       "was not met; the published FDR does not apply")
+                                       "was not met; the published FDR does not apply to the core call "
+                                       "(the cap covers the core call and overall tier only; Steps 2-10 "
+                                       "continue)")
     return verdict
 
 
@@ -149,5 +164,10 @@ def not_assessable_verdict(reason: str) -> Verdict:
 
 
 def cap_tier(requested: str, verdict: Verdict) -> str:
-    """The tier a later step may report: never above what the verdict permits."""
+    """`requested`, lowered to the verdict's ceiling: never above `verdict.max_tier`.
+
+    Apply it to the calls the verdict governs. With cap_scope "core_call" (a relaxed-gate pass)
+    that is the core (bile-acid) call and the overall / verdict-box tier only; hydroxyl count,
+    cargo, carbon number and position calls are graded on their own evidence and their own
+    caps (SKILL.md Steps 2-10), not lowered by this function."""
     return TIERS[min(TIERS.index(requested), TIERS.index(verdict.max_tier))]

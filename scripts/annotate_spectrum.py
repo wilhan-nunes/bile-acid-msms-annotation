@@ -170,7 +170,8 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
         "classification": classification.to_dict(),
         "unresolved": _unresolved(spectrum, core_hits, classification, ion_form,
                                   verdict=verdict, dust=dust, ammonium=ammonium,
-                                  outlier_actions=outlier_actions, gnps2_ctx=gnps2_ctx),
+                                  outlier_actions=outlier_actions, gnps2_ctx=gnps2_ctx,
+                                  pair_gate=pair_gate, core_results=core_results),
     }
     return report
 
@@ -191,8 +192,23 @@ def _pair_gate(core_hits, core_results) -> str | None:
     return "relaxed"
 
 
+def _min_pair_pct(core_hits, core_results) -> float | None:
+    """Weakest pair-ion intensity (% of base) of the strongest core hit, or None."""
+    best = None
+    for name in core_hits or []:
+        result = (core_results or {}).get(name)
+        if result is None:
+            continue
+        pcts = [c["matched_intensity_percent"] for c in result.to_dict()["conditions"]
+                if c["kind"] != "MS2PREC" and c["matched_mz"] and c["matched_intensity_percent"] is not None]
+        if pcts and (best is None or min(pcts) > best):
+            best = min(pcts)
+    return best
+
+
 def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dust=None,
-                ammonium=None, outlier_actions=None, gnps2_ctx=None) -> list[str]:
+                ammonium=None, outlier_actions=None, gnps2_ctx=None, pair_gate=None,
+                core_results=None) -> list[str]:
     """Everything this deterministic pass could NOT establish, stated plainly."""
     notes: list[str] = []
     label = verdict.label if verdict is not None else None
@@ -227,7 +243,23 @@ def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dus
         )
 
     if not classification.matched:
-        notes.append("No classification-tree path was satisfied; no isomer bin can be assigned.")
+        weakest = _min_pair_pct(core_hits, core_results)
+        if core_hits and (pair_gate == "relaxed"
+                          or (weakest is not None and weakest < query_catalog.PUBLISHED_PAIR_FLOOR_PCT)):
+            notes.append(
+                "No classification-tree path was satisfied, so no MassQL isomer bin is assigned: the pair "
+                + (f"(weakest ion {weakest:.2g} % of base) " if weakest is not None else "")
+                + "sits below the tree's own floors (stage1 queries need >= 2 %, Dihydroxy_stage2 >= 5 %). "
+                "This does not end the position step: continue with the fingerprint / dust-ratio fallback "
+                "(SKILL.md Step 5, fragment_pattern_fingerprints.md, hydroxylation_position_rules.md §A), "
+                "graded on its own evidence (never above tentative), then Steps 6-10."
+            )
+        else:
+            notes.append("No classification-tree path was satisfied; no isomer bin can be assigned."
+                         + (" Still try the fingerprint / dust-ratio fallback for the position (SKILL.md "
+                            "Step 5), never above tentative."
+                            if label in (verdict_mod.BILE_ACID, verdict_mod.BILE_ACID_LIKE_DUST_ONLY,
+                                         verdict_mod.BILE_ACID_LIKE_STEP0) else ""))
     else:
         for match in classification.matched:
             if not match.is_leaf:
@@ -281,10 +313,13 @@ def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dus
                 "not lower a tier (stereochemistry_and_caveats.md §4)."
             )
 
-    if verdict is not None and core_hits and "adapted 1 % floor" in verdict.reason:
+    if verdict is not None and core_hits and pair_gate == "relaxed":
         notes.append("The diagnostic pair passed only under the adapted 1 % floor; the published floor is "
-                     "5 % ([Adaptation-2026-10-18]). Relaxed-gate pass: tentative at most, and the published "
-                     "FDR/FNR do not apply.")
+                     "5 % ([Adaptation-2026-10-18]). Relaxed-gate pass: the core (bile-acid) call and the "
+                     "overall tier are tentative at most, and the published FDR/FNR do not apply to them. "
+                     "This does not stop the analysis: hydroxyl count, cargo, carbon number, position "
+                     "(tree or fallback) and the Section 10 final structures continue as after a "
+                     "published-floor pass, each graded on its own evidence.")
     if verdict is not None and label == verdict_mod.UNRESOLVED:
         notes.append("Bile-acid consistency verdict: unresolved -- " + verdict.reason
                      + (". " + verdict.message if verdict.message else "."))
@@ -333,14 +368,19 @@ def _render_verdict_sections(report: dict) -> list[str]:
     lines: list[str] = []
     verdict = report["bile_acid_verdict"]
     lines.append("\n## Bile-acid consistency\n")
-    lines.append(f"- Verdict: **{verdict['label']}**  |  confidence ceiling: **{verdict['max_tier']}**")
+    scope = (" (core call and overall tier only; Steps 2-10 continue, graded on their own evidence)"
+             if verdict.get("cap_scope") == "core_call" else "")
+    lines.append(f"- Verdict: **{verdict['label']}**  |  core-call confidence ceiling: "
+                 f"**{verdict['max_tier']}**{scope}")
+    if verdict.get("pair_gate"):
+        lines.append(f"- Pair gate: **{verdict['pair_gate']}**")
     lines.append(f"- Diagnostic pair present: {verdict['diagnostic_pair_present']}  |  "
                  f"dust passes: {verdict['dust_passes']}")
     lines.append(f"- Reason: {verdict['reason']}")
     if verdict.get("message"):
         lines.append(f"- **{verdict['message']}**")
     for check in verdict.get("required_checks") or []:
-        lines.append(f"- Required before reporting: {check}")
+        lines.append(f"- Required before reporting the core call: {check}")
 
     dust = report["dust_region"]
     lines.append("\n## Dust region\n")
