@@ -72,12 +72,14 @@ for suite in test_all.py test_report.py test_dust_gnps2.py test_quotes.py test_f
 done
 
 # Papers/ and the prompt/notes files are source material, not read at runtime; temp/ and
-# test_reports/ are local scratch (both gitignored).
+# test_reports/ are local scratch (both gitignored). .claude/ holds local Claude Code settings
+# and agent worktrees; session-exports/ holds local session transcripts.
 rm -f "$OUT"
 ( cd "$SKILLS_PARENT" && zip -r -q "$OUT" "$SKILL_NAME" \
     -x "*/.git/*" "*/__pycache__/*" "*.pyc" "*/.DS_Store" "*.zip" "*.skill" \
        "$SKILL_NAME/Papers/*" "$SKILL_NAME/prompt_for_*.md" "$SKILL_NAME/references_update.txt" \
-       "$SKILL_NAME/temp/*" "$SKILL_NAME/test_reports/*" )
+       "$SKILL_NAME/temp/*" "$SKILL_NAME/test_reports/*" \
+       "$SKILL_NAME/.claude/*" "$SKILL_NAME/session-exports/*" )
 
 echo "Wrote $OUT"
 unzip -l "$OUT" | tail -1
