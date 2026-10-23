@@ -5,6 +5,21 @@ minor revisions as `vN.M`).
 Each entry records the rule change, the expert reasoning behind it, the report that
 prompted it, and the files touched.
 
+## v5.6 — 2026-10-23 (drug and xenobiotic cargos as a reasoning step)
+
+- **Step 3 now asks whether an unlisted cargo could be a drug.** For any cargo mass the
+  `bile_acid_deltas.tsv` rows do not explain, the agent reasons about a drug or xenobiotic joined
+  to the bile acid: drug neutral = residual + H2O; C-24 amide (amine drug), C-24 ester (hydroxyl
+  drug) or ring-hydroxyl ester (carboxylic-acid drug), with or without a spacer; triggers (residual
+  ≥ ~150 Da, high RDBE, a fit only with F/Cl/Br/P, which are added by hand with the MS1 Cl/Br A+2
+  check); drug metabolites; drug-derived product ions; and a covalent-vs-cluster check
+  (BA + D − H2O versus [BA + D + H]+). Rules (b) and (c) apply unchanged: a drug is named only with
+  ≥ 2 independent ions, library names and assumed dosing are never evidence, and without dosing
+  context the call is `tentative` at most ("formula consistent with a <drug> conjugate").
+- **"When to ask the user":** missing dosing information is not a reason to ask; it goes to
+  Section 6 as what would settle the call.
+- Reasoning only: no script, table or template change. Files: `SKILL.md`.
+
 ## v5.5 — 2026-10-21 (a relaxed gate never stops the analysis; open-ended cargo reasoning)
 
 The v5 TODOs 3 and 4. Both rules existed in part; the code and the wording still let the agent stop
