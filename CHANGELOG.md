@@ -5,6 +5,18 @@ minor revisions as `vN.M`).
 Each entry records the rule change, the expert reasoning behind it, the report that
 prompted it, and the files touched.
 
+## v5.7 — 2026-10-27 (C24 alkamine observation and nomenclature)
+
+- **Step 4 adds an expert-supplied observation:** when the higher-m/z C24 alkamine-pair ion
+  (359.2945 for monohydroxy, 357.2788 for dihydroxy, 355.2632 for trihydroxy, etc.)
+  is very intense, often the base peak, a C24 alkamine conjugate is highly probable.
+  The matching partner ion, precursor formula and cargo evidence still need checking;
+  free bile acids can share some of these ions. This observation has no measured
+  false-discovery rate.
+- **Nomenclature:** `alkamine` replaces `alkylamine` in the skill text, reference
+  documentation and five core-screen query labels. The MassQL query strings are unchanged.
+  Files: `SKILL.md`, `CHANGELOG.md`, relevant `references/` and `scripts/` files.
+
 ## v5.6 — 2026-10-23 (drug and xenobiotic cargos as a reasoning step)
 
 - **Step 3 now asks whether an unlisted cargo could be a drug.** For any cargo mass the
@@ -318,7 +330,7 @@ and its "copy of the original skill" paragraph were not taken.
   `bile_acid_verdict.pair_gate` (`published` / `relaxed`); a relaxed-only pass is capped at
   `tentative`, and prefill's core row names the adapted floor. On the 323 library spectra: 4 verdicts
   changed (dust-only → bile acid, tentative) and 10 cholic-acid [M+NH4]+ spectra gained the C24
-  trihydroxy hit next to the C24-alkylamine one. Tests: `scripts/tests/test_pair_floor.py` (6).
+  trihydroxy hit next to the C24-alkamine one. Tests: `scripts/tests/test_pair_floor.py` (6).
 - **PDF engine order.** `render_report.py` now prefers Playwright's `chrome-headless-shell` over the
   full Chromium. In sandboxed shells the full build starts but never writes the PDF, so each render
   waited the 120 s timeout plus 60 s for the overflow check before falling back to WeasyPrint (and

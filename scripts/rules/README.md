@@ -6,7 +6,7 @@ These two files **are** the rules the skill executes. There is no other copy;
 | File | Loaded by | Contents |
 |---|---|---|
 | `massql_queries.yaml` | `load_isomer_queries()` | 25 stage1 / stage2 / isomer-discriminating queries (C24 mono/di/trihydroxy) |
-| `BA track sheet - PostMN MassQL table.tsv` | `load_core_screen_queries()` | 25 core-class screening queries (C23/C24/C27/aceto/C24-alkylamine/C28-alcohol) |
+| `BA track sheet - PostMN MassQL table.tsv` | `load_core_screen_queries()` | 25 core-class screening queries (C23/C24/C27/aceto/C24-alkamine/C28-alcohol) |
 
 Edit them here to change the skill's behaviour — no code change is needed. The
 classification hierarchy lives one level up in `../bile_acid_tree.yaml`; every

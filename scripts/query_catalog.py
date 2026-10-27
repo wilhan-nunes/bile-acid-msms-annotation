@@ -80,7 +80,7 @@ def load_isomer_queries(path: Optional[str] = None) -> dict[str, str]:
 def load_core_screen_queries(path: Optional[str] = None, published: bool = False) -> dict[str, str]:
     """Core-carbon/hydroxylation-class screening queries from the track sheet.
 
-    These are the broad screen (C23/C24/C27/aceto/C24-alkylamine/C28-alcohol)
+    These are the broad screen (C23/C24/C27/aceto/C24-alkamine/C28-alcohol)
     used to decide whether a scan is worth full isomer interrogation at all.
     The C24 pair queries are returned with the [Adaptation-2026-10-18] 1 % floor;
     `published=True` returns the table exactly as written.

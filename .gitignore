@@ -29,6 +29,7 @@ htmlcov/
 test_reports/
 Papers/
 temp/
+session-exports/
 
 # ---------------------------------------------------------------------------
 # massql / mass-spec working files

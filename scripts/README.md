@@ -25,7 +25,7 @@ copy anywhere:
 | Source | Loaded by | Contents |
 |---|---|---|
 | `scripts/rules/massql_queries.yaml` | `query_catalog.load_isomer_queries()` | 25 stage1 / stage2 / isomer-discriminating queries (C24 mono/di/trihydroxy) |
-| `scripts/rules/BA track sheet - PostMN MassQL table.tsv` | `query_catalog.load_core_screen_queries()` | 25 core-class screening queries (C23/C24/C27/aceto/C24-alkylamine/C28-alcohol) |
+| `scripts/rules/BA track sheet - PostMN MassQL table.tsv` | `query_catalog.load_core_screen_queries()` | 25 core-class screening queries (C23/C24/C27/aceto/C24-alkamine/C28-alcohol) |
 | `scripts/bile_acid_tree.yaml` | `query_catalog.load_tree()` | the classification hierarchy |
 
 Paths resolve relative to the scripts directory, so the CLIs run from any

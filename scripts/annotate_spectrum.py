@@ -59,7 +59,7 @@ _OH_WORDS = {"Non": 0, "Mono": 1, "Di": 2, "Tri": 3, "Tetra": 4, "Penta": 5}
 def _core_hint(core_hits, step0) -> list | None:
     """What the core-class queries (C23/C24/C27 x n-hydroxy) or, failing them, the Step 0 core-loss
     ladder say about the core: [{carbons, hydroxyls, source}], for dust_region.classify_precursor.
-    Alkylamine, aceto and bile-alcohol queries are not acid cores and give no hint."""
+    Alkamine, aceto and bile-alcohol queries are not acid cores and give no hint."""
     hints = []
     for name in core_hits:
         m = _CORE_HIT_RE.match(name)

@@ -1,5 +1,5 @@
 ---
-name: bile-acid-msms-annotation-v5.6
+name: bile-acid-msms-annotation-v5.7
 description: "Annotate a query MS2/MS-MS spectrum (mzML or MGF plus a scan number, a TSV of m/z + intensity, or pasted m/z/intensity pairs) suspected to be a bile acid or bile alcohol, optionally with GNPS2 context: a molecular-network graphml, library matches, and a feature (quant) table with peak areas. Library matches are hypotheses, never ground truth. Identifies hydroxylation count, conjugate/cargo type, core carbon number, and (where evidence supports it) hydroxylation position and isomer identity, using diagnostic fragment ions and ratios from peer-reviewed literature, a specialist's lab notebook, and interview transcripts. Checks the dust region (m/z 100-250) and screens sodiated, potassiated, dimer and negative-mode ions for a core neutral loss before concluding a spectrum is not a bile acid. Every claim is cited and graded by confidence; reports \"cannot determine\" rather than guessing. Use whenever the user provides bile-acid-suspected MS2 peak data and asks for structural annotation/identification."
 ---
 
@@ -220,7 +220,7 @@ steps 1, 2, 4 and 5 — do not re-derive these by hand):
 - **ammonium adduct among co-eluting ions** (`ammonium_adduct`): present / absent / ambiguous / not assessable / not applicable — and whether an absence is informative
 - **GNPS2 context** (`gnps2`, only when supplied): how the spectrum was tied to a feature, quant summary and co-eluting features, network neighbours, and library hits reconciled against the verdict
 - bile-acid core check and hydroxylation count (core-class screening queries)
-- core carbon class (C23 / C24 / C27 / aceto / C24-alkylamine / C28-alcohol)
+- core carbon class (C23 / C24 / C27 / aceto / C24-alkamine / C28-alcohol)
 - hydroxylation/ketone position to the extent the published tree reaches, with the evidence
   ions, mass errors, intensities and observed-vs-required ratios for every rule that fired
 - **ion form** — charge from the MS1 isotope spacing and adduct from corroborating ions in
