@@ -15,6 +15,7 @@ from typing import Optional
 import numpy as np
 
 import gnps2_io
+import network_analogs
 import verdict as verdict_mod
 from spectrum_io import Spectrum
 
@@ -50,7 +51,8 @@ def _reconcile(verdict_label: str, name_claims_bile_acid: Optional[bool]) -> tup
     """(outcome, plain-language meaning) for one library hit against the skill's verdict."""
     if name_claims_bile_acid is None:
         return "no_library_name", "the library hit carries no compound name"
-    skill_bile_acid = verdict_label in (verdict_mod.BILE_ACID, verdict_mod.BILE_ACID_LIKE_DUST_ONLY)
+    skill_bile_acid = verdict_label in (verdict_mod.BILE_ACID, verdict_mod.BILE_ACID_LIKE_DUST_ONLY,
+                                        verdict_mod.BILE_ACID_LIKE_STEP0)
     if verdict_label == verdict_mod.UNRESOLVED:
         return "cannot_reconcile", ("the skill's own verdict is unresolved, so there is nothing to agree or "
                                     "disagree with")
@@ -75,7 +77,8 @@ def build_gnps2_context(inputs: GNPS2Inputs, spectrum: Spectrum, verdict: verdic
                         mgf_scan: Optional[int] = None,
                         mz_tol: float = 0.01, rt_tol_min: float = 0.1,
                         coelution_rt_tol_min: float = 0.05,
-                        resolution: Optional[gnps2_io.FeatureResolution] = None) -> dict:
+                        resolution: Optional[gnps2_io.FeatureResolution] = None,
+                        query_ion_form: Optional[str] = None) -> dict:
     """Report-ready dict. Sections are omitted (not faked) when their input was not supplied."""
     if not inputs.any:
         return {"supplied": False}
@@ -126,19 +129,31 @@ def build_gnps2_context(inputs: GNPS2Inputs, spectrum: Spectrum, verdict: verdic
     if inputs.network is not None:
         node = inputs.network.node(fid)
         if node is None:
-            out["network"] = {"available": False, "reason": f"node {fid} is not in the network"}
+            out["network"] = {"available": False, "reason": f"node {fid} is not in the network",
+                              "source": inputs.network.source, "fields_used": inputs.network.fields_used}
         else:
-            neighbours = inputs.network.neighbors(fid)
+            # Every delta below is computed from the graphml's node m/z (network_analogs.py);
+            # the edge's stored value is kept only as `mass_difference_attr`.
+            neighbours = inputs.network.neighbors(node.node_id)
+            analogs = network_analogs.build_analogs(inputs.network, node.node_id,
+                                                    query_ion_form or ion_form_adduct)
+            listed = []
+            for n, e in neighbours:
+                d = inputs.network.signed_delta(node.node_id, e)
+                listed.append({"node_id": n.node_id, "cosine": e.cosine, "delta": d["delta"],
+                               "delta_sign": d["sign"], "mass_difference_attr": e.mass_difference,
+                               "mz": n.mz, "library_name": n.library_name})
             out["network"] = {
                 "available": True,
+                "source": inputs.network.source,
+                "fields_used": inputs.network.fields_used,
+                "mass_data": inputs.network.mass_data,
                 "node": node.to_dict(),
-                "component_size": inputs.network.component_size(fid),
+                "component_size": inputs.network.component_size(node.node_id),
                 "edges_filtered_to_focus": inputs.network.edges_filtered,
-                "neighbours": [
-                    {"node_id": n.node_id, "cosine": e.cosine, "mass_difference": e.mass_difference,
-                     "mz": n.mz, "library_name": n.library_name}
-                    for n, e in neighbours[:8]],
+                "neighbours": listed,
                 "n_neighbours": len(neighbours),
+                "analogs": analogs,
                 "note": "a neighbour's library name is a hypothesis about relatedness, not an annotation of this node",
             }
 

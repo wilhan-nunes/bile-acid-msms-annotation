@@ -5,5 +5,7 @@ pyyaml
 numpy
 pandas
 jinja2
+matplotlib
+rdkit          # Section 10 structure drawings (final_structures.py)
 # PDF reports: headless Google Chrome/Chromium is used when installed (set BILE_ACID_CHROME to point at it).
 # Otherwise install WeasyPrint as the fallback engine:  pip install weasyprint

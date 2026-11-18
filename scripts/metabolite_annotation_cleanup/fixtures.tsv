@@ -1,0 +1,116 @@
+rule	raw	expected
+PRE_junk	229 TMAP based onhttps://pubs.acs.org/doi/abs/10.1021/acs.analchem.1c04378	NA
+PRE_quotes	"""""N,N-Dimethyldodecylamine N-oxide"""""	N,N-Dimethyldodecylamine N-oxide
+PRE_quotes	"""""PYRIDINE-2,3-DICARBOXYLIC ACID"""""	PYRIDINE-2,3-DICARBOXYLIC ACID
+PRE_quotes	"""""(3R)-3-((3R,5S,7R,9S,10S,12S,13R,14S,17R)-3,7,12-trihydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl)butanoic acid"""""	(3R)-3-((3R,5S,7R,9S,10S,12S,13R,14S,17R)-3,7,12-trihydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl)butanoic acid
+PRE_quotes	"""""2-6-Dimethylaniline; 2,6-Xylidine_CE30"""""	2-6-Dimethylaniline
+PRE_quotes	"""""ECDYSONE, BETA"""""	ECDYSONE, BETA
+PRE_quotes	"""""1,5,6,7-TETRAHYDRO-4H-INDOL-4-ONE"""""	1,5,6,7-TETRAHYDRO-4H-INDOL-4-ONE
+PRE_quotes	"""""(2S,3S,4S,5R,6R)-6-(((3R,5R,7R,8R,9S,10S,12S,13R,14S,17R)-17-((R)-4-carboxybutan-2-yl)-7,12-dihydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-3-yl)oxy)-3,4,5-trihydroxytetrahydro-2H-pyran-2-carboxylic acid"""""	(2S,3S,4S,5R,6R)-6-(((3R,5R,7R,8R,9S,10S,12S,13R,14S,17R)-17-((R)-4-carboxybutan-2-yl)-7,12-dihydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-3-yl)oxy)-3,4,5-trihydroxytetrahydro-2H-pyran-2-carboxylic acid
+R1_putative_expl	"""""Candidate Carnitine (delta mass 110.0725; sirius atomic difference: 7C, 10H, 1O; buddy atomic difference: 7C, 10H, 1O; literature atomic difference: 7C, 10H, 1O; putative explanation: CAR C7:1)"""""	CAR C7:1
+R1_putative_expl	"""""Candidate Carnitine (delta mass 150.1037; sirius atomic difference: 10C, 14H, 1O; buddy atomic difference: 10C, 14H, 1O; literature atomic difference: 10C, 14H, 1O; putative explanation: CAR C10:2)"""""	CAR C10:2
+R1_putative_expl	"""""Candidate Carnitine (delta mass 122.0723; sirius atomic difference: 8C, 10H, 1O; buddy atomic difference: 8C, 10H, 1O; literature atomic difference: 8C, 10H, 1O; putative explanation: CAR C8:2)"""""	CAR C8:2
+R1_putative_expl	"""""Candidate Carnitine (delta mass 180.1148; buddy atomic difference: 11C, 16H, 2O; literature atomic difference: 11C, 16H, 2O; putative explanation: CAR C11:2;O)"""""	CAR C11:2;O
+R1_putative_expl	"""""Candidate Carnitine (delta mass 70.0424; sirius atomic difference: 4C, 6H, 1O; buddy atomic difference: 4C, 6H, 1O; literature atomic difference: 4C, 6H, 1O; putative explanation: CAR C4:0)"""""	CAR C4:0
+R1_putative_expl	"""""Candidate Carnitine (delta mass 152.12; sirius atomic difference: 10C, 16H, 1O; buddy atomic difference: 10C, 16H, 1O; literature atomic difference: 10C, 16H, 1O; putative explanation: CAR C10:1)"""""	CAR C10:1
+R1_putative_expl	"""""Candidate Carnitine (delta mass 152.1201; sirius atomic difference: 10C, 16H, 1O; buddy atomic difference: 10C, 16H, 1O; literature atomic difference: 10C, 16H, 1O; putative explanation: CAR C10:1)"""""	CAR C10:1
+R10_semicolon_CE	Paracetamol; Acetaminophen_CE15	Paracetamol
+R10_semicolon_CE	Paracetamol; Acetaminophen_CE30	Paracetamol
+R11_adduct	cinchonine [CCS=171.91067504882812]	cinchonine
+R11_adduct	fexofenadine [CCS=227.7586212158203]	fexofenadine
+R11_adduct	3-hydroxylauroyl alanine [M+H]+	3-hydroxylauroyl alanine
+R11_adduct	PC(18:2/0:0); [M+H]+ C26H51N1O7P1	PC(18:2/0:0)
+R11_adduct	3-hydroxydecanoyl glutamine [M+H]+	3-hydroxydecanoyl glutamine
+R11_adduct	3(p-tolyl)propionic-acid_6-heptynoic-acid_L-asparagine [CCS=194.7860870361328]	3(p-tolyl)propionic-acid_6-heptynoic-acid_L-asparagine
+R11_adduct	3-hydroxynonanoyl glutamine [M+H]+	3-hydroxynonanoyl glutamine
+R13_cas	29741-09-1	29741-09-1
+R13_cas	5654-86-4	5654-86-4
+R13_cas	102-60-3	102-60-3
+R13_cas	186534-01-0	186534-01-0
+R13_cas	2140-67-2	2140-67-2
+R13_cas	1558305-52-4	1558305-52-4
+R13_cas	20320-43-8	20320-43-8
+R14_putative_cmpd	Putative Lys-C9:1	Putative Lys-C9:1
+R14_putative_cmpd	Putative Lys-C7:1	Putative Lys-C7:1
+R14_putative_cmpd	Putative Lys-C6:1	Putative Lys-C6:1
+R14_putative_cmpd	Putative Lys-C10:1	Putative Lys-C10:1
+R14_putative_cmpd	Putative Lys-C8:1 + O (hydroxylated tatty acid)	Putative Lys-C8:1 + O (hydroxylated tatty acid)
+R2_candidate	Candidate Glutamine-C8:1 (delta mass:124.0887)	Candidate Glutamine-C8:1 (Δm = 124.0887 Da)
+R2_candidate	Candidate Spermidine-C2:0 (delta mass:42.0107)	Candidate Spermidine-C2:0 (Δm = 42.0107 Da)
+R2_candidate	"""""Candidate Carnitine (delta mass 181.1103; sirius atomic difference: 10C, 15H, 1N, 2O; buddy atomic difference: 10C, 15H, 1N, 2O; literature atomic difference: 10C, 15H, 1N, 2O)"""""	Candidate Carnitine (Δm = 181.1103 Da)
+R2_candidate	"""""Candidate Carnitine (delta mass 98.0911; sirius atomic difference: 6C, 14H, -1O, 1Si)"""""	Candidate Carnitine (Δm = 98.0911 Da)
+R2_candidate	Candidate Glutamine-C6:1 (delta mass:96.0576)	Candidate Glutamine-C6:1 (Δm = 96.0576 Da)
+R2_candidate	Candidate GABA-C6:0 (delta mass:98.073)	Candidate GABA-C6:0 (Δm = 98.073 Da)
+R2_candidate	"""""Candidate Carnitine (delta mass 124.0983; sirius atomic difference: 7C, 12H, 2N)"""""	Candidate Carnitine (Δm = 124.0983 Da)
+R3_conjugate	Conjugate of 3-Hydroxy-2-methylbenzoic acid (delta mass: 18.0104 Da; putative annotation: N/A; putative formula: N/A)	3-Hydroxy-2-methylbenzoic acid_conjugated (Δm = 18.0104 Da)
+R3_conjugate	Conjugate of 1,2,3,4-Tetrahydroisoquinoline-6-carboxylic acid (delta mass: 23.9999 Da; putative annotation: N/A; putative formula: C2)	1,2,3,4-Tetrahydroisoquinoline-6-carboxylic acid_conjugated (Δm = 23.9999 Da)
+R3_conjugate	Conjugate of 10-HYDROXYDECANOIC ACID (delta mass: 41.9932 Da; putative annotation: N/A; putative formula: C2H2O-1S)	10-HYDROXYDECANOIC ACID_conjugated (Δm = 41.9932 Da)
+R3_conjugate	Conjugate of Piperic acid (delta mass: 71.037 Da; putative annotation: N/A; putative formula: C3H5NO)	Piperic acid_conjugated (Δm = 71.037 Da)
+R3_conjugate	Conjugate of Massbank:RP018202 Homovanillic acid|2-(4-hydroxy-3-methoxyphenyl)acetic acid (delta mass: 94.0789 Da; putative annotation: N/A; putative formula: C7H10)	Homovanillic acid_conjugated (Δm = 94.0789 Da)
+R3_conjugate	Conjugate of Piperic acid (delta mass: 85.0527 Da; putative annotation: N/A; putative formula: C4H7NO)	Piperic acid_conjugated (Δm = 85.0527 Da)
+R3_conjugate	Conjugate of (R)-Butyrylcarnitine (delta mass: 68.0617 Da; putative annotation: N/A; putative formula: C5H8)	(R)-Butyrylcarnitine_conjugated (Δm = 68.0617 Da)
+R4_spectral_match	Spectral Match to N-Acetyl-D-glucosamine from NIST14	N-Acetyl-D-glucosamine
+R4_spectral_match	Spectral Match to Abrine from NIST14	Abrine
+R4_spectral_match	Spectral Match to (-)-Isolongifolol from NIST14	(-)-Isolongifolol
+R4_spectral_match	Spectral Match to Bergaptol from NIST14	Bergaptol
+R4_spectral_match	Spectral Match to L-Kynurenine from NIST14	L-Kynurenine
+R4_spectral_match	Spectral Match to Minoxidil from NIST14	Minoxidil
+R4_spectral_match	Spectral Match to Phenol, 4-(2-aminoethyl)- from NIST14	Phenol, 4-(2-aminoethyl)-
+R5_massbank	MassbankEU:SM818403 Cotinine|1-methyl-5-pyridin-3-ylpyrrolidin-2-one	Cotinine
+R5_massbank	MassbankEU:SM817401 Benzylidenacetone|4-Phenyl-but-3-en-2-one|4-phenylbut-3-en-2-one	Benzylidenacetone
+R5_massbank	Massbank:EA285710 Levamisole|(6S)-6-phenyl-2,3,5,6-tetrahydroimidazo[2,1-b][1,3]thiazole	Levamisole
+R5_massbank	Massbank:LU071403 N-[3-(Dimethylamino)propyl]dodecanamide	N-[3-(Dimethylamino)propyl]dodecanamide
+R5_massbank	Massbank:RP015902 alpha-Hydroxyhippuric acid|2-benzamido-2-hydroxyacetic acid	alpha-Hydroxyhippuric acid
+R5_massbank	MassbankEU:SM859701 Desloratadine|8-chloro-11-piperidin-4-ylidene-5,6-dihydrobenzo[1,2]cyclohepta[2,4-b]pyridine	Desloratadine
+R5_massbank	Massbank:RP031103 N2_N2-Dimethylguanosine|N,N-Dimethylguanosine|9-[(2R,3R,4S,5R)-3,4-dihydroxy-5-(hydroxymethyl)oxolan-2-yl]-2-(dimethylamino)-3H-purin-6-one	N2_N2-Dimethylguanosine
+R6_ncgc	NCGC00385981-01!6-[5,7-dihydroxy-2-(4-hydroxy-3-methoxyphenyl)-4-oxochromen-3-yl]oxy-3,4,5-trihydroxyoxane-2-carboxylic acid	6-[5,7-dihydroxy-2-(4-hydroxy-3-methoxyphenyl)-4-oxochromen-3-yl]oxy-3,4,5-trihydroxyoxane-2-carboxylic acid
+R6_ncgc	NCGC00169905-02_C15H24O3_2-Pentenoic acid, 5-(3-hydroxy-2,3-dimethylbicyclo[2.2.1]hept-2-yl)-2-methyl-, (2E)-	2-Pentenoic acid, 5-(3-hydroxy-2,3-dimethylbicyclo[2.2.1]hept-2-yl)-2-methyl-, (2E)-
+R6_ncgc	NCGC00091905-05_C14H14O3_(6R)-4-Methoxy-6-[(E)-2-phenylvinyl]-5,6-dihydro-2H-pyran-2-one	(6R)-4-Methoxy-6-[(E)-2-phenylvinyl]-5,6-dihydro-2H-pyran-2-one
+R6_ncgc	NCGC00385261-01!	NA
+R6_ncgc	NCGC00169702-02!(5R)-5-hydroxy-1-(4-hydroxy-3-methoxyphenyl)decan-3-one [IIN-based: Match]	(5R)-5-hydroxy-1-(4-hydroxy-3-methoxyphenyl)decan-3-one
+R6_ncgc	NCGC00347612-02_C20H30O4_17-Hydroxy-15,16-epoxykauran-18-oic acid	17-Hydroxy-15,16-epoxykauran-18-oic acid
+R6_ncgc	NCGC00169049-03_C12H16O4_(3Z)-3-Butylidene-6,7-dihydroxy-4,5,6,7-tetrahydro-2-benzofuran-1(3H)-one	(3Z)-3-Butylidene-6,7-dihydroxy-4,5,6,7-tetrahydro-2-benzofuran-1(3H)-one
+R7_collisionenergy	Trigonellinamide CollisionEnergy:102040	Trigonellinamide
+R7_collisionenergy	(1R)-(-)-Nopol CollisionEnergy:102040	(1R)-(-)-Nopol
+R7_collisionenergy	"""""(2-Oxo-2,3-dihydro-1H-indol-3-yl)acetic acid CollisionEnergy:102040"""""	(2-Oxo-2,3-dihydro-1H-indol-3-yl)acetic acid
+R7_collisionenergy	CARVEOL CollisionEnergy:205060	CARVEOL
+R7_collisionenergy	CARVEOL CollisionEnergy:102040	CARVEOL
+R7_collisionenergy	ferulic acid CollisionEnergy:205060	ferulic acid
+R7_collisionenergy	quinolinic acid CollisionEnergy:102040	quinolinic acid
+R8_eV	N-ACETYL-L-CYSTEINE - 40.0 eV	N-ACETYL-L-CYSTEINE
+R8_eV	4-HYDROXY-BZ-GLY-OH - 30.0 eV	4-HYDROXY-BZ-GLY-OH
+R8_eV	5-OXO-L-PROLINE - 50.0 eV	5-OXO-L-PROLINE
+R8_eV	N-ACETYL-L-CYSTEINE - 20.0 eV	N-ACETYL-L-CYSTEINE
+R8_eV	HIPPURATE - 40.0 eV	HIPPURATE
+R8_eV	Adenosine Cyclophosphate - 40.0 eV	Adenosine Cyclophosphate
+R8_eV	Salicyluric acid - 30.0 eV	Salicyluric acid
+R8b_underscore_eV	Quercetin-3-O-glucuronide_20EV	Quercetin-3-O-glucuronide
+R8b_underscore_eV	Quercetin-3-O-glucuronide_30EV	Quercetin-3-O-glucuronide
+R9_known_isomers	O-acetyl-mandelic-acid (known isomers: 1; isobaric peaks: 2)	O-acetyl-mandelic-acid
+R9_known_isomers	L-phenylalanine (known isomers: 0; isobaric peaks: 4)	L-phenylalanine
+R9_known_isomers	trans-ferulic-acid (known isomers: 0; isobaric peaks: 6)	trans-ferulic-acid
+R9_known_isomers	3-methylpentanoic-acid_L-valine (known isomers: 2; isobaric peaks: 3)	3-methylpentanoic-acid_L-valine
+R9_known_isomers	Cinnamic acid (known structural isomers: 0; isobaric peaks in run: 3)	Cinnamic acid
+R9_known_isomers	2-(4-isobutylphenyl)propionic-acid (known isomers: 0; isobaric peaks: 1)	2-(4-isobutylphenyl)propionic-acid
+R9_known_isomers	3-methylbutanoic-acid_4-aminobutanoic acid (known isomers: 0; isobaric peaks: 1)	3-methylbutanoic-acid_4-aminobutanoic acid
+R99_fallback	Glutamine	Glutamine
+R99_fallback	Indole-3-acetic acid	Indole-3-acetic acid
+R99_fallback	PROPIONYLCARNITINE	PROPIONYLCARNITINE
+R99_fallback	kynurenic acid	kynurenic acid
+R99_fallback	phenylacetylglutamine	phenylacetylglutamine
+R99_fallback	INDOXYL SULFATE	INDOXYL SULFATE
+R99_fallback	PIPERINE	PIPERINE
+PRE_adduct	Trp-CDCA M-H2O+H	Trp-CDCA
+PRE_adduct	glycocholic acid M-2(H2O)+H	glycocholic acid
+PRE_adduct	lithocholic acid M-3H2O+H	lithocholic acid
+PRE_adduct	Tyrosine conjugated cholic acid M+H-H2O	Tyrosine conjugated cholic acid
+PRE_adduct	chenodeoxycholic acid 2M-2H+Na	chenodeoxycholic acid
+PRE_adduct	taurodeoxycholic acid M-H	taurodeoxycholic acid
+PRE_adduct	"""((4R)-4-((3R,5S,7R,10S,13R,14S)-3,7-dihydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl)pentanoyl)cysteine"" M+H"	((4R)-4-((3R,5S,7R,10S,13R,14S)-3,7-dihydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl)pentanoyl)cysteine
+PRE_adduct	Trihydroxylated bile acid - Cholylalanine M+H	Trihydroxylated bile acid - Cholylalanine
+R1_expl_moiety	"""Candidate Trihydroxylated bile acid (delta mass 163.0664; sirius atomic difference: 9C, 9H, 1N, 2O; buddy atomic difference: 9C, 9H, 1N, 2O; spectral library match to CCMSLIB00006584665, LDOPA-HDCA; putative explanation: tyrosine)"" M+H"	Candidate Trihydroxylated bile acid (Δm = 163.0664 Da)
+R1_expl_moiety	"""Candidate Trihydroxylated bile acid (delta mass 147.0687; sirius atomic difference: 9C, 9H, 1N, 1O; buddy atomic difference: 9C, 9H, 1N, 1O; spectral library match to CCMSLIB00006582277, Phe-CA; putative explanation: phenylalanine)"" M+H"	Candidate Trihydroxylated bile acid (Δm = 147.0687 Da)
+R2_negative_delta	"""""Candidate Tetrahydroxylated bile acid (delta mass -36.0211; sirius atomic difference: -4H, -2O; buddy atomic difference: -4H, -2O)"""""	Candidate Tetrahydroxylated bile acid (Δm = -36.0211 Da)
+R2_negative_delta	"""Candidate Pentahydroxylated bile acid (delta mass -0.9841; buddy atomic difference: 1C, -3H, 5N, -5O)"" M+H"	Candidate Pentahydroxylated bile acid (Δm = -0.9841 Da)
+R2_negative_delta	Candidate Pentahydroxylated bile acid (delta mass -17.0475) M+H	Candidate Pentahydroxylated bile acid (Δm = -17.0475 Da)
+R2_negative_delta	"""""Candidate Dihydroxylated bile acid (delta mass -18.011; sirius atomic difference: -2H, -1O; buddy atomic difference: -2H, -1O; spectral library match to CCMSLIB00005435547, hyodeoxycholic acid)"""""	Candidate Dihydroxylated bile acid (Δm = -18.011 Da)

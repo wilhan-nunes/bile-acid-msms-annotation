@@ -5,10 +5,14 @@ Runs the core-class screening queries and the isomer catalog against one
 spectrum, walks the classification tree, and -- when the input is an mzML --
 assigns the ion form from the MS1 scan at the same retention time.
 
+    python annotate_spectrum.py --context out/context_1234.json --json-out out/prepass.json --md-out out/prepass.md
     python annotate_spectrum.py --mzml run.mzML --scan 1234
     python annotate_spectrum.py --mgf specs.mgf --scan 12
     python annotate_spectrum.py --peaks spectrum.tsv --precursor 391.2843
-    python annotate_spectrum.py --mzml run.mzML --scan 1234 --engine both
+    python annotate_spectrum.py --context out/context_1234.json --engine both   # borderline calls only
+
+--engine pure (the transparent evaluator) is the default. Use --engine both only when a tree
+call is borderline (an observed ratio within 10% of a bound) or the user asks for it.
 
 Optional GNPS2 context (a feature/quant table, library matches, a network graphml) can
 be supplied with --quant / --library-hits / --graphml. It is context only: library
@@ -25,20 +29,50 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import adduct_context
+import core_loss_screen
 import dust_region
 import gnps2_context
 import gnps2_io
 import ms1_context
 import msql_eval
+import network_analogs
 import query_catalog
 import spectrum_io
 import tree_classifier
 import verdict as verdict_mod
+
+
+
+# Dust rules were characterised at NCE ~44-45; below this the dust is still read, with a caveat.
+LOW_COLLISION_ENERGY = 44.0
+
+_CORE_HIT_RE = re.compile(r"^C(\d+) - (Non|Mono|Di|Tri|Tetra|Penta)hydroxy$")
+_OH_WORDS = {"Non": 0, "Mono": 1, "Di": 2, "Tri": 3, "Tetra": 4, "Penta": 5}
+
+
+def _core_hint(core_hits, step0) -> list | None:
+    """What the core-class queries (C23/C24/C27 x n-hydroxy) or, failing them, the Step 0 core-loss
+    ladder say about the core: [{carbons, hydroxyls, source}], for dust_region.classify_precursor.
+    Alkamine, aceto and bile-alcohol queries are not acid cores and give no hint."""
+    hints = []
+    for name in core_hits:
+        m = _CORE_HIT_RE.match(name)
+        if m:
+            hints.append({"carbons": int(m.group(1)), "hydroxyls": _OH_WORDS[m.group(2)],
+                          "source": f"core pair {name}"})
+    if not hints:
+        best = (step0.get("core_loss") or {}).get("best")
+        if best:
+            hints.append({"carbons": best["carbons"], "hydroxyls": best["hydroxyls"],
+                          "source": f"Step 0 core loss C{best['carbons']} {best['hydroxyls']} OH "
+                                    f"(residual {best['observed_mz']})"})
+    return hints or None
 
 
 def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
@@ -104,19 +138,24 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
         table_row = gnps2.quant.by_id(resolution.feature_id)
         if table_row is not None and table_row.best_ion:
             class_adduct, class_adduct_source = table_row.best_ion, "feature-table ion-identity annotation"
-    precursor_class = dust_region.classify_precursor(spectrum.precursor_mz, class_adduct)
+    # -- Step 0: ion-form and core neutral-loss screen (adduct-agnostic evidence) --
+    ms1 = ms1_context.nearest_ms1(ms1_spectra, spectrum.rt_seconds, spectrum.scan) if ms1_spectra else None
+    step0 = core_loss_screen.screen(spectrum, ms1, polarity)
+    precursor_class = dust_region.classify_precursor(spectrum.precursor_mz, class_adduct,
+                                                     core_hint=_core_hint(core_hits, step0))
     precursor_class.adduct_source = class_adduct_source
     outlier_actions = dust_region.apply_outlier_policy(dust, precursor_class, coeluting_features)
     pair_present = bool(core_hits)
+    pair_gate = _pair_gate(core_hits, core_results)
     if polarity == "negative":
-        verdict = verdict_mod.negative_mode_verdict()
+        verdict = verdict_mod.negative_mode_verdict(step0["bile_acid_evidence"])
     elif not dust.applicable:
         verdict = verdict_mod.not_assessable_verdict(dust.reason or "dust region not assessable")
     else:
-        verdict = verdict_mod.decide_verdict(pair_present, dust.passes)
+        verdict = verdict_mod.decide_verdict(pair_present, dust.passes, step0["core_loss"]["hit"],
+                                             pair_relaxed=pair_gate == "relaxed")
 
     # -- ammonium adduct among co-eluting ions -----------------------------------
-    ms1 = ms1_context.nearest_ms1(ms1_spectra, spectrum.rt_seconds, spectrum.scan) if ms1_spectra else None
     feature_for_quant = (resolution.feature_id if resolution is not None and resolution.status == "matched"
                          else None)
     ammonium = adduct_context.assess_ammonium(
@@ -126,13 +165,15 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
 
     gnps2_ctx = gnps2_context.build_gnps2_context(
         gnps2, spectrum, verdict, ion_form_adduct=ion_form_adduct,
-        skill_isomer_call=classification.call, mgf_scan=mgf_scan, resolution=resolution)
+        skill_isomer_call=classification.call, mgf_scan=mgf_scan, resolution=resolution,
+        query_ion_form=ion_form_adduct or step0["ion_forms"].get("chosen"))
 
     report = {
         "input": spectrum.summary(),
         "bile_acid_verdict": {
             **verdict.to_dict(),
             "diagnostic_pair_present": pair_present,
+            "pair_gate": pair_gate,
             "dust_passes": dust.passes if dust.applicable else None,
             "core_class_hits": core_hits,
         },
@@ -141,6 +182,7 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
         "ammonium_adduct": ammonium.to_dict(),
         "gnps2": gnps2_ctx,
         "ion_form": ion_form.to_dict(),
+        "core_loss_screen": step0,
         "coeluting_ms2": coelution,
         "core_class_screen": {
             "hits": core_hits,
@@ -153,13 +195,45 @@ def annotate(spectrum, ms1_spectra=None, ms2_spectra=None,
         "classification": classification.to_dict(),
         "unresolved": _unresolved(spectrum, core_hits, classification, ion_form,
                                   verdict=verdict, dust=dust, ammonium=ammonium,
-                                  outlier_actions=outlier_actions, gnps2_ctx=gnps2_ctx),
+                                  outlier_actions=outlier_actions, gnps2_ctx=gnps2_ctx,
+                                  pair_gate=pair_gate, core_results=core_results),
     }
     return report
 
 
+def _pair_gate(core_hits, core_results) -> str | None:
+    """'published' when some core hit meets the published 5 % floor on every ion (or is a query the
+    adaptation does not touch), 'relaxed' when every hit needs the adapted 1 % floor
+    ([Adaptation-2026-10-18]), None when no core query passed."""
+    if not core_hits:
+        return None
+    for name in core_hits:
+        if name not in query_catalog.PAIR_FLOOR_ADAPTED:
+            return "published"
+        pcts = [c["matched_intensity_percent"] for c in core_results[name].to_dict()["conditions"]
+                if c["kind"] != "MS2PREC" and c["matched_mz"]]
+        if pcts and min(pcts) >= query_catalog.PUBLISHED_PAIR_FLOOR_PCT:
+            return "published"
+    return "relaxed"
+
+
+def _min_pair_pct(core_hits, core_results) -> float | None:
+    """Weakest pair-ion intensity (% of base) of the strongest core hit, or None."""
+    best = None
+    for name in core_hits or []:
+        result = (core_results or {}).get(name)
+        if result is None:
+            continue
+        pcts = [c["matched_intensity_percent"] for c in result.to_dict()["conditions"]
+                if c["kind"] != "MS2PREC" and c["matched_mz"] and c["matched_intensity_percent"] is not None]
+        if pcts and (best is None or min(pcts) > best):
+            best = min(pcts)
+    return best
+
+
 def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dust=None,
-                ammonium=None, outlier_actions=None, gnps2_ctx=None) -> list[str]:
+                ammonium=None, outlier_actions=None, gnps2_ctx=None, pair_gate=None,
+                core_results=None) -> list[str]:
     """Everything this deterministic pass could NOT establish, stated plainly."""
     notes: list[str] = []
     label = verdict.label if verdict is not None else None
@@ -170,6 +244,12 @@ def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dus
                 "No core-class screening query matched. The bile-acid-like call rests on the dust region "
                 "alone (tentative at most); the bile-alcohol and non-bile-acid-steroid checks in "
                 "diagnostic_core_ions.md §3 must be done before it is reported."
+            )
+        elif label == verdict_mod.BILE_ACID_LIKE_STEP0:
+            notes.append(
+                "No core-class screening query matched. The bile-acid-like call rests on the Step 0 screen "
+                "(core neutral loss or cargo anion) and is tentative at most; check the hydroxyl count "
+                "against Step 2 and name a cargo only with >= 2 independent ions."
             )
         elif label == verdict_mod.NOT_CONSISTENT:
             notes.append(
@@ -188,7 +268,23 @@ def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dus
         )
 
     if not classification.matched:
-        notes.append("No classification-tree path was satisfied; no isomer bin can be assigned.")
+        weakest = _min_pair_pct(core_hits, core_results)
+        if core_hits and (pair_gate == "relaxed"
+                          or (weakest is not None and weakest < query_catalog.PUBLISHED_PAIR_FLOOR_PCT)):
+            notes.append(
+                "No classification-tree path was satisfied, so no MassQL isomer bin is assigned: the pair "
+                + (f"(weakest ion {weakest:.2g} % of base) " if weakest is not None else "")
+                + "sits below the tree's own floors (stage1 queries need >= 2 %, Dihydroxy_stage2 >= 5 %). "
+                "This does not end the position step: continue with the fingerprint / dust-ratio fallback "
+                "(SKILL.md Step 5, fragment_pattern_fingerprints.md, hydroxylation_position_rules.md §A), "
+                "graded on its own evidence (never above tentative), then Steps 6-10."
+            )
+        else:
+            notes.append("No classification-tree path was satisfied; no isomer bin can be assigned."
+                         + (" Still try the fingerprint / dust-ratio fallback for the position (SKILL.md "
+                            "Step 5), never above tentative."
+                            if label in (verdict_mod.BILE_ACID, verdict_mod.BILE_ACID_LIKE_DUST_ONLY,
+                                         verdict_mod.BILE_ACID_LIKE_STEP0) else ""))
     else:
         for match in classification.matched:
             if not match.is_leaf:
@@ -229,7 +325,26 @@ def _unresolved(spectrum, core_hits, classification, ion_form, verdict=None, dus
             "Collision energy unknown -- the dust-region intensity ratios are "
             "collision-energy dependent, so ratio-based isomer calls carry extra uncertainty."
         )
+    else:
+        try:
+            energy = float(spectrum.collision_energy)
+        except (TypeError, ValueError):
+            energy = None
+        if energy is not None and energy < LOW_COLLISION_ENERGY:
+            notes.append(
+                f"Collision energy {energy:g} is below the NCE ~44-45 at which the dust rules were "
+                "characterised. The dust region was still evaluated: expect fewer and weaker dust ions "
+                "and some ratio shift; report what is there with this caveat. Lower energy alone does "
+                "not lower a tier (stereochemistry_and_caveats.md §4)."
+            )
 
+    if verdict is not None and core_hits and pair_gate == "relaxed":
+        notes.append("The diagnostic pair passed only under the adapted 1 % floor; the published floor is "
+                     "5 % ([Adaptation-2026-10-18]). Relaxed-gate pass: the core (bile-acid) call and the "
+                     "overall tier are tentative at most, and the published FDR/FNR do not apply to them. "
+                     "This does not stop the analysis: hydroxyl count, cargo, carbon number, position "
+                     "(tree or fallback) and the Section 10 final structures continue as after a "
+                     "published-floor pass, each graded on its own evidence.")
     if verdict is not None and label == verdict_mod.UNRESOLVED:
         notes.append("Bile-acid consistency verdict: unresolved -- " + verdict.reason
                      + (". " + verdict.message if verdict.message else "."))
@@ -278,14 +393,19 @@ def _render_verdict_sections(report: dict) -> list[str]:
     lines: list[str] = []
     verdict = report["bile_acid_verdict"]
     lines.append("\n## Bile-acid consistency\n")
-    lines.append(f"- Verdict: **{verdict['label']}**  |  confidence ceiling: **{verdict['max_tier']}**")
+    scope = (" (core call and overall tier only; Steps 2-10 continue, graded on their own evidence)"
+             if verdict.get("cap_scope") == "core_call" else "")
+    lines.append(f"- Verdict: **{verdict['label']}**  |  core-call confidence ceiling: "
+                 f"**{verdict['max_tier']}**{scope}")
+    if verdict.get("pair_gate"):
+        lines.append(f"- Pair gate: **{verdict['pair_gate']}**")
     lines.append(f"- Diagnostic pair present: {verdict['diagnostic_pair_present']}  |  "
                  f"dust passes: {verdict['dust_passes']}")
     lines.append(f"- Reason: {verdict['reason']}")
     if verdict.get("message"):
         lines.append(f"- **{verdict['message']}**")
     for check in verdict.get("required_checks") or []:
-        lines.append(f"- Required before reporting: {check}")
+        lines.append(f"- Required before reporting the core call: {check}")
 
     dust = report["dust_region"]
     lines.append("\n## Dust region\n")
@@ -317,7 +437,29 @@ def _render_verdict_sections(report: dict) -> list[str]:
                  + (f" — {precursor['reason']}" if precursor["reason"] else ""))
     for match in precursor["matches"][:4]:
         lines.append(f"  - {match['adduct']}: {match['core']}" + (f" + {match['cargo']}" if match["cargo"] else "")
-                     + f" (Δ {match['error_da']} Da)")
+                     + f" (Δ {match['error_da']} Da)"
+                     + (f"; same composition as free {match['free_acid_reading']}"
+                        if match.get("isobaric_with_free_acid") else "")
+                     + ("; core agrees with the hint" if match.get("core_agrees_with_hint") else ""))
+    if len(precursor["matches"]) > 4:
+        lines.append(f"  - … {len(precursor['matches']) - 4} more in prepass.json")
+    if precursor.get("core_hint"):
+        lines.append("- Core hint: " + "; ".join(
+            f"C{h.get('carbons') or '?'}, {h.get('hydroxyls') if h.get('hydroxyls') is not None else '?'} OH "
+            f"({h.get('source', '')})" for h in precursor["core_hint"]))
+    if precursor.get("residual_candidates"):
+        lines.append("- Residual = precursor − core, a cargo **not in** `references/bile_acid_deltas.tsv` "
+                     "(reason about it in Step 3; the table names cargos, it does not bound them):")
+        for cand in precursor["residual_candidates"][:6]:
+            formulas = ", ".join(f"{f['formula']} ({f['ppm']:+.1f} ppm)" for f in cand["formulas"][:3])
+            nearest = ", ".join(f"{n['cargo']} ({n['diff_da']:+.4f})" for n in cand["nearest_listed"])
+            extra = ""
+            if cand.get("listed_pairs"):
+                extra += "; two listed cargos: " + ", ".join(cand["listed_pairs"])
+            if cand.get("other_tables"):
+                extra += "; other tables: " + "; ".join(cand["other_tables"][:3])
+            lines.append(f"  - {cand['adduct']}: {cand['core']} + {cand['residual_da']} Da → {formulas}; "
+                         f"nearest listed: {nearest}{extra}")
     for action in dust["outlier_actions"]:
         lines.append(f"- Outlier m/z {action['mz']}: **{action['action'].replace('_', ' ')}** — {action['why']}")
 
@@ -328,6 +470,9 @@ def _render_verdict_sections(report: dict) -> list[str]:
                  + f"  |  mobile-phase ammonium: {ammonium['mobile_phase_ammonium']}")
     if ammonium["inference"]:
         lines.append(f"- {ammonium['inference']}")
+    if ammonium.get("free_acid_candidates", "not_affected") != "not_affected":
+        lines.append(f"- Candidates with a free acidic group (free -COOH etc.): "
+                     f"**{ammonium['free_acid_candidates']}** (dust_region_rules.md §5a)")
     for item in ammonium["evidence"]:
         lines.append(f"  - {item['source']}: {item['detail']}")
     for label, text in ammonium["searched"].items():
@@ -360,8 +505,9 @@ def _render_verdict_sections(report: dict) -> list[str]:
             lines.append(f"- Network: component {network['node']['component']} "
                          f"({network['component_size']} nodes), {network['n_neighbours']} neighbour(s)")
             for neighbour in network["neighbours"][:5]:
+                delta = "—" if neighbour["delta"] is None else f"{neighbour['delta']:+.4f}"
                 lines.append(f"  - node {neighbour['node_id']}: cosine {neighbour['cosine']}, "
-                             f"Δm/z {neighbour['mass_difference']}, library name {neighbour['library_name'] or '—'}")
+                             f"Δ (query − node, from node m/z) {delta}, library name {neighbour['library_name'] or '—'}")
         elif network:
             lines.append(f"- Network: {network['reason']}")
         library = gnps2.get("library")
@@ -373,6 +519,9 @@ def _render_verdict_sections(report: dict) -> list[str]:
                 lines.append(f"  - **{hit['name']}** — cosine {hit['cosine']}, {hit['matched_peaks']} shared peaks, "
                              f"adduct {hit['adduct'] or '—'} → **{hit['reconciliation']}**: "
                              f"{hit['reconciliation_meaning']}")
+        if network and network["available"]:
+            lines.append("")
+            lines += network_analogs.markdown_lines(network["analogs"])
     return lines
 
 
@@ -422,6 +571,10 @@ def render_markdown(report: dict) -> str:
                 for cand in ion["candidates"][:6]:
                     lines.append(f"  - {cand['adduct']} → M = {cand['neutral_mass']} "
                                  f"({int(cand['score'])} corroborating ion(s))")
+
+    if "core_loss_screen" in report:
+        lines.append("\n## Step 0: ion-form and core neutral-loss screen\n")
+        lines.extend(f"- {line}" for line in core_loss_screen.summary_lines(report["core_loss_screen"]))
 
     co = report["coeluting_ms2"]
     lines.append("\n## Co-eluting MS2\n")
@@ -508,6 +661,8 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=__doc__,
     )
     source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--context", help="context_<scan>.json written by extract_context.py (preferred: "
+                                          "the mzML is not read again)")
     source.add_argument("--mzml", help="mzML file (requires --scan; enables MS1 ion-form assignment)")
     source.add_argument("--mgf", help="MGF file (requires --scan)")
     source.add_argument("--peaks", help="TSV/CSV/whitespace peak list, or a literal peak list string")
@@ -528,15 +683,19 @@ def build_parser() -> argparse.ArgumentParser:
                       help="GNPS2 feature/row ID of this spectrum, if known (otherwise matched on "
                            "precursor m/z + RT)")
     parser.add_argument("--mobile-phase-ammonium", choices=["yes", "no", "unknown"], default="unknown",
-                        help="does the mobile phase supply ammonium? A missing ammonium adduct is only "
-                             "informative if it does (default: unknown, reported as a caveat)")
+                        help="does the mobile phase supply ammonium? yes = confirmed; unknown (default) = "
+                             "not stated, assumed present (most acetonitrile buffers carry some) and "
+                             "reported as assumed; no = known to lack ammonium, so a missing adduct "
+                             "means nothing")
     parser.add_argument("--dust-min-ions", type=int, default=dust_region.DustParams.min_ions,
                         help="ring-derived ions required in the dust window (default: %(default)s)")
     parser.add_argument("--dust-min-intensity", type=float, default=dust_region.DustParams.min_relative_intensity,
                         help="dust-ion intensity floor as a fraction of the base peak (default: %(default)s)")
     parser.add_argument("--rt-window", type=float, default=10.0,
                         help="retention-time window in seconds for co-eluting MS2 (default: 10)")
-    parser.add_argument("--json", dest="json_out", help="write the full JSON report here")
+    parser.add_argument("--json-out", "--json", dest="json_out", help="write the full JSON report here")
+    parser.add_argument("--md-out", dest="md_out", help="write the Markdown report here (with --json-out, "
+                                                        "one run gives both)")
     parser.add_argument("--markdown", action="store_true",
                         help="print the Markdown report instead of JSON")
     return parser
@@ -567,18 +726,32 @@ def main(argv=None) -> int:
     ms1_spectra = None
     ms2_spectra = None
 
-    if args.mzml:
+    if args.context:
+        import context_cache
+
+        cache = context_cache.ContextCache(args.context)
+        if args.scan is not None and args.scan != cache.meta["scan"]:
+            print(f"--scan {args.scan} does not match the cache (scan {cache.meta['scan']})", file=sys.stderr)
+            return 2
+        if args.rt_window != cache.meta["rt_window_seconds"]:
+            print(f"--rt-window {args.rt_window} differs from the cache's {cache.meta['rt_window_seconds']} s; "
+                  "re-run extract_context.py with that window", file=sys.stderr)
+            return 2
+        spectrum, ms1_spectra, ms2_spectra = cache.target, cache.ms1_spectra, cache.ms2_spectra
+        cache_input = cache.meta.get("input", "mzml")
+
+    elif args.mzml:
         if args.scan is None:
             print("--scan is required with --mzml", file=sys.stderr)
             return 2
-        all_spectra = list(spectrum_io.iter_mzml(args.mzml))
-        ms1_spectra = [s for s in all_spectra if s.ms_level == 1]
-        ms2_spectra = [s for s in all_spectra if s.ms_level == 2]
-        matches = [s for s in all_spectra if s.scan == args.scan]
-        if not matches:
+        # Indexed access: only the target, the nearest MS1(s) and the MS2 scans inside the
+        # co-elution window are parsed -- the same inputs the whole-file read used to yield.
+        try:
+            with spectrum_io.IndexedMzml(args.mzml) as reader:
+                spectrum, ms1_spectra, ms2_spectra = reader.neighbourhood(args.scan, args.rt_window)
+        except KeyError:
             print(f"scan {args.scan} not found in {args.mzml}", file=sys.stderr)
             return 1
-        spectrum = matches[0]
         if spectrum.ms_level != 2:
             print(f"scan {args.scan} is an MS{spectrum.ms_level} scan; an MS2 scan is required",
                   file=sys.stderr)
@@ -605,7 +778,7 @@ def main(argv=None) -> int:
     report = annotate(
         spectrum, ms1_spectra, ms2_spectra, rt_window_seconds=args.rt_window, gnps2=gnps2,
         mobile_phase_ammonium=args.mobile_phase_ammonium,
-        mgf_scan=args.scan if args.mgf else None,
+        mgf_scan=args.scan if args.mgf else (spectrum.scan if args.context and cache_input == "mgf" else None),
         dust_params=dust_region.DustParams(min_ions=args.dust_min_ions,
                                            min_relative_intensity=args.dust_min_intensity))
 
@@ -627,10 +800,20 @@ def main(argv=None) -> int:
     if args.json_out:
         with open(args.json_out, "w", encoding="utf-8") as handle:
             json.dump(report, handle, indent=2)
+    if args.md_out:
+        with open(args.md_out, "w", encoding="utf-8") as handle:
+            handle.write(render_markdown(report))
 
     if args.markdown:
         print(render_markdown(report))
-    elif not args.json_out:
+    elif args.json_out or args.md_out:
+        written = " and ".join(p for p in (args.json_out, args.md_out) if p)
+        print(f"wrote {written} -- verdict {report['bile_acid_verdict']['label']}, "
+              f"core {report['core_class_screen']['hits'] or 'none'}, "
+              f"tree call {report['classification']['call'] or 'none'}"
+              + (f", engines {'agree' if report['engine_comparison']['agree'] else 'DISAGREE'}"
+                 if "engine_comparison" in report else ""))
+    else:
         print(json.dumps(report, indent=2))
 
     return exit_code

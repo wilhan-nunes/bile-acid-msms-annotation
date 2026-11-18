@@ -1,0 +1,1351 @@
+delta_mass	count	n_compounds	status	candidates	paper_note	formula_note
+-533.302	25	4	none			
+-515.291	69	5	none			
+-499.297	21	3	none			
+-498.265	36	4	none			
+-495.267	12	1	none			
+-471.218	17	2	none			
+-446.419	16	1	none			
+-426.298	37	10	none			
+-425.266	12	3	none			
+-418.166	35	1	none			
+-410.303	27	5	none			
+-409.271	12	6	none			
+-408.288	89	7	none			
+-407.256	17	4	none			
+-392.578	20	1	none			
+-391.26	141	15	none			
+-390.276	17	3	none			
+-389.245	22	3	none			
+-375.266	52	6	none			
+-374.253	50	5	none			
+-373.25	26	3	none			
+-367.261	14	4	none			
+-355.24	12	1	none			
+-353.238	17	5	none			
+-342.115	35	13	none			
+-339.936	76	1	none			
+-339.245	16	1	none			
+-333.255	13	4	none			
+-328.331	13	3	none			
+-325.695	18	1	none			
+-324.106	96	31	rationale	-C12H20O10: Lactosylation (reverse)		
+-319.323	23	1	none			
+-312.336	17	5	none			
+-310.262	15	2	none			
+-308.112	47	23	rationale	-C12H20O9: Hex1dHex1 (reverse)		
+-307.079	17	6	none			
+-294.095	27	13	rationale	-C11H18O9: Hex Pent (reverse)		
+-292.31	37	4	none			
+-291.328	50	2	none			
+-288.246	15	4	none			
+-278.103	29	12	none			
+-277.303	23	1	none			
+-276.245	19	5	none			
+-273.282	26	5	none			
+-271.947	132	1	none			
+-266.261	177	40	rationale	-C18H34O: stearoylation (reverse)		
+-264.246	182	53	none			
+-262.229	51	22	none			
+-257.645	81	9	none			
+-256.001	27	1	none			
+-250.266	35	13	none			
+-249.648	18	5	none			
+-246.235	120	22	none			
+-244.075	18	2	none			
+-242.263	45	4	none			
+-241.229	28	1	none			
+-239.085	67	4	none			
+-238.267	16	4	none			
+-238.23	240	52	rationale	-C16H30O: Palmitoylation (reverse)		
+-237.951	37	1	none			
+-236.213	60	24	rationale	-C16H28O: palmitoleyl (reverse)		
+-230.241	17	5	none			
+-229.207	20	12	none			
+-224.25	16	5	rationale	-C16H32: Brij 58 synthetic polymer terminus (reverse)		
+-223.072	18	2	none			
+-222.057	123	3	none			
+-210.199	58	29	rationale	-C14H26O: Myristoylation (reverse)		
+-208.219	20	7	none			
+-203.96	226	1	none			
+-197.091	29	15	none			
+-196.219	54	22	none			
+-195.935	32	3	none			
+-194.204	69	20	none			
+-192.063	79	14	rationale	-C7H12O6: Heptose (reverse)		
+-182.204	31	13	none			
+-182.168	17	7	none			
+-180.187	19	8	none			
+-180.064	76	34	rationale	-C6H12O6: hexose analog and water loss (reverse) || beta-tyrosine (reverse); D-Tyrosine (reverse); N-methyl-HydroxyPhenylGlycine (reverse)		missing source formula (nan)
+-179.08	128	21	none			
+-178.048	31	14	rationale	-C6H10O6: Gluconoylation (reverse)		
+-177.924	16	2	none			
+-176.106	86	22	rationale	-C8H16O4: PEG repeat unit x4 (reverse)		
+-176.07	153	38	rationale	-C7H12O5: Sugar analog (hexose+2*deoxyhexose-pentose-deoxyhexose) (reverse) || N-methyl-2,3-dehydrophenylalanine (reverse)		missing source formula (nan)
+-176.032	30	14	rationale	-C6H8O6: Glucuronidation (reverse); hexuronic acid (reverse)		
+-176.011	18	6	none			
+-174.126	17	8	rationale	-C9H18O3: PPG repeat unit x3 (reverse)		
+-170.022	29	6	none			
+-168.188	122	49	rationale	-C12H24: Brij 35 synthetic polymer terminus (reverse)		
+-166.172	77	24	rationale	Phenyl-lactate (reverse)		missing source formula (nan)
+-166.049	22	5	rationale	-C6H6N4O2: N-(4-methoxy-6-methyl-1,3,5-triazin-2-yl)formamide loss		
+-165.066	20	2	none			
+-162.063	71	40	none			
+-162.052	1060	208	rationale	-C6H10O5: Glucuronidation (reverse); Hexose (reverse)		
+-162.033	73	21	rationale	caffeic acid (reverse)		missing source formula (nan)
+-160.074	19	15	none			
+-159.913	63	5	none			
+-158.202	10	4	none			
+-154.172	60	25	none			
+-152.157	15	12	none			
+-152.011	52	19	rationale	-C7H4O4: 3,4,5-Trihydroxybenzoic acid (reverse) || 4-Chloro-Threonine (reverse)		missing source formula (nan)
+-149.07	22	7	none			
+-148.073	30	13	none			
+-148.038	283	25	rationale	-C5H8O5: glycosyl-L-hydroxyproline (reverse)		
+-146.058	624	148	rationale	-C6H10O4: Fucose (reverse)		
+-146.039	63	23	rationale	-C9H6O2: hydroxycinnamyl (reverse) || p-coumaric acid (reverse)		missing source formula (nan)
+-145.027	35	17	none			
+-144.054	26	5	none			
+-144.043	62	24	rationale	-C6H8O4: Condensation product of 3-deoxyglucosone (reverse); S-(2-dimethylsuccinyl) cysteine (reverse)		
+-144.021	25	9	none			
+-142.186	13	3	none			
+-142.1	29	10	none			
+-141.019	63	6	none			
+-140.156	246	71	none			
+-140.011	24	11	none			
+-138.14	123	39	none			
+-136.976	12	1	none			
+-136.125	35	22	none			
+-136.051	15	12	none			
+-135.979	97	4	none			
+-135.971	358	1	none			
+-135.96	69	2	none			
+-134.073	34	6	none			
+-134.057	12	12	none			
+-134.023	36	11	none			
+-132.079	264	50	rationale	-C6H12O3: PEG repeat unit x3 (reverse)		
+-132.042	423	82	rationale	-C5H8O4: Pentose (reverse)		
+-130.136	17	10	rationale	norspermidine (reverse)		missing source formula (nan)
+-130.063	37	20	none			
+-129.044	36	12	rationale	-C5H7NO3: monoglutamyl (reverse); nan (reverse); Nmethylmaleimidehydrolysis (reverse); Photo-induced Proline adduct (reverse)		
+-128.121	17	12	none			
+-128.086	42	25	none			
+-127.016	34	16	none			
+-126.139	91	41	none			
+-126.068	13	7	none			
+-126.032	29	12	none			
+-125.086	25	8	none			
+-124.123	62	27	none			
+-124.089	16	8	none			
+-124.016	30	17	none			
+-122.146	15	12	none			
+-122.036	26	11	rationale	-C7H6O2: Carboxyethylpyrrole (reverse)		
+-120.13	19	16	none			
+-120.058	15	11	none			
+-120.04	34	24	none			
+-119.007	37	3	none			
+-118.063	18	15	none			
+-116.084	93	21	rationale	-C6H12O2: PPG repeat unit x2 (reverse)		
+-116.047	147	27	none			
+-116.011	22	10	rationale	-C4H4O4: S-(2-succinyl) cysteine (reverse)		
+-115.053	42	16	none			
+-114.14	91	22	none			
+-114.069	66	40	none			
+-113.084	51	16	rationale	-C6H11NO: Acetyldeoxyhypusine (reverse); Serine (reverse)		
+-113.045	23	3	none			
+-112.162	34	25	none			
+-112.125	589	116	none			
+-112.053	55	23	rationale	-C6H8O2: Acrolein addition +112 (reverse)		
+-111.142	13	5	none			
+-110.146	46	25	none			
+-110.11	342	72	none			
+-110.101	43	18	none			
+-110.038	52	17	none			
+-110.0	28	14	none			
+-108.129	33	19	none			
+-108.093	52	34	none			
+-108.021	48	26	rationale	-C6H4O2: 2-ammonio-6-[4-(hydroxymethyl)-3-oxidopyridinium-1-yl]- hexanoate (reverse)		
+-107.988	25	15	none			
+-106.172	12	5	none			
+-104.062	31	16	none			
+-104.047	31	24	none			
+-104.028	26	17	rationale	-4C[13],-4H,-3O (unchecked): Succinic anhydride labeling reagent, heavy form (+4amu, 4C13), N-term & K (reverse) || -C7H4O: labeling reagent light form (N-term & K) (reverse)		
+-103.962	26	6	none			
+-102.104	27	15	none			
+-102.068	69	30	none			
+-102.034	28	20	none			
+-101.977	39	2	none			
+-100.124	27	15	rationale	(2R,3R)-2,3-diaminobutyric acid (reverse); (2S)-2,3-diaminobutyric acid (reverse); (2S,3S)-2,3-diaminobutyric acid (reverse); 2,4-diaminobutyric acid (reverse); D-2,4-diaminobutyric acid (reverse)		missing source formula (nan)
+-100.089	183	22	none			
+-100.052	102	46	none			
+-100.016	21	12	rationale	-C4H4O3: Methylmalonylation on Serine (reverse); Succinic anhydride labeling reagent light form (N-term & K) (reverse)		
+-99.064	54	25	rationale	-C5H9NO: Hydrolysis, cleavage		
+-98.984	25	9	none			
+-98.197	13	6	none			
+-98.108	201	66	none			
+-98.074	35	29	rationale	-C6H10O: Acetone chemical artifact (reverse)		
+-98.037	26	17	none			
+-97.968	85	15	none			
+-97.053	12	6	none			
+-96.13	28	18	none			
+-96.093	177	51	none			
+-96.058	32	17	rationale	-C6H8O: Reduced acrolein addition +96 (reverse)		
+-94.152	29	13	none			
+-94.114	39	19	none			
+-94.078	22	18	none			
+-94.042	51	18	rationale	-C6H6O: Dehydroalanine (from Tyrosine)		
+-94.005	33	16	none			
+-92.988	18	9	none			
+-92.157	20	6	none			
+-92.098	25	9	none			
+-92.062	17	14	none			
+-92.048	64	20	none			
+-92.028	97	43	aa_substitution_only	-C6H4O: AA substitution Y>A		
+-91.047	20	2	none			
+-91.037	86	5	none			
+-91.009	28	12	none			
+-90.048	101	23	rationale	-C7H6: Dealkylation, dearylation, debenzylation; AA substitution F>G		
+-90.031	69	32	none			
+-88.088	15	12	none			
+-88.053	488	52	rationale	-C4H8O2: PEG repeat unit x2 (reverse)		
+-88.016	40	28	none			
+-86.148	17	12	none			
+-86.109	90	35	none			
+-86.073	44	35	none			
+-86.037	135	67	rationale	-C4H6O2: Alkyl ester/carboxyl loss		
+-86.0	66	13	rationale	-C3H2O3: Malonylation (reverse) || Serine analog (reverse)		inconsistent source formula dropped
+-85.042	23	9	none			
+-84.129	61	31	none			
+-84.094	930	212	none			
+-84.058	59	40	none			
+-83.109	23	3	none			
+-83.074	25	7	rationale	-C5H9N: nan (reverse)		
+-83.025	36	17	rationale	-C3H3N2O: nan (reverse)		
+-82.152	28	19	none			
+-82.115	54	34	none			
+-82.095	28	18	none			
+-82.078	543	155	rationale	-C6H10: nan (reverse)		
+-82.058	19	8	none			
+-82.042	56	34	rationale	-C5H6O: nan (reverse); NHS-Diazirine crosslinker (reverse)		
+-82.005	33	17	rationale	-C2N3O: nan (reverse) || -C4H2O2: nan (reverse)		
+-81.071	44	4	rationale	-C6H9: nan (reverse)		
+-80.117	32	8	none			
+-80.098	34	27	none			
+-80.062	130	66	rationale	-C6H8: nan (reverse)		
+-79.992	20	5	none			
+-79.967	117	17	rationale	-HO3P: Phosphorylation (reverse)	phosphate loss (paper gives -79.966); one of only two explained offsets near -80 Da	
+-79.957	121	17	rationale	-O3S: O-Sulfonation (reverse)	sulfate loss; one of only two explained offsets near -80 Da	
+-78.992	33	14	rationale	-HNO4: nan (reverse)		
+-78.1	29	4	none			
+-78.083	26	20	none			
+-78.047	72	50	rationale	-C6H6: 2,5-dimethypyrrole (reverse); nan (reverse)		
+-78.031	38	25	rationale	-C2H6O3: nan (reverse) || -H4N3O2: nan (reverse)		
+-78.011	92	34	rationale	-C3N3: nan (reverse) || -C5H2O: nan (reverse)		
+-77.05	27	17	none			
+-76.085	14	5	none			
+-76.052	120	41	rationale	-C3H8O2: nan (reverse) || -CH6N3O: nan (reverse)		
+-76.031	234	101	rationale	-C6H4: Dephenylation, didealkynelatoin; AA substitution F>A,Y>S		
+-76.018	58	30	rationale	-C5H2N: nan (reverse) || -H2N3O2: nan (reverse) || nan (reverse)		inconsistent source formula dropped
+-75.033	18	10	rationale	-C2H5NO2: nan (reverse)		
+-75.02	74	19	rationale	-CH3N2O2: nan (reverse)		
+-74.073	85	36	rationale	-C2H8N3: nan (reverse) || -C4H10O: nan (reverse)		
+-74.037	432	75	rationale	-C3H6O2: nan (reverse) || -CH4N3O: nan (reverse)		
+-74.02	398	23	aa_substitution_only	-C3H6S: AA substitution M>G		
+-74.012	246	22	rationale	-CH2N2O2: nan (reverse)		
+-73.09	62	7	rationale	-C4H11N: nan (reverse)		
+-73.041	14	9	rationale	-C2H5N2O: nan (reverse)		
+-72.999	25	13	aa_substitution_only	+H -C5N: AA substitution W>L/I		
+-72.131	18	12	none			
+-72.093	41	24	rationale	-C5H12: nan (reverse)		
+-72.057	63	43	rationale	-C2H6N3: nan (reverse)		
+-72.022	237	92	rationale	-C3H4O2: Ethyl formate loss; AA substitution E>G		
+-71.985	29	15	rationale	-C2O3: nan (reverse)		
+-71.06	16	13	rationale	-C3H7N2: nan (reverse)		
+-71.037	23	15	rationale	-C3H5NO: AA substitution Q>G || Loss of N,N-dimethylformamide		inconsistent source formula dropped
+-71.023	131	33	rationale	-C2H3N2O: nan (reverse)		
+-70.992	17	7	none			
+-70.203	18	6	none			
+-70.114	45	31	none			
+-70.078	452	151	rationale	-C5H10: Labeling transglutaminase substrate on glutamine side chain (reverse); nan (reverse)		
+-70.042	94	59	rationale	-C2H4N3: nan (reverse) || -C4H6O: Butyryl (reverse); Crotonaldehyde (reverse); nan (reverse)		
+-69.798	12	1	none			
+-69.094	21	6	none			
+-69.047	13	10	rationale	-C3H5N2: nan (reverse)		
+-68.135	67	26	none			
+-68.099	70	50	none			
+-68.062	263	132	rationale	-C5H8: Alkyl ring loss		
+-68.026	101	45	rationale	-C2H2N3: nan (reverse) || -C4H4O: Crotonylation (reverse); nan (reverse)		
+-67.998	70	4	rationale	-C2N2O: nan (reverse)		
+-67.985	927	7	none			
+-67.973	266	3	none			
+-67.08	33	5	none			
+-66.171	15	2	none			
+-66.084	54	36	none			
+-66.046	84	61	none			
+-66.011	43	25	aa_substitution_only	-C4H2O: AA substitution Y>P		
+-65.938	15	4	none			
+-64.068	54	25	none			
+-64.031	35	29	rationale	-C5H4: nan (reverse)		
+-64.016	33	23	rationale	-CH4O3: nan (reverse)		
+-63.995	104	43	aa_substitution_only	-C4O: AA substitution Y>V		
+-63.962	43	16	rationale	-O2S: SulfurDioxide (reverse)		
+-63.012	35	8	rationale	-C4HN: nan (reverse)		
+-62.932	50	6	none			
+-62.052	20	19	none			
+-62.036	19	11	rationale	-C2H6O2: nan (reverse)		
+-62.015	105	59	aa_substitution_only	-C5H2: AA substitution Y>T		
+-62.001	32	25	rationale	-CH2O3: nan (reverse)		
+-61.956	15	4	none			
+-61.944	25	10	none			
+-60.093	32	22	none			
+-60.058	183	72	rationale	-C3H8O: nan (reverse) || -CH6N3: nan (reverse)		
+-60.036	29	20	aa_substitution_only	+O -C6H4: AA substitution F>S		
+-60.021	346	133	rationale	-C2H4O2: nan (reverse) || -H2N3O: nan (reverse)		
+-60.004	58	22	aa_substitution_only	-C2H4S: AA substitution M>A		
+-59.037	21	13	rationale	-3C[13],-4H,-1O (unchecked): Propionate labeling reagent heavy form (+3amu), N-term & K (reverse) || -C2H5NO: nan (reverse) || -H3N4: nan (reverse)		
+-59.025	39	21	rationale	-CH3N2O: nan (reverse)		
+-58.078	168	68	rationale	-C4H10: nan (reverse)		
+-58.042	510	112	rationale	-C3H6O: N-dealkoxylation, O-dealkoxylation		
+-58.006	511	142	rationale	-C2H2O2: Enzymatic glycine removal leaving an amidated C-terminus; Hydrolysis, loss of acetic acid, loss of methylester; AA substitution D>G,E>A		
+-57.988	38	18	aa_substitution_only	+H2 -C5: AA substitution W>K		
+-57.095	38	4	none			
+-57.022	84	33	rationale	-C2H3NO: Methylformamide loss; AA substitution N>G,Q>A		
+-57.01	193	50	rationale	-CHN2O: nan (reverse)		
+-56.099	104	59	none			
+-56.062	5170	526	rationale	-C4H8: Dealkylation; AA substitution L/I>G		
+-56.027	378	125	rationale	-C3H4O: Beta-elimination (among others)		
+-55.99	30	17	rationale	-C2O2: DST crosslinker cleaved by sodium periodate (reverse); nan (reverse)		
+-55.078	162	6	none			
+-54.995	59	25	none			
+-54.12	28	27	none			
+-54.084	83	52	none			
+-54.047	1261	300	rationale	-C4H6: nan (reverse)		
+-54.034	84	54	rationale	-C3H4N: nan (reverse) || -H6,-3O (unchecked): 3x water (reverse)		
+-54.011	79	45	rationale	-C3H2O: Alkene fragment of DSSO crosslinker (reverse); MDA adduct +54 (reverse); Methylglyoxal-derived hydroimidazolone (reverse); nan (reverse)		
+-53.049	79	22	none			
+-53.016	21	12	rationale	-C2HN2: nan (reverse)		
+-52.942	47	10	none			
+-52.104	48	18	none			
+-52.068	94	46	none			
+-52.03	442	165	rationale	-C4H4: nan (reverse)		
+-51.995	45	30	rationale	-C3O: nan (reverse)		
+-50.089	26	20	none			
+-50.053	34	27	none			
+-50.036	34	27	none			
+-50.015	362	151	aa_substitution_only	-C4H2: AA substitution F>P		
+-50.003	54	28	rationale	-C3N: nan (reverse) || -H2O3: nan (reverse)		
+-49.982	819	103	none			
+-49.086	13	2	none			
+-49.005	21	17	none			
+-48.035	19	12	aa_substitution_only	+O -C5H4: AA substitution Y>D		
+-48.021	92	53	none			
+-48.0	506	133	aa_substitution_only	-C4: AA substitution F>V		
+-47.987	231	63	rationale	-O3: cysteine oxidation to cysteic acid (reverse)		
+-46.988	25	19	none			
+-46.042	434	92	rationale	-C2H6O: nan (reverse) || -H4N3: nan (reverse)		
+-46.021	50	31	aa_substitution_only	+O -C5H2: AA substitution F>T		
+-46.005	615	237	rationale	-CH2O2: ISD a-series (C-Term)		
+-45.988	105	47	aa_substitution_only	-CH2S: AA substitution C>G		
+-45.973	112	27	none			
+-45.057	110	23	rationale	-C2H7N: nan (reverse)		
+-45.011	26	11	none			
+-44.18	42	2	none			
+-44.138	16	11	none			
+-44.099	46	20	none			
+-44.062	154	96	rationale	-C3H8: nan (reverse)		
+-44.026	1700	241	rationale	-C2H4O: AA substitution T>G || Dealkoxylation, dehydroxyethylation		inconsistent source formula dropped
+-44.016	82	29	rationale	-2C[13],-2H,-1O (unchecked): heavy acetylation (reverse) || -CH2NO: nan (reverse)		
+-43.99	357	116	rationale	-CO2: Decarboxylation; AA substitution D>A		
+-43.042	26	19	rationale	-C2H5N: Carboxyl modification with ethanolamine (reverse); nan (reverse)		
+-43.031	27	21	rationale	-CH3N2: nan (reverse)		
+-43.006	29	20	rationale	-CHNO: Amide hydrolysis, urea derivative; AA substitution N>A		
+-42.995	55	39	none			
+-42.959	14	9	none			
+-42.121	39	26	none			
+-42.1	20	10	none			
+-42.084	147	71	none			
+-42.064	63	32	none			
+-42.047	2820	508	rationale	-C3H6: Deisopropylation, depropylation, dealkylation; AA substitution L/I>A,V>G		
+-42.037	94	59	rationale	-C2H4N: nan (reverse)		
+-42.021	60	33	rationale	-CH2N2: Ornithine from Arginine		
+-42.01	862	320	rationale	-C2H2O: Hydrolysis, deacetylation; AA substitution E>S	loss of an acetyl group; paper example: acetylcarnitine-related suspect that is actually carnitine	
+-41.975	44	25	none			
+-41.063	58	12	aa_substitution_only	+O -C3H7N: AA substitution K>S		
+-41.043	35	11	none			
+-41.027	69	31	aa_substitution_only	-C2H3N: AA substitution Q>S		
+-41.015	82	40	rationale	-CHN2: nan (reverse)		
+-40.105	65	26	none			
+-40.067	192	83	none			
+-40.051	110	25	none			
+-40.032	1292	331	rationale	-C3H4: Descyclopropyl, dealkenation; AA substitution P>G		
+-40.009	67	34	aa_substitution_only	-CN2: AA substitution H>P		
+-39.994	323	108	rationale	-C2O: Glyoxal-derived hydroimiadazolone (reverse); nan (reverse); S-carbamoylmethylcysteine cyclization (N-terminus) (reverse) || extra OH sodium adduct (reverse)		inconsistent source formula dropped
+-39.084	51	4	none			
+-39.036	38	16	none			
+-39.012	53	19	aa_substitution_only	-C2HN: AA substitution W>F		
+-39.0	40	25	none			
+-38.126	17	12	none			
+-38.088	50	34	none			
+-38.053	217	123	none			
+-38.032	39	23	none			
+-38.015	405	145	rationale	-C3H2: Dealkyneation, dealkylation+aromatic ring opening		
+-37.979	59	36	none			
+-36.094	28	8	none			
+-36.072	42	32	none			
+-36.037	81	48	none			
+-36.021	857	174	rationale	-H4O2: 2x water (reverse)		
+-36.014	57	28	aa_substitution_only	+O -C2N2: AA substitution H>T		
+-36.0	86	61	rationale	-C3: nan (reverse)		
+-35.977	38	26	none			
+-35.966	133	49	none			
+-35.037	529	63	none			
+-35.005	12	8	aa_substitution_only	+N -C4H: AA substitution Y>Q		
+-34.042	51	28	none			
+-34.021	52	33	aa_substitution_only	+O -C4H2: AA substitution Y>E		
+-34.004	257	97	rationale	-H2O2: Hydroxylation, epoxidation (reverse); nan (reverse)		
+-33.984	1295	137	aa_substitution_only	+H2 -C3: AA substitution F>L/I		
+-33.967	95	57	rationale	+CH2 -O3: methionine oxidation to homocysteic acid (reverse)		
+-33.058	77	11	none			
+-33.023	19	17	rationale	-H3NO: nan (reverse)		
+-33.01	23	19	none			
+-32.062	86	56	none			
+-32.026	489	153	rationale	-CH4O: nan (reverse)		
+-32.018	62	32	none			
+-31.991	1307	212	aa_substitution_only	-O2: AA substitution E>P		
+-31.972	53	31	aa_substitution_only	-S: AA substitution C>A,M>V		
+-31.042	84	33	aa_substitution_only	-CH5N: AA substitution K>P		
+-30.994	306	66	none			
+-30.954	54	10	none			
+-30.085	69	37	none			
+-30.057	55	34	none			
+-30.047	907	301	rationale	-C2H6: nan (reverse)		
+-30.025	66	41	rationale	-H2N2: nan (reverse)		
+-30.01	2961	593	rationale	-CH2O: Decarboxylation; Demethoxylation; Proline oxidation to pyrrolidinone; AA substitution S>G,T>A	CH2O (e.g. methoxy loss); paper examples: apratoxin Tyr(OMe) replaced by Phe; pentose vs hexose in flavonoid glycosides	
+-29.994	114	54	rationale	+O -CH2S: Homoserine; Hydroxylation of thiomethyl; AA substitution M>T		
+-29.975	410	108	rationale	+H2 -O2 (sign-corrected): Reduction of nitro to amide; AA substitution E>V		formula sign corrected
+-29.056	39	22	none			
+-29.028	56	34	aa_substitution_only	-CH3N: AA substitution K>V		
+-29.015	138	48	rationale	+N -C2H3O: deamidation followed by esterification with ethanol (reverse) || -HN2: nan (reverse)		
+-28.979	132	53	none			
+-28.106	85	51	none			
+-28.089	39	18	none			
+-28.068	342	162	none			
+-28.056	83	50	none			
+-28.043	228	110	aa_substitution_only	+O -CH4N2: AA substitution R>Q		
+-28.031	22503	1309	rationale	-C2H4: Desethylation, didemethylation, dealkylation; AA substitution M>C,V>A	C2H4 (e.g. di(de)methylation or (de)ethylation); paper example: apratoxin A, dimethylation difference	
+-28.015	191	108	none			
+-27.995	712	262	rationale	-CO: Pyrrolidone from Proline; Secondary amine cleavage, decarbonylation; AA substitution D>S,E>T		
+-27.985	50	35	none			
+-27.961	64	34	rationale	+H4 -O2: Tryptophan oxidation to beta-unsaturated-2,4-bis-tryptophandione (reverse)		
+-27.084	69	18	none			
+-27.047	90	51	aa_substitution_only	+O -C2H5N: AA substitution K>T		
+-27.029	113	71	none			
+-27.0	269	73	none			
+-26.963	69	43	none			
+-26.089	121	63	none			
+-26.063	149	31	none			
+-26.052	345	154	aa_substitution_only	+O -C3H6: AA substitution L/I>S		
+-26.032	134	83	aa_substitution_only	+S -C2H2O2: AA substitution E>C		
+-26.015	5657	741	rationale	-C2H2: Alkyl loss (typically partial loss from ring); AA substitution P>A	C2H2, or CH2 + C loss (complex); paper example: apratoxin A with Pro replaced by N-methylalanine and a different starter unit	
+-26.001	152	89	aa_substitution_only	+N2 -C3H2O: AA substitution Y>H		
+-25.979	176	92	none			
+-25.067	23	11	none			
+-25.031	24	14	none			
+-25.017	45	41	none			
+-24.984	71	38	none			
+-24.074	78	44	none			
+-24.059	40	30	none			
+-24.037	255	132	none			
+-24.021	37	22	none			
+-24.01	78	47	none			
+-23.999	2212	419	rationale	-C2: nan (reverse)		
+-23.969	67	46	none			
+-23.037	40	18	none			
+-23.015	82	29	aa_substitution_only	+O -C2HN: AA substitution H>N,W>Y		
+-22.059	48	27	none			
+-22.04	36	27	none			
+-22.022	64	44	none			
+-22.003	47	34	none			
+-21.984	582	190	rationale	+H -Na: Sodium adduct (reverse) || +H2 -C2: glyoxal-derived AGE (reverse)		
+-21.95	46	31	none			
+-20.953	29	17	none			
+-20.026	232	97	rationale	-H4O: Formation of five membered aromatic heterocycle		
+-20.006	66	21	rationale	-HF: Defluorination adjacent to O		
+-19.991	15	11	none			
+-19.969	199	85	none			
+-19.043	24	12	aa_substitution_only	-H5N: AA substitution R>H		
+-18.958	61	16	none			
+-18.047	115	76	none			
+-18.026	143	72	rationale	+O2 -C4H2: AA substitution F>E || -3H,-1N[15] (unchecked): Loss of ammonia (15N)		
+-18.011	12257	1022	rationale	-H2O: carbodiimide crosslinker; Dehydration; Pyro-glu from E	H2O (water gain or loss)	
+-17.997	155	79	none			
+-17.974	154	92	aa_substitution_only	+CH2 -O2: AA substitution D>P		
+-17.956	131	43	aa_substitution_only	+CH2 -S: AA substitution M>L/I		
+-17.095	62	8	none			
+-17.038	69	40	rationale	-1C,1H,-3H[2] (unchecked): deuterated methyl ester (reverse)		
+-17.026	1771	337	rationale	-H3N: Isopeptide bond formation with loss of ammonia; Loss of ammonia; Pyro-glu from Q		
+-17.009	157	81	none			
+-16.978	81	52	none			
+-16.941	19	11	none			
+-16.925	19	6	none			
+-16.106	45	21	none			
+-16.092	35	16	none			
+-16.083	25	18	none			
+-16.068	102	69	none			
+-16.049	34	29	none			
+-16.031	1843	426	aa_substitution_only	-CH4: AA substitution L/I>P		
+-16.015	127	95	aa_substitution_only	+O2 -CH4S: AA substitution M>D		
+-15.995	8318	1311	rationale	-O: reduction; AA substitution S>A,Y>F	O (e.g. (de)oxidation or (de)hydroxylation)	
+-15.983	253	147	none			
+-15.96	154	92	aa_substitution_only	+CH4 -O2: AA substitution D>V,E>L/I		
+-15.279	22	8	none			
+-15.041	40	25	none			
+-15.026	47	27	none			
+-15.011	88	61	rationale	-HN: Deamination, desamination; ISD (z+2)-series; lactic acid from N-term Ser; AA substitution K>L/I		
+-14.999	272	92	aa_substitution_only	+N -CHO: AA substitution E>N		
+-14.963	24	23	rationale	+H3N -O2: alpha-amino adipic acid (reverse) || Amine oxidation (reverse)		inconsistent source formula dropped
+-14.09	88	59	none			
+-14.071	68	39	none			
+-14.052	489	228	aa_substitution_only	+O -C2H6: AA substitution K>N		
+-14.029	250	153	none			
+-14.016	15396	1942	aa_substitution_only	-CH2: AA substitution A>G,E>D,L/I>V,Q>N,T>S	CH2 loss (e.g. missing methyl); paper examples: apratoxin with unmethylated tyrosine, azithromycin analog (tentatively the cladinose methoxy)	
+-14.007	826	333	none			
+-13.981	2815	448	aa_substitution_only	+H2 -O: AA substitution D>T		
+-13.965	85	51	none			
+-13.942	41	28	none			
+-13.907	14	9	none			
+-13.061	44	29	none			
+-13.048	27	17	none			
+-13.032	46	24	aa_substitution_only	+O -CH3N: AA substitution Q>D		
+-13.014	162	73	none			
+-12.985	147	84	none			
+-12.948	14	12	none			
+-12.112	31	22	none			
+-12.073	203	72	none			
+-12.036	679	255	rationale	+O -C2H4 (sign-corrected): Dealkylation+hydroxylation; AA substitution L/I>T,V>S	NOT loss of C (12.000): C2H4 lost with O gained; paper example: hexanoylcarnitine -> 3-hydroxybutyrylcarnitine	formula sign corrected
+-12.018	73	43	aa_substitution_only	+S -CO2: AA substitution D>C		
+-12.0	2164	543	rationale	-C: formaldehyde adduct (reverse); methylation and reduction (reverse); nan (reverse)		
+-11.976	48	28	none			
+-11.964	682	115	none			
+-11.004	126	50	none			
+-10.969	31	23	none			
+-10.129	69	13	none			
+-10.095	35	26	none			
+-10.057	145	62	none			
+-10.021	768	242	aa_substitution_only	+O -C2H2: AA substitution P>S		
+-10.009	50	35	aa_substitution_only	+N2 -C3H2: AA substitution F>H		
+-9.984	279	142	none			
+-9.975	45	24	none			
+-9.949	33	28	none			
+-9.12	10	4	none			
+-9.026	16	9	none			
+-8.061	42	27	none			
+-8.042	36	23	none			
+-8.005	128	75	none			
+-7.991	26	22	none			
+-7.968	56	36	none			
+-7.935	27	17	none			
+-7.49	10	4	none			
+-7.008	63	23	none			
+-6.994	29	6	none			
+-6.973	17	13	none			
+-6.08	51	12	none			
+-6.046	195	67	none			
+-6.012	42	31	rationale	5C,-5C[13],1N,-1N[15] (unchecked): 13C(5) 15N(1) Silac label (reverse)		
+-5.989	47	22	none			
+-5.974	67	32	none			
+-4.99	21	15	none			
+-4.979	21	10	rationale	+CHN -O2: In Bachi as Formylaspargine (typo?) (reverse)		
+-4.955	85	42	rationale	-none_adduct (unchecked): ammonium to sodium adduct (reverse)		
+-4.108	40	20	none			
+-4.068	48	37	none			
+-4.048	101	54	none			
+-4.031	2406	431	rationale	-H4: x2 reduction (reverse)		
+-4.024	180	67	rationale	1C,3H,-1C[13],-3H[2] (unchecked): SILAC (reverse) || 4H,-4H[2] (unchecked): 4,4,5,5-D4 Lysine (reverse)		
+-4.011	74	41	rationale	2O,-2O[18] (unchecked): O18 label at both C-terminal oxygens (reverse)		
+-3.995	428	198	rationale	+C -O: Pyro-Glu from E + Methylation; AA substitution T>P		
+-3.976	86	53	none			
+-3.959	103	57	none			
+-3.943	52	35	aa_substitution_only	+C2H4 -S: AA substitution C>V		
+-3.439	27	3	none			
+-3.156	104	9	none			
+-3.095	31	16	none			
+-3.082	55	19	none			
+-3.063	45	32	none			
+-3.048	57	34	none			
+-3.029	100	57	none			
+-3.018	95	56	rationale	-(13)C,-2H (unchecked): C isotope and reduction (reverse) || 3H,-3H[2] (unchecked): Trideuteration (reverse)		
+-3.007	720	149	rationale	3C,-3C[13] (unchecked): 13C3 label for SILAC (reverse)		
+-2.993	72	48	rationale	3N,-3N[15] (unchecked): 15N(3) (reverse)		
+-2.977	89	34	none			
+-2.964	153	69	none			
+-2.953	48	27	none			
+-2.943	81	26	rationale	+CH3N -S: carbamidomethylated Cys that undergoes beta-elimination and Michael addition of methylamine; AA substitution M>K		
+-2.932	108	34	none			
+-2.918	62	18	none			
+-2.898	20	3	none			
+-2.871	29	10	none			
+-2.579	48	9	none			
+-2.507	59	23	none			
+-2.18	33	14	none			
+-2.161	26	11	none			
+-2.126	48	23	none			
+-2.108	46	30	none			
+-2.091	173	90	none			
+-2.07	114	59	none			
+-2.052	627	206	none			
+-2.032	583	210	none			
+-2.016	30124	1790	rationale	-H2: 2-amino-3-oxo-butanoic_acid; Intact disulfide bridge; AA substitution V>P	gain or loss of 2H (e.g. a double bond or ring); paper example: hexanoylcarnitine - 2.016 = hexenoylcarnitine (C6:1)	
+-2.007	1419	388	rationale	-(18)O (unchecked): O isotope (reverse) || 1O,-1O[18] (unchecked): O18 Labeling (reverse)		
+-1.98	880	359	aa_substitution_only	+CH2 -O: AA substitution T>V		
+-1.959	196	71	aa_substitution_only	+CH2O -S: AA substitution C>T		
+-1.942	169	82	aa_substitution_only	+C2H6 -O2: AA substitution D>L/I		
+-1.925	94	42	none			
+-1.886	31	8	none			
+-1.877	18	8	none			
+-1.866	48	13	none			
+-1.847	97	19	none			
+-1.808	47	11	none			
+-1.539	16	5	none			
+-1.237	79	6	none			
+-1.092	63	33	none			
+-1.068	65	38	none			
+-1.053	70	40	none			
+-1.036	147	66	none			
+-1.023	99	61	none			
+-1.011	260	143	none			
+-0.999	323	128	rationale	1N,-1N[15] (unchecked): 15N(1) (reverse)		
+-0.984	954	260	rationale	+HN -O: Amidation; AA substitution D>N,E>Q		
+-0.975	140	65	none			
+-0.963	106	56	none			
+-0.947	261	97	aa_substitution_only	+CH5N -O2: AA substitution E>K		
+-0.928	98	44	none			
+-0.912	17	12	none			
+-0.902	44	20	none			
+-0.889	49	26	none			
+0.848	38	14	none			
+0.861	36	21	none			
+0.886	50	28	none			
+0.9	34	16	none			
+0.919	120	46	none			
+0.932	110	54	none			
+0.948	261	90	aa_substitution_only	+O2 -CH5N: AA substitution K>E		
+0.964	231	112	none			
+0.984	572	189	rationale	+O -HN: Amide hydroxylation; Deamidation; AA substitution N>D,Q>E		
+1.003	1617	478	rationale	(13)C (unchecked): C isotope		
+1.015	196	120	none			
+1.031	410	147	rationale	transformation (unchecked): transamination		
+1.041	145	69	none			
+1.053	115	56	none			
+1.068	120	58	none			
+1.084	70	36	none			
+1.846	18	7	none			
+1.905	63	43	none			
+1.925	120	46	none			
+1.942	254	129	rationale	+O2 -C2H6 (sign-corrected): Dealkylation (desethyl/didesmethyl) + carboxylation; AA substitution L/I>D		formula sign corrected
+1.949	149	49	none			
+1.962	134	72	aa_substitution_only	+S -CH2O: AA substitution T>C		
+1.979	1267	404	rationale	+O -CH2: Demethylation+hydroxylation (on same or differing sites); AA substitution V>T		
+1.999	626	270	rationale	(34)S (unchecked): S isotope || (37)Cl (unchecked): Cl isotope || (81)Br (unchecked): Br isotope || +H2S -O2: AA substitution E>M		
+2.016	21984	1498	rationale	+H2: reduction; AA substitution P>V	gain or loss of 2H (e.g. a double bond or ring); most common offset in the library	
+2.027	626	221	none			
+2.05	319	135	none			
+2.06	72	43	none			
+2.073	87	31	none			
+2.086	87	35	none			
+2.103	46	26	none			
+2.126	73	24	none			
+2.151	40	20	none			
+2.163	36	12	none			
+2.731	162	24	none			
+2.963	75	42	none			
+2.979	74	53	aa_substitution_only	+HS -NO: AA substitution Q>M		
+2.999	154	63	none			
+3.01	190	103	rationale	-3C,3C[13] (unchecked): 13C3 label for SILAC		
+3.02	152	83	rationale	(13)C,2H (unchecked): C isotope and reduction || -3H,3H[2] (unchecked): Trideuteration		
+3.035	37	21	none			
+3.048	87	60	none			
+3.084	52	31	none			
+3.938	49	31	aa_substitution_only	+S -C2H4: AA substitution V>C		
+3.958	148	106	none			
+3.973	73	44	none			
+3.995	635	271	rationale	+O -C: Oxidative cleavage; tryptophan oxidation to kynurenin; AA substitution P>T		
+4.02	58	43	rationale	-1C,-3H,1C[13],3H[2] (unchecked): SILAC		
+4.032	1044	235	rationale	+H4: x2 reduction		
+4.04	219	53	none			
+4.955	91	53	rationale	none_adduct (unchecked): ammonium to sodium adduct		
+5.029	56	26	rationale	-1C,-4H,1C[13],4H[2] (unchecked): Label:2H(4)13C(1)		
+5.955	51	27	aa_substitution_only	+S -C2H2: AA substitution P>C	gain of one C with loss of six H; paper example: hexanoylcarnitine -> benzoylcarnitine	
+5.974	88	60	none			
+5.989	74	41	none			
+6.011	80	42	rationale	-5C,5C[13],-1N,1N[15] (unchecked): 13C(5) 15N(1) Silac label		
+6.048	110	54	none			
+6.08	60	25	none			
+7.009	37	16	none			
+7.044	20	14	none			
+7.969	56	40	none			
+7.99	64	41	none			
+8.004	70	40	none			
+8.063	24	12	none			
+9.002	20	16	aa_substitution_only	+CN -HO: AA substitution Q>H		
+9.948	101	50	none			
+9.984	339	152	none			
+10.008	45	31	rationale	+C3H2 -N2: AA substitution H>F || -6C,6C[13],-4N,4N[15] (unchecked): 13C(6) 15N(4) Silac label		
+10.021	587	186	aa_substitution_only	+C2H2 -O: AA substitution S>P		
+10.056	86	39	none			
+11.052	22	15	none			
+11.49	17	6	none			
+11.889	23	17	none			
+11.926	68	46	none			
+11.945	51	24	none			
+11.964	861	216	none			
+11.984	48	36	none			
+12.0	2043	559	rationale	+C: formaldehyde adduct; methylation and reduction		
+12.017	68	50	aa_substitution_only	+CO2 -S: AA substitution C>D		
+12.036	555	194	aa_substitution_only	+C2H4 -O: AA substitution S>V,T>L/I		
+12.073	238	62	none			
+12.985	24	12	none			
+12.996	96	48	rationale	+N -H: Loss of O2; nitro photochemical decomposition; AA substitution T>N		
+13.018	49	32	none			
+13.032	158	71	rationale	+CH3N -O: Michael addition with methylamine; AA substitution D>Q		
+13.052	25	17	none			
+13.067	39	26	aa_substitution_only	+C2H7N -O2: AA substitution D>K		
+13.871	24	11	none			
+13.905	28	14	none			
+13.941	105	75	none			
+13.955	61	33	none			
+13.964	282	63	none			
+13.979	4025	716	rationale	+O -H2: aldehyde and ketone modifications; hydroxylation difference carboxylation; Oxidation, epoxidation; proline oxidation to pyroglutamic acid; Tryptophan oxidation to oxolactone; AA substitution T>D		
+13.988	484	109	none			
+14.002	405	173	formula_only	+N: (no rationale)		
+14.016	17202	2345	rationale	+CH2: chain elongation; Methylation; AA substitution D>E,G>A,N>Q,S>T,V>L/I	CH2 (e.g. (de)methylation)	
+14.033	244	139	none			
+14.051	278	141	aa_substitution_only	+C2H6 -O: AA substitution N>K		
+14.06	45	34	none			
+14.073	45	27	none			
+14.942	54	15	none			
+14.965	51	28	rationale	+O2 -H3N: alpha-amino adipic acid; Amine oxidation		
+14.981	69	46	none			
+14.999	85	40	rationale	+CHO -N: Deamidation followed by a methylation; AA substitution N>E		
+15.011	189	102	rationale	+HN: ADP-ribosylation followed by conversion to hydroxamic acid via hydroxylamine; Tyrosine oxidation to 2-aminotyrosine; AA substitution L/I>K		
+15.02	62	46	none			
+15.032	104	33	none			
+15.048	64	39	none			
+15.069	71	29	none			
+15.79	17	2	none			
+15.847	14	10	none			
+15.855	61	13	none			
+15.921	79	50	none			
+15.938	50	29	none			
+15.958	521	186	rationale	+O2 -CH4: Demethylation+carboxylation; AA substitution L/I>E,V>D		
+15.976	363	194	rationale	+S -O: thiocarboxylic acid; AA substitution S>C || none_adduct (unchecked): lithium to sodium adduct; sodium to potassium adduct		
+15.995	12948	1967	rationale	+O: Oxidation or Hydroxylation; AA substitution A>S,F>Y	O (e.g. (de)oxidation or (de)hydroxylation); paper example: hexanoylcarnitine + 15.995 = 3-hydroxyhexanoylcarnitine	
+16.01	220	133	aa_substitution_only	+CH4S -O2: AA substitution D>M		
+16.031	1100	367	aa_substitution_only	+CH4: AA substitution P>L/I		
+16.067	53	41	none			
+16.081	21	9	none			
+16.941	31	11	none			
+16.955	35	24	none			
+16.98	83	40	none			
+16.997	149	82	aa_substitution_only	+CH3S -NO: AA substitution N>M		
+17.017	105	59	none			
+17.027	4428	793	rationale	+H3N: replacement of proton with ammonium ion		
+17.044	48	38	none			
+17.062	57	35	none			
+17.099	30	14	none			
+17.878	16	8	none			
+17.937	52	39	none			
+17.955	224	92	aa_substitution_only	+S -CH2: AA substitution L/I>M		
+17.973	386	163	aa_substitution_only	+O2 -CH2: AA substitution P>D		
+17.993	88	73	rationale	+F -H: fluorination		
+18.01	13653	1077	rationale	+H2O: Proline oxidation to 5-hydroxy-2-aminovaleric acid; water	H2O (water gain or loss)	
+18.017	661	210	none			
+18.028	87	51	aa_substitution_only	+C4H2 -O2: AA substitution E>F		
+18.047	96	59	none			
+18.96	21	11	none			
+18.975	124	59	aa_substitution_only	+C3 -H3N: AA substitution K>F		
+19.012	119	74	rationale	+C4H -NO: AA substitution Q>F || -3H,3H[2],1O (unchecked): Oxidised 2H(3) labelled Methionine		
+19.042	75	47	aa_substitution_only	+H5N: AA substitution H>R		
+19.1	10	2	none			
+19.969	336	118	none			
+19.989	67	47	rationale	+O2 -C: tryptophan oxidation to hydroxykynurenin		
+20.006	34	26	rationale	-4C,4C[13],1O (unchecked): Oxidised 13C4 labelled Methionine		
+20.026	270	97	rationale	+H4O: Formation of five membered aromatic heterocycle (reverse)		
+21.022	19	15	none			
+21.95	49	33	none			
+21.972	65	42	rationale	+Mg -H2: Replacement of 2 protons by magnesium		
+21.984	1191	362	rationale	+C2 -H2: glyoxal-derived AGE || +Na -H: Sodium adduct		
+22.002	60	42	none			
+22.02	53	43	none			
+22.039	40	31	none			
+23.016	86	28	aa_substitution_only	+C2HN -O: AA substitution N>H,Y>W		
+23.036	32	22	none			
+23.075	17	13	none			
+23.927	32	23	none			
+23.962	97	60	none			
+23.99	143	75	none			
+24.0	3247	518	formula_only	+C2: (no rationale)		
+24.007	325	126	none			
+24.019	68	45	none			
+24.037	270	111	none			
+24.072	27	22	none			
+24.095	13	4	none			
+24.997	55	42	rationale	+CN -H: cyano		
+25.03	34	24	none			
+25.069	54	32	none			
+25.81	15	3	none			
+25.942	85	67	none			
+25.961	38	26	none			
+25.979	339	145	none			
+26.003	177	99	aa_substitution_only	+C3H2O -N2: AA substitution H>Y || +CN: (no rationale)		
+26.016	7188	865	rationale	+C2H2: Acetaldehyde +26; AA substitution A>P		
+26.03	189	104	aa_substitution_only	+C2H2O2 -S: AA substitution C>E		
+26.053	300	129	aa_substitution_only	+C3H6 -O: AA substitution S>L/I		
+26.089	39	22	none			
+26.939	18	6	none			
+26.969	44	26	none			
+27.008	57	37	aa_substitution_only	+CHN: AA substitution S>N,T>Q		
+27.02	65	45	none			
+27.047	162	72	rationale	+C2H5N -O: ethyl amino; AA substitution T>K		
+27.084	71	40	none			
+27.92	70	32	none			
+27.938	69	38	none			
+27.958	228	116	rationale	+O2 -H4: Tryptophan oxidation to beta-unsaturated-2,4-bis-tryptophandione		
+27.978	79	55	none			
+27.995	1057	388	rationale	+CO: Formylation; AA substitution S>D,T>E		
+28.008	107	70	aa_substitution_only	+N2: AA substitution K>R		
+28.021	398	186	none			
+28.031	23295	1492	rationale	+C2H4: Acetaldehyde +28; di-Methylation; Ethylation; AA substitution A>V,C>M	C2H4 (e.g. di(de)methylation or (de)ethylation)	
+28.04	853	244	aa_substitution_only	+CH4N2 -O: AA substitution Q>R		
+28.055	121	74	none			
+28.068	215	122	none			
+28.083	52	39	none			
+28.978	66	39	none			
+28.991	51	40	rationale	+NO -H: nitrosylation; AA substitution V>Q		
+29.015	60	21	rationale	+C2H3O -N: deamidation followed by esterification with ethanol || +HN2: (no rationale)		
+29.031	156	99	none			
+29.049	32	21	none			
+29.063	104	43	none			
+29.1	31	22	none			
+29.937	34	25	none			
+29.974	797	255	rationale	+O2 -H2: Methyl carboxylation, other oxidation; quinone; AA substitution V>E		
+29.983	45	39	none			
+29.996	81	63	aa_substitution_only	+CH2S -O: AA substitution T>M || +NO: (no rationale)		
+30.011	3420	709	rationale	+CH2O: desmethylation + reduction of sulfoxide; formaldehyde induced modifications; hydroxymethyl; AA substitution A>T,G>S		
+30.021	106	71	formula_only	+H2N2: (no rationale)		
+30.047	758	294	formula_only	+C2H6: (no rationale)		
+30.083	78	31	none			
+30.961	23	8	none			
+30.996	187	47	none			
+31.042	145	75	aa_substitution_only	+CH5N: AA substitution P>K		
+31.05	24	18	none			
+31.953	77	44	none			
+31.972	74	45	rationale	+S: persulfide; AA substitution A>C,V>M		
+31.99	1156	318	rationale	+O2: (Di)hydroxylation; dihydroxy; AA substitution P>E		
+32.0	68	41	none			
+32.026	932	276	formula_only	+CH4O: (no rationale)		
+32.037	65	42	formula_only	+H4N2: (no rationale)		
+32.064	80	47	none			
+32.084	22	5	none			
+32.994	70	40	formula_only	+HO2: (no rationale)		
+33.022	68	43	formula_only	+H3NO: (no rationale)		
+33.056	28	11	none			
+33.963	136	81	rationale	+Cl -H: Chlorination of tyrosine residues		
+33.985	982	168	aa_substitution_only	+C3 -H2: AA substitution L/I>F		
+34.005	499	173	rationale	+H2O2: Hydroxylation, epoxidation		
+34.02	81	45	aa_substitution_only	+C4H2 -O: AA substitution E>Y		
+34.039	47	36	none			
+35.037	1024	245	none			
+35.964	167	56	none			
+35.979	146	91	none			
+36.0	165	78	formula_only	+C3: (no rationale)		
+36.021	1078	196	rationale	+H4O2: 2x water		
+36.034	85	50	none			
+36.093	13	9	none			
+36.985	48	21	none			
+37.053	33	26	none			
+37.904	26	6	none			
+37.955	41	35	rationale	+K -H: Replacement of proton by potassium		
+37.978	227	119	none			
+38.015	470	155	rationale	+C3H2: Acrolein addition +38		
+38.051	104	67	none			
+39.011	55	34	aa_substitution_only	+C2HN: AA substitution F>W		
+39.958	72	34	none			
+39.994	798	247	rationale	+C2O: Glyoxal-derived hydroimiadazolone; S-carbamoylmethylcysteine cyclization (N-terminus) || extra OH sodium adduct		inconsistent source formula dropped
+40.016	68	47	formula_only	+C2H2N: (no rationale)		
+40.031	1228	336	rationale	+C3H4: Propionaldehyde +40; AA substitution G>P		
+40.047	107	28	none			
+40.068	174	78	none			
+40.104	78	23	none			
+41.027	161	80	rationale	+C2H3N: amidination of lysines or N-terminal amines with methyl acetimidate; AA substitution S>Q		
+41.063	130	28	aa_substitution_only	+C3H7N -O: AA substitution S>K		
+41.099	23	11	none			
+41.347	17	3	none			
+41.877	47	8	none			
+41.937	27	19	none			
+41.974	104	76	none			
+42.01	1507	533	rationale	+C2H2O: Acetylation; AA substitution S>E || +N3: (no rationale)		
+42.021	110	69	rationale	+CH2N2: amidino; Guanidination		
+42.047	4005	626	rationale	+C3H6: Propyl; tri-Methylation; AA substitution A>L/I,G>V || 3C,H6 (unchecked): (no rationale)		
+42.056	134	83	aa_substitution_only	+C2H6N2 -O: AA substitution N>R		
+42.083	107	66	none			
+43.005	80	57	rationale	+CHNO: Carbamylation; AA substitution A>N		
+43.043	134	74	rationale	+C2H5N: Carboxyl modification with ethanolamine		
+43.915	30	6	none			
+43.953	65	50	rationale	+O3 -H4: Tryptophan oxidation to hydroxy-bis-tryptophandione		
+43.97	138	54	none			
+43.991	580	171	rationale	+CO2: Carboxylation; AA substitution A>D		
+44.026	1962	341	rationale	+C2H4O: Ethanolation; PEG repeat unit; AA substitution G>T || +H2N3: (no rationale)		
+44.062	142	77	formula_only	+C3H8: (no rationale)		
+45.021	18	15	formula_only	+CH3NO: (no rationale)		
+45.029	23	18	rationale	2C,-1H,3H[2],1O (unchecked): Acetate labeling reagent (N-term & K) (heavy form, +3amu)		
+45.058	995	260	formula_only	+C2H7N: (no rationale)		
+45.969	114	72	none			
+45.985	430	127	rationale	+CH2S: Beta-methylthiolation; AA substitution G>C		
+46.005	760	308	rationale	+CH2O2: formic acid adduct		
+46.021	63	47	aa_substitution_only	+C5H2 -O: AA substitution T>F || +H2N2O: (no rationale)		
+46.042	663	168	formula_only	+C2H6O: (no rationale) || +H4N3: (no rationale)		
+46.935	12	3	none			
+46.99	28	15	none			
+47.036	44	26	formula_only	+CH5NO: (no rationale)		
+47.074	18	15	none			
+47.985	193	89	rationale	+O3: cysteine oxidation to cysteic acid		
+48.0	709	204	aa_substitution_only	+C4: AA substitution V>F		
+48.019	156	78	none			
+48.035	27	17	aa_substitution_only	+C5H4 -O: AA substitution D>Y		
+48.058	30	17	none			
+49.053	35	31	none			
+49.982	741	111	aa_substitution_only	+C3O -H2: AA substitution L/I>Y		
+50.0	97	65	formula_only	+C3N: (no rationale) || +H2O3: (no rationale)		
+50.016	631	200	aa_substitution_only	+C4H2: AA substitution P>F		
+50.036	96	56	none			
+50.051	39	29	none			
+50.976	12	4	none			
+51.032	18	15	none			
+51.972	28	18	none			
+51.995	92	62	formula_only	+C3O: (no rationale)		
+52.017	72	40	formula_only	+C3H2N: (no rationale)		
+52.032	873	205	formula_only	+C4H4: (no rationale)		
+52.051	35	22	none			
+52.068	58	42	none			
+52.082	18	10	none			
+53.007	17	9	none			
+53.048	96	56	none			
+53.842	11	4	none			
+53.973	74	45	rationale	+F3 -H3: trifluoroleucine replacement of leucine		
+53.989	45	31	none			
+54.01	133	80	rationale	+C3H2O: Alkene fragment of DSSO crosslinker; MDA adduct +54; Methylglyoxal-derived hydroimidazolone || +CN3: (no rationale)		
+54.034	68	41	rationale	+C3H4N: (no rationale) || H6,3O (unchecked): 3x water		
+54.047	1350	326	formula_only	+C4H6: (no rationale)		
+54.082	41	27	none			
+54.994	50	15	none			
+55.039	28	22	aa_substitution_only	+C3H5N: (no rationale) || +C6HN -S: AA substitution M>W		
+55.079	179	29	none			
+55.988	209	96	rationale	+C2O2: DST crosslinker cleaved by sodium periodate		
+56.007	59	23	none			
+56.026	564	175	rationale	+C3H4O: Acrolein addition +56; Propionate labeling reagent light form (N-term & K) || +CH2N3: (no rationale)		
+56.047	47	34	formula_only	+C3H6N: (no rationale)		
+56.062	4430	525	rationale	+C4H8: Diethylation, analogous to Dimethylation; AA substitution G>L/I		
+56.069	333	111	none			
+56.097	57	41	none			
+57.01	37	23	formula_only	+CHN2O: (no rationale)		
+57.022	171	94	rationale	+C2H3NO: 2,3-dihydro-2,2-dimethyl-7-benzofuranol N-methyl carbamate; Addition of Glycine; Glycination; Iodoacetamide derivative; AA substitution A>Q,G>N || +HN4: (no rationale)		
+57.056	55	38	aa_substitution_only	+C3H7N: AA substitution A>K		
+57.093	38	20	none			
+57.873	22	8	none			
+57.969	33	26	none			
+57.983	61	19	aa_substitution_only	+C5 -H2: AA substitution K>W		
+57.995	51	18	formula_only	+CNO2: (no rationale)		
+58.005	558	206	rationale	+C2H2O2: Iodoacetic acid derivative; AA substitution A>E,G>D || +N3O: (no rationale)		
+58.042	675	164	rationale	+C3H6O: PPG repeat unit; Reduced acrolein addition +58 || +CH4N3: (no rationale)		
+58.051	45	33	formula_only	+C2H6N2: (no rationale)		
+58.078	135	82	formula_only	+C4H10: (no rationale)		
+59.037	74	51	rationale	+C2H5NO: (no rationale) || +H3N4: (no rationale) || 3C[13],4H,1O (unchecked): Propionate labeling reagent heavy form (+3amu), N-term & K		
+59.074	74	33	formula_only	+C3H9N: (no rationale)		
+59.965	43	23	none			
+59.984	29	23	formula_only	+CO3: (no rationale)		
+60.001	50	35	rationale	+C2H4S: 2-OH-ethyl thio-Ser; AA substitution A>M || +C5: (no rationale)		
+60.021	518	210	formula_only	+C2H4O2: (no rationale) || +H2N3O: (no rationale)		
+60.033	65	54	formula_only	+CH4N2O: (no rationale)		
+60.057	213	80	formula_only	+C3H8O: (no rationale) || +CH6N3: (no rationale)		
+60.987	107	106	none			
+61.053	157	63	formula_only	+C2H7NO: (no rationale) || +H5N4: (no rationale)		
+61.947	166	60	none			
+61.977	36	30	none			
+62.0	40	26	formula_only	+CH2O3: (no rationale)		
+62.016	101	64	rationale	+C5H2: MDA adduct +62; AA substitution T>Y		
+62.037	84	54	formula_only	+C2H6O2: (no rationale)		
+62.073	22	14	none			
+63.069	66	46	none			
+63.962	92	34	rationale	+O2S: SulfurDioxide		
+63.981	52	25	rationale	+O4: Tryptophan oxidation to dihydroxy-N-formaylkynurenine		
+63.995	99	63	aa_substitution_only	+C4O: AA substitution V>Y		
+64.015	39	29	formula_only	+CH4O3: (no rationale)		
+64.031	147	64	formula_only	+C5H4: (no rationale)		
+64.066	40	28	none			
+65.025	29	9	formula_only	+C4H3N: (no rationale)		
+66.01	71	50	rationale	+C2N3: (no rationale) || +C4H2O: Chemical modification of the iodinated sites of thyroglobulin by Suzuki reaction; AA substitution P>Y		
+66.047	125	84	none			
+66.083	70	33	none			
+67.964	15	2	none			
+67.979	141	12	none			
+67.99	785	122	formula_only	+C3O2: (no rationale)		
+68.0	322	10	formula_only	+C2N2O: (no rationale)		
+68.011	90	14	formula_only	+CN4: (no rationale)		
+68.025	154	69	rationale	+C2H2N3: (no rationale) || +C4H4O: Crotonylation		
+68.063	289	152	rationale	+C5H8: Piperidination		
+68.099	65	35	none			
+69.058	29	24	formula_only	+C4H7N: (no rationale)		
+69.094	52	14	none			
+69.969	26	19	none			
+70.006	136	55	rationale	+C3H2O2: N-pyruvic acid 2-iminyl || +CN3O: (no rationale)		
+70.042	145	92	rationale	+C2H4N3: (no rationale) || +C4H6O: Butyryl; Crotonaldehyde		
+70.078	458	183	rationale	+C5H10: Labeling transglutaminase substrate on glutamine side chain		
+70.114	41	25	none			
+71.016	37	10	none			
+71.037	70	49	rationale	+C3H5NO: Acrylamide adduct; AA substitution G>Q || +CH3N4: (no rationale) || Sarcosine		
+71.073	39	24	rationale	+C4H9N: Cys alkylation by dimethylaminoethyl halide; Deoxyhypusine; AA substitution G>K		
+71.983	79	48	formula_only	+C2O3: (no rationale)		
+72.001	217	53	formula_only	+C6: (no rationale)		
+72.021	383	166	rationale	+C3H4O2: carboxyethyl; Dihydroxy methylglyoxal adduct; methylglyoxal-derived carboxyethyllysine; AA substitution G>E || +CH2N3O: (no rationale)		
+72.057	98	62	formula_only	+C2H6N3: (no rationale)		
+72.092	35	25	formula_only	+C5H12: (no rationale)		
+73.016	17	11	formula_only	+C2H3NO2: (no rationale)		
+73.089	236	34	formula_only	+C4H11N: (no rationale)		
+73.953	22	7	none			
+74.0	67	44	formula_only	+C2H2O3: (no rationale) || +N3O2: (no rationale)		
+74.017	770	69	rationale	+C2H6OSi: polysiloxane repeat unit || +C3H6S: AA substitution G>M || +C6H2: (no rationale)		
+74.035	791	160	formula_only	+C3H6O2: (no rationale) || +CH4N3O: (no rationale)		
+74.073	81	49	formula_only	+C2H8N3: (no rationale) || +C4H10O: (no rationale)		
+75.021	29	13	formula_only	+C6H3: (no rationale) || +CH3N2O2: (no rationale)		
+75.032	39	23	formula_only	+C2H5NO2: (no rationale) || +H3N4O: (no rationale)		
+75.048	22	5	none			
+75.069	91	27	formula_only	+C3H9NO: (no rationale) || +CH7N4: (no rationale)		
+75.984	21	10	rationale	+C2H4S2 -O: EDT		
+76.016	65	37	formula_only	+H2N3O2: (no rationale)		inconsistent source formula dropped
+76.031	281	104	rationale	+C6H4: Acrolein addition +76; AA substitution A>F,S>Y		
+76.052	110	48	formula_only	+C3H8O2: (no rationale) || +CH6N3O: (no rationale)		
+77.05	69	26	none			
+78.01	163	98	formula_only	+C3N3: (no rationale) || +C5H2O: (no rationale)		
+78.017	128	99	formula_only	+CH4NO3: (no rationale)		
+78.032	34	27	formula_only	+C2H6O3: (no rationale) || +H4N3O2: (no rationale)		
+78.046	119	62	rationale	+C6H6: 2,5-dimethypyrrole		
+78.067	27	22	none			
+78.973	16	7	none			
+78.982	20	4	none			
+79.957	625	130	rationale	+O3S: O-Sulfonation		
+79.964	86	43	rationale	+HO3P: Phosphorylation		
+79.992	100	36	formula_only	+C4O2: (no rationale)		
+80.026	31	28	rationale	+C3H2N3: (no rationale) || +C5H4O: methylglyoxal-derived argpyrimidine		
+80.062	264	94	formula_only	+C6H8: (no rationale)		
+81.972	35	13	none			
+82.005	56	39	formula_only	+C2N3O: (no rationale) || +C4H2O2: (no rationale)		
+82.042	95	54	rationale	+C5H6O: NHS-Diazirine crosslinker		
+82.078	758	190	formula_only	+C6H10: (no rationale)		
+82.091	43	19	none			
+83.11	80	14	none			
+83.984	21	15	formula_only	+C3O3: (no rationale)		
+84.021	82	44	formula_only	+C2H2N3O: (no rationale) || +C4H4O2: (no rationale)		
+84.058	163	95	none			
+84.094	1341	275	none			
+84.102	72	42	none			
+85.053	38	30	rationale	+C4H7NO: Bu fragment of BuUrBu crosslinker; N-ethyl iodoacetamide-d0		
+86.0	458	134	rationale	+C3H2O3: Malonylation || Serine analog		inconsistent source formula dropped
+86.036	160	72	rationale	+C4H6O2: 2-hydroxyisobutyrylation; Michael addition of hydroxymethylvinyl ketone to cysteine; transamidation of glycine ethyl ester to glutamine		
+86.073	59	34	none			
+86.109	108	46	none			
+87.033	23	18	rationale	+C3H5NO2: glycidamide adduct || Threonine analog		inconsistent source formula dropped
+88.016	192	46	none			
+88.033	56	29	none			
+88.052	490	77	rationale	+C4H8O2: PEG repeat unit x2		
+88.06	84	36	rationale	pyruvate		
+89.084	41	18	none			
+90.011	26	20	none			
+90.031	86	53	none			
+90.047	49	22	aa_substitution_only	+C7H6: AA substitution G>F		
+90.068	30	15	none			
+91.1	28	12	none			
+92.01	17	15	none			
+92.027	74	41	aa_substitution_only	+C6H4O: AA substitution A>Y		
+92.047	66	32	none			
+92.099	28	11	none			
+94.005	31	14	none			
+94.042	34	20	rationale	+C6H6O: Acrolein addition +94		
+94.079	28	21	none			
+94.113	39	21	none			
+95.952	25	13	none			
+96.001	29	16	none			
+96.057	68	32	rationale	+C6H8O: Reduced acrolein addition +96		
+96.094	114	57	none			
+96.131	37	22	none			
+96.984	30	16	none			
+97.053	16	13	none			
+97.968	143	45	none			
+98.036	49	38	none			
+98.073	77	50	rationale	+C6H10O: Acetone chemical artifact		
+98.109	343	108	none			
+98.147	37	16	rationale	3-methylvaleric acid		
+99.06	21	3	none			
+99.069	69	24	rationale	+C5H9NO: N-isopropylcarboxamidomethyl || Tyrosine analog		inconsistent source formula dropped
+99.102	23	13	none			
+100.015	53	40	rationale	+C4H4O3: Methylmalonylation on Serine; Succinic anhydride labeling reagent light form (N-term & K)		
+100.032	102	37	none			
+100.052	169	73	none			
+100.089	48	34	none			
+100.125	31	16	rationale	(2R,3R)-2,3-diaminobutyric acid; (2S)-2,3-diaminobutyric acid; (2S,3S)-2,3-diaminobutyric acid; 2,4-diaminobutyric acid; D-2,4-diaminobutyric acid		
+101.047	22	14	formula_only	+C4H7NO2: (no rationale)		
+101.12	39	18	none			
+101.995	31	20	none			
+102.031	40	33	none			
+102.047	68	24	none			
+102.068	126	53	none			
+102.104	49	19	none			
+102.994	33	4	none			
+103.962	40	5	rationale	+C2H5As: Reaction with dimethylarsinous (AsIII) acid		
+104.012	38	18	none			
+104.027	31	25	rationale	+C7H4O: labeling reagent light form (N-term & K)		
+104.062	65	26	none			
+105.079	51	26	none			
+106.026	19	13	none			
+106.041	32	24	rationale	+C7H6O: o-toluene; AA substitution G>Y		
+106.05	35	4	none			
+106.078	53	35	none			
+106.114	32	20	none			
+107.004	56	20	none			
+107.024	17	4	none			
+108.021	33	18	rationale	+C6H4O2: 2-ammonio-6-[4-(hydroxymethyl)-3-oxidopyridinium-1-yl]- hexanoate		
+108.094	116	42	none			
+110.072	23	18	none			
+110.093	25	10	none			
+110.11	487	88	none			
+111.14	32	11	none			
+112.052	50	27	rationale	+C6H8O2: Acrolein addition +112		
+112.088	41	19	none			
+112.125	780	172	none			
+113.085	88	48	rationale	+C6H11NO: Acetyldeoxyhypusine; Serine		
+114.031	34	24	rationale	+C5H6O3: Glutarylation; Water-quenched monolink of BS2-G crosslinker		
+114.068	78	46	none			
+114.14	56	27	none			
+115.026	35	20	rationale	+C4H5NO3: Asp; Cleavage product of EGS protein crosslinks by hydroylamine treatment		
+115.044	21	6	aa_substitution_only	+C8H5N: AA substitution A>W		
+116.011	34	24	rationale	+C4H4O4: S-(2-succinyl) cysteine		
+116.027	21	5	none			
+116.047	124	56	none			
+116.064	81	13	rationale	+C9H8: Dealkylation (typically de-1-propenylbenzene) (reverse)		
+116.083	177	30	rationale	+C6H12O2: PPG repeat unit x2		
+116.12	12	5	none			
+117.059	14	1	none			
+118.063	46	24	none			
+118.078	32	17	none			
+119.013	241	28	none			
+120.022	21	13	rationale	+C7H4O2: reaction with phenyl salicylate (PS)		
+121.937	38	1	none			
+122.036	24	14	rationale	+C7H6O2: Carboxyethylpyrrole		
+122.109	26	18	none			
+123.077	45	1	none			
+124.089	42	21	none			
+124.126	52	30	none			
+126.032	62	21	none			
+126.068	17	11	none			
+126.104	58	39	rationale	+C8H14O: octanoyl		
+126.141	118	57	none			
+127.016	23	16	none			
+128.047	29	19	none			
+128.084	39	26	none			
+128.119	35	19	none			
+129.043	60	30	rationale	+C5H7NO3: monoglutamyl; Nmethylmaleimidehydrolysis; Photo-induced Proline adduct		
+129.152	18	9	none			
+130.026	33	13	rationale	+C5H6O4: S-(2-monomethylsuccinyl) cysteine		
+130.063	69	32	none			
+130.136	23	9	none			
+132.013	56	13	none			
+132.042	700	225	rationale	+C5H8O4: Pentose		
+132.058	35	23	rationale	+C9H8O: Propiophenone		
+132.078	236	50	rationale	+C6H12O3: PEG repeat unit x3		
+133.111	55	19	none			
+134.074	20	5	none			
+135.964	30	1	none			
+135.976	250	12	none			
+135.986	147	2	rationale	+C3H4O4S: sulfonation of N-terminus		
+136.001	16	1	rationale	+C4H8OS2: Beta elimination of modified S or T followed by Michael addition of DTT		
+136.037	114	21	none			
+136.089	14	10	rationale	+C9H12O: Dehydrated 4-Oxononenal Michael adduct		
+136.125	27	22	none			
+137.998	11	1	none			
+138.104	19	11	rationale	+C9H14O: Dehydrated 4-hydroxynonenal		
+138.141	89	48	none			
+139.991	14	4	none			
+140.047	23	14	none			
+140.083	73	22	none			
+140.157	237	88	none			
+140.253	19	1	none			
+141.019	58	16	none			
+142.063	26	20	none			
+142.099	47	26	none			
+143.024	20	3	none			
+144.022	20	10	none			
+144.042	216	66	rationale	+C6H8O4: Condensation product of 3-deoxyglucosone; S-(2-dimethylsuccinyl) cysteine || beta-ureido-dehydroAlanine		
+144.053	21	10	none			
+145.025	68	22	none			
+146.036	78	33	rationale	+C9H6O2: hydroxycinnamyl || p-coumaric acid		
+146.058	501	189	rationale	+C6H10O4: Fucose		
+147.069	21	14	rationale	+C9H9NO: Phenylalanine		
+148.038	382	34	rationale	+C5H8O5: glycosyl-L-hydroxyproline		
+149.036	20	3	none			
+149.105	32	18	none			
+150.05	20	10	none			
+152.011	80	33	rationale	+C7H4O4: 3,4,5-Trihydroxybenzoic acid || 4-Chloro-Threonine		
+152.12	20	14	none			
+153.002	18	2	none			
+154.099	35	22	rationale	+C9H14O2: 4-Oxononenal (ONE)		
+154.172	46	25	rationale	capreomycidine; D-enduracididine; enduracididine		
+155.984	15	2	none			
+156.078	38	15	rationale	+C8H12O3: Water-quenched monolink of DSS/BS3 crosslinker		
+158.265	26	10	none			
+159.913	77	23	none			
+160.038	33	23	rationale	+C6H8O5: Condensation product of glucosone		
+162.018	25	19	none			
+162.033	120	61	rationale	caffeic acid		
+162.053	1505	452	rationale	+C6H10O5: Glucuronidation; Hexose		
+166.027	14	7	none			
+166.098	19	14	none			
+166.171	41	21	rationale	Phenyl-lactate		
+168.114	29	25	none			
+168.179	18	6	none			
+168.188	120	54	rationale	+C12H24: Brij 35 synthetic polymer terminus		
+174.125	57	18	rationale	+C9H18O3: PPG repeat unit x3		
+176.032	135	74	rationale	+C6H8O6: Glucuronidation; hexuronic acid		
+176.046	57	26	rationale	ferulic acid		
+176.104	71	16	rationale	+C8H16O4: PEG repeat unit x4		
+176.118	16	13	none			
+177.035	13	1	none			
+178.047	63	37	rationale	+C6H10O6: Gluconoylation		
+179.079	165	44	none			
+180.043	26	10	none			
+180.064	121	51	rationale	+C6H12O6: hexose analog and water loss		
+182.167	29	17	none			
+182.204	44	21	none			
+184.109	15	13	none			
+186.138	107	7	none			
+188.105	19	6	none			
+188.12	45	18	none			
+189.055	15	1	none			
+191.151	22	10	none			
+192.026	28	16	rationale	+C6H8O7: Glucuronidation		
+192.063	32	15	rationale	+C7H12O6: Heptose		
+193.132	42	17	none			
+194.043	21	15	none			
+195.935	21	5	none			
+196.219	47	26	none			
+197.09	47	21	none			
+198.073	25	11	none			
+200.14	81	4	none			
+200.179	35	9	none			
+200.895	10	3	none			
+203.129	101	4	none			
+203.954	23	1	none			
+203.964	78	1	none			
+203.973	28	2	none			
+204.648	13	5	none			
+205.031	31	3	none			
+208.219	27	14	none			
+210.199	82	38	rationale	+C14H26O: Myristoylation		
+212.213	23	10	none			
+214.084	16	4	none			
+217.133	15	5	none			
+218.168	15	7	rationale	+C15H22O: Michael addition of BHT quinone methide to Cysteine and Lysine		
+220.219	37	24	none			
+222.055	257	5	none			
+222.064	112	7	none			
+222.235	55	30	none			
+223.057	34	5	none			
+224.214	63	21	none			
+224.251	23	19	rationale	+C16H32: Brij 58 synthetic polymer terminus		
+226.015	12	6	none			
+227.019	25	2	none			
+228.147	29	3	none			
+230.163	44	4	none			
+236.214	36	24	rationale	+C16H28O: palmitoleyl		
+237.158	21	13	none			
+238.086	17	7	none			
+238.23	223	81	rationale	+C16H30O: Palmitoylation		
+239.082	31	2	none			
+244.22	45	13	none			
+246.235	64	18	none			
+248.053	17	9	none			
+252.208	10	8	none			
+252.245	26	12	none			
+260.214	63	23	none			
+262.231	134	41	none			
+264.245	180	55	none			
+266.125	31	2	none			
+266.261	93	31	rationale	+C18H34O: stearoylation		
+268.151	14	7	none			
+270.219	13	7	none			
+271.053	45	2	none			
+271.161	25	1	none			
+271.944	23	1	none			
+271.954	34	1	none			
+275.08	27	11	none			
+278.101	34	19	none			
+280.241	64	20	none			
+282.256	42	20	none			
+292.309	42	3	none			
+293.196	16	5	none			
+294.096	50	23	rationale	+C11H18O9: Hex Pent		
+295.207	22	1	none			
+296.075	106	4	none			
+297.076	21	2	none			
+299.28	16	5	none			
+303.156	24	1	none			
+306.076	168	3	rationale	+C10H16N3O6S: GSH-conjugation, glutathione conjugation		
+308.111	43	30	rationale	+C12H20O9: Hex1dHex1		
+310.084	18	5	none			
+312.336	24	2	none			
+314.086	12	1	none			
+324.106	157	73	rationale	+C12H20O10: Lactosylation		
+327.133	42	4	none			
+337.334	69	6	none			
+339.935	14	1	none			
+341.131	55	18	none			
+342.117	38	24	none			
+370.093	46	7	none			
+371.095	19	2	none			
+372.275	22	3	none			
+373.25	23	3	none			
+374.255	75	5	none			
+376.297	48	4	none			
+390.277	38	17	none			
+391.261	114	2	none			
+392.294	144	22	none			
+406.27	26	8	none			
+408.255	18	4	none			
+408.288	110	29	none			
+408.297	15	10	none			
+410.304	15	6	none			
+414.204	71	6	none			
+418.162	42	5	none			
+426.298	36	13	none			
+430.238	15	3	none			
+431.23	18	2	none			
+444.201	23	6	none			
+446.115	19	5	none			
+486.159	31	19	rationale	+C18H30O15: Hex3		
+488.244	24	4	none			
+495.329	28	4	none			
+499.296	30	12	none			
+515.29	58	10	none			
+530.394	15	1	none			
+533.302	21	6	none			
+534.025	14	1	none			
+556.443	29	8	none			
+564.23	10	1	none			
+565.205	44	6	none			
+568.463	19	3	none			
+580.21	10	1	none			
+582.235	17	4	none			
+582.245	24	2	none			
+677.279	15	1	none			
+701.855	11	1	none			
+778.346	11	1	none			
+1245.755	10	1	none			

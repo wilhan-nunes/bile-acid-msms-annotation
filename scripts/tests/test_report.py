@@ -7,7 +7,8 @@ Chrome/Chromium or WeasyPrint when present and prints SKIP when neither is.
 
 What is load-bearing here: Section 9 must stay traceable. Every tree node takes its
 color from the shared palette, every evidence id it cites must exist in the Section 4
-tables, and the PDF must be the default output.
+tables, and the HTML is the default output (the PDF only with --pdf, every section expanded). The cargo-evidence table (A rows)
+lists only candidates still in play; ruled-out ones stay in the exclusionary table.
 """
 
 from __future__ import annotations
@@ -143,7 +144,7 @@ def test_section_numbering_is_stable_without_a_tree_stall():
 
 
 # --------------------------------------------------------------------------
-# PDF is the default deliverable
+# HTML is the default deliverable; the PDF is on demand (--pdf)
 # --------------------------------------------------------------------------
 
 def _run_main(extra_args, fake_write_pdf):
@@ -151,7 +152,7 @@ def _run_main(extra_args, fake_write_pdf):
     calls = []
 
     def stub(html_path, pdf_path):
-        calls.append((html_path, pdf_path))
+        calls.append((html_path, pdf_path, open(html_path, encoding="utf-8").read()))
         return fake_write_pdf(html_path, pdf_path)
 
     original = render_report.write_pdf
@@ -162,7 +163,7 @@ def _run_main(extra_args, fake_write_pdf):
             with open(context_path, "w", encoding="utf-8") as handle:
                 json.dump(_context(), handle)
             code = render_report.main(["--context", context_path, "--out", os.path.join(tmp, "report"),
-                                       "--no-embed-image", *extra_args])
+                                       "--no-embed-image", "--no-pubchem", *extra_args])
             files = sorted(os.listdir(tmp))
             html = open(os.path.join(tmp, "report.html"), encoding="utf-8").read() if "report.html" in files else ""
     finally:
@@ -170,33 +171,39 @@ def _run_main(extra_args, fake_write_pdf):
     return code, files, calls, html
 
 
-def test_pdf_is_produced_by_default_and_linked_from_the_html():
-    def fake(html_path, pdf_path):
-        with open(pdf_path, "wb") as handle:
-            handle.write(b"%PDF-1.4\n")
-        return "stub"
+def _fake_pdf(html_path, pdf_path):
+    with open(pdf_path, "wb") as handle:
+        handle.write(b"%PDF-1.4\n")
+    return "stub"
 
-    code, files, calls, html = _run_main([], fake)
+
+def test_html_only_by_default_without_the_download_link():
+    never = lambda *a: (_ for _ in ()).throw(AssertionError("called"))  # noqa: E731
+    for extra in ([], ["--html-only"]):  # --html-only is kept as a no-op
+        code, files, calls, html = _run_main(extra, never)
+        assert code == 0 and calls == []
+        assert files == ["ctx.json", "report.html"]
+        assert "Download this report as PDF" not in html
+
+
+def test_pdf_flag_writes_the_pdf_from_an_expanded_copy_and_links_it():
+    code, files, calls, html = _run_main(["--pdf", "--no-overflow-check"], _fake_pdf)
     assert code == 0
     assert files == ["ctx.json", "report.html", "report.pdf"]
     assert len(calls) == 1
     assert 'href="report.pdf" download' in html
-
-
-def test_html_only_skips_the_pdf_and_the_download_link():
-    code, files, calls, html = _run_main(["--html-only"], lambda *a: (_ for _ in ()).throw(AssertionError("called")))
-    assert code == 0 and calls == []
-    assert files == ["ctx.json", "report.html"]
-    assert "Download this report as PDF" not in html
+    printed = calls[0][2]
+    assert printed.count('<details class="section') == printed.count('<details class="section" open') \
+        + printed.count('<details class="section page-start" open')
 
 
 def test_missing_pdf_engine_fails_loudly_and_keeps_the_html():
     def boom(html_path, pdf_path):
         raise render_report.PdfEngineError("no engine")
 
-    code, files, calls, html = _run_main([], boom)
+    code, files, calls, html = _run_main(["--pdf"], boom)
     assert code == 2, "a missing PDF engine must not look like success"
-    assert "report.html" in files and "report.pdf" not in files
+    assert files == ["ctx.json", "report.html"], files  # no PDF, and the expanded copy is removed
 
 
 def test_inconsistent_context_exits_nonzero_without_writing_a_report():
@@ -227,6 +234,121 @@ def test_real_pdf_render_when_an_engine_is_available():
         render_report.write_pdf(html_path, pdf_path)
         with open(pdf_path, "rb") as handle:
             assert handle.read(5) == b"%PDF-"
+
+
+def _sections(html: str) -> dict:
+    """Section number -> True when its <details> is open."""
+    return {int(m.group(2)): bool(m.group(1)) for m in
+            re.finditer(r'<details class="section[^"]*"( open)?>\s*<summary><h2>(\d+)\.', html)}
+
+
+def test_sections_are_collapsible_and_network_analogs_is_section_11():
+    context = _resolved()
+    context["network_analogs"] = {"computed": False, "intro": "No analog table: test."}
+    html = render_report.render_html(context)
+    opened = {1: True, 2: True, 3: True, 4: False, 5: False, 6: False, 7: False, 8: False, 9: True, 10: True,
+              11: False}
+    assert _sections(html) == opened
+    section_8 = html[html.index("8. Chromatographic"):html.index("9. Diagnostic Decision Tree")]
+    assert "Network analogs" not in section_8 and "No analog table: test." not in section_8
+    assert html.index("10. Proposed Final Structures") < html.index("11. Network Analogs") < html.index("<footer>")
+    assert set(_sections(render_report.render_html(dict(context, expand_all=True))).values()) == {True}
+    del context["network_analogs"]
+    assert 11 not in _sections(render_report.render_html(context))
+
+
+def test_every_cited_id_links_to_the_row_that_defines_it():
+    html = render_report.render_html(_resolved())
+    anchors = set(re.findall(r'<tr id="ev-([CXA]\d+)"', html))
+    links = re.findall(r'<a class="ref" href="#ev-([CXAN]\d+)"', html)
+    assert {"C1", "X1", "A1"} <= anchors and links and set(links) <= anchors
+    # "[#A1]–[#A2]" in the Section 3 call became chips; bare ids such as "C3" (carbon 3) stay text
+    assert re.search(r'see <a class="ref" href="#ev-A1"[^>]*>A1</a>–<a class="ref" href="#ev-A2"', html)
+    assert "[#" not in html and "at C3 and C7" in html
+
+
+def test_prose_citation_of_an_unknown_id_is_an_error():
+    context = _context()
+    context["unresolved_aspects"][0]["text"] += " See [#C99]."
+    assert "C99" in _raises(render_report.ContextError, render_report.resolve_context,
+                            context, render_report.load_palette())
+
+
+# --------------------------------------------------------------------------
+# Section 4: cargo-evidence table (v3.1)
+# --------------------------------------------------------------------------
+
+def test_cargo_table_renders_after_the_exclusionary_table():
+    html = render_report.render_html(_resolved())
+    assert 'id="cargo"' in html
+    assert html.index("Exclusionary (negative) evidence") < html.index('id="cargo"') < html.index("Step-7 validation pass")
+    assert re.search(r'class="ref"[^>]*>A1<', html)
+
+
+def test_cargo_rows_link_to_c_and_x_rows_with_their_colors():
+    context = _resolved()
+    rows = {row["id"]: row for table in render_report.EVIDENCE_TABLES for row in context[table]}
+    for group in context["cargo_evidence_groups"]:
+        for row in group["rows"]:
+            for chip in row["for_refs_resolved"] + row["against_refs_resolved"]:
+                assert chip["color"] == rows[chip["id"]]["color"]
+
+
+def test_ruled_out_candidates_are_rejected_from_the_cargo_table():
+    context = _context()
+    context["cargo_evidence_groups"][0]["rows"][0]["status"] = "ruled_out"
+    message = _raises(render_report.ContextError, render_report.resolve_context, context, render_report.load_palette())
+    assert "exclusionary" in message
+
+
+def test_cargo_row_citing_an_unknown_id_is_an_error():
+    context = _context()
+    context["cargo_evidence_groups"][0]["rows"][0]["for_refs"] = ["C99"]
+    assert "C99" in _raises(render_report.ContextError, render_report.resolve_context,
+                            context, render_report.load_palette())
+
+
+def test_tree_may_cite_cargo_rows():
+    context = _context()
+    context["decision_tree"]["children"][0]["children"][0]["evidence"] = ["C1", "A1"]
+    render_report.resolve_context(context, render_report.load_palette())
+
+
+def test_report_without_cargo_groups_still_renders():
+    context = _context()
+    del context["cargo_evidence_groups"]
+    for row in context["aspect_rows"]:   # the Section 3 call cites the removed A rows
+        row["call"] = row["call"].replace(" — see [#A1]–[#A2]", "")
+    html = render_report.render_html(render_report.resolve_context(context, render_report.load_palette()))
+    assert 'id="cargo"' not in html and "Step-7 validation pass" in html
+
+
+# --------------------------------------------------------------------------
+# Section 7: host prior / expected producer / plausible route (v3.1)
+# --------------------------------------------------------------------------
+
+def test_section_7_renders_the_three_parts_and_followups():
+    context = _context()
+    context["species_context_followups"] = ["Run the chow itself"]
+    html = render_report.render_html(render_report.resolve_context(context, render_report.load_palette()))
+    section = html[html.index("7. Species"):html.index("8. Chromatographic")]
+    for part in render_report.SPECIES_CONTEXT_PARTS:
+        assert part in section
+    assert "Run the chow itself" in section
+
+
+def test_section_7_parts_out_of_order_are_an_error():
+    context = _context()
+    context["species_context_rows"] = list(reversed(context["species_context_rows"]))
+    assert "Host prior" in _raises(render_report.ContextError, render_report.resolve_context,
+                                   context, render_report.load_palette())
+
+
+def test_section_7_text_only_still_renders():
+    context = _context()
+    del context["species_context_rows"]
+    html = render_report.render_html(render_report.resolve_context(context, render_report.load_palette()))
+    assert "Prior, not evidence." in html
 
 
 # --------------------------------------------------------------------------

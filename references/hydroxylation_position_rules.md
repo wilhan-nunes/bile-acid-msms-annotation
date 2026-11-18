@@ -4,6 +4,8 @@ This is the hardest and most valuable part of the annotation process: localizing
 
 *Polarity scope: positive mode (see `stereochemistry_and_caveats.md` §6). For the "is this a bile acid at all?" test that runs before this file, see `dust_region_rules.md`.*
 
+*Collision energy:* the dust region is evaluated at **every** collision energy; below NCE ≈ 44–45 (e.g. HCD 35) it is read with a stated caveat, not skipped (`stereochemistry_and_caveats.md` §4).
+
 The specialist calls the low-intensity, low-m/z region (roughly **m/z 80–300** descriptively; the counting window used for the bile-acid-consistency test is **100–250**, see `dust_region_rules.md` §1) "the dust." It ranges from A-ring-only fragments (smallest) up through combined A/B/C/D-ring fragments (largest), because the steroid core fragments progressively from the D-ring end toward the A-ring end with increasing collision energy. **[Specialist heuristic — Transcript-UCSD9]**. [Mohanty2026-AC] independently formalized part of this same region into a validated MassQL decision tree using **low-intensity ion-pair intensity ratios** (ions <20 Da apart, so ratios are robust across collision energy/instrument) — this is the paper's central innovation and is the highest-confidence source in this file.
 
 ## A. The 157/159/161 fragment cluster (core diagnostic triplet)
@@ -73,17 +75,34 @@ Full literal MassQL query strings for every branch above (with per-step FDR/FNR,
 | 480 | A hydroxyl that resists loss on an otherwise-stripped precursor-region ion — attributed to the **12-position**, sterically shielded ("hides under an umbrella" of the adjacent methyl group) vs. solvent-exposed 3-/7-OH which pop off easily. "Usually when you see still one hydroxyl attached... first assumption is it is a 12." Also independently the dominant taurine-trihydroxy-D3R fragment: "480 the dominant peak, the side-chain stays on as 3&7 come off, biggest @ 3,12,23 vs 3,7,23." | Specialist heuristic — Transcript + `[Notebook p.26]`, consistent across sources |
 | 307 | Commonly seen in a C24oic(OH)4 (tetrahydroxy) bile acid with a 23R-OH side-chain hydroxyl | `[Notebook p.26, p.30]` |
 | 199 vs. 213/215 | Presence of 213 instead of expected 215, with 201 weak/absent and 199 present, localizes an unexpected extra double bond to the D-ring (worked example below) | Specialist heuristic — Transcript-STE003 |
-| 209 / 209.1321 | "Dominant peak in Δ1,8 bile acids"; also a "marker for 2 OH groups in ring A"; much higher in 12α vs 12β | `[Notebook p.21, best-effort formula C16H17+]` |
+| 209.1325 (C16H17+; observed e.g. 209.1322) | Rings A/B/C plus their two methyl groups with **five conjugated C=C** — close to an aromatic three-ring system, which is why it can be the largest dust ion. A prominent 209 means the oxygen groups (or extra unsaturations) that produced those double bonds sit in rings **A/B/C**, not in ring D or the side chain. Full reading in §D.1. (Δ1,8 bile acids show it too — one instance of the "two extra ring C=C" case.) | Expert interview, Oct 5 2026 (meaning, formula verified: calc. 209.1325); `[Notebook p.21]` for the Δ1,8 observation only |
 | 145.101 + 309.257 both huge together | Marker combination for a Δ5 bile acid | `[Notebook p.22]` |
 | 97.065, 109.065, 123.080 | Classic 3-keto-Δ4-steroid A-ring fragment triplet (verified exact masses 97.0648/109.0648/123.0804, C6H9O+/C7H9O+/C8H11O+) | `[Notebook p.29, verified]` — also seen in phenolic-A-ring (estrogen-type) spectra at 133.065/157.065/159.020, a useful negative check that a spectrum is NOT a bile acid but a phenolic steroid |
 | 133.06 region vs. 133.1105 | Ordinary aromatic/allylic 133.06 ion (generic ring fragment) vs. 133.1105 McLafferty-rearrangement product specific to bile-**alcohol** side chains | `[Notebook p.40]` |
+
+### D.1 Reading m/z 209.1325 — the A/B/C five-double-bond ion *(expert interview, Oct 5 2026)*
+
+**What the ion is.** C16H17+, calc. **209.1325** (an observed 209.1322 is −1.3 ppm). It has 8 rings-plus-double-bonds: rings A, B and C account for three, leaving **five C=C** conjugated across the three rings, with the two methyl groups still attached. That near-aromatic system is unusually stable, which is why 209 can be the largest ion in the dust region. Its counterpart **211.1481 (C16H19+) has four C=C**. According to the expert, the only way to reach five is two ketones plus one OH in rings A/B/C — or, failing that, extra ring double bonds in A/B/C.
+
+| Situation | What a prominent 209.1325 means | Tier |
+|---|---|---|
+| Proposed annotation is **monohydroxy-diketo** (one OH + two ketones) | The OH **and both ketones are in rings A/B/C** — not in ring D, not on the side chain. Strong positional evidence; state it as such ("you're home free"). | `probable` for "all three oxygens in A/B/C" (cap at the tier of the monohydroxy-diketo call itself) |
+| **Any other** proposed annotation | The molecule probably carries **two extra ring C=C in A/B/C** (e.g. a Δ1,8 bile acid, `[Notebook p.21]`). Base rate: about 90% of −2 Da shifts are oxygen substituents (ketones/OH) and about 10% extra unsaturation, so re-check whether a monohydroxy-diketo (or other oxygen-only) reading fits the precursor before accepting extra double bonds. | `tentative` |
+| 209 **absent or small** | **Rules nothing out** — the ketones/OH may sit in ring D or on the side chain. | — |
+
+How to report it. When 209.1325 is present and prominent, the evidence row must state the structural reasoning — "five conjugated C=C in A/B/C ⇒ the OH and both ketones are in rings A/B/C" (or "⇒ two extra ring C=C in A/B/C") — not just "largest dust ion". When it is absent, say that this rules nothing out.
+
+Retired claims. Earlier versions of this file read 209 as a "marker for 2 OH groups in ring A" and as "much higher in 12α vs 12β". The expert withdrew both (Oct 5 2026); do not use them. The published trihydroxy-tree ratios that use 209.132 (199.148 vs 209.132, §B) are unchanged and keep their own thresholds and FDR; the reading above is consistent with them, since ketones in A/B/C raise 209 relative to 199.
+
+**Worked example (white-faced whistling duck, pasted peak list, splash10-0kvo-1559600000-cb867374c175a19b8b6d).** Precursor 529.2946 = [M+NH4]+ of C26H41NO7S (taurine conjugate; 512.2648 after NH3 loss); the core pair reads "pentahydroxy" (333/315), which by precursor mass is a C24 **monohydroxy-diketo** taurine. 209.1322 (C16H17+, −1.3 ppm) is the largest dust ion (35% of base). Reading: the OH and both ketones are in rings A/B/C, not ring D or the side chain — `probable`. The v3 report flagged the peak but only repeated the retired notebook claims; this is the reasoning it should have given. Exact positions within A/B/C remain unresolved.
 
 ## E. Ketone vs. hydroxyl / double-bond disambiguation
 
 A −2 Da shift relative to the "expected" fully-hydroxylated pattern can mean **either** an extra double bond **or** a ketone in place of a hydroxyl — MS/MS mass alone cannot distinguish these directly ("I can't tell a double bond from a ketone, but it's definitely not two hydroxy groups" — specialist heuristic). Disambiguate using:
 1. Precursor mass parity vs. apparent core-pair reading (see `diagnostic_core_ions.md` §1 ketone-mimicry rule).
 2. Diagnostic suppression pattern in the 157/159/161 cluster (§A above: ketones suppress specific members of the triplet depending on position).
-3. Default prior: ~90% of such ambiguities are ketones, not extra double bonds (bile acids rarely carry additional ring unsaturation). State this as a prior when no further evidence resolves the ambiguity — do not present it as a confirmed call.
+3. A prominent **209.1325** places the oxygen groups (or the extra C=C) in rings A/B/C — see §D.1.
+4. Default prior: ~90% of such ambiguities are ketones, not extra double bonds (bile acids rarely carry additional ring unsaturation). State this as a prior when no further evidence resolves the ambiguity — do not present it as a confirmed call.
 
 ## F. Worked example — dihydroxy-ketone unknown (full reasoning chain)
 

@@ -149,20 +149,111 @@ def iter_mzml(path: str, ms_level: Optional[int] = None) -> Iterator[Spectrum]:
             yield _mzml_to_spectrum(spec, path, i)
 
 
+class IndexedMzml:
+    """Random access to an mzML through pyteomics' byte-offset index.
+
+    Opening builds (or reads) the offset index only -- no spectrum is parsed until it is
+    asked for -- so fetching one scan costs one parse instead of a whole-file read.
+    Scan numbers come from the spectrum `id` (scan=NNNN), falling back to the 1-based
+    position in the file, exactly as `iter_mzml` numbers them.
+    """
+
+    def __init__(self, path: str):
+        from pyteomics import mzml
+
+        self.path = path
+        self._reader = mzml.MzML(path, use_index=True)
+        self.ids = list(self._reader.index["spectrum"].keys())
+        self._pos_by_scan: dict[int, int] = {}
+        for pos, spec_id in enumerate(self.ids):
+            match = _SCAN_ID_RE.search(spec_id)
+            self._pos_by_scan[int(match.group(1)) if match else pos + 1] = pos
+        self.n_parsed = 0  # how many spectra were actually decoded (tests use this)
+
+    def close(self) -> None:
+        self._reader.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def __len__(self) -> int:
+        return len(self.ids)
+
+    def position_of(self, scan: int) -> int:
+        if scan not in self._pos_by_scan:
+            raise KeyError(
+                f"scan {scan} not found in {self.path}. "
+                "Scan numbers are read from the spectrum `id` (scan=NNNN) and fall back "
+                "to the 1-based position in the file when the id has no scan token."
+            )
+        return self._pos_by_scan[scan]
+
+    def raw_at(self, pos: int) -> dict:
+        """The pyteomics dict for one spectrum (isolation window, filter string, ...)."""
+        self.n_parsed += 1
+        return self._reader.get_by_id(self.ids[pos])
+
+    def at(self, pos: int) -> Spectrum:
+        return _mzml_to_spectrum(self.raw_at(pos), self.path, pos + 1)
+
+    def scan(self, scan: int) -> Spectrum:
+        return self.at(self.position_of(scan))
+
+    def neighbourhood(self, scan: int, rt_window_seconds: float = 10.0):
+        """The target scan plus only what the pre-pass needs around it.
+
+        Returns (target, ms1_spectra, ms2_spectra):
+          * ms1_spectra: every MS1 inside +/- the window, plus the nearest MS1 before the
+            target (and, if there is none before it, the nearest one after it) -- a superset
+            of what `ms1_context.nearest_ms1` can pick, so its choice is unchanged;
+          * ms2_spectra: every MS2 inside +/- the window, the target included -- the same
+            set `ms1_context.coeluting_ms2` filters a whole-file list down to.
+        """
+        pos = self.position_of(scan)
+        target = self.at(pos)
+        ms1, ms2 = [], [target] if target.ms_level == 2 else []
+        rt0 = target.rt_seconds
+
+        def inside(s):
+            return rt0 is not None and s.rt_seconds is not None and abs(s.rt_seconds - rt0) <= rt_window_seconds
+
+        found_before = False
+        for p in range(pos - 1, -1, -1):
+            s = self.at(p)
+            if s.ms_level == 1:
+                if not found_before or inside(s):
+                    ms1.append(s)
+                found_before = True
+            elif s.ms_level == 2 and inside(s):
+                ms2.append(s)
+            if found_before and not inside(s):
+                break
+        found_after = False
+        for p in range(pos + 1, len(self.ids)):
+            s = self.at(p)
+            if s.ms_level == 1 and (inside(s) or not (found_before or found_after)):
+                ms1.append(s)
+                found_after = True
+            elif s.ms_level == 2 and inside(s):
+                ms2.append(s)
+            if not inside(s) and (found_before or found_after):
+                break
+        ms1.sort(key=lambda s: s.scan or 0)
+        ms2.sort(key=lambda s: s.scan or 0)
+        return target, ms1, ms2
+
+
 def load_mzml_scan(path: str, scan: int) -> Spectrum:
-    """Load one scan by scan number.
+    """Load one scan by scan number, through the index (the file is not read in full).
 
     Raises rather than guessing if the requested scan is not present -- silently
     returning a neighbouring scan would attach a real annotation to the wrong ion.
     """
-    for spectrum in iter_mzml(path):
-        if spectrum.scan == scan:
-            return spectrum
-    raise KeyError(
-        f"scan {scan} not found in {path}. "
-        "Scan numbers are read from the spectrum `id` (scan=NNNN) and fall back "
-        "to the 1-based position in the file when the id has no scan token."
-    )
+    with IndexedMzml(path) as reader:
+        return reader.scan(scan)
 
 
 # --------------------------------------------------------------------------

@@ -389,9 +389,12 @@ class NetworkNode:
     library_mass_diff: Optional[float] = None
     library_spectrum_id: Optional[str] = None
     library_smiles: Optional[str] = None
+    feature_keys: tuple = ()          # other ids the file gives this node (cluster index, name, ...)
 
     def to_dict(self) -> dict:
-        return dict(self.__dict__)
+        out = dict(self.__dict__)
+        out["feature_keys"] = list(self.feature_keys)
+        return out
 
 
 @dataclass
@@ -399,26 +402,61 @@ class NetworkEdge:
     source: str
     target: str
     cosine: Optional[float]
-    mass_difference: Optional[float]
+    mass_difference: Optional[float]  # the file's stored delta, as written; its sign is not trusted
+    edge_type: Optional[str] = None
+    scan1: Optional[str] = None
+    scan2: Optional[str] = None
+
+
+# Signed delta between two nodes: agreement window for the file's stored |delta|.
+EDGE_ATTR_AGREE_DA = 0.005
 
 
 class Network:
-    def __init__(self, nodes: dict, edges: list, source: str = "", edges_filtered: bool = False):
+    def __init__(self, nodes: dict, edges: list, source: str = "", edges_filtered: bool = False,
+                 fields_used: Optional[dict] = None, focus_scope: Optional[str] = None):
         self.nodes = nodes
         self.edges = edges
         self.source = source
         self.edges_filtered = edges_filtered
+        self.fields_used = fields_used or {}
+        self.focus_scope = focus_scope
         self._adjacency: dict = {}
         for edge in edges:
             self._adjacency.setdefault(edge.source, []).append(edge)
             self._adjacency.setdefault(edge.target, []).append(edge)
+        # Feature id -> node, from the alternative id attributes. Cytoscape exports key nodes by
+        # SUID and keep the GNPS feature id in "name" / "shared name"; only unique keys are used.
+        index: dict = {}
+        for node in nodes.values():
+            for key in set(node.feature_keys):
+                index.setdefault(key, []).append(node.node_id)
+        self._by_feature_key = {k: v[0] for k, v in index.items() if len(v) == 1}
+
+    @property
+    def mass_data(self) -> str:
+        """'nodes' (node m/z present: signed deltas), 'edges_only' (only the stored |delta|) or 'none'."""
+        if any(node.mz is not None for node in self.nodes.values()):
+            return "nodes"
+        if any(edge.mass_difference is not None for edge in self.edges):
+            return "edges_only"
+        return "none"
 
     def node(self, node_id) -> Optional[NetworkNode]:
-        return self.nodes.get(str(node_id))
+        node = self.nodes.get(str(node_id))
+        if node is None:
+            key = self._by_feature_key.get(str(node_id))
+            node = self.nodes.get(key) if key is not None else None
+        return node
+
+    def node_key(self, node_id) -> Optional[str]:
+        """The graphml node id for a feature id (itself when it is already a node id)."""
+        node = self.node(node_id)
+        return None if node is None else node.node_id
 
     def neighbors(self, node_id) -> list:
         """[(neighbour node, edge)] for one node, strongest cosine first."""
-        node_id = str(node_id)
+        node_id = self.node_key(node_id) or str(node_id)
         out = []
         for edge in self._adjacency.get(node_id, []):
             other = edge.target if edge.source == node_id else edge.source
@@ -426,6 +464,28 @@ class Network:
             if neighbour is not None:
                 out.append((neighbour, edge))
         out.sort(key=lambda pair: -(pair[1].cosine or 0.0))
+        return out
+
+    def signed_delta(self, from_id: str, edge: NetworkEdge) -> dict:
+        """delta = m/z(from_id) - m/z(other end), computed from the two nodes' m/z.
+
+        The file's stored edge delta is kept only as a check: its sign is not consistent between
+        exports (seen on a real Cytoscape file: +13.979 and -30.010 stored for two edges whose
+        node-computed differences are +13.979 and +30.010)."""
+        other_id = edge.target if edge.source == from_id else edge.source
+        a, b = self.nodes.get(from_id), self.nodes.get(other_id)
+        attr = edge.mass_difference
+        out = {"from": from_id, "to": other_id, "delta_attr": attr}
+        if a is not None and b is not None and a.mz is not None and b.mz is not None:
+            delta = a.mz - b.mz
+            out.update(delta=round(delta, 5), sign="known", source="node m/z")
+            if attr is not None:
+                out["attr_agrees"] = abs(abs(attr) - abs(delta)) <= EDGE_ATTR_AGREE_DA
+                out["attr_sign_flipped"] = (abs(delta) > EDGE_ATTR_AGREE_DA and attr * delta < 0)
+        elif attr is not None:
+            out.update(delta=round(abs(attr), 5), sign="unknown", source="edge attribute (|value|; node m/z missing)")
+        else:
+            out.update(delta=None, sign="unknown", source="no node m/z and no edge delta in the file")
         return out
 
     def component_size(self, node_id) -> Optional[int]:
@@ -448,23 +508,48 @@ class Network:
         )
 
 
+# Attribute names differ between GNPS2, classic GNPS and Cytoscape re-exports. For each field
+# the first name present on an element wins; `Network.fields_used` records which one was read.
 _GRAPHML_NODE_FIELDS = {
-    "mz": ("mz", _float),
-    "RTMean": ("rt_seconds", _float),
-    "rt": ("rt_min", _float),
-    "Best Ion": ("best_ion", normalize_adduct),
-    "neutral M mass": ("neutral_mass", _float),
-    "component": ("component", _int),
-    "IonMode": ("ion_mode", _clean),
-    "Compound_Name": ("library_name", _clean),
-    "Adduct": ("library_adduct", normalize_adduct),
-    "MQScore": ("library_score", _float),
-    "SharedPeaks": ("library_shared_peaks", _int),
-    "MassDiff": ("library_mass_diff", _float),
-    "SpectrumID": ("library_spectrum_id", _clean),
-    "Smiles": ("library_smiles", _clean),
+    "mz": (("mz", "precursor mass"), _float),
+    "rt_seconds": (("RTMean",), _float),
+    "rt_min": (("rt_min", "rt", "RTConsensus"), _float),
+    "best_ion": (("Best Ion",), normalize_adduct),
+    "neutral_mass": (("neutral M mass",), _float),
+    "component": (("component", "componentindex"), _int),
+    "ion_mode": (("IonMode",), _clean),
+    "library_name": (("Compound_Name", "library_compound_name", "LibraryID"), _clean),
+    "library_adduct": (("Adduct", "library_adduct"), normalize_adduct),
+    "library_score": (("MQScore", "library_score"), _float),
+    "library_shared_peaks": (("SharedPeaks",), _int),
+    "library_mass_diff": (("MassDiff",), _float),
+    "library_spectrum_id": (("SpectrumID",), _clean),
+    "library_smiles": (("Smiles", "library_SMILES", "SMILES"), _clean),
 }
-_GRAPHML_EDGE_FIELDS = {"cosine_score": "cosine", "mass_difference": "mass_difference"}
+_GRAPHML_NODE_KEYS = ("cluster index", "name", "shared name", "scans")
+_GRAPHML_EDGE_FIELDS = {
+    "cosine": (("cosine_score", "EdgeScore", "Cosine", "score"), _float),
+    "mass_difference": (("mass_difference", "DeltaMZ", "deltamz"), _float),
+    "edge_type": (("EdgeType",), _clean),
+    "scan1": (("scan1", "node1"), _clean),
+    "scan2": (("scan2", "node2"), _clean),
+}
+_GRAPHML_WANTED = ({n for names, _ in _GRAPHML_NODE_FIELDS.values() for n in names}
+                   | set(_GRAPHML_NODE_KEYS)
+                   | {n for names, _ in _GRAPHML_EDGE_FIELDS.values() for n in names})
+
+
+def _pick_fields(data: dict, spec: dict, used: dict, prefix: str) -> dict:
+    out = {}
+    for attr, (names, convert) in spec.items():
+        for name in names:
+            if name in data:
+                value = convert(data[name])
+                if value is not None:
+                    out[attr] = value
+                    used.setdefault(f"{prefix}.{attr}", name)
+                    break
+    return out
 
 
 def _local(tag: str) -> str:
@@ -476,14 +561,35 @@ def load_graphml(path: str, focus_ids: Optional[Iterable] = None) -> Network:
 
     Real exports are large (72 MB for ~5,000 nodes / ~9,000 edges plus per-node file
     lists), so this parses incrementally and keeps only the attributes the skill uses.
-    With `focus_ids`, only edges touching those nodes are kept (nodes are always kept,
-    since their attributes are small).
+    With `focus_ids`, only the edges of the focus nodes' network components are kept (nodes are
+    always kept, since their attributes are small): the analog table walks the whole component.
+    The component is read from the nodes' `component` attribute, which exporters write before
+    the edges; when a focus node has none (or appears after the first edge), every edge is kept.
     """
     focus = None if focus_ids is None else {str(i) for i in focus_ids}
     keys: dict = {}                      # key id -> (attr.name, for)
     nodes: dict = {}
     edges: list = []
+    used: dict = {}
     saw_graph = False
+    scope = None                         # decided at the first edge
+
+    def edge_scope():
+        focus_nodes = []
+        for fid in focus:
+            node = nodes.get(fid)
+            if node is None:
+                matches = [n for n in nodes.values() if fid in n.feature_keys]
+                node = matches[0] if len(matches) == 1 else None
+            focus_nodes.append(node)
+        if any(n is None for n in focus_nodes):
+            return ("all", None, None)
+        ids = {n.node_id for n in focus_nodes}
+        comps = {n.component for n in focus_nodes}
+        if None in comps:
+            return ("all", None, None)
+        comps.discard(-1)                # GNPS marks singletons as component -1
+        return ("component", ids, comps)
 
     try:
         context = ET.iterparse(path, events=("end",))
@@ -496,30 +602,41 @@ def load_graphml(path: str, focus_ids: Optional[Iterable] = None) -> Network:
                 for child in elem:
                     if _local(child.tag) == "data":
                         name = keys.get(child.get("key"), (None, None))[0]
-                        if name in _GRAPHML_NODE_FIELDS:
+                        if name in _GRAPHML_WANTED:
                             data[name] = child.text
                 node = NetworkNode(node_id=str(elem.get("id")))
-                for name, (attr, convert) in _GRAPHML_NODE_FIELDS.items():
-                    if name in data:
-                        value = convert(data[name])
-                        if attr == "rt_seconds":
-                            if node.rt_min is None and value is not None:
-                                node.rt_min = value / 60.0
-                        else:
-                            setattr(node, attr, value)
+                for attr, value in _pick_fields(data, _GRAPHML_NODE_FIELDS, used, "node").items():
+                    if attr == "rt_seconds":
+                        continue
+                    setattr(node, attr, value)
+                if node.rt_min is None and "RTMean" in data and _float(data["RTMean"]) is not None:
+                    node.rt_min = _float(data["RTMean"]) / 60.0
+                    used.setdefault("node.rt_min", "RTMean (s)")
+                node.feature_keys = tuple(dict.fromkeys(
+                    str(_int(data[k]) if _int(data[k]) is not None else _clean(data[k]))
+                    for k in _GRAPHML_NODE_KEYS if _clean(data.get(k)) is not None))
                 nodes[node.node_id] = node
                 elem.clear()
             elif tag == "edge":
                 source, target = str(elem.get("source")), str(elem.get("target"))
-                if focus is None or source in focus or target in focus:
-                    fields = {}
+                if focus is not None and scope is None:
+                    scope = edge_scope()
+                keep = focus is None or scope[0] == "all"
+                if not keep:
+                    ids, comps = scope[1], scope[2]
+                    keep = source in ids or target in ids or any(
+                        nodes.get(end) is not None and nodes[end].component in comps for end in (source, target))
+                if keep:
+                    data = {}
                     for child in elem:
                         if _local(child.tag) == "data":
                             name = keys.get(child.get("key"), (None, None))[0]
-                            if name in _GRAPHML_EDGE_FIELDS:
-                                fields[_GRAPHML_EDGE_FIELDS[name]] = _float(child.text)
+                            if name in _GRAPHML_WANTED:
+                                data[name] = child.text
+                    fields = _pick_fields(data, _GRAPHML_EDGE_FIELDS, used, "edge")
                     edges.append(NetworkEdge(source, target, fields.get("cosine"),
-                                             fields.get("mass_difference")))
+                                             fields.get("mass_difference"), fields.get("edge_type"),
+                                             fields.get("scan1"), fields.get("scan2")))
                 elem.clear()
             elif tag == "graph":
                 saw_graph = True
@@ -528,7 +645,9 @@ def load_graphml(path: str, focus_ids: Optional[Iterable] = None) -> Network:
 
     if not saw_graph and not nodes:
         raise InputFormatError(f"{os.path.basename(path)} contains no GraphML <graph>/<node> elements")
-    return Network(nodes, edges, source=path, edges_filtered=focus is not None)
+    focus_scope = None if focus is None else ("component" if scope and scope[0] == "component" else "all edges")
+    return Network(nodes, edges, source=path, edges_filtered=focus is not None and focus_scope == "component",
+                   fields_used=used, focus_scope=focus_scope)
 
 
 # --------------------------------------------------------------------------

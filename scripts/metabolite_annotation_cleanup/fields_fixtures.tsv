@@ -1,0 +1,17 @@
+case	raw	adduct	delta_mass	delta_formula	sirius_formula	buddy_formula	literature_formula	putative_explanation	matched_spectrum_id	match_name
+conjugate_putative_formula	Conjugate of (-)-Epinephrine (delta mass: 103.034 Da; putative annotation: N/A; putative formula: CH5N5O-1S)		103.034	CH5N5O-1S						
+carnitine_tools_and_explanation	"""""Candidate Carnitine (delta mass 100.0158; sirius atomic difference: 4C, 4H, 3O; literature atomic difference: 4C, 4H, 3O; putative explanation: CAR C4:1;O2)"""""		100.0158		C4H4O3		C4H4O3	CAR C4:1;O2		
+bile_explanation_and_match	"""Candidate Trihydroxylated bile acid (delta mass 163.0664; sirius atomic difference: 9C, 9H, 1N, 2O; buddy atomic difference: 9C, 9H, 1N, 2O; spectral library match to CCMSLIB00006584665, LDOPA-HDCA; putative explanation: tyrosine)"" M+H"	[M+H]+	163.0664		C9H9NO2	C9H9NO2		tyrosine	CCMSLIB00006584665	LDOPA-HDCA
+bile_match_with_eV	"""Candidate Dihydroxylated bile acid (delta mass 392.2924; sirius atomic difference: 24C, 40H, 4O; buddy atomic difference: 24C, 40H, 4O; spectral library match to CCMSLIB00006124685, 3a,7a-Dihydroxycholanoic acid - 40.0 eV)"" M+H"	[M+H]+	392.2924		C24H40O4	C24H40O4			CCMSLIB00006124685	3a,7a-Dihydroxycholanoic acid
+bile_match_iupac_quotes	"""Candidate Dihydroxylated bile acid (delta mass 662.3552; sirius atomic difference: 23C, 46H, 14N, 9O; buddy atomic difference: 43C, 50H, 6O; spectral library match to CCMSLIB00005465570, """"2-((4R)-4-((3R,5S,7S,9S,10S,13R,14S,17R)-3,7-dihydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl)-2,2-dimethylpentanamido)ethane-1-sulfonic acid"""")"" M+H"	[M+H]+	662.3552		C23H46N14O9	C43H50O6			CCMSLIB00005465570	2-((4R)-4-((3R,5S,7S,9S,10S,13R,14S,17R)-3,7-dihydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl)-2,2-dimethylpentanamido)ethane-1-sulfonic acid
+bile_negative_counts	"""Candidate Pentahydroxylated bile acid (delta mass -0.9841; buddy atomic difference: 1C, -3H, 5N, -5O)"" M+H"	[M+H]+	-0.9841			CH-3N5O-5				
+bile_empty_atomic_difference	"""Candidate Pentahydroxylated bile acid (delta mass 0.0018; sirius atomic difference:; buddy atomic difference: 1C, -4H, 4N, -4O)"" M+H"	[M+H]+	0.0018			CH-4N4O-4				
+match_negative_with_library_match	"""""Candidate Dihydroxylated bile acid (delta mass -18.011; sirius atomic difference: -2H, -1O; buddy atomic difference: -2H, -1O; spectral library match to CCMSLIB00005435547, hyodeoxycholic acid)"""""		-18.011		H-2O-1	H-2O-1			CCMSLIB00005435547	hyodeoxycholic acid
+adduct_dimer_sodium	chenodeoxycholic acid 2M-2H+Na	[2M-2H+Na]-								
+adduct_paren_water	glycocholic acid M-2(H2O)+H	[M+H-2H2O]+								
+adduct_three_water	lithocholic acid M-3H2O+H	[M+H-3H2O]+								
+adduct_reordered	Tyrosine conjugated cholic acid M+H-H2O	[M+H-H2O]+								
+adduct_after_quoted_name	"""((4R)-4-((3R,5S,7R,10S,13R,14S)-3,7-dihydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl)pentanoyl)cysteine"" M+H"	[M+H]+								
+adduct_bracketed	3-hydroxylauroyl alanine [M+H]+	[M+H]+								
+adduct_followed_by_formula	PC(18:2/0:0); [M+H]+ C26H51N1O7P1									
+plain_name	kynurenic acid									

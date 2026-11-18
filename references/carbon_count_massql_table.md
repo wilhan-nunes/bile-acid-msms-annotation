@@ -1,10 +1,15 @@
 # Carbon-Count × Hydroxylation-Count MassQL Query Table
 
-Transcribed verbatim from `BA track sheet - PostMN MassQL table.tsv` **[TrackSheet]**, which lives at `scripts/rules/` inside this skill and is executed directly by the deterministic pre-pass (`scripts/annotate_spectrum.py`) — prefer running that over matching these ions by hand. These are literal, executable MassQL query strings extending the [Mohanty2026-AC] C24 hydroxylation-count queries to the full observed core-carbon-count range (C23, C24, C27), plus C24-alkylamine (alkamine-linked) and C28-alcohol (bile alcohol) families. Use this table for Step 4 of the workflow (core carbon count) — when a query exists here for the specific carbon count in question, prefer its exact ions/tolerances over re-deriving from the general −14.0201 Da homolog-shift rule in `diagnostic_core_ions.md`.
+The query strings are transcribed verbatim from `BA track sheet - PostMN MassQL table.tsv` **[TrackSheet]**, which lives at `scripts/rules/` inside this skill and is executed directly by the deterministic pre-pass (`scripts/annotate_spectrum.py`) — prefer running that over matching these ions by hand. The C24 alkamine class labels use the skill's standardized nomenclature. These are literal, executable MassQL query strings extending the [Mohanty2026-AC] C24 hydroxylation-count queries to the full observed core-carbon-count range (C23, C24, C27), plus C24-alkamine (alkamine-linked) and C28-alcohol (bile alcohol) families. Use this table for Step 4 of the workflow (core carbon count) — when a query exists here for the specific carbon count in question, prefer its exact ions/tolerances over re-deriving from the general −14.0201 Da homolog-shift rule in `diagnostic_core_ions.md`.
 
 Confidence: **[TrackSheet]**, an internal lab query table without a published FDR (unlike the [Mohanty2026-AC] C24 queries it extends) — treat matches as good supporting evidence, not a standalone confirmed identification.
 
 ## C24 series (standard cholanic-acid core)
+
+The pre-pass executes these six queries with a **1 %** floor on both ions, not the 5 % written below
+(**[Adaptation-2026-10-18]**, applied in `scripts/query_catalog.py`; the rule file is unchanged). A pair
+that passes only between 1 % and 5 % is a relaxed-gate pass: `tentative` at most, and the published
+FDR/FNR, measured at 5 %, do not apply to it.
 
 | Class | Product ion 1 | Product ion 2 | Tolerance / intensity |
 |---|---|---|---|
@@ -47,7 +52,7 @@ C27 queries pair the hydroxylation-count ion with the shared **159.12** core rin
 
 `Aceto dihydroxy`: product ions **347.294** and **329.284** (≥2% each). Consistent with `[Notebook p.19]`'s 3-aceto-bile-acid series (435.3105 → 347.2945 via loss of ~88 Da [acetyl+CO2H] → 329.2839 via further dehydration) and `[Structures]`'s "3-aceto C24 dihydroxy bile acid core (C26)" skeleton diagram.
 
-## C24 alkylamine (alkamine-conjugated core — amide-linked cargo drawn as `RHN-` in `[Structures]`)
+## C24 alkamine (alkamine-conjugated core — amide-linked cargo drawn as `RHN-` in `[Structures]`)
 
 These queries use a **relative-intensity-match** condition: the smaller (dehydrated) ion must be present at ≥ a large multiple (×15) of the larger ion's reference intensity and reach ≥88% intensity match — a much stricter ratio test than the simple two-ion presence check, appropriate for a rarer/more specific conjugate class.
 
@@ -59,7 +64,7 @@ These queries use a **relative-intensity-match** condition: the smaller (dehydra
 | Tetrahydroxy | 353.2475 | 335.2369 | same pattern, ref = 335.2369 |
 | Pentahydroxy | 351.2319 | 333.2213 | same pattern, ref = 333.2213 |
 
-Cross-check against `[Notebook p.29/31]`'s independently verified 335.2369 (C24H31O+) and 337.2526 formulas for the trihydroxy/tetrahydroxy dehydro-acylium series — the [TrackSheet] alkylamine ions are 18.0106 Da (one H2O) apart within each pair, consistent with a further dehydration step of that same core-fragment family.
+Cross-check against `[Notebook p.29/31]`'s independently verified 335.2369 (C24H31O+) and 337.2526 formulas for the trihydroxy/tetrahydroxy dehydro-acylium series — the [TrackSheet] alkamine ions are 18.0106 Da (one H2O) apart within each pair, consistent with a further dehydration step of that same core-fragment family.
 
 ## C28 bile alcohol (side-chain hydroxylation count, not ring hydroxylation)
 

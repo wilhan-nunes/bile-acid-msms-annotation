@@ -1,0 +1,1528 @@
+mz_delta	formula	formula_check	rationale	collection	source
+-207.068414	-C14H9NO	ok	de-3-phenoxyphenylacetonitrile	transformations	Emma Schymanski
+-181.048741	-C7H7N3O3	ok	des(N-(4,6-dimethoxypyrimidin-2-yl)formamide)	transformations	Emma Schymanski
+-166.049075	-C6H6N4O2	ok	N-(4-methoxy-6-methyl-1,3,5-triazin-2-yl)formamide loss	transformations	Emma Schymanski
+-129.078979	-C6H11NO2	ok	hydrolase-type deglycosidation	transformations	Emma Schymanski
+-123.974787	-C2H5O2PS	ok	de(O,O-dimethyl thiophosphonate)	transformations	Emma Schymanski
+-116.062600	-C9H8	ok	dealkylation (typically de-1-propenylbenzene)	transformations	Emma Schymanski
+-99.068414	-C5H9NO	ok	hydrolysis, cleavage	transformations	Emma Schymanski
+-90.046950	-C7H6	ok	dealkylation, dearylation, debenzylation	transformations	Emma Schymanski
+-86.036779	-C4H6O2	ok	alkyl ester/carboxyl loss	transformations	Emma Schymanski
+-76.031300	-C6H4	ok	dephenylation, didealkynelatoin	transformations	Emma Schymanski
+-72.021129	-C3H4O2	ok	ethyl formate loss	transformations	Emma Schymanski
+-71.037114	-C3H5NO	ok	loss of N,N-dimethylformamide	transformations	Emma Schymanski
+-68.062600	-C5H8	ok	alkyl ring loss	transformations	Emma Schymanski
+-61.992300	-2C,-4H,-1Cl	mismatch	dechloroethylation	transformations	Emma Schymanski
+-58.041865	-C3H6O	ok	N-dealkoxylation, O-dealkoxylation	transformations	Emma Schymanski
+-58.005479	-C2H2O2	ok	hydrolysis, loss of acetic acid, loss of methylester	transformations	Emma Schymanski
+-57.021464	-C2H3NO	ok	methylformamide loss	transformations	Emma Schymanski
+-56.062600	-C4H8	ok	dealkylation	transformations	Emma Schymanski
+-56.026215	-C3H4O	ok	beta-elimination (among others)	transformations	Emma Schymanski
+-49.992328	-CH3Cl	ok	dechloromethyl	transformations	Emma Schymanski
+-44.026200	-1C,-2H,-1O	mismatch	dealkoxylation, dehydroxyethylation	transformations	Emma Schymanski
+-43.989829	-CO2	ok	decarboxylation	transformations	Emma Schymanski
+-43.005814	-CHNO	ok	amide hydrolysis, urea derivative	transformations	Emma Schymanski
+-42.046950	-C3H6	ok	deisopropylation, depropylation, dealkylation	transformations	Emma Schymanski
+-42.010565	-C2H2O	ok	hydrolysis, deacetylation	transformations	Emma Schymanski
+-40.031300	-C3H4	ok	descyclopropyl, dealkenation	transformations	Emma Schymanski
+-38.015650	-C3H2	ok	dealkyneation, dealkylation + aromatic ring opening	transformations	Emma Schymanski
+-33.961028	+H -Cl	ok	dechlorination, dehalogenation	transformations	Emma Schymanski
+-30.010565	-CH2O	ok	demethoxylation	transformations	Emma Schymanski
+-29.992806	+O -CH2S	ok	hydroxylation of thiomethyl	transformations	Emma Schymanski
+-28.031300	-C2H4	ok	desethylation, didemethylation, dealkylation	transformations	Emma Schymanski
+-27.994915	-CO	ok	secondary amine cleavage, decarbonylation	transformations	Emma Schymanski
+-26.015650	-C2H2	ok	alkyl loss (typically partial loss from ring)	transformations	Emma Schymanski
+-20.006228	-HF	ok	defluorination adjacent to O	transformations	Emma Schymanski
+-18.994580	+N -HO2	ok	oxidation of cynao group	transformations	Emma Schymanski
+-17.966113	+HO -Cl	ok	dehalogenation, dechlorination	transformations	Emma Schymanski
+-15.977156	+O -S	ok	desulfuration	transformations	Emma Schymanski
+-15.010899	-HN	ok	deamination, desamination	transformations	Emma Schymanski
+-1.942879	+C2H6 -O2	ok	dealkylation (desethyl/didesmethyl) + carboxylation	transformations	Emma Schymanski
+-0.036386	+O -CH4	ok	oxidation	transformations	Emma Schymanski
+0.984016	+O -HN	ok	amide hydroxylation	transformations	Emma Schymanski
+1.003350	(13)C	unparsed	C isotope	GNPS_base	GNPS_base_contributors
+1.007000	+H	ok	proton	GNPS_base	GNPS_base_contributors
+1.031700	transformation	unparsed	transamination	GNPS_base	GNPS_base_contributors
+1.979265	+O -CH2	ok	demethylation + hydroxylation (on same or differing sites)	transformations	Emma Schymanski
+1.995800	(34)S	unparsed	S isotope	GNPS_base	GNPS_base_contributors
+1.997050	(37)Cl	unparsed	Cl isotope	GNPS_base	GNPS_base_contributors
+1.997950	(81)Br	unparsed	Br isotope	GNPS_base	GNPS_base_contributors
+2.004250	(18)O	unparsed	O isotope	GNPS_base	GNPS_base_contributors
+2.015650	+H2	ok	reduction	GNPS_base	GNPS_base_contributors
+3.019000	(13)C,2H	unparsed	C isotope and reduction	GNPS_base	GNPS_base_contributors
+3.986848	+HCl -O2	ok	OXA, dechlorination + carboxylation	transformations	Emma Schymanski
+3.994915	+O -C	ok	oxidative cleavage	transformations	Emma Schymanski
+4.031300	+H4	ok	x2 reduction	GNPS_base	GNPS_base_contributors
+4.955900	none_adduct	unparsed	ammonium to sodium adduct	GNPS_base	GNPS_base_contributors
+7.016005	+Li	ok	lithium adduct	GNPS_base	GNPS_base_contributors
+12.000000	+C	ok		GNPS_base	Alan Jarmusch
+12.000000	+C	ok	methylation and reduction	GNPS_base	Alan Jarmusch
+12.036386	+C2H4 -O	ok	dealkylation + hydroxylation	transformations	Emma Schymanski
+13.007825	+CH	ok		GNPS_base	GNPS_base_contributors
+13.979265	+O -H2	ok	hydroxylation difference carboxylation	GNPS_base	GNPS_base_contributors
+13.979265	+O -H2	ok	oxidation, epoxidation	transformations	Emma Schymanski
+14.003074	+N	ok		GNPS_base	GNPS_base_contributors
+14.015650	+CH2	ok	chain elongation	GNPS_base	GNPS_base_contributors
+14.963280	+O2 -H3N	ok	amine oxidation	transformations	Emma Schymanski
+14.987090	+O -H	ok	ketone formation adjacent to N, N-oxidation	transformations	Emma Schymanski
+15.010899	+HN	ok		GNPS_base	GNPS_base_contributors
+15.023475	+CH3	ok		GNPS_base	GNPS_base_contributors
+15.958529	+O2 -CH4	ok	demethylation + carboxylation	transformations	Emma Schymanski
+15.973800	none_adduct	unparsed	lithium to sodium adduct	GNPS_base	GNPS_base_contributors
+15.973900	none_adduct	unparsed	sodium to potassium adduct	GNPS_base	GNPS_base_contributors
+16.018724	+H2N	ok		GNPS_base	GNPS_base_contributors
+16.031300	+CH4	ok		GNPS_base	GNPS_base_contributors
+17.002740	+HO	ok		GNPS_base	GNPS_base_contributors
+18.010565	+H2O	ok	water	GNPS_base	GNPS_base_contributors
+18.034374	+H4N	ok	ammonium adduct	GNPS_base	GNPS_base_contributors
+22.989769	+Na	ok	sodium adduct	GNPS_base	GNPS_base_contributors
+24.000000	+C2	ok		GNPS_base	GNPS_base_contributors
+25.007825	+C2H	ok		GNPS_base	GNPS_base_contributors
+26.003074	+CN	ok		GNPS_base	GNPS_base_contributors
+26.015650	+C2H2	ok		GNPS_base	GNPS_base_contributors
+27.010899	+CHN	ok		GNPS_base	GNPS_base_contributors
+27.023475	+C2H3	ok		GNPS_base	GNPS_base_contributors
+27.994915	+CO	ok	oxo group	monomers	NORINE
+28.006148	+N2	ok		GNPS_base	GNPS_base_contributors
+29.002740	+CHO	ok		GNPS_base	GNPS_base_contributors
+29.013973	+HN2	ok		GNPS_base	GNPS_base_contributors
+29.026549	+CH3N	ok		GNPS_base	GNPS_base_contributors
+29.039125	+C2H5	ok		GNPS_base	GNPS_base_contributors
+29.974179	+O2 -H2	ok		GNPS_base	GNPS_base_contributors
+29.974179	+O2 -H2	ok	methyl carboxylation, other oxidation	transformations	Emma Schymanski
+29.974179	+O2 -H2	ok	reduction of nitro to amide	transformations	Emma Schymanski
+29.997989	+NO	ok		GNPS_base	GNPS_base_contributors
+30.010565	+CH2O	ok	desmethylation + reduction of sulfoxide	GNPS_base	GNPS_base_contributors
+30.021798	+H2N2	ok		GNPS_base	GNPS_base_contributors
+30.034374	+CH4N	ok		GNPS_base	GNPS_base_contributors
+30.046950	+C2H6	ok		GNPS_base	GNPS_base_contributors
+30.973762	+P	ok		GNPS_base	GNPS_base_contributors
+31.005814	+HNO	ok		GNPS_base	GNPS_base_contributors
+31.018390	+CH3O	ok		GNPS_base	GNPS_base_contributors
+31.029623	+H3N2	ok		GNPS_base	GNPS_base_contributors
+31.042199	+CH5N	ok		GNPS_base	GNPS_base_contributors
+31.989829	+O2	ok	(di)hydroxylation	transformations	Emma Schymanski
+32.013639	+H2NO	ok		GNPS_base	GNPS_base_contributors
+32.026215	+CH4O	ok		GNPS_base	GNPS_base_contributors
+32.037448	+H4N2	ok		GNPS_base	GNPS_base_contributors
+32.997654	+HO2	ok		GNPS_base	GNPS_base_contributors
+33.021464	+H3NO	ok		GNPS_base	GNPS_base_contributors
+34.005479	+H2O2	ok		GNPS_base	GNPS_base_contributors
+34.005479	+H2O2	ok	hydroxylation, epoxidation	transformations	Emma Schymanski
+36.000000	+C3	ok		GNPS_base	GNPS_base_contributors
+36.021129	+H4O2	ok	2x water	GNPS_base	GNPS_base_contributors
+37.007825	+C3H	ok		GNPS_base	GNPS_base_contributors
+38.003074	+C2N	ok		GNPS_base	GNPS_base_contributors
+38.015650	+C3H2	ok		GNPS_base	GNPS_base_contributors
+38.963707	+K	ok	potassium adduct	GNPS_base	GNPS_base_contributors
+39.010899	+C2HN	ok		GNPS_base	GNPS_base_contributors
+39.023475	+C3H3	ok		GNPS_base	GNPS_base_contributors
+39.992500	1H,1O	mismatch	extra OH sodium adduct	GNPS_base	GNPS_base_contributors
+39.994915	+C2O	ok		GNPS_base	GNPS_base_contributors
+40.006148	+CN2	ok		GNPS_base	GNPS_base_contributors
+40.018724	+C2H2N	ok		GNPS_base	GNPS_base_contributors
+40.031300	+C3H4	ok		GNPS_base	GNPS_base_contributors
+41.002740	+C2HO	ok		GNPS_base	GNPS_base_contributors
+41.013973	+CHN2	ok		GNPS_base	GNPS_base_contributors
+41.026549	+C2H3N	ok		GNPS_base	GNPS_base_contributors
+41.039125	+C3H5	ok		GNPS_base	GNPS_base_contributors
+41.997989	+CNO	ok		GNPS_base	GNPS_base_contributors
+42.009222	+N3	ok		GNPS_base	GNPS_base_contributors
+42.021798	+CH2N2	ok		GNPS_base	GNPS_base_contributors
+42.034374	+C2H4N	ok		GNPS_base	GNPS_base_contributors
+42.046950	+C3H6	ok		GNPS_base	GNPS_base_contributors
+43.017047	+HN3	ok		GNPS_base	GNPS_base_contributors
+43.018390	+C2H3O	ok		GNPS_base	GNPS_base_contributors
+43.029623	+CH3N2	ok		GNPS_base	GNPS_base_contributors
+43.042199	+C2H5N	ok		GNPS_base	GNPS_base_contributors
+43.042199	+C2H5N	ok	ethanolamine	amino acid-related	Kersten et al Peptidogenomics
+43.054775	+C3H7	ok		GNPS_base	GNPS_base_contributors
+44.001063	+N2O	ok		GNPS_base	GNPS_base_contributors
+44.013639	+CH2NO	ok		GNPS_base	GNPS_base_contributors
+44.024872	+H2N3	ok		GNPS_base	GNPS_base_contributors
+44.026215	+C2H4O	ok	PEG repeat unit	GNPS_base	GNPS_base_contributors
+44.037448	+CH4N2	ok		GNPS_base	GNPS_base_contributors
+44.050024	+C2H6N	ok		GNPS_base	GNPS_base_contributors
+44.062600	+C3H8	ok		GNPS_base	GNPS_base_contributors
+44.985078	+NO2 -H	ok	aromatic nitro addition	transformations	Emma Schymanski
+44.997654	+CHO2	ok		GNPS_base	GNPS_base_contributors
+45.008888	+HN2O	ok		GNPS_base	GNPS_base_contributors
+45.021464	+CH3NO	ok		GNPS_base	GNPS_base_contributors
+45.032697	+H3N3	ok		GNPS_base	GNPS_base_contributors
+45.034040	+C2H5O	ok		GNPS_base	GNPS_base_contributors
+45.045273	+CH5N2	ok		GNPS_base	GNPS_base_contributors
+45.057849	+C2H7N	ok		GNPS_base	GNPS_base_contributors
+45.992903	+NO2	ok		GNPS_base	GNPS_base_contributors
+45.995787	+HO3S -Cl	ok	ESA, dechlorination + sulfonation	transformations	Emma Schymanski
+46.005479	+CH2O2	ok	formic acid adduct	GNPS_base	GNPS_base_contributors
+46.016713	+H2N2O	ok		GNPS_base	GNPS_base_contributors
+46.029289	+CH4NO	ok		GNPS_base	GNPS_base_contributors
+46.040522	+H4N3	ok		GNPS_base	GNPS_base_contributors
+46.041865	+C2H6O	ok		GNPS_base	GNPS_base_contributors
+46.053098	+CH6N2	ok		GNPS_base	GNPS_base_contributors
+47.000728	+HNO2	ok		GNPS_base	GNPS_base_contributors
+47.013304	+CH3O2	ok		GNPS_base	GNPS_base_contributors
+47.024538	+H3N2O	ok		GNPS_base	GNPS_base_contributors
+47.037114	+CH5NO	ok		GNPS_base	GNPS_base_contributors
+47.048347	+H5N3	ok		GNPS_base	GNPS_base_contributors
+48.992569	+HO3	ok		GNPS_base	GNPS_base_contributors
+49.007825	+C4H	ok		GNPS_base	GNPS_base_contributors
+49.016378	+H3NO2	ok		GNPS_base	GNPS_base_contributors
+50.000394	+H2O3	ok		GNPS_base	GNPS_base_contributors
+50.003074	+C3N	ok		GNPS_base	GNPS_base_contributors
+50.015650	+C4H2	ok		GNPS_base	GNPS_base_contributors
+51.010899	+C3HN	ok		GNPS_base	GNPS_base_contributors
+51.023475	+C4H3	ok		GNPS_base	GNPS_base_contributors
+51.994915	+C3O	ok		GNPS_base	GNPS_base_contributors
+52.006148	+C2N2	ok		GNPS_base	GNPS_base_contributors
+52.018724	+C3H2N	ok		GNPS_base	GNPS_base_contributors
+52.031300	+C4H4	ok		GNPS_base	GNPS_base_contributors
+53.013973	+C2HN2	ok		GNPS_base	GNPS_base_contributors
+53.026549	+C3H3N	ok		GNPS_base	GNPS_base_contributors
+53.039125	+C4H5	ok		GNPS_base	GNPS_base_contributors
+53.997989	+C2NO	ok		GNPS_base	GNPS_base_contributors
+54.009222	+CN3	ok		GNPS_base	GNPS_base_contributors
+54.010565	+C3H2O	ok		GNPS_base	GNPS_base_contributors
+54.021798	+C2H2N2	ok		GNPS_base	GNPS_base_contributors
+54.031694	+H6O3	ok	3x water	GNPS_base	GNPS_base_contributors
+54.034374	+C3H4N	ok		GNPS_base	GNPS_base_contributors
+54.046950	+C4H6	ok		GNPS_base	GNPS_base_contributors
+55.005814	+C2HNO	ok		GNPS_base	GNPS_base_contributors
+55.017047	+CHN3	ok		GNPS_base	GNPS_base_contributors
+55.018390	+C3H3O	ok		GNPS_base	GNPS_base_contributors
+55.029623	+C2H3N2	ok		GNPS_base	GNPS_base_contributors
+55.042199	+C3H5N	ok		GNPS_base	GNPS_base_contributors
+55.054775	+C4H7	ok		GNPS_base	GNPS_base_contributors
+55.989829	+C2O2	ok		GNPS_base	GNPS_base_contributors
+56.001063	+CN2O	ok		GNPS_base	GNPS_base_contributors
+56.012296	+N4	ok		GNPS_base	GNPS_base_contributors
+56.013639	+C2H2NO	ok		GNPS_base	GNPS_base_contributors
+56.024872	+CH2N3	ok		GNPS_base	GNPS_base_contributors
+56.026215	+C3H4O	ok		GNPS_base	GNPS_base_contributors
+56.037448	+C2H4N2	ok		GNPS_base	GNPS_base_contributors
+56.050024	+C3H6N	ok		GNPS_base	GNPS_base_contributors
+56.997654	+C2HO2	ok		GNPS_base	GNPS_base_contributors
+57.008888	+CHN2O	ok		GNPS_base	GNPS_base_contributors
+57.020121	+HN4	ok		GNPS_base	GNPS_base_contributors
+57.021464	+C2H3NO	ok	glycination	transformations	Emma Schymanski
+57.032697	+CH3N3	ok	guanidine analog	GNPS_base	GNPS_base_contributors
+57.034040	+C3H5O	ok		GNPS_base	GNPS_base_contributors
+57.045273	+C2H5N2	ok		GNPS_base	GNPS_base_contributors
+57.057849	+C3H7N	ok		GNPS_base	GNPS_base_contributors
+57.070425	+C4H9	ok		GNPS_base	GNPS_base_contributors
+57.992903	+CNO2	ok		GNPS_base	GNPS_base_contributors
+58.004137	+N3O	ok		GNPS_base	GNPS_base_contributors
+58.005479	+C2H2O2	ok		GNPS_base	GNPS_base_contributors
+58.016713	+CH2N2O	ok		GNPS_base	GNPS_base_contributors
+58.027946	+H2N4	ok		GNPS_base	GNPS_base_contributors
+58.029289	+C2H4NO	ok		GNPS_base	GNPS_base_contributors
+58.040522	+CH4N3	ok		GNPS_base	GNPS_base_contributors
+58.041865	+C3H6O	ok	PPG repeat unit	GNPS_base	GNPS_base_contributors
+58.053098	+C2H6N2	ok		GNPS_base	GNPS_base_contributors
+58.065674	+C3H8N	ok		GNPS_base	GNPS_base_contributors
+58.078250	+C4H10	ok		GNPS_base	GNPS_base_contributors
+59.000728	+CHNO2	ok		GNPS_base	GNPS_base_contributors
+59.011962	+HN3O	ok		GNPS_base	GNPS_base_contributors
+59.013304	+C2H3O2	ok		GNPS_base	GNPS_base_contributors
+59.024538	+CH3N2O	ok		GNPS_base	GNPS_base_contributors
+59.035771	+H3N4	ok		GNPS_base	GNPS_base_contributors
+59.037114	+C2H5NO	ok		GNPS_base	GNPS_base_contributors
+59.048347	+CH5N3	ok		GNPS_base	GNPS_base_contributors
+59.049690	+C3H7O	ok		GNPS_base	GNPS_base_contributors
+59.060923	+C2H7N2	ok		GNPS_base	GNPS_base_contributors
+59.073499	+C3H9N	ok		GNPS_base	GNPS_base_contributors
+59.984744	+CO3	ok		GNPS_base	GNPS_base_contributors
+59.995977	+N2O2	ok		GNPS_base	GNPS_base_contributors
+60.000000	+C5	ok		GNPS_base	GNPS_base_contributors
+60.008553	+CH2NO2	ok		GNPS_base	GNPS_base_contributors
+60.019787	+H2N3O	ok		GNPS_base	GNPS_base_contributors
+60.021129	+C2H4O2	ok		GNPS_base	GNPS_base_contributors
+60.032363	+CH4N2O	ok		GNPS_base	GNPS_base_contributors
+60.043596	+H4N4	ok		GNPS_base	GNPS_base_contributors
+60.044939	+C2H6NO	ok		GNPS_base	GNPS_base_contributors
+60.056172	+CH6N3	ok		GNPS_base	GNPS_base_contributors
+60.057515	+C3H8O	ok		GNPS_base	GNPS_base_contributors
+60.068748	+C2H8N2	ok		GNPS_base	GNPS_base_contributors
+60.913920	Cu2+,-2H+	unparsed		metal_deltas	Allegra Aron
+60.992569	+CHO3	ok		GNPS_base	GNPS_base_contributors
+61.003802	+HN2O2	ok		GNPS_base	GNPS_base_contributors
+61.007825	+C5H	ok		GNPS_base	GNPS_base_contributors
+61.016378	+CH3NO2	ok		GNPS_base	GNPS_base_contributors
+61.027612	+H3N3O	ok		GNPS_base	GNPS_base_contributors
+61.028954	+C2H5O2	ok		GNPS_base	GNPS_base_contributors
+61.040188	+CH5N2O	ok		GNPS_base	GNPS_base_contributors
+61.051421	+H5N4	ok		GNPS_base	GNPS_base_contributors
+61.052764	+C2H7NO	ok		GNPS_base	GNPS_base_contributors
+61.052764	+C2H7NO	ok	ethanolamine	monomers	NORINE
+61.063997	+CH7N3	ok		GNPS_base	GNPS_base_contributors
+61.987818	+NO3	ok		GNPS_base	GNPS_base_contributors
+62.000394	+CH2O3	ok		GNPS_base	GNPS_base_contributors
+62.003074	+C4N	ok		GNPS_base	GNPS_base_contributors
+62.011627	+H2N2O2	ok		GNPS_base	GNPS_base_contributors
+62.015650	+C5H2	ok		GNPS_base	GNPS_base_contributors
+62.036779	+C2H6O2	ok		GNPS_base	GNPS_base_contributors
+62.048013	+CH6N2O	ok		GNPS_base	GNPS_base_contributors
+62.059246	+H6N4	ok		GNPS_base	GNPS_base_contributors
+62.995643	+HNO3	ok		GNPS_base	GNPS_base_contributors
+63.008219	+CH3O3	ok		GNPS_base	GNPS_base_contributors
+63.010899	+C4HN	ok		GNPS_base	GNPS_base_contributors
+63.019452	+H3N2O2	ok		GNPS_base	GNPS_base_contributors
+63.023475	+C5H3	ok		GNPS_base	GNPS_base_contributors
+63.032028	+CH5NO2	ok		GNPS_base	GNPS_base_contributors
+63.043262	+H5N3O	ok		GNPS_base	GNPS_base_contributors
+63.979658	+O4	ok		GNPS_base	GNPS_base_contributors
+63.994915	+C4O	ok		GNPS_base	GNPS_base_contributors
+64.003468	+H2NO3	ok		GNPS_base	GNPS_base_contributors
+64.006148	+C3N2	ok		GNPS_base	GNPS_base_contributors
+64.016044	+CH4O3	ok		GNPS_base	GNPS_base_contributors
+64.018724	+C4H2N	ok		GNPS_base	GNPS_base_contributors
+64.027277	+H4N2O2	ok		GNPS_base	GNPS_base_contributors
+64.031300	+C5H4	ok		GNPS_base	GNPS_base_contributors
+64.987484	+HO4	ok		GNPS_base	GNPS_base_contributors
+65.002740	+C4HO	ok		GNPS_base	GNPS_base_contributors
+65.013973	+C3HN2	ok		GNPS_base	GNPS_base_contributors
+65.026549	+C4H3N	ok		GNPS_base	GNPS_base_contributors
+65.039125	+C5H5	ok		GNPS_base	GNPS_base_contributors
+65.995309	+H2O4	ok		GNPS_base	GNPS_base_contributors
+65.997989	+C3NO	ok		GNPS_base	GNPS_base_contributors
+66.009222	+C2N3	ok		GNPS_base	GNPS_base_contributors
+66.010565	+C4H2O	ok		GNPS_base	GNPS_base_contributors
+66.021798	+C3H2N2	ok		GNPS_base	GNPS_base_contributors
+66.046950	+C5H6	ok		GNPS_base	GNPS_base_contributors
+67.005814	+C3HNO	ok		GNPS_base	GNPS_base_contributors
+67.017047	+C2HN3	ok		GNPS_base	GNPS_base_contributors
+67.018390	+C4H3O	ok		GNPS_base	GNPS_base_contributors
+67.029623	+C3H3N2	ok		GNPS_base	GNPS_base_contributors
+67.042199	+C4H5N	ok		GNPS_base	GNPS_base_contributors
+67.042199	+C4H5N	ok	pyrrolidone	amino acid-related	Kersten et al Peptidogenomics
+67.054775	+C5H7	ok		GNPS_base	GNPS_base_contributors
+67.989829	+C3O2	ok		GNPS_base	GNPS_base_contributors
+68.001063	+C2N2O	ok		GNPS_base	GNPS_base_contributors
+68.012296	+CN4	ok		GNPS_base	GNPS_base_contributors
+68.013639	+C3H2NO	ok		GNPS_base	GNPS_base_contributors
+68.024872	+C2H2N3	ok		GNPS_base	GNPS_base_contributors
+68.026215	+C4H4O	ok		GNPS_base	GNPS_base_contributors
+68.037448	+C3H4N2	ok		GNPS_base	GNPS_base_contributors
+68.050024	+C4H6N	ok		GNPS_base	GNPS_base_contributors
+68.062600	+C5H8	ok		GNPS_base	GNPS_base_contributors
+68.997654	+C3HO2	ok		GNPS_base	GNPS_base_contributors
+69.008888	+C2HN2O	ok		GNPS_base	GNPS_base_contributors
+69.020121	+CHN4	ok		GNPS_base	GNPS_base_contributors
+69.021464	+C3H3NO	ok		GNPS_base	GNPS_base_contributors
+69.021464	+C3H3NO	ok	dehydroalanine	amino acid-related	Kersten et al Peptidogenomics
+69.032697	+C2H3N3	ok		GNPS_base	GNPS_base_contributors
+69.034040	+C4H5O	ok		GNPS_base	GNPS_base_contributors
+69.045273	+C3H5N2	ok		GNPS_base	GNPS_base_contributors
+69.057849	+C4H7N	ok		GNPS_base	GNPS_base_contributors
+69.070425	+C5H9	ok		GNPS_base	GNPS_base_contributors
+69.992903	+C2NO2	ok		GNPS_base	GNPS_base_contributors
+70.004137	+CN3O	ok		GNPS_base	GNPS_base_contributors
+70.005479	+C3H2O2	ok		GNPS_base	GNPS_base_contributors
+70.005479	+C3H2O2	ok	pyruvate	amino acid-related	Kersten et al Peptidogenomics
+70.016713	+C2H2N2O	ok		GNPS_base	GNPS_base_contributors
+70.027946	+CH2N4	ok		GNPS_base	GNPS_base_contributors
+70.040522	+C2H4N3	ok		GNPS_base	GNPS_base_contributors
+70.041865	+C4H6O	ok		GNPS_base	GNPS_base_contributors
+70.053098	+C3H6N2	ok		GNPS_base	GNPS_base_contributors
+70.065674	+C4H8N	ok		GNPS_base	GNPS_base_contributors
+70.078250	+C5H10	ok		GNPS_base	GNPS_base_contributors
+70.089484	+C4H10N2 -O	ok	putrescine	amino acid-related	Kersten et al Peptidogenomics
+71.000728	+C2HNO2	ok		GNPS_base	GNPS_base_contributors
+71.011962	+CHN3O	ok		GNPS_base	GNPS_base_contributors
+71.013304	+C3H3O2	ok		GNPS_base	GNPS_base_contributors
+71.024538	+C2H3N2O	ok		GNPS_base	GNPS_base_contributors
+71.035771	+CH3N4	ok		GNPS_base	GNPS_base_contributors
+71.037114	+C3H5NO	ok	N-methyl-glycine	amino acid-related	Kersten et al Peptidogenomics
+71.037114	+C3H5NO	ok	alanine	GNPS_base	GNPS_base_contributors
+71.037114	+C3H5NO	ok	beta-alanine	amino acid-related	Kersten et al Peptidogenomics
+71.037114	+C3H5NO	ok	sarcosine	amino acid-related	Kersten et al Peptidogenomics
+71.048347	+C2H5N3	ok		GNPS_base	GNPS_base_contributors
+71.049690	+C4H7O	ok		GNPS_base	GNPS_base_contributors
+71.060923	+C3H7N2	ok		GNPS_base	GNPS_base_contributors
+71.073499	+C4H9N	ok		GNPS_base	GNPS_base_contributors
+71.086075	+C5H11	ok		GNPS_base	GNPS_base_contributors
+71.984744	+C2O3	ok		GNPS_base	GNPS_base_contributors
+71.995977	+CN2O2	ok		GNPS_base	GNPS_base_contributors
+72.000000	+C6	ok		GNPS_base	GNPS_base_contributors
+72.007211	+N4O	ok		GNPS_base	GNPS_base_contributors
+72.008553	+C2H2NO2	ok		GNPS_base	GNPS_base_contributors
+72.019787	+CH2N3O	ok		GNPS_base	GNPS_base_contributors
+72.021129	+C3H4O2	ok	lactic acid	amino acid-related	Kersten et al Peptidogenomics
+72.032363	+C2H4N2O	ok		GNPS_base	GNPS_base_contributors
+72.043596	+CH4N4	ok		GNPS_base	GNPS_base_contributors
+72.044939	+C3H6NO	ok		GNPS_base	GNPS_base_contributors
+72.056172	+C2H6N3	ok		GNPS_base	GNPS_base_contributors
+72.057515	+C4H8O	ok		GNPS_base	GNPS_base_contributors
+72.068748	+C3H8N2	ok		GNPS_base	GNPS_base_contributors
+72.081324	+C4H10N	ok		GNPS_base	GNPS_base_contributors
+72.093900	+C5H12	ok		GNPS_base	GNPS_base_contributors
+72.992569	+C2HO3	ok		GNPS_base	GNPS_base_contributors
+73.003802	+CHN2O2	ok		GNPS_base	GNPS_base_contributors
+73.007825	+C6H	ok		GNPS_base	GNPS_base_contributors
+73.016378	+C2H3NO2	ok		GNPS_base	GNPS_base_contributors
+73.027612	+CH3N3O	ok		GNPS_base	GNPS_base_contributors
+73.028954	+C3H5O2	ok		GNPS_base	GNPS_base_contributors
+73.040188	+C2H5N2O	ok		GNPS_base	GNPS_base_contributors
+73.051421	+CH5N4	ok		GNPS_base	GNPS_base_contributors
+73.052764	+C3H7NO	ok		GNPS_base	GNPS_base_contributors
+73.052764	+C3H7NO	ok	serinol	amino acid-related	Kersten et al Peptidogenomics
+73.063997	+C2H7N3	ok		GNPS_base	GNPS_base_contributors
+73.065340	+C4H9O	ok		GNPS_base	GNPS_base_contributors
+73.076573	+C3H9N2	ok		GNPS_base	GNPS_base_contributors
+73.089149	+C4H11N	ok		GNPS_base	GNPS_base_contributors
+73.987818	+CNO3	ok		GNPS_base	GNPS_base_contributors
+73.999051	+N3O2	ok		GNPS_base	GNPS_base_contributors
+74.000394	+C2H2O3	ok		GNPS_base	GNPS_base_contributors
+74.003074	+C5N	ok		GNPS_base	GNPS_base_contributors
+74.011627	+CH2N2O2	ok		GNPS_base	GNPS_base_contributors
+74.015650	+C6H2	ok		GNPS_base	GNPS_base_contributors
+74.018791	+C2H6OSi	ok	polysiloxane repeat unit	GNPS_base	GNPS_base_contributors
+74.024203	+C2H4NO2	ok		GNPS_base	GNPS_base_contributors
+74.035437	+CH4N3O	ok		GNPS_base	GNPS_base_contributors
+74.036779	+C3H6O2	ok		GNPS_base	GNPS_base_contributors
+74.048013	+C2H6N2O	ok		GNPS_base	GNPS_base_contributors
+74.059246	+CH6N4	ok		GNPS_base	GNPS_base_contributors
+74.060589	+C3H8NO	ok		GNPS_base	GNPS_base_contributors
+74.071822	+C2H8N3	ok		GNPS_base	GNPS_base_contributors
+74.073165	+C4H10O	ok		GNPS_base	GNPS_base_contributors
+74.084398	+C3H10N2	ok		GNPS_base	GNPS_base_contributors
+74.995643	+CHNO3	ok		GNPS_base	GNPS_base_contributors
+75.006876	+HN3O2	ok		GNPS_base	GNPS_base_contributors
+75.008219	+C2H3O3	ok		GNPS_base	GNPS_base_contributors
+75.010899	+C5HN	ok		GNPS_base	GNPS_base_contributors
+75.019452	+CH3N2O2	ok		GNPS_base	GNPS_base_contributors
+75.023475	+C6H3	ok		GNPS_base	GNPS_base_contributors
+75.030686	+H3N4O	ok		GNPS_base	GNPS_base_contributors
+75.032028	+C2H5NO2	ok		GNPS_base	GNPS_base_contributors
+75.032028	+C2H5NO2	ok	glycine	monomers	NORINE
+75.043262	+CH5N3O	ok		GNPS_base	GNPS_base_contributors
+75.044604	+C3H7O2	ok		GNPS_base	GNPS_base_contributors
+75.055838	+C2H7N2O	ok		GNPS_base	GNPS_base_contributors
+75.067071	+CH7N4	ok		GNPS_base	GNPS_base_contributors
+75.068414	+C3H9NO	ok		GNPS_base	GNPS_base_contributors
+75.079647	+C2H9N3	ok		GNPS_base	GNPS_base_contributors
+75.979658	+CO4	ok		GNPS_base	GNPS_base_contributors
+75.990892	+N2O3	ok		GNPS_base	GNPS_base_contributors
+75.994915	+C5O	ok		GNPS_base	GNPS_base_contributors
+76.003468	+CH2NO3	ok		GNPS_base	GNPS_base_contributors
+76.006148	+C4N2	ok		GNPS_base	GNPS_base_contributors
+76.014701	+H2N3O2	ok		GNPS_base	GNPS_base_contributors
+76.018724	+C5H2N	ok		GNPS_base	GNPS_base_contributors
+76.027277	+CH4N2O2	ok		GNPS_base	GNPS_base_contributors
+76.031300	+C6H4	ok		GNPS_base	GNPS_base_contributors
+76.038511	+H4N4O	ok		GNPS_base	GNPS_base_contributors
+76.039853	+C2H6NO2	ok		GNPS_base	GNPS_base_contributors
+76.051087	+CH6N3O	ok		GNPS_base	GNPS_base_contributors
+76.052429	+C3H8O2	ok		GNPS_base	GNPS_base_contributors
+76.063663	+C2H8N2O	ok		GNPS_base	GNPS_base_contributors
+76.074896	+CH8N4	ok		GNPS_base	GNPS_base_contributors
+76.987484	+CHO4	ok		GNPS_base	GNPS_base_contributors
+76.998717	+HN2O3	ok		GNPS_base	GNPS_base_contributors
+77.002740	+C5HO	ok		GNPS_base	GNPS_base_contributors
+77.011293	+CH3NO3	ok		GNPS_base	GNPS_base_contributors
+77.013973	+C4HN2	ok		GNPS_base	GNPS_base_contributors
+77.022526	+H3N3O2	ok		GNPS_base	GNPS_base_contributors
+77.023869	+C2H5O3	ok		GNPS_base	GNPS_base_contributors
+77.026549	+C5H3N	ok		GNPS_base	GNPS_base_contributors
+77.035102	+CH5N2O2	ok		GNPS_base	GNPS_base_contributors
+77.039125	+C6H5	ok		GNPS_base	GNPS_base_contributors
+77.046336	+H5N4O	ok		GNPS_base	GNPS_base_contributors
+77.058912	+CH7N3O	ok		GNPS_base	GNPS_base_contributors
+77.982732	+NO4	ok		GNPS_base	GNPS_base_contributors
+77.995309	+CH2O4	ok		GNPS_base	GNPS_base_contributors
+77.997989	+C4NO	ok		GNPS_base	GNPS_base_contributors
+78.006542	+H2N2O3	ok		GNPS_base	GNPS_base_contributors
+78.009222	+C3N3	ok		GNPS_base	GNPS_base_contributors
+78.010565	+C5H2O	ok		GNPS_base	GNPS_base_contributors
+78.019118	+CH4NO3	ok		GNPS_base	GNPS_base_contributors
+78.021798	+C4H2N2	ok		GNPS_base	GNPS_base_contributors
+78.030351	+H4N3O2	ok		GNPS_base	GNPS_base_contributors
+78.031694	+C2H6O3	ok		GNPS_base	GNPS_base_contributors
+78.034374	+C5H4N	ok		GNPS_base	GNPS_base_contributors
+78.042927	+CH6N2O2	ok		GNPS_base	GNPS_base_contributors
+78.046950	+C6H6	ok		GNPS_base	GNPS_base_contributors
+78.054161	+H6N4O	ok		GNPS_base	GNPS_base_contributors
+78.990558	+HNO4	ok		GNPS_base	GNPS_base_contributors
+79.003134	+CH3O4	ok		GNPS_base	GNPS_base_contributors
+79.005814	+C4HNO	ok		GNPS_base	GNPS_base_contributors
+79.014367	+H3N2O3	ok		GNPS_base	GNPS_base_contributors
+79.017047	+C3HN3	ok		GNPS_base	GNPS_base_contributors
+79.018390	+C5H3O	ok		GNPS_base	GNPS_base_contributors
+79.026943	+CH5NO3	ok		GNPS_base	GNPS_base_contributors
+79.029623	+C4H3N2	ok		GNPS_base	GNPS_base_contributors
+79.038176	+H5N3O2	ok		GNPS_base	GNPS_base_contributors
+79.042199	+C5H5N	ok		GNPS_base	GNPS_base_contributors
+79.054775	+C6H7	ok		GNPS_base	GNPS_base_contributors
+79.989829	+C4O2	ok		GNPS_base	GNPS_base_contributors
+79.998383	+H2NO4	ok		GNPS_base	GNPS_base_contributors
+80.001063	+C3N2O	ok		GNPS_base	GNPS_base_contributors
+80.010959	+CH4O4	ok		GNPS_base	GNPS_base_contributors
+80.012296	+C2N4	ok		GNPS_base	GNPS_base_contributors
+80.013639	+C4H2NO	ok		GNPS_base	GNPS_base_contributors
+80.022192	+H4N2O3	ok		GNPS_base	GNPS_base_contributors
+80.024872	+C3H2N3	ok		GNPS_base	GNPS_base_contributors
+80.026215	+C5H4O	ok		GNPS_base	GNPS_base_contributors
+80.037448	+C4H4N2	ok		GNPS_base	GNPS_base_contributors
+80.050024	+C5H6N	ok		GNPS_base	GNPS_base_contributors
+80.062600	+C6H8	ok		GNPS_base	GNPS_base_contributors
+80.997654	+C4HO2	ok		GNPS_base	GNPS_base_contributors
+81.006208	+H3NO4	ok		GNPS_base	GNPS_base_contributors
+81.008888	+C3HN2O	ok		GNPS_base	GNPS_base_contributors
+81.020121	+C2HN4	ok		GNPS_base	GNPS_base_contributors
+81.021464	+C4H3NO	ok		GNPS_base	GNPS_base_contributors
+81.032697	+C3H3N3	ok		GNPS_base	GNPS_base_contributors
+81.034040	+C5H5O	ok		GNPS_base	GNPS_base_contributors
+81.045273	+C4H5N2	ok		GNPS_base	GNPS_base_contributors
+81.057849	+C5H7N	ok		GNPS_base	GNPS_base_contributors
+81.070425	+C6H9	ok		GNPS_base	GNPS_base_contributors
+81.992903	+C3NO2	ok		GNPS_base	GNPS_base_contributors
+82.004137	+C2N3O	ok		GNPS_base	GNPS_base_contributors
+82.005479	+C4H2O2	ok		GNPS_base	GNPS_base_contributors
+82.016713	+C3H2N2O	ok		GNPS_base	GNPS_base_contributors
+82.027946	+C2H2N4	ok		GNPS_base	GNPS_base_contributors
+82.029289	+C4H4NO	ok		GNPS_base	GNPS_base_contributors
+82.040522	+C3H4N3	ok		GNPS_base	GNPS_base_contributors
+82.041865	+C5H6O	ok		GNPS_base	GNPS_base_contributors
+82.053098	+C4H6N2	ok		GNPS_base	GNPS_base_contributors
+82.065674	+C5H8N	ok		GNPS_base	GNPS_base_contributors
+82.078250	+C6H10	ok		GNPS_base	GNPS_base_contributors
+83.000728	+C3HNO2	ok		GNPS_base	GNPS_base_contributors
+83.011962	+C2HN3O	ok		GNPS_base	GNPS_base_contributors
+83.013304	+C4H3O2	ok		GNPS_base	GNPS_base_contributors
+83.024538	+C3H3N2O	ok		GNPS_base	GNPS_base_contributors
+83.035771	+C2H3N4	ok		GNPS_base	GNPS_base_contributors
+83.037114	+C4H5NO	ok		GNPS_base	GNPS_base_contributors
+83.037114	+C4H5NO	ok	2,3-dehydro-2-aminobutyric acid	amino acid-related	Kersten et al Peptidogenomics
+83.037114	+C4H5NO	ok	N-methyl-dehydroalanine	amino acid-related	Kersten et al Peptidogenomics
+83.037114	+C4H5NO	ok	homoserine lactone	amino acid-related	Kersten et al Peptidogenomics
+83.037114	+C4H5NO	ok	hydroxy pyrrolidone	amino acid-related	Kersten et al Peptidogenomics
+83.048347	+C3H5N3	ok		GNPS_base	GNPS_base_contributors
+83.049690	+C5H7O	ok		GNPS_base	GNPS_base_contributors
+83.060923	+C4H7N2	ok		GNPS_base	GNPS_base_contributors
+83.073499	+C5H9N	ok		GNPS_base	GNPS_base_contributors
+83.086075	+C6H11	ok		GNPS_base	GNPS_base_contributors
+83.984744	+C3O3	ok		GNPS_base	GNPS_base_contributors
+83.995977	+C2N2O2	ok		GNPS_base	GNPS_base_contributors
+84.000000	+C7	ok		GNPS_base	GNPS_base_contributors
+84.007211	+CN4O	ok		GNPS_base	GNPS_base_contributors
+84.008553	+C3H2NO2	ok		GNPS_base	GNPS_base_contributors
+84.019787	+C2H2N3O	ok		GNPS_base	GNPS_base_contributors
+84.021129	+C4H4O2	ok		GNPS_base	GNPS_base_contributors
+85.016378	+C3H3NO2	ok	alpha-formylglycine	amino acid-related	Kersten et al Peptidogenomics
+85.052764	+C4H7NO	ok	2-aminobutyric acid	amino acid-related	Kersten et al Peptidogenomics
+85.052764	+C4H7NO	ok	2-aminoisobutyric acid	amino acid-related	Kersten et al Peptidogenomics
+85.052764	+C4H7NO	ok	D-2-aminobutyric acid	amino acid-related	Kersten et al Peptidogenomics
+85.052764	+C4H7NO	ok	N-methyl-alanine	amino acid-related	Kersten et al Peptidogenomics
+85.052764	+C4H7NO	ok	N-methyl-beta-alanine	amino acid-related	Kersten et al Peptidogenomics
+85.052764	+C4H7NO	ok	pyrrolidone	monomers	NORINE
+85.089149	+C5H11N	ok	isovalinol	amino acid-related	Kersten et al Peptidogenomics
+85.089149	+C5H11N	ok	valinol	amino acid-related	Kersten et al Peptidogenomics
+86.048013	+C3H6N2O	ok	2,3-diaminopropionic acid	amino acid-related	Kersten et al Peptidogenomics
+87.030686	+CH3N4O	ok		GNPS_base	GNPS_base_contributors
+87.032028	+C3H5NO2	ok	dehydroalanine	monomers	NORINE
+87.032028	+C3H5NO2	ok	isoserine	amino acid-related	Kersten et al Peptidogenomics
+87.032028	+C3H5NO2	ok	serine	amino acid-related	Kersten et al Peptidogenomics
+87.032028	+C3H5NO2	ok	serine analog	GNPS_base	GNPS_base_contributors
+88.016044	+C3H4O3	ok	pyruvate	monomers	NORINE
+88.052429	+C4H8O2	ok	PEG repeat unit x2	GNPS_base	Alan Jarmusch
+88.052429	+C4H8O2	ok	butanoic acid	monomers	NORINE
+88.100048	+C4H12N2	ok	putrescine	monomers	NORINE
+89.047678	+C3H7NO2	ok	N-methyl-glycine	monomers	NORINE
+89.047678	+C3H7NO2	ok	alanine	monomers	NORINE
+89.047678	+C3H7NO2	ok	beta-alanine	monomers	NORINE
+90.031694	+C3H6O3	ok	lactic acid	monomers	NORINE
+91.063329	+C3H9NO2	ok	serinol	monomers	NORINE
+96.068748	+C5H8N2	ok	proline carboxamid	amino acid-related	Kersten et al Peptidogenomics
+97.052764	+C5H7NO	ok	2-methylamino-2-dehydrobutyric acid	amino acid-related	Kersten et al Peptidogenomics
+97.052764	+C5H7NO	ok	D-proline	amino acid-related	Kersten et al Peptidogenomics
+97.052764	+C5H7NO	ok	norcoronamic acid	amino acid-related	Kersten et al Peptidogenomics
+97.052764	+C5H7NO	ok	proline	amino acid-related	Wout Bittremieux
+97.065340	+C6H9O	ok		GNPS_base	GNPS_base_contributors
+98.073165	+C6H10O	ok	3-methylvaleric acid	amino acid-related	Kersten et al Peptidogenomics
+99.032028	+C4H5NO2	ok	D-N-formyl-alanine	amino acid-related	Kersten et al Peptidogenomics
+99.032028	+C4H5NO2	ok	N-formyl-alanine	amino acid-related	Kersten et al Peptidogenomics
+99.068414	+C5H9NO	ok	2-methyl-3-aminobutanoic acid	amino acid-related	Kersten et al Peptidogenomics
+99.068414	+C5H9NO	ok	D-isovaline	amino acid-related	Kersten et al Peptidogenomics
+99.068414	+C5H9NO	ok	D-norvaline	amino acid-related	Kersten et al Peptidogenomics
+99.068414	+C5H9NO	ok	D-valine	amino acid-related	Kersten et al Peptidogenomics
+99.068414	+C5H9NO	ok	N-dimethyl-alanine	amino acid-related	Kersten et al Peptidogenomics
+99.068414	+C5H9NO	ok	isovaline	amino acid-related	Kersten et al Peptidogenomics
+99.068414	+C5H9NO	ok	norvaline	amino acid-related	Kersten et al Peptidogenomics
+99.068414	+C5H9NO	ok	valine	amino acid-related	Wout Bittremieux
+99.104799	+C6H13N	ok	isoleucinol	amino acid-related	Kersten et al Peptidogenomics
+99.104799	+C6H13N	ok	leucinol	amino acid-related	Kersten et al Peptidogenomics
+100.016044	+C4H4O3	ok		GNPS_base	GNPS_base_contributors
+100.052429	+C5H8O2	ok	2-hydroxyisovalerate	amino acid-related	Kersten et al Peptidogenomics
+100.052429	+C5H8O2	ok	D-2-hydroxyisovalerate	amino acid-related	Kersten et al Peptidogenomics
+100.052429	+C5H8O2	ok	tiglic acid	monomers	NORINE
+100.063663	+C4H8N2O	ok	(2R,3R)-2,3-diaminobutyric acid	amino acid-related	Kersten et al Peptidogenomics
+100.063663	+C4H8N2O	ok	(2S)-2,3-diaminobutyric acid	amino acid-related	Kersten et al Peptidogenomics
+100.063663	+C4H8N2O	ok	(2S,3S)-2,3-diaminobutyric acid	amino acid-related	Kersten et al Peptidogenomics
+100.063663	+C4H8N2O	ok	2,4-diaminobutyric acid	amino acid-related	Kersten et al Peptidogenomics
+100.063663	+C4H8N2O	ok	D-2,4-diaminobutyric acid	amino acid-related	Kersten et al Peptidogenomics
+100.993535	+C3H3NOS	ok	dehydro-cysteine	amino acid-related	Kersten et al Peptidogenomics
+101.047678	+C4H7NO2	ok	2,3-dehydro-2-aminobutyric acid	monomers	NORINE
+101.047678	+C4H7NO2	ok	4-amino-3-hydroxybutyric acid	amino acid-related	Kersten et al Peptidogenomics
+101.047678	+C4H7NO2	ok	D-3-methoxyalanine	amino acid-related	Kersten et al Peptidogenomics
+101.047678	+C4H7NO2	ok	N-methyl-D-serine	amino acid-related	Kersten et al Peptidogenomics
+101.047678	+C4H7NO2	ok	N-methyl-dehydroalanine	monomers	NORINE
+101.047678	+C4H7NO2	ok	N-methyl-serine	amino acid-related	Kersten et al Peptidogenomics
+101.047678	+C4H7NO2	ok	allo-threonine	amino acid-related	Kersten et al Peptidogenomics
+101.047678	+C4H7NO2	ok	homoserine	amino acid-related	Kersten et al Peptidogenomics
+101.047678	+C4H7NO2	ok	homoserine lactone	monomers	NORINE
+101.047678	+C4H7NO2	ok	hydroxy pyrrolidone	monomers	NORINE
+101.047678	+C4H7NO2	ok	threonine	amino acid-related	Wout Bittremieux
+102.031694	+C4H6O3	ok	2-hydroxy-3-butenoic acid	monomers	NORINE
+102.068080	+C5H10O2	ok	2-methyl-butanoic acid	monomers	NORINE
+102.068080	+C5H10O2	ok	3-methylbutanoic acid	monomers	NORINE
+103.009185	+C3H5NOS	ok	cysteine	amino acid-related	Kersten et al Peptidogenomics; Wout Bittremieux
+103.026943	+C3H5NO3	ok	alpha-formylglycine	monomers	NORINE
+103.063329	+C4H9NO2	ok	2-aminobutyric acid	monomers	NORINE
+103.063329	+C4H9NO2	ok	2-aminoisobutyric acid	monomers	NORINE
+103.063329	+C4H9NO2	ok	D-2-aminobutyric acid	monomers	NORINE
+103.063329	+C4H9NO2	ok	N-methyl-alanine	monomers	NORINE
+103.063329	+C4H9NO2	ok	N-methyl-beta-alanine	monomers	NORINE
+103.099714	+C5H13NO	ok	isovalinol	monomers	NORINE
+103.099714	+C5H13NO	ok	valinol	monomers	NORINE
+104.026215	+C7H4O	ok	benzoic acid	amino acid-related	Kersten et al Peptidogenomics
+104.047344	+C4H8O3	ok	3-hydroxybutanoic acid	monomers	NORINE
+104.058578	+C3H8N2O2	ok	2,3-diaminopropionic acid	monomers	NORINE
+105.042593	+C3H7NO3	ok	D-serine	monomers	NORINE
+105.042593	+C3H7NO3	ok	isoserine	monomers	NORINE
+105.042593	+C3H7NO3	ok	serine	monomers	NORINE
+110.030255	+C5H6N2S -O	ok	N-methyl-glycine-thiazole	amino acid-related	Kersten et al Peptidogenomics
+110.035437	+C4H4N3O	ok		GNPS_base	GNPS_base_contributors
+110.084398	+C6H10N2	ok	N-methylglutamine	amino acid-related	Kersten et al Peptidogenomics
+111.019452	+C4H3N2O2	ok		GNPS_base	GNPS_base_contributors
+111.032028	+C5H5NO2	ok	4-oxo-proline	amino acid-related	Kersten et al Peptidogenomics
+111.032028	+C5H5NO2	ok	pyroglutamic acid	amino acid-related	Kersten et al Peptidogenomics
+111.068414	+C6H9NO	ok	3-methylproline	amino acid-related	Kersten et al Peptidogenomics
+111.068414	+C6H9NO	ok	4-methylproline	amino acid-related	Kersten et al Peptidogenomics
+111.068414	+C6H9NO	ok	5-methylproline	amino acid-related	Kersten et al Peptidogenomics
+111.068414	+C6H9NO	ok	coronamic acid	amino acid-related	Kersten et al Peptidogenomics
+111.068414	+C6H9NO	ok	homoproline	amino acid-related	Kersten et al Peptidogenomics
+112.052429	+C6H8O2	ok	keto-leucine	amino acid-related	Kersten et al Peptidogenomics
+112.052429	+C6H8O2	ok	trans2,trans4-dihexaneic acid	monomers	NORINE
+112.063663	+C5H8N2O	ok	hydroxy-cycloornithine	amino acid-related	Kersten et al Peptidogenomics
+113.011293	+C4H3NO3	ok	aziridine dicarboxylic acid	amino acid-related	Kersten et al Peptidogenomics
+113.047678	+C5H7NO2	ok	3-hydroxyproline	amino acid-related	Kersten et al Peptidogenomics
+113.047678	+C5H7NO2	ok	4-hydroxyproline	amino acid-related	Kersten et al Peptidogenomics
+113.047678	+C5H7NO2	ok	N-formyl-D-aminobyric acid	amino acid-related	Kersten et al Peptidogenomics
+113.047678	+C5H7NO2	ok	hydroxyproline	amino acid-related	Kersten et al Peptidogenomics
+113.047678	+C5H7NO2	ok	methyl-succinimide	monomers	NORINE
+113.084064	+C6H11NO	ok	2-methyl-3-aminopentanoic acid	amino acid-related	Kersten et al Peptidogenomics
+113.084064	+C6H11NO	ok	N-methyl-norvaline	amino acid-related	Kersten et al Peptidogenomics
+113.084064	+C6H11NO	ok	N-methyl-valine	amino acid-related	Kersten et al Peptidogenomics
+113.084064	+C6H11NO	ok	allo-isoleucine	amino acid-related	Kersten et al Peptidogenomics
+113.084064	+C6H11NO	ok	isoleucine	amino acid-related	Wout Bittremieux
+113.084064	+C6H11NO	ok	leucine	amino acid-related	Kersten et al Peptidogenomics; Wout Bittremieux
+113.084064	+C6H11NO	ok	tert-Leu	amino acid-related	Kersten et al Peptidogenomics
+113.131683	+C6H15N3 -O	ok	norspermidine	amino acid-related	Kersten et al Peptidogenomics
+114.031694	+C5H6O3	ok	hydroxyacetyl propionyl	amino acid-related	Kersten et al Peptidogenomics
+114.031694	+C5H6O3	ok	pentanedioic acid	amino acid-related	Kersten et al Peptidogenomics
+114.042927	+C4H6N2O2	ok	N1-formyl-2,3-diaminopropionic acid	amino acid-related	Kersten et al Peptidogenomics
+114.042927	+C4H6N2O2	ok	asparagine	amino acid-related	Kersten et al Peptidogenomics; Wout Bittremieux
+114.068080	+C6H10O2	ok	2-hydroxy-3-methyl-pentanoic acid	amino acid-related	Kersten et al Peptidogenomics
+114.068080	+C6H10O2	ok	4-methyl-D-2-hydroxy-valeric acid	amino acid-related	Kersten et al Peptidogenomics
+114.068080	+C6H10O2	ok	D-2-hydroxy-3-methylpentanoic acid	amino acid-related	Kersten et al Peptidogenomics
+114.079313	+C5H10N2O	ok	ornithine	amino acid-related	Kersten et al Peptidogenomics
+114.079313	+C5H10N2O	ok	proline carboxamid	monomers	NORINE
+115.026943	+C4H5NO3	ok	N-formyl-isoserine	amino acid-related	Kersten et al Peptidogenomics
+115.026943	+C4H5NO3	ok	aspartic acid	amino acid-related	Kersten et al Peptidogenomics; Wout Bittremieux
+115.063329	+C5H9NO2	ok	2-methylamino-2-dehydrobutyric acid	monomers	NORINE
+115.063329	+C5H9NO2	ok	N-methylthreonine	amino acid-related	Kersten et al Peptidogenomics
+115.063329	+C5H9NO2	ok	O-methyl-threonine	amino acid-related	Kersten et al Peptidogenomics
+115.063329	+C5H9NO2	ok	beta-hydroxyvaline	amino acid-related	Kersten et al Peptidogenomics
+115.063329	+C5H9NO2	ok	norcoronamic acid	monomers	NORINE
+115.063329	+C5H9NO2	ok	proline	monomers	NORINE
+116.047344	+C5H8O3	ok	beta-vinyllactic acid	monomers	NORINE
+116.083730	+C6H12O2	ok	3-methylvaleric acid	monomers	NORINE
+116.083730	+C6H12O2	ok	PPG repeat unit x2	GNPS_base	Alan Jarmusch
+116.083730	+C6H12O2	ok	hexanoic acid	monomers	NORINE
+117.024835	+C4H7NOS	ok	N-methylcysteine	amino acid-related	Kersten et al Peptidogenomics
+117.024835	+C4H7NOS	ok	alpha-methylcysteine	amino acid-related	Kersten et al Peptidogenomics
+117.042593	+C4H7NO3	ok	4-hydroxythreonine	amino acid-related	Kersten et al Peptidogenomics
+117.042593	+C4H7NO3	ok	D-N-formyl-alanine	monomers	NORINE
+117.042593	+C4H7NO3	ok	N-formyl-alanine	monomers	NORINE
+117.042593	+C4H7NO3	ok	succinamid acid	monomers	NORINE
+117.078979	+C5H11NO2	ok	2-methyl-3-aminobutanoic acid	monomers	NORINE
+117.078979	+C5H11NO2	ok	3-amino-pentanoic acid	monomers	NORINE
+117.078979	+C5H11NO2	ok	D-isovaline	monomers	NORINE
+117.078979	+C5H11NO2	ok	D-norvaline	monomers	NORINE
+117.078979	+C5H11NO2	ok	D-valine	monomers	NORINE
+117.078979	+C5H11NO2	ok	N-dimethyl-alanine	monomers	NORINE
+117.078979	+C5H11NO2	ok	isovaline	monomers	NORINE
+117.078979	+C5H11NO2	ok	norvaline	monomers	NORINE
+117.078979	+C5H11NO2	ok	valine	monomers	NORINE
+117.115364	+C6H15NO	ok	isoleucinol	monomers	NORINE
+117.115364	+C6H15NO	ok	leucinol	monomers	NORINE
+118.026609	+C4H6O4	ok	2-hydroxy-3-epoxy-butanoic acid	monomers	NORINE
+118.026609	+C4H6O4	ok	succinic acid	monomers	NORINE
+118.041865	+C8H6O	ok	phenylacetic acid	amino acid-related	Kersten et al Peptidogenomics
+118.062994	+C5H10O3	ok	2-hydroxyisovalerate	monomers	NORINE
+118.062994	+C5H10O3	ok	D-2-hydroxyisovalerate	monomers	NORINE
+118.074228	+C4H10N2O2	ok	(2R,3R)-2,3-diaminobutyric acid	monomers	NORINE
+118.074228	+C4H10N2O2	ok	(2S)-2,3-diaminobutyric acid	monomers	NORINE
+118.074228	+C4H10N2O2	ok	(2S,3S)-2,3-diaminobutyric acid	monomers	NORINE
+118.074228	+C4H10N2O2	ok	2,4-diaminobutyric acid	monomers	NORINE
+118.074228	+C4H10N2O2	ok	D-2,4-diaminobutyric acid	monomers	NORINE
+119.004099	+C3H5NO2S	ok	dehydro-cysteine	monomers	NORINE
+119.058243	+C4H9NO3	ok	4-amino-3-hydroxybutyric acid	monomers	NORINE
+119.058243	+C4H9NO3	ok	D-3-methoxyalanine	monomers	NORINE
+119.058243	+C4H9NO3	ok	D-allo-threonine	monomers	NORINE
+119.058243	+C4H9NO3	ok	D-homoserine	monomers	NORINE
+119.058243	+C4H9NO3	ok	D-threonine	monomers	NORINE
+119.058243	+C4H9NO3	ok	N-methyl-D-serine	monomers	NORINE
+119.058243	+C4H9NO3	ok	N-methyl-serine	monomers	NORINE
+119.058243	+C4H9NO3	ok	allo-threonine	monomers	NORINE
+119.058243	+C4H9NO3	ok	homoserine	monomers	NORINE
+119.058243	+C4H9NO3	ok	threonine	monomers	NORINE
+120.021129	+C7H4O2	ok	para-hydroxy-benzoic acid	amino acid-related	Kersten et al Peptidogenomics
+120.042259	+C4H8O4	ok	2,3-dihydroxy-butanoic acid	monomers	NORINE
+121.016378	+C6H3NO2	ok	hydroxypicolinic acid	amino acid-related	Kersten et al Peptidogenomics
+121.019749	+C3H7NO2S	ok	D-cysteine	monomers	NORINE
+121.019749	+C3H7NO2S	ok	cysteine	monomers	NORINE
+122.036779	+C7H6O2	ok	benzoic acid	monomers	NORINE
+125.035102	+C5H5N2O2	ok		GNPS_base	GNPS_base_contributors
+125.047678	+C6H7NO2	ok	4-oxo-5-methylproline	amino acid-related	Kersten et al Peptidogenomics
+125.047678	+C6H7NO2	ok	4-oxo-homoproline	amino acid-related	Kersten et al Peptidogenomics
+125.047678	+C6H7NO2	ok	D-allo-threonine	amino acid-related	Kersten et al Peptidogenomics
+125.047678	+C6H7NO2	ok	N-formyl-proline	amino acid-related	Kersten et al Peptidogenomics
+127.038176	+C4H5N3O2	ok	beta-ureido-dehydroalanine	amino acid-related	Kersten et al Peptidogenomics
+127.063329	+C6H9NO2	ok	3-hydroxy-5-methylproline	amino acid-related	Kersten et al Peptidogenomics
+127.063329	+C6H9NO2	ok	N-acetyl-2-aminoisobutyric acid	amino acid-related	Kersten et al Peptidogenomics
+127.063329	+C6H9NO2	ok	N-formyl-valine	amino acid-related	Kersten et al Peptidogenomics
+127.099714	+C7H13NO	ok	D-N-methyl-alloisoleucine	amino acid-related	Kersten et al Peptidogenomics
+127.099714	+C7H13NO	ok	D-N-methyl-leucine	amino acid-related	Kersten et al Peptidogenomics
+127.099714	+C7H13NO	ok	N-methyl-alloIsoleucine	amino acid-related	Kersten et al Peptidogenomics
+127.099714	+C7H13NO	ok	N-methyl-isoleucine	amino acid-related	Kersten et al Peptidogenomics
+127.099714	+C7H13NO	ok	N-methyl-leucine	amino acid-related	Kersten et al Peptidogenomics
+127.099714	+C7H13NO	ok	alpha-ethylnorvaline	amino acid-related	Kersten et al Peptidogenomics
+127.099714	+C7H13NO	ok	beta-methylisoleucine	amino acid-related	Kersten et al Peptidogenomics
+127.099714	+C7H13NO	ok	dolavaline	amino acid-related	Kersten et al Peptidogenomics
+127.099714	+C7H13NO	ok	homoisoleucine	amino acid-related	Kersten et al Peptidogenomics
+127.147333	+C7H17N3 -O	ok	spermidine	amino acid-related	Kersten et al Peptidogenomics
+128.040819	+C5H8N2S	ok	N-methyl-glycine-thiazole	monomers	NORINE
+128.047344	+C6H8O3	ok	L-aculose	glycosylation	Kersten et al
+128.058578	+C5H8N2O2	ok	D-N2-methyl-asparagine	amino acid-related	Kersten et al Peptidogenomics
+128.058578	+C5H8N2O2	ok	D-glutamine	amino acid-related	Kersten et al Peptidogenomics
+128.058578	+C5H8N2O2	ok	N-methylasparagine	amino acid-related	Kersten et al Peptidogenomics
+128.058578	+C5H8N2O2	ok	N1-acetyl-2,3-diaminopropionic acid	amino acid-related	Kersten et al Peptidogenomics
+128.058578	+C5H8N2O2	ok	beta-methyl-asparagine	amino acid-related	Kersten et al Peptidogenomics
+128.058578	+C5H8N2O2	ok	glutamine	amino acid-related	Wout Bittremieux
+128.094963	+C6H12N2O	ok	D-lysine	amino acid-related	Kersten et al Peptidogenomics
+128.094963	+C6H12N2O	ok	N-hydroxy-histamine	amino acid-related	Kersten et al Peptidogenomics
+128.094963	+C6H12N2O	ok	N-methylglutamine	monomers	NORINE
+128.094963	+C6H12N2O	ok	beta lysine	amino acid-related	Kersten et al Peptidogenomics
+128.094963	+C6H12N2O	ok	lysine	amino acid-related	Wout Bittremieux
+129.042593	+C5H7NO3	ok	4-oxo-proline	monomers	NORINE
+129.042593	+C5H7NO3	ok	D-beta-methyl-aspartic acid	amino acid-related	Kersten et al Peptidogenomics
+129.042593	+C5H7NO3	ok	D-glutamic acid	amino acid-related	Kersten et al Peptidogenomics
+129.042593	+C5H7NO3	ok	O-acetyl-serine	amino acid-related	Kersten et al Peptidogenomics
+129.042593	+C5H7NO3	ok	beta-methoxy-aspartic acid	amino acid-related	Kersten et al Peptidogenomics
+129.042593	+C5H7NO3	ok	beta-methyl-aspartic acid	amino acid-related	Kersten et al Peptidogenomics
+129.042593	+C5H7NO3	ok	glutamic acid	amino acid-related	Wout Bittremieux
+129.042593	+C5H7NO3	ok	pyroglutamic acid	monomers	NORINE
+129.078979	+C6H11NO2	ok	3-hydroxyleucine	amino acid-related	Kersten et al Peptidogenomics
+129.078979	+C6H11NO2	ok	3-methylproline	monomers	NORINE
+129.078979	+C6H11NO2	ok	4-methylproline	monomers	NORINE
+129.078979	+C6H11NO2	ok	5-methylproline	monomers	NORINE
+129.078979	+C6H11NO2	ok	D-homoproline	monomers	NORINE
+129.078979	+C6H11NO2	ok	L-acosamine	amino acid-related	Kersten et al Peptidogenomics
+129.078979	+C6H11NO2	ok	L-ristosamine	amino acid-related	Kersten et al Peptidogenomics
+129.078979	+C6H11NO2	ok	beta-hydroxy-N-methyl-valine	amino acid-related	Kersten et al Peptidogenomics
+129.078979	+C6H11NO2	ok	coronamic acid	monomers	NORINE
+129.078979	+C6H11NO2	ok	gama-hydroxy-N-methyl-valine	amino acid-related	Kersten et al Peptidogenomics
+129.078979	+C6H11NO2	ok	homoproline	monomers	NORINE
+130.037842	+C4H6N2O3	ok	D-hydroxyasparagine	amino acid-related	Kersten et al Peptidogenomics
+130.037842	+C4H6N2O3	ok	hydroxyasparagine	amino acid-related	Kersten et al Peptidogenomics
+130.049075	+C3H6N4O2	ok	alpha-guanidino serine	amino acid-related	Kersten et al Peptidogenomics
+130.062994	+C6H10O3	ok	2-epoxy-hexanoic acid	monomers	NORINE
+130.062994	+C6H10O3	ok	L-cinerulose A	glycosylation	Kersten et al
+130.062994	+C6H10O3	ok	keto-leucine	monomers	NORINE
+130.074228	+C5H10N2O2	ok	D-N5-hydroxyornithine	amino acid-related	Kersten et al Peptidogenomics
+130.074228	+C5H10N2O2	ok	D-hydroxy-cycloornithine	monomers	NORINE
+130.074228	+C5H10N2O2	ok	N5-hydroxy ornithine	amino acid-related	Kersten et al Peptidogenomics
+130.074228	+C5H10N2O2	ok	hydroxy-cycloornithine	monomers	NORINE
+130.099380	+C7H14O2	ok	5-methyl-hexanoic acid	monomers	NORINE
+130.099380	+C7H14O2	ok	heptanoic acid	monomers	NORINE
+131.021858	+C4H5NO4	ok	D-hydroxyaspartic acid	amino acid-related	Kersten et al Peptidogenomics
+131.021858	+C4H5NO4	ok	aziridine dicarboxylic acid	monomers	NORINE
+131.021858	+C4H5NO4	ok	hydroxyaspartic acid	amino acid-related	Kersten et al Peptidogenomics
+131.040485	+C5H9NOS	ok	N,S-dimethylcysteine	amino acid-related	Kersten et al Peptidogenomics
+131.040485	+C5H9NOS	ok	methionine	amino acid-related	Wout Bittremieux
+131.058243	+C5H9NO3	ok	3-hydroxyproline	monomers	NORINE
+131.058243	+C5H9NO3	ok	4-hydroxyproline	monomers	NORINE
+131.058243	+C5H9NO3	ok	D-hydroxyproline	monomers	NORINE
+131.058243	+C5H9NO3	ok	N-formyl-D-aminobutyric acid	monomers	NORINE
+131.094629	+C6H13NO2	ok	2-methyl-3-aminopentanoic acid	monomers	NORINE
+131.094629	+C6H13NO2	ok	D-N-methyl-norvaline	monomers	NORINE
+131.094629	+C6H13NO2	ok	D-N-methylvaline	monomers	NORINE
+131.094629	+C6H13NO2	ok	D-allo-isoleucine	monomers	NORINE
+131.094629	+C6H13NO2	ok	D-isoleucine	monomers	NORINE
+131.094629	+C6H13NO2	ok	D-leucine	monomers	NORINE
+131.094629	+C6H13NO2	ok	D-tert-Leu	monomers	NORINE
+131.094629	+C6H13NO2	ok	N-methyl-valine	monomers	NORINE
+131.094629	+C6H13NO2	ok	allo-isoleucine	monomers	NORINE
+131.094629	+C6H13NO2	ok	isoleucine	monomers	NORINE
+131.094629	+C6H13NO2	ok	leucine	monomers	NORINE
+131.094629	+C6H13NO2	ok	tert-Leu	monomers	NORINE
+131.142248	+C6H17N3	ok	norspermidine	monomers	NORINE
+132.042259	+C5H8O4	ok	2-hydroxy-3-(oxiran-2-yl)propanoic acid	monomers	NORINE
+132.042259	+C5H8O4	ok	D-arabinose	amino acid-related	Kersten et al Peptidogenomics
+132.042259	+C5H8O4	ok	arabinose	amino acid-related	Kersten et al Peptidogenomics
+132.042259	+C5H8O4	ok	hydroxyacetyl propionyl	monomers	NORINE
+132.042259	+C5H8O4	ok	lyxose	amino acid-related	Kersten et al Peptidogenomics
+132.042259	+C5H8O4	ok	pentanedioic acid	monomers	NORINE
+132.053492	+C4H8N2O3	ok	D-asparagine	monomers	NORINE
+132.053492	+C4H8N2O3	ok	N1-formyl-2,3-diaminopropionic acid	monomers	NORINE
+132.053492	+C4H8N2O3	ok	asparagine	monomers	NORINE
+132.078644	+C6H12O3	ok	2-hydroxy-3-methyl-pentanoic acid	monomers	NORINE
+132.078644	+C6H12O3	ok	2-hydroxy-4-methylpentanoic acid, 2-hydroxy-4-methylvaleric acid	monomers	NORINE
+132.078644	+C6H12O3	ok	3-hydroxy-hexanoic acid	monomers	NORINE
+132.078644	+C6H12O3	ok	4-methyl-D-2-hydroxy-valeric acid, 4-methyl-D-2-hydroxy-pentanoic acid	monomers	NORINE
+132.078644	+C6H12O3	ok	D-2-hydroxy-3-methylpentanoic acid	monomers	NORINE
+132.078644	+C6H12O3	ok	L-olivose	amino acid-related	Kersten et al Peptidogenomics
+132.078644	+C6H12O3	ok	L-rhodinose	glycosylation	Kersten et al
+132.078644	+C6H12O3	ok	PEG repeat unit x3	GNPS_base	Alan Jarmusch
+132.089878	+C5H12N2O2	ok	D-ornithine	monomers	NORINE
+132.089878	+C5H12N2O2	ok	ornithine	monomers	NORINE
+133.037508	+C4H7NO4	ok	D-aspartic ccid	monomers	NORINE
+133.037508	+C4H7NO4	ok	N-formyl-isoserine	monomers	NORINE
+133.037508	+C4H7NO4	ok	aspartic acid	monomers	NORINE
+133.052764	+C8H7NO	ok	D-phenylglycine	amino acid-related	Kersten et al Peptidogenomics
+133.052764	+C8H7NO	ok	phenylglycine	amino acid-related	Kersten et al Peptidogenomics
+133.073893	+C5H11NO3	ok	D-beta-hydroxyvaline	monomers	NORINE
+133.073893	+C5H11NO3	ok	N-methylthreonine	monomers	NORINE
+133.073893	+C5H11NO3	ok	O-methyl-threonine	monomers	NORINE
+133.073893	+C5H11NO3	ok	beta-hydroxyvaline	monomers	NORINE
+133.089149	+C9H11N	ok	phenylalaninol	amino acid-related	Kersten et al Peptidogenomics
+134.046670	+C5H4N5	ok		GNPS_base	GNPS_base_contributors
+134.057909	+C5H10O4	ok	2,3-dihydroxy-3-methyl-butanoic acid	monomers	NORINE
+134.057909	+C5H10O4	ok	2,4-dihydroxy-3-methyl-butanoic acid	monomers	NORINE
+135.008706	+C4H6ClNO2	ok	4-chloro-threonine	amino acid-related	Kersten et al Peptidogenomics
+135.035400	+C4H9NO2S	ok	N-methylcysteine	monomers	NORINE
+135.035400	+C4H9NO2S	ok	alpha-methylcysteine	monomers	NORINE
+135.053158	+C4H9NO4	ok	4-hydroxythreonine	monomers	NORINE
+136.016044	+C7H4O3	ok	2,3-dihydroxybenzoic acid	amino acid-related	Kersten et al Peptidogenomics
+136.037173	+C4H8O5	ok	2,3,4-trihydroxy-butanoic acid	monomers	NORINE
+136.052429	+C8H8O2	ok	phenylacetic acid	monomers	NORINE
+137.047678	+C7H7NO2	ok	para-amino benzoic acid	monomers	NORINE
+137.058912	+C6H7N3O	ok	histidine	amino acid-related	Wout Bittremieux
+138.031694	+C7H6O3	ok	para-hydroxy-benzoic acid	monomers	NORINE
+138.042927	+C6H6N2O2	ok	dehydropyrrolidone	amino acid-related	Kersten et al Peptidogenomics
+138.068080	+C8H10O2	ok	trans2,trans4,trans6-trioctaneic acid	monomers	NORINE
+139.026943	+C6H5NO3	ok	hydroxypicolinic acid	monomers	NORINE
+139.063329	+C7H9NO2	ok	2,3-dimethylpyroglutamic acid	amino acid-related	Kersten et al Peptidogenomics
+140.083730	+C8H12O2	ok	2,trans4-octenoic acid	monomers	NORINE
+140.083730	+C8H12O2	ok	oct-7-ynoic acid	monomers	NORINE
+140.106196	+C6H12N4	ok	arginal	amino acid-related	Kersten et al Peptidogenomics
+140.998141	+C6H4ClNO	ok	N-methylchloropyrrole	amino acid-related	Kersten et al Peptidogenomics
+141.078979	+C7H11NO2	ok	4-amino-2,2-dimethyl-3-oxopentanoic acid	amino acid-related	Kersten et al Peptidogenomics
+141.078979	+C7H11NO2	ok	4-oxovancosamine	amino acid-related	Kersten et al Peptidogenomics
+141.078979	+C7H11NO2	ok	N-acetyl-isovaline	amino acid-related	Kersten et al Peptidogenomics
+141.078979	+C7H11NO2	ok	N-acetylvaline	amino acid-related	Kersten et al Peptidogenomics
+141.078979	+C7H11NO2	ok	N-formyl-isoleucine	amino acid-related	Kersten et al Peptidogenomics
+141.078979	+C7H11NO2	ok	N-formyl-leucine	amino acid-related	Kersten et al Peptidogenomics
+141.115364	+C8H15NO	ok	N,O-dimethyl-isoleucine	amino acid-related	Kersten et al Peptidogenomics
+141.115364	+C8H15NO	ok	N,beta-dimethylleucine	amino acid-related	Kersten et al Peptidogenomics
+141.115364	+C8H15NO	ok	N,gamma-alloisoleucine	amino acid-related	Kersten et al Peptidogenomics
+141.115364	+C8H15NO	ok	N-dimethyl-leucine	amino acid-related	Kersten et al Peptidogenomics
+141.115364	+C8H15NO	ok	O-acetyl-leucinol	amino acid-related	Kersten et al Peptidogenomics
+142.050418	+C6H8NO3	ok	rednose	glycosylation	Kersten et al
+142.074228	+C6H10N2O2	ok	D-beta-methylglutamine	amino acid-related	Kersten et al Peptidogenomics
+142.074228	+C6H10N2O2	ok	beta-methylglutamine	amino acid-related	Kersten et al Peptidogenomics
+143.058243	+C6H9NO3	ok	2-aminoadipic acid	amino acid-related	Kersten et al Peptidogenomics
+143.058243	+C6H9NO3	ok	3-methyl-glutamic acid	amino acid-related	Kersten et al Peptidogenomics
+143.058243	+C6H9NO3	ok	4-oxo-5-methylproline	monomers	NORINE
+143.058243	+C6H9NO3	ok	4-oxo-homoproline	monomers	NORINE
+143.058243	+C6H9NO3	ok	D-glutamic acid methyl ester	amino acid-related	Kersten et al Peptidogenomics
+143.058243	+C6H9NO3	ok	N-formyl-proline	monomers	NORINE
+143.058243	+C6H9NO3	ok	glutamic acid methyl ester	amino acid-related	Kersten et al Peptidogenomics
+143.094629	+C7H13NO2	ok	L-actinosamine	amino acid-related	Kersten et al Peptidogenomics
+143.094629	+C7H13NO2	ok	L-eremosamine	amino acid-related	Kersten et al Peptidogenomics
+143.094629	+C7H13NO2	ok	N-methyl-hydroxyisoleucine	amino acid-related	Kersten et al Peptidogenomics
+143.094629	+C7H13NO2	ok	norstatine	amino acid-related	Kersten et al Peptidogenomics
+144.053492	+C5H8N2O3	ok	D-beta-hydroxy-N2-methyl-asparagine	amino acid-related	Kersten et al Peptidogenomics
+144.053492	+C5H8N2O3	ok	beta-hydroxyglutamine	amino acid-related	Kersten et al Peptidogenomics
+144.089878	+C6H12N2O2	ok	hydroxy-beta lysine	amino acid-related	Kersten et al Peptidogenomics
+144.115030	+C8H16O2	ok	6-methylheptanoic acid	monomers	NORINE
+144.115030	+C8H16O2	ok	octanoic acid	monomers	NORINE
+145.037508	+C5H7NO4	ok	methoxyaspartic acid	amino acid-related	Kersten et al Peptidogenomics
+145.048741	+C4H7N3O3	ok	beta-ureido-dehydroalanine	monomers	NORINE
+145.073893	+C6H11NO3	ok	3-hydroxy-5-methylproline	monomers	NORINE
+145.073893	+C6H11NO3	ok	N-acetyl-2-aminoisobutyric acid	monomers	NORINE
+145.073893	+C6H11NO3	ok	N-formyl-valine	monomers	NORINE
+145.110279	+C7H15NO2	ok	2-methyl-3-aminohexadecanoic acid	monomers	NORINE
+145.110279	+C7H15NO2	ok	D-N-methyl-alloisoleucine	monomers	NORINE
+145.110279	+C7H15NO2	ok	D-N-methyl-leucine	monomers	NORINE
+145.110279	+C7H15NO2	ok	N-methyl-alloIsoleucine	monomers	NORINE
+145.110279	+C7H15NO2	ok	N-methyl-isoleucine	monomers	NORINE
+145.110279	+C7H15NO2	ok	N-methyl-leucine	monomers	NORINE
+145.110279	+C7H15NO2	ok	alpha-ethylnorvaline	monomers	NORINE
+145.110279	+C7H15NO2	ok	beta-methylisoleucine	monomers	NORINE
+145.110279	+C7H15NO2	ok	dolavaline	monomers	NORINE
+145.110279	+C7H15NO2	ok	homoisoleucine	monomers	NORINE
+145.157898	+C7H19N3	ok	spermidine	monomers	NORINE
+146.021523	+C5H6O5	ok	glucuronidation and reduction of sulfoxide	GNPS_base	GNPS_base_contributors
+146.036779	+C9H6O2	ok	p-coumaric acid	hydroxycinnamic acid	Anelize Bauermeister
+146.057909	+C6H10O4	ok	L-cinerulose B	glycosylation	Kersten et al
+146.057909	+C6H10O4	ok	L-rhamnose	amino acid-related	Kersten et al Peptidogenomics
+146.069142	+C5H10N2O3	ok	D-N2-methyl-asparagine	monomers	NORINE
+146.069142	+C5H10N2O3	ok	D-glutamine	monomers	NORINE
+146.069142	+C5H10N2O3	ok	N-methylasparagine	monomers	NORINE
+146.069142	+C5H10N2O3	ok	N1-acetyl-2,3-diaminopropionic acid	monomers	NORINE
+146.069142	+C5H10N2O3	ok	beta-methyl-asparagine	monomers	NORINE
+146.069142	+C5H10N2O3	ok	glutamine	monomers	NORINE
+146.094294	+C7H14O3	ok	3-hydroxy-heptanoic acid	monomers	NORINE
+146.094294	+C7H14O3	ok	3-methoxy-hexanoic acid	monomers	NORINE
+146.094294	+C7H14O3	ok	4-O-methyl-L-rhodinose	glycosylation	Kersten et al
+146.094294	+C7H14O3	ok	O-methyl-L-amicetose	glycosylation	Kersten et al
+146.105528	+C6H14N2O2	ok	D-lysine	monomers	NORINE
+146.105528	+C6H14N2O2	ok	N-hydroxy-histamine	monomers	NORINE
+146.105528	+C6H14N2O2	ok	beta lysine	monomers	NORINE
+146.105528	+C6H14N2O2	ok	lysine	monomers	NORINE
+147.035400	+C5H9NO2S	ok	methionine-S-oxide	amino acid-related	Kersten et al Peptidogenomics
+147.045092	+C6H10ClNO	ok	chloro-isoleucine	amino acid-related	Kersten et al Peptidogenomics
+147.053158	+C5H9NO4	ok	D-beta-methyl-aspartic acid	monomers	NORINE
+147.053158	+C5H9NO4	ok	D-glutamic acid	monomers	NORINE
+147.053158	+C5H9NO4	ok	O-acetyl-serine	monomers	NORINE
+147.053158	+C5H9NO4	ok	beta-methoxy-aspartic acid	monomers	NORINE
+147.053158	+C5H9NO4	ok	beta-methyl-aspartic acid	monomers	NORINE
+147.053158	+C5H9NO4	ok	glutamic acid	monomers	NORINE
+147.068414	+C9H9NO	ok	D-beta-phenylalanine	amino acid-related	Kersten et al Peptidogenomics
+147.068414	+C9H9NO	ok	D-phenylalanine	amino acid-related	Kersten et al Peptidogenomics
+147.068414	+C9H9NO	ok	N-methyl-phenylglycine	amino acid-related	Kersten et al Peptidogenomics
+147.068414	+C9H9NO	ok	beta phenylalanine	amino acid-related	Kersten et al Peptidogenomics
+147.068414	+C9H9NO	ok	phenylalanine	GNPS_base	GNPS_base_contributors
+147.089543	+C6H13NO3	ok	3-hydroxyleucine	monomers	NORINE
+147.089543	+C6H13NO3	ok	L-acosamine	glycosylation; monomers	Kersten et al; NORINE
+147.089543	+C6H13NO3	ok	L-daunosamine	glycosylation	Kersten et al
+147.089543	+C6H13NO3	ok	L-ristosamine	glycosylation; monomers	Kersten et al; NORINE
+147.089543	+C6H13NO3	ok	beta-hydroxy-N-methyl-valine	monomers	NORINE
+147.089543	+C6H13NO3	ok	gama-hydroxy-N-methyl-valine	monomers	NORINE
+148.016044	+C8H4O3	ok	2-hydroxyphenyl-2-oxo-ethanoic acid	amino acid-related	Kersten et al Peptidogenomics
+148.037173	+C5H8O5	ok	2-hydroxy-3-methyl-butanedioic acid	monomers	NORINE
+148.048407	+C4H8N2O4	ok	D-hydroxyasparagine	monomers	NORINE
+148.048407	+C4H8N2O4	ok	hydroxyasparagine	monomers	NORINE
+148.052429	+C9H8O2	ok	D-phenyl-lactate	amino acid-related	Kersten et al Peptidogenomics
+148.052429	+C9H8O2	ok	phenyl-lactate	amino acid-related	Kersten et al Peptidogenomics
+148.059640	+C3H8N4O3	ok	alpha-guanidino serine	monomers	NORINE
+148.073559	+C6H12O4	ok	2,3-dihydroxy-3-methylpentanoic acid	monomers	NORINE
+148.073559	+C6H12O4	ok	2,4-dihydroxy-4-methylpentanoic acid	monomers	NORINE
+148.073559	+C6H12O4	ok	2-deoxy-L-fucose	glycosylation	Kersten et al
+148.073559	+C6H12O4	ok	D-digitoxose	glycosylation	Kersten et al
+148.073559	+C6H12O4	ok	D-oliose	glycosylation	Kersten et al
+148.073559	+C6H12O4	ok	D-olivose	glycosylation	Kersten et al
+148.073559	+C6H12O4	ok	L-boivinose (esperamicin A1 sugar 1)	glycosylation	Kersten et al
+148.073559	+C6H12O4	ok	L-digitoxose	glycosylation	Kersten et al
+148.084792	+C5H12N2O3	ok	D-N5-hydroxyornithine	monomers	NORINE
+148.084792	+C5H12N2O3	ok	N5-hydroxy ornithine	monomers	NORINE
+149.032422	+C4H7NO5	ok	D-hydroxyaspartic acid	monomers	NORINE
+149.032422	+C4H7NO5	ok	hydroxyaspartic acid	monomers	NORINE
+149.047678	+C8H7NO2	ok	D-hydroxyphenylglycine	amino acid-related	Kersten et al Peptidogenomics
+149.047678	+C8H7NO2	ok	hydroxyphenylglycine	amino acid-related	Kersten et al Peptidogenomics
+149.051050	+C5H11NO2S	ok	N,S-dimethylcysteine	monomers	NORINE
+149.051050	+C5H11NO2S	ok	methionine	monomers	NORINE
+150.041585	+C5H4N5O	ok		GNPS_base	GNPS_base_contributors
+150.052823	+C5H10O5	ok	D-arabinose	glycosylation; monomers	Kersten et al; NORINE
+150.052823	+C5H10O5	ok	arabinose	monomers	NORINE
+150.052823	+C5H10O5	ok	lyxose	monomers	NORINE
+150.089209	+C6H14O4	ok	L-olivose	monomers	NORINE
+150.953635	+C3H5NOSe	ok	selenocysteine	amino acid-related	Wout Bittremieux
+150.993929	+C3H5NO4S	ok	D-cysteic acid	amino acid-related	Kersten et al Peptidogenomics
+150.993929	+C3H5NO4S	ok	cysteic acid	amino acid-related	Kersten et al Peptidogenomics
+151.043342	+C8H6FNO	ok	D-4-fluorophenylglycine	amino acid-related	Kersten et al Peptidogenomics
+151.063329	+C8H9NO2	ok	D-phenylglycine	monomers	NORINE
+151.063329	+C8H9NO2	ok	phenylglycine	monomers	NORINE
+151.099714	+C9H13NO	ok	phenylalaninol	monomers	NORINE
+152.010959	+C7H4O4	ok	3,4,5-trihydroxybenzoic acid	monomers	Helena Russo
+153.019271	+C4H8ClNO3	ok	4-chloro-threonine	monomers	NORINE
+153.053826	+C6H7N3O2	ok	hydroxyhistidine	amino acid-related	Kersten et al Peptidogenomics
+153.115364	+C9H15NO	ok	N-methyl homo vinylogous valine	amino acid-related	Kersten et al Peptidogenomics
+154.003286	+C4H7ClO4	ok	2,3-dihydroxy-4-chloro-butanoic acid	monomers	NORINE
+154.020084	+C6H6N2OS	ok	alanine-thiazole	amino acid-related	Kersten et al Peptidogenomics
+154.026609	+C7H6O4	ok	2,3-dihydroxybenzoic acid	monomers	NORINE
+154.026609	+C7H6O4	ok	gentisic acid	monomers	NORINE
+154.056469	+C7H10N2S	ok	proline-thiazole	monomers	NORINE
+154.085461	+C6H10N4O	ok	D-enduracididine	amino acid-related	Kersten et al Peptidogenomics
+154.085461	+C6H10N4O	ok	capreomycidine	amino acid-related	Kersten et al Peptidogenomics
+154.085461	+C6H10N4O	ok	enduracididine	amino acid-related	Kersten et al Peptidogenomics
+154.099380	+C9H14O2	ok	2,trans4-7-methyl-octenoic acid	monomers	NORINE
+154.099380	+C9H14O2	ok	2-methylact-7-ynoic acid	monomers	NORINE
+155.069477	+C6H9N3O2	ok	histidine	monomers	NORINE
+155.094629	+C8H13NO2	ok	N-acetyl-leucine	amino acid-related	Kersten et al Peptidogenomics
+155.094629	+C8H13NO2	ok	O-desmethyldolaproine	amino acid-related	Kersten et al Peptidogenomics
+155.131014	+C9H17NO	ok	methyl-2-aminooctanoic acid	amino acid-related	Kersten et al Peptidogenomics
+156.032363	+C9H4N2O	ok	2-carboxyquinoxaline	amino acid-related	Kersten et al Peptidogenomics
+156.053492	+C6H8N2O3	ok	N-formyl-glutamine	amino acid-related	Kersten et al Peptidogenomics
+156.053492	+C6H8N2O3	ok	dehydropyrrolidone	monomers	NORINE
+156.078644	+C8H12O3	ok	hydroxyisovalerylpropionyl	amino acid-related	Kersten et al Peptidogenomics
+156.089878	+C7H12N2O2	ok	3,4-dimethylglutamine	amino acid-related	Kersten et al Peptidogenomics
+156.101111	+C6H12N4O	ok	D-arginine	amino acid-related	Kersten et al Peptidogenomics
+156.101111	+C6H12N4O	ok	arginine	amino acid-related	Wout Bittremieux
+156.138839	+C9H18NO	ok	N-trimethyl-leucine	amino acid-related	Kersten et al Peptidogenomics
+157.073893	+C7H11NO3	ok	2,3-dimethylpyroglutamic acid	monomers	NORINE
+157.073893	+C7H11NO3	ok	acetylproline	monomers	NORINE
+157.085127	+C6H11N3O2	ok	D-citrulline	amino acid-related	Kersten et al Peptidogenomics
+157.085127	+C6H11N3O2	ok	citrulline	amino acid-related	Kersten et al Peptidogenomics
+157.110279	+C8H15NO2	ok	isostatine	amino acid-related	Kersten et al Peptidogenomics
+157.110279	+C8H15NO2	ok	statine	amino acid-related	Kersten et al Peptidogenomics
+158.069142	+C6H10N2O3	ok	D-formyl-hydroxyornithine	amino acid-related	Kersten et al Peptidogenomics
+158.069142	+C6H10N2O3	ok	N6-formyl-hydroxyornithine	amino acid-related	Kersten et al Peptidogenomics
+158.094294	+C8H14O3	ok	5,5-dimethyl-2-oxo-hexanoic acid	monomers	NORINE
+158.116761	+C6H14N4O	ok	arginal	monomers	NORINE
+158.130680	+C9H18O2	ok	6-methyloctanoic acid	monomers	NORINE
+158.130680	+C9H18O2	ok	7-methyloctanoic acid	monomers	NORINE
+158.130680	+C9H18O2	ok	nonanoic acid	monomers	NORINE
+159.008706	+C6H6ClNO2	ok	N-methylchloropyrrole	monomers	NORINE
+159.053158	+C6H9NO4	ok	alpha-amino-hydroxyadipic acid	amino acid-related	Kersten et al Peptidogenomics
+159.068414	+C10H9NO	ok	N-methyl-2,3-dehydrophenylalanine	amino acid-related	Kersten et al Peptidogenomics
+159.089543	+C7H13NO3	ok	4-amino-2,2-dimethyl-3-oxopentanoic acid	monomers	NORINE
+159.089543	+C7H13NO3	ok	4-oxovancosamine	monomers	NORINE
+159.089543	+C7H13NO3	ok	N-acetyl-isovaline	monomers	NORINE
+159.089543	+C7H13NO3	ok	N-acetylvaline	monomers	NORINE
+159.089543	+C7H13NO3	ok	N-formyl-isoleucine	monomers	NORINE
+159.089543	+C7H13NO3	ok	N-formyl-leucine	monomers	NORINE
+159.125929	+C8H17NO2	ok	D-forosamine	glycosylation	Kersten et al
+159.125929	+C8H17NO2	ok	N,O-dimethyl-isoleucine	monomers	NORINE
+159.125929	+C8H17NO2	ok	N,beta-dimethylleucine	monomers	NORINE
+159.125929	+C8H17NO2	ok	N,gamma-alloisoleucine	monomers	NORINE
+159.125929	+C8H17NO2	ok	N-dimethyl-leucine	monomers	NORINE
+159.125929	+C8H17NO2	ok	O-acetyl-leucinol	monomers	NORINE
+160.073559	+C7H12O4	ok	O-methyl-L-rhamnose	amino acid-related	Kersten et al Peptidogenomics
+160.084792	+C6H12N2O3	ok	D-beta-methylglutamine	monomers	NORINE
+160.084792	+C6H12N2O3	ok	beta-methylglutamine	monomers	NORINE
+160.097368	+C7H14NO3	ok	4-oxo-L-vancosamine	glycosylation	Kersten et al
+160.109944	+C8H16O3	ok	2,2-dimethyl-3-hydroxyhexanoic acid	monomers	NORINE
+160.109944	+C8H16O3	ok	3-hydroxy-2-methyl-heptanoic acid	monomers	NORINE
+160.109944	+C8H16O3	ok	3-hydroxy-octanoic acid	monomers	NORINE
+160.940486	+H3O6P2	ok		GNPS_base	GNPS_base_contributors
+161.068808	+C6H11NO4	ok	2-aminoadipic acid	monomers	NORINE
+161.068808	+C6H11NO4	ok	3-methyl-glutamic acid	monomers	NORINE
+161.068808	+C6H11NO4	ok	D-glutamic acid methyl ester	monomers	NORINE
+161.068808	+C6H11NO4	ok	glutamic acid methyl ester	monomers	NORINE
+161.084064	+C10H11NO	ok	3-methylphenylalanine	amino acid-related	Kersten et al Peptidogenomics
+161.084064	+C10H11NO	ok	D-N-methyl-phenylalanine	amino acid-related	Kersten et al Peptidogenomics
+161.084064	+C10H11NO	ok	N-methyl-phenylalanine	amino acid-related	Kersten et al Peptidogenomics
+161.084064	+C10H11NO	ok	homophenylalanine	amino acid-related	Kersten et al Peptidogenomics
+161.105193	+C7H15NO3	ok	3-epi-L-vancosamine	glycosylation	Kersten et al
+161.105193	+C7H15NO3	ok	L-actinosamine	glycosylation; monomers	Kersten et al; NORINE
+161.105193	+C7H15NO3	ok	L-eremosamine	monomers	NORINE
+161.105193	+C7H15NO3	ok	L-vancosamine	glycosylation; monomers	Kersten et al; NORINE
+161.105193	+C7H15NO3	ok	L-vicenisamine	glycosylation	Kersten et al
+161.105193	+C7H15NO3	ok	N-methyl-hydroxyisoleucine	monomers	NORINE
+161.105193	+C7H15NO3	ok	norstatine	monomers	NORINE
+162.031694	+C9H6O3	ok	caffeic acid	hydroxycinnamic acid	Anelize Bauermeister
+162.052823	+C6H10O5	ok	D-galactose	amino acid-related	Kersten et al Peptidogenomics
+162.052823	+C6H10O5	ok	D-glucose	amino acid-related	Kersten et al Peptidogenomics
+162.052823	+C6H10O5	ok	D-mannose	amino acid-related	Kersten et al Peptidogenomics
+162.052823	+C6H10O5	ok	L-glucose	amino acid-related	Kersten et al Peptidogenomics
+162.052823	+C6H10O5	ok	beta-D-galactose	amino acid-related	Kersten et al Peptidogenomics
+162.052823	+C6H10O5	ok	glucuronidation	transformations	Emma Schymanski
+162.064057	+C5H10N2O4	ok	D-beta-hydroxy-N2-methyl-asparagine	monomers	NORINE
+162.064057	+C5H10N2O4	ok	beta-hydroxyglutamine	monomers	NORINE
+162.089209	+C7H14O4	ok	3-O-methyl-L-olivose/L-oleandrose	glycosylation	Kersten et al
+162.089209	+C7H14O4	ok	D-chalcose	glycosylation	Kersten et al
+162.089209	+C7H14O4	ok	D-mycarose	glycosylation	Kersten et al
+162.089209	+C7H14O4	ok	olivomose	glycosylation	Kersten et al
+162.089209	+C7H14O4	ok	olivomycose (L-chromose B)	glycosylation	Kersten et al
+162.100442	+C6H14N2O3	ok	hydroxy-beta lysine	monomers	NORINE
+163.026943	+C8H5NO3	ok	D-N-hydroxy-dehydro-hydroxyphenylglycine	amino acid-related	Kersten et al Peptidogenomics
+163.026943	+C8H5NO3	ok	N-hydroxy-dehydro-hydroxyphenylglycine	amino acid-related	Kersten et al Peptidogenomics
+163.030314	+C5H9NO3S	ok	methionine sulfone	amino acid-related	Kersten et al Peptidogenomics
+163.039830	+C5H10NO3P	ok	phosphinothricin	amino acid-related	Kersten et al Peptidogenomics
+163.048072	+C5H9NO5	ok	methoxyaspartic acid	monomers	NORINE
+163.063329	+C9H9NO2	ok	D-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+163.063329	+C9H9NO2	ok	N-methyl-hydroxyphenylglycine	amino acid-related	Kersten et al Peptidogenomics
+163.063329	+C9H9NO2	ok	beta-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+163.063329	+C9H9NO2	ok	phenylserine	amino acid-related	Kersten et al Peptidogenomics
+163.063329	+C9H9NO2	ok	tyrosine	amino acid-related	Wout Bittremieux
+163.084458	+C6H13NO4	ok	3.5-hydroxy-4-amino-hexadecanoic acid	monomers	NORINE
+163.084458	+C6H13NO4	ok	D-mycosamine	glycosylation	Kersten et al
+164.047344	+C9H8O3	ok	4-hydroxy-D-phenyl-lactate	amino acid-related	Kersten et al Peptidogenomics
+164.050715	+C6H12O3S	ok	4-deoxy-4-thio-D-digitoxose	glycosylation	Kersten et al
+164.058578	+C8H8N2O2	ok	propenoyl-alanyloxazole acid	amino acid-related	Kersten et al Peptidogenomics
+164.068473	+C6H12O5	ok	D-fucofuranose	glycosylation	Kersten et al
+164.068473	+C6H12O5	ok	D-fucose	glycosylation	Kersten et al
+164.068473	+C6H12O5	ok	D-quinovose	glycosylation	Kersten et al
+164.068473	+C6H12O5	ok	D-rhamnose	glycosylation	Kersten et al
+164.068473	+C6H12O5	ok	L-fucose	glycosylation	Kersten et al
+164.068473	+C6H12O5	ok	L-quinovose	glycosylation	Kersten et al
+164.068473	+C6H12O5	ok	L-rhamnose	glycosylation; monomers	Kersten et al; NORINE
+164.974819	+C5H5Cl2NO	ok	3,4-dichloro-proline	amino acid-related	Kersten et al Peptidogenomics
+165.042593	+C8H7NO3	ok	3,5-dihydroxyphenylglycine	amino acid-related	Kersten et al Peptidogenomics
+165.042593	+C8H7NO3	ok	D-3,5-dihydroxyphenylglycine	amino acid-related	Kersten et al Peptidogenomics
+165.045964	+C5H11NO3S	ok	methionine-S-oxide	monomers	NORINE
+165.055656	+C6H12ClNO2	ok	chloro-isoleucine	monomers	NORINE
+165.078979	+C9H11NO2	ok	D-beta-phenylalanine	monomers	NORINE
+165.078979	+C9H11NO2	ok	D-phenylalanine	monomers	NORINE
+165.078979	+C9H11NO2	ok	N-methyl-phenylglycine	monomers	NORINE
+165.078979	+C9H11NO2	ok	beta phenylalanine	monomers	NORINE
+165.078979	+C9H11NO2	ok	phenylalanine	monomers	NORINE
+166.026609	+C8H6O4	ok	2-hydroxyphenyl-2-oxo-ethanoic acid	monomers	NORINE
+166.062994	+C9H10O3	ok	D-phenyl-lactate	monomers	NORINE
+166.062994	+C9H10O3	ok	phenyl-lactate	monomers	NORINE
+166.085461	+C7H10N4O	ok	cyclo alpha-ketoarginine	amino acid-related	Kersten et al Peptidogenomics
+167.058243	+C8H9NO3	ok	D-hydroxyphenylglycine	monomers	NORINE
+167.058243	+C8H9NO3	ok	hydroxyphenylglycine	monomers	NORINE
+167.094629	+C9H13NO2	ok	2-carboxy-6-hydroxyoctahydroindole	amino acid-related	Kersten et al Peptidogenomics
+167.131014	+C10H17NO	ok	3-desoxy-methyl-4-butenyl-4-methyl threonine	amino acid-related	Kersten et al Peptidogenomics
+168.035734	+C7H8N2OS	ok	1-methoxy-beta-alanine-thiazole	amino acid-related	Kersten et al Peptidogenomics
+168.115030	+C10H16O2	ok	2,trans4-8-methyl-noneoic acid	monomers	NORINE
+169.004493	+C3H7NO5S	ok	D-cysteic acid	monomers	NORINE
+169.004493	+C3H7NO5S	ok	cysteic acid	monomers	NORINE
+169.053907	+C8H8FNO2	ok	D-4-fluorophenylglycine	monomers	NORINE
+169.110279	+C9H15NO2	ok	3-amino-2-methyloct-7-ynoic acid	monomers	NORINE
+169.110279	+C9H15NO2	ok	4-butenyl-4-methyl threonine	amino acid-related	Kersten et al Peptidogenomics
+169.110279	+C9H15NO2	ok	dolaproine	amino acid-related	Kersten et al Peptidogenomics
+169.169131	+C8H19N5 -O	ok	guanylspermidine	amino acid-related	Kersten et al Peptidogenomics
+170.080376	+C6H10N4O2	ok	5-hydroxy-capreomycidine	amino acid-related	Kersten et al Peptidogenomics
+170.094294	+C9H14O3	ok	2-methyl-3-hydroxy-7-octynoic acid	monomers	NORINE
+170.094294	+C9H14O3	ok	hydroxysecbutyl acetyl propionyl	amino acid-related	Kersten et al Peptidogenomics
+170.116761	+C7H14N4O	ok	homoarginine	amino acid-related	Kersten et al Peptidogenomics
+170.130680	+C10H18O2	ok	2-methyl-8-noneic acid	monomers	NORINE
+171.064391	+C6H9N3O3	ok	hydroxyhistidine	monomers	NORINE
+171.089543	+C8H13NO3	ok	N-methoxyacetyl-valine	amino acid-related	Kersten et al Peptidogenomics
+171.125929	+C9H17NO2	ok	N-desmethyldolaisoleuine	amino acid-related	Kersten et al Peptidogenomics
+171.125929	+C9H17NO2	ok	N-methyl homo vinylogous valine	monomers	NORINE
+172.030649	+C6H8N2O2S	ok	alanine-thiazole	monomers	NORINE
+172.084792	+C7H12N2O3	ok	D-N-acetyl-hydroxyornithine	amino acid-related	Kersten et al Peptidogenomics
+172.084792	+C7H12N2O3	ok	N-acetyl-hydroxyornithine	amino acid-related	Kersten et al Peptidogenomics
+172.096026	+C6H12N4O2	ok	D-enduracididine	monomers	NORINE
+172.096026	+C6H12N4O2	ok	capreomycidine	monomers	NORINE
+172.096026	+C6H12N4O2	ok	enduracididine	monomers	NORINE
+172.100048	+C11H12N2	ok	tryptophanol	amino acid-related	Kersten et al Peptidogenomics
+172.146330	+C10H20O2	ok	7-methylnonanoic acid	monomers	NORINE
+172.146330	+C10H20O2	ok	8-methylnonanoic acid	monomers	NORINE
+172.146330	+C10H20O2	ok	decanoic acid	monomers	NORINE
+173.105193	+C8H15NO3	ok	N-acetyl-isoleucine	monomers	NORINE
+173.105193	+C8H15NO3	ok	N-acetyl-leucine	monomers	NORINE
+173.105193	+C8H15NO3	ok	O-desmethyldolaproine	monomers	NORINE
+173.141579	+C9H19NO2	ok	methyl-2-aminooctanoic acid	monomers	NORINE
+174.042927	+C9H6N2O2	ok	2-carboxyquinoxaline	monomers	NORINE
+174.064057	+C6H10N2O4	ok	N-formyl-glutamine	monomers	NORINE
+174.089209	+C8H14O4	ok	hydroxyisovalerylpropionyl	monomers	NORINE
+174.100442	+C7H14N2O3	ok	3,4-dimethylglutamine	monomers	NORINE
+174.100442	+C7H14N2O3	ok	D-N-formyl-lysine	monomers	NORINE
+174.100442	+C7H14N2O3	ok	N-formyl-lysine	monomers	NORINE
+174.111676	+C6H14N4O2	ok	D-arginine	monomers	NORINE
+174.111676	+C6H14N4O2	ok	arginine	monomers	NORINE
+174.125594	+C9H18O3	ok	3-hydroxy-6-methyloctanoic acid	monomers	NORINE
+174.125594	+C9H18O3	ok	3-hydroxy-7-methyl-octanoic acid	monomers	NORINE
+174.125594	+C9H18O3	ok	3-hydroxy-nonanoic acid	monomers	NORINE
+174.125594	+C9H18O3	ok	4-methyl-3-hydroxy-octanoic acid	monomers	NORINE
+174.125594	+C9H18O3	ok	PPG repeat unit x3	GNPS_base	Alan Jarmusch
+174.149404	+C9H20NO2	ok	N-trimethyl-leucine	monomers	NORINE
+174.959169	+C6H3Cl2NO	ok	N-methyldichloropyrrole-2-carboxylic acid	amino acid-related	Kersten et al Peptidogenomics
+175.066700	+C7H13NO2S	ok	beta,beta-dimethyl-methionine-S-oxide	amino acid-related	Kersten et al Peptidogenomics
+175.095691	+C6H13N3O3	ok	D-citrulline	monomers	NORINE
+175.095691	+C6H13N3O3	ok	citrulline	monomers	NORINE
+175.099714	+C11H13NO	ok	alpha-amino-phenyl-valeric acid	amino acid-related	Kersten et al Peptidogenomics
+175.120843	+C8H17NO3	ok	4-N-ethyl-4-amino-3-O-methoxy-2,4,5-trideoxypentose	glycosylation	Kersten et al
+175.120843	+C8H17NO3	ok	D-3-N-methyl-4-O-methyl-L-ristosamine	glycosylation	Kersten et al
+175.120843	+C8H17NO3	ok	D-angolosamine	glycosylation	Kersten et al
+175.120843	+C8H17NO3	ok	D-desosamine	glycosylation	Kersten et al
+175.120843	+C8H17NO3	ok	L-megosamine	glycosylation	Kersten et al
+175.120843	+C8H17NO3	ok	L-rhodosamine	glycosylation	Kersten et al
+175.120843	+C8H17NO3	ok	N,N-dimethyl-L-pyrrolosamine	glycosylation	Kersten et al
+175.120843	+C8H17NO3	ok	isostatine	monomers	NORINE
+175.120843	+C8H17NO3	ok	kedarosamine	glycosylation	Kersten et al
+175.120843	+C8H17NO3	ok	nogalamine	glycosylation	Kersten et al
+175.120843	+C8H17NO3	ok	statine	monomers	NORINE
+176.032088	+C6H8O6	ok	glucuronidation	transformations	Emma Schymanski
+176.047344	+C10H8O3	ok	ferulic acid	hydroxycinnamic acid	Anelize Bauermeister
+176.068473	+C7H12O5	ok	sugar analog (hexose+2*deoxyhexose-pentose-deoxyhexose)	glycosylation	Helena Russo
+176.079707	+C6H12N2O4	ok	D-formyl-hydroxyornithine	monomers	NORINE
+176.079707	+C6H12N2O4	ok	N6-formyl-hydroxyornithine	monomers	NORINE
+176.104859	+C8H16O4	ok	L-cladinose	glycosylation	Kersten et al
+176.104859	+C8H16O4	ok	PEG repeat unit x4	GNPS_base	Alan Jarmusch
+177.039913	+C6H9O6	ok	glucuronidation	transformations	Emma Schymanski
+177.063722	+C6H11NO5	ok	alpha-amino-hydroxyadipic acid	monomers	NORINE
+177.078979	+C10H11NO2	ok	N-methyl-2,3-dehydrophenylalanine	monomers	NORINE
+177.078979	+C10H11NO2	ok	N-methyltyrosine	amino acid-related	Kersten et al Peptidogenomics
+177.078979	+C10H11NO2	ok	beta-hydroxy-N-methyl-phenylalanine	amino acid-related	Kersten et al Peptidogenomics
+177.078979	+C10H11NO2	ok	homotyrosine	amino acid-related	Kersten et al Peptidogenomics
+177.100108	+C7H15NO4	ok	2'-N-methyl-D-fucosamine	glycosylation	Kersten et al
+178.066365	+C7H14O3S	ok	4-deoxy-4-methylthio-a-D-digitoxose	glycosylation	Kersten et al
+178.074228	+C9H10N2O2	ok	propenoyl-2-aminobutanoyloxazole acid	amino acid-related	Kersten et al Peptidogenomics
+178.084124	+C7H14O5	ok	2-O-methyl-L-rhamnose	glycosylation	Kersten et al
+178.084124	+C7H14O5	ok	3-O-methyl-rhamnose	glycosylation	Kersten et al
+178.084124	+C7H14O5	ok	6-deoxy-3-C-methyl-L-mannose	glycosylation	Kersten et al
+178.084124	+C7H14O5	ok	D-digitalose	glycosylation	Kersten et al
+178.084124	+C7H14O5	ok	O-methyl-L-rhamnose	monomers	NORINE
+179.058243	+C9H9NO3	ok	3,4-dihydroxyphenylalanine	amino acid-related	Kersten et al Peptidogenomics
+179.058243	+C9H9NO3	ok	beta-hydroxy-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+179.079373	+C6H13NO5	ok	4,6-dideoxy-4-hydroxylamino-D-glucose	glycosylation	Kersten et al
+179.079373	+C6H13NO5	ok	D-glucosamine	glycosylation	Kersten et al
+179.094629	+C10H13NO2	ok	3-methylphenylalanine	monomers	NORINE
+179.094629	+C10H13NO2	ok	D-N-methyl-phenylalanine	monomers	NORINE
+179.094629	+C10H13NO2	ok	N-methyl-phenylalanine	monomers	NORINE
+179.094629	+C10H13NO2	ok	beta-methyl-phenylalanine	monomers	NORINE
+179.094629	+C10H13NO2	ok	homophenylalanine	monomers	NORINE
+179.171508	+C10H16N3O6S -I	ok	GSH-conjugation of organoiodide, glutathione conjugation of organoiodide	transformations	Emma Schymanski
+180.063388	+C6H12O6	ok	D-galactose	glycosylation; monomers	Kersten et al; NORINE
+180.063388	+C6H12O6	ok	D-glucose	glycosylation; monomers	Kersten et al; NORINE
+180.063388	+C6H12O6	ok	D-mannose	glycosylation; monomers	Kersten et al; NORINE
+180.063388	+C6H12O6	ok	L-glucose	monomers	NORINE
+180.063388	+C6H12O6	ok	beta-D-galactose	monomers	NORINE
+180.063388	+C6H12O6	ok	hexose	glycosylation	Kersten et al
+180.063388	+C6H12O6	ok	hexose analog and water loss	GNPS_base	Alan Jarmusch
+181.037508	+C8H7NO4	ok	D-N-hydroxy-dehydro-hydroxyphenylglycine	monomers	NORINE
+181.037508	+C8H7NO4	ok	N-hydroxy-dehydro-hydroxyphenylglycine	monomers	NORINE
+181.040879	+C5H11NO4S	ok	methionine sulfone	monomers	NORINE
+181.050394	+C5H12NO4P	ok	phosphinothricin	monomers	NORINE
+181.073893	+C9H11NO3	ok	D-tyrosine	monomers	NORINE
+181.073893	+C9H11NO3	ok	N-methyl-hydroxyphenylglycine	monomers	NORINE
+181.073893	+C9H11NO3	ok	anticapsin	amino acid-related	Kersten et al Peptidogenomics
+181.073893	+C9H11NO3	ok	beta-tyrosine	monomers	NORINE
+181.073893	+C9H11NO3	ok	phenylserine	monomers	NORINE
+181.073893	+C9H11NO3	ok	tyrosine	monomers	NORINE
+182.057909	+C9H10O4	ok	4-hydroxy-D-phenyl-lactate	monomers	NORINE
+182.069142	+C8H10N2O3	ok	propenoyl-alanyloxazole acid	monomers	NORINE
+182.080376	+C7H10N4O2	ok	D-homoarginine	amino acid-related	Kersten et al Peptidogenomics
+182.116761	+C8H14N4O	ok	vinylogous arginine	amino acid-related	Kersten et al Peptidogenomics
+182.985384	+C5H7Cl2NO2	ok	3,4-dichloro-proline	monomers	NORINE
+183.008706	+C8H6ClNO2	ok	3-chloro-4-hydroxyphenylglycine	amino acid-related	Kersten et al Peptidogenomics
+183.053158	+C8H9NO4	ok	3,5-dihydroxyphenylglycine	monomers	NORINE
+183.053158	+C8H9NO4	ok	D-3,5-dihydroxyphenylglycine	monomers	NORINE
+183.125929	+C10H17NO2	ok	N-methyl-4-butenyl-4-methyl threonine	amino acid-related	Kersten et al Peptidogenomics
+184.063663	+C11H8N2O	ok	2,3-dehydro-tryptophan	amino acid-related	Kersten et al Peptidogenomics
+184.096026	+C7H12N4O2	ok	alpha-ketoarginine	amino acid-related	Kersten et al Peptidogenomics
+184.096026	+C7H12N4O2	ok	cyclo alpha-ketoarginine	monomers	NORINE
+184.109944	+C10H16O3	ok	2,2-dimethyl-3-hydroxy-7-octynoic acid	monomers	NORINE
+185.084064	+C12H11NO	ok	dolapyrrolidone	amino acid-related	Kersten et al Peptidogenomics
+185.105193	+C9H15NO3	ok	2-carboxy-6-hydroxyoctahydroindole	monomers	NORINE
+185.141579	+C10H19NO2	ok	3-desoxy-methyl-4-butenyl-4-methyl threonine	monomers	NORINE
+185.141579	+C10H19NO2	ok	dolaisoleucine	amino acid-related	Kersten et al Peptidogenomics
+186.046299	+C7H10N2O2S	ok	1-methoxy-beta-alanine-thiazole	monomers	NORINE
+186.061555	+C11H10N2S -O	ok	dolaphenine	amino acid-related	Kersten et al Peptidogenomics
+186.079313	+C11H10N2O	ok	D-tryptophan	amino acid-related	Kersten et al Peptidogenomics
+186.079313	+C11H10N2O	ok	tryptophan	amino acid-related	Wout Bittremieux
+186.111676	+C7H14N4O2	ok	hydrated alpha-ketoarginine	amino acid-related	Kersten et al Peptidogenomics
+186.125594	+C10H18O3	ok	2,2-dimethyl-3-hydroxy-7-octenoic acid	monomers	NORINE
+186.125594	+C10H18O3	ok	3-oxo-decanoic acid	monomers	NORINE
+186.161980	+C11H22O2	ok	8-methyldecanoic acid	monomers	NORINE
+186.161980	+C11H22O2	ok	9-methyldecanoic acid	monomers	NORINE
+187.063329	+C11H9NO2	ok	dehydro vinylogous tyrosine	amino acid-related	Kersten et al Peptidogenomics
+187.120843	+C9H17NO3	ok	4-butenyl-4-methyl threonine	monomers	NORINE
+187.120843	+C9H17NO3	ok	N-methyl-N-acetyl-isoleucine	monomers	NORINE
+187.120843	+C9H17NO3	ok	dolaproine	monomers	NORINE
+187.179696	+C8H21N5	ok	guanylspermidine	monomers	NORINE
+188.090940	+C6H12N4O3	ok	3,4-dihydroxyarginine	amino acid-related	Kersten et al Peptidogenomics
+188.090940	+C6H12N4O3	ok	5-hydroxy-capreomycidine	monomers	NORINE
+188.104859	+C9H16O4	ok	hydroxysecbutyl acetyl propionyl	monomers	NORINE
+188.127326	+C7H16N4O2	ok	homoarginine	monomers	NORINE
+188.141245	+C10H20O3	ok	2,2-dimethyl-3-hydroxy-octanoic acid	monomers	NORINE
+188.141245	+C10H20O3	ok	2,4,6-trimethyl-3-hydroxy-heptanoic acid	monomers	NORINE
+188.141245	+C10H20O3	ok	3-hydroxy-2-methyl-nonanoic acid	monomers	NORINE
+188.141245	+C10H20O3	ok	3-hydroxy-decanoic acid	monomers	NORINE
+189.078979	+C11H11NO2	ok	N-acetylphenylalanine	amino acid-related	Kersten et al Peptidogenomics
+189.078979	+C11H11NO2	ok	vinylogous tyrosine	amino acid-related	Kersten et al Peptidogenomics
+189.100108	+C8H15NO4	ok	N-methoxyacetyl-valine	monomers	NORINE
+189.136493	+C9H19NO3	ok	3-N,N-dimethyl-L-eremosamine	glycosylation	Kersten et al
+189.136493	+C9H19NO3	ok	N-desmethyldolaisoleucine	monomers	NORINE
+189.136493	+C9H19NO3	ok	alpha-hydroxy-6-methyl-3-aminooctanoic acid	monomers	NORINE
+189.136493	+C9H19NO3	ok	namenamicin sugar C	glycosylation	Kersten et al
+190.074228	+C10H10N2O2	ok	D-kynurenine	amino acid-related	Kersten et al Peptidogenomics
+190.074228	+C10H10N2O2	ok	kynurenine	amino acid-related	Kersten et al Peptidogenomics
+190.084124	+C8H14O5	ok	chromose D (4-O-acetyl-β-D-oliose)	glycosylation	Kersten et al
+190.095357	+C7H14N2O4	ok	D-N-acetyl-hydroxyornithine	monomers	NORINE
+190.095357	+C7H14N2O4	ok	N-acetyl-hydroxyornithine	monomers	NORINE
+190.110613	+C11H14N2O	ok	N,O-dimethyl-tyrosinecarboxamid	amino acid-related	Kersten et al Peptidogenomics
+190.110613	+C11H14N2O	ok	N-methyl-4-methylamino-phenylalanine	amino acid-related	Kersten et al Peptidogenomics
+190.110613	+C11H14N2O	ok	tryptophanol	monomers	NORINE
+191.079373	+C7H13NO5	ok	4-O-carbamoyl-D-olivose	glycosylation	Kersten et al
+191.094629	+C11H13NO2	ok	3-methyl-homotyrosine	amino acid-related	Kersten et al Peptidogenomics
+191.094629	+C11H13NO2	ok	D-N,O-dimethyl-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+191.094629	+C11H13NO2	ok	N,O-dimethyl-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+191.094629	+C11H13NO2	ok	N-methyl-homotyrosine	amino acid-related	Kersten et al Peptidogenomics
+191.094629	+C11H13NO2	ok	alpha-amino-hydroxyphenyl-valeric acid	amino acid-related	Kersten et al Peptidogenomics
+191.115758	+C8H17NO4	ok	3-N,N-dimethyl-D-mycosamine	glycosylation	Kersten et al
+191.115758	+C8H17NO4	ok	D-ravidosamine	glycosylation	Kersten et al
+192.027003	+C6H8O7	ok	glucuronidation	transformations	Emma Schymanski
+192.099774	+C8H16O5	ok	2,3-O-dimethyl-L-rhamnose	glycosylation	Kersten et al
+192.099774	+C8H16O5	ok	2,4-O-dimethyl-L-rhamnose	glycosylation	Kersten et al
+192.099774	+C8H16O5	ok	3,4-O-dimethyl-L-rhamnose	glycosylation	Kersten et al
+192.099774	+C8H16O5	ok	L-noviose	glycosylation	Kersten et al
+192.969734	+C6H5Cl2NO2	ok	N-methyldichloropyrrole-2-carboxylic acid	monomers	NORINE
+193.006119	+C7H9Cl2NO	ok	di-chloro-N-methyl-dehydroleucine	amino acid-related	Kersten et al Peptidogenomics
+193.073893	+C10H11NO3	ok	beta-methoxy-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+193.077264	+C7H15NO3S	ok	beta,beta-dimethyl-methionine-S-oxide	monomers	NORINE
+193.110279	+C11H15NO2	ok	alpha-amino-phenyl-valeric acid	monomers	NORINE
+194.024894	+C6H10O5S	ok	O-sulfate-2-hydroxy-3-methylpentanoic acid	amino acid-related	Kersten et al Peptidogenomics
+194.042653	+C6H10O7	ok	D-galacturonic acid	glycosylation	Kersten et al
+194.042653	+C6H10O7	ok	glucuronic acid	glycosylation	Kersten et al
+194.079038	+C7H14O6	ok	3-methoxy-D-mannose	glycosylation	Kersten et al
+194.079038	+C7H14O6	ok	6-methoxy-D-glucose	glycosylation	Kersten et al
+195.021769	+C7H11Cl2NO	ok	di-chloro-N-methyl-leucine	amino acid-related	Kersten et al Peptidogenomics
+195.089543	+C10H13NO3	ok	N-methyltyrosine	monomers	NORINE
+195.089543	+C10H13NO3	ok	beta-hydroxy-N-methyl-phenylalanine	monomers	NORINE
+195.089543	+C10H13NO3	ok	homotyrosine	monomers	NORINE
+196.040544	+C6H12O5S	ok	2-thioglucose	glycosylation	Kersten et al
+196.084792	+C9H12N2O3	ok	propenoyl-2-aminobutanoyloxazole acid	monomers	NORINE
+196.121178	+C10H16N2O2	ok	methyloxazoline-isoleucine	amino acid-related	Kersten et al Peptidogenomics
+196.146330	+C12H20O2	ok	10-methyl-2,trans4-undecanoic acid	monomers	NORINE
+196.146330	+C12H20O2	ok	2,4-dimethyl-dec-9-ynoic acid	monomers	NORINE
+197.024356	+C9H8ClNO2	ok	chloro-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+197.068808	+C9H11NO4	ok	3,4-dihydroxyphenylalanine	monomers	NORINE
+197.068808	+C9H11NO4	ok	beta-hydroxy-tyrosine	monomers	NORINE
+197.141579	+C11H19NO2	ok	4-butenyl-4-methyl-N,4-methyl threonine	amino acid-related	Kersten et al Peptidogenomics
+198.161980	+C12H22O2	ok	2-methyl-5-dodecenoic acid	monomers	NORINE
+199.084458	+C9H13NO4	ok	anticapsin	monomers	NORINE
+200.079707	+C8H12N2O4	ok	N-acetyl-N6-formyl-N6-hydroxyornithine	amino acid-related	Kersten et al Peptidogenomics
+200.090940	+C7H12N4O3	ok	D-homoarginine	monomers	NORINE
+200.094963	+C12H12N2O	ok	N1-methyl-tryptophan	amino acid-related	Kersten et al Peptidogenomics
+200.127326	+C8H16N4O2	ok	vinylogous arginine	monomers	NORINE
+200.177630	+C12H24O2	ok	10-methylundecanoic acid	monomers	NORINE
+200.177630	+C12H24O2	ok	dodecanoic acid	monomers	NORINE
+201.019271	+C8H8ClNO3	ok	3-chloro-4-hydroxyphenylglycine	monomers	NORINE
+201.136493	+C10H19NO3	ok	2-amino-8-oxo-decanoic acid	monomers	NORINE
+201.136493	+C10H19NO3	ok	N-methyl-4-butenyl-4-methyl threonine	monomers	NORINE
+202.074228	+C11H10N2O2	ok	2,3-dehydro-tryptophan	monomers	NORINE
+202.074228	+C11H10N2O2	ok	5-hydroxytryptophan	amino acid-related	Kersten et al Peptidogenomics
+202.074228	+C11H10N2O2	ok	phototryptophan	amino acid-related	Kersten et al Peptidogenomics
+202.095357	+C8H14N2O4	ok	ureido-4-oxovancosamine	monomers	NORINE
+202.106590	+C7H14N4O3	ok	alpha-ketoarginine	monomers	NORINE
+202.156895	+C11H22O3	ok	3-hydroxy-2-methyl-decanoic acid	monomers	NORINE
+202.156895	+C11H22O3	ok	3-hydroxy-4-methyl-decanoic acid	monomers	NORINE
+202.156895	+C11H22O3	ok	3-hydroxy-9-methyl-decanoic acid	monomers	NORINE
+202.156895	+C11H22O3	ok	3-hydroxy-undecanoic acid	monomers	NORINE
+203.094629	+C12H13NO2	ok	dolapyrrolidone	monomers	NORINE
+203.152144	+C10H21NO3	ok	3-amino-2-hydroxy decanoic acid	monomers	NORINE
+203.152144	+C10H21NO3	ok	8-hydroxy-2-amino-decanoic acid	monomers	NORINE
+203.152144	+C10H21NO3	ok	9-hydroxy-2-amino-decanoic acid	monomers	NORINE
+203.152144	+C10H21NO3	ok	dolaisoleucine	monomers	NORINE
+204.072119	+C11H12N2S	ok	dolaphenine	monomers	NORINE
+204.089878	+C11H12N2O2	ok	D-tryptophan	monomers	NORINE
+204.089878	+C11H12N2O2	ok	tryptophan	monomers	NORINE
+204.122240	+C7H16N4O3	ok	hydrated alpha-ketoarginine	monomers	NORINE
+204.126263	+C12H16N2O	ok	N-methyl-4-dimethylamino-phenylalanine	amino acid-related	Kersten et al Peptidogenomics
+205.073893	+C11H11NO3	ok	dehydro vinylogous tyrosine	monomers	NORINE
+205.073893	+C11H11NO3	ok	vinylogous hydroxy tyrosine	amino acid-related	Kersten et al Peptidogenomics
+205.107599	9C,17H,N,5O	mismatch	3-N-acetyl-D-ravidosamine	glycosylation	Kersten et al
+205.107599	9C,17H,N,5O	mismatch	3-O-carbamoyl-L-noviose	glycosylation	Kersten et al
+205.110279	+C12H15NO2	ok	alpha-amino-methoxyphenyl-valeric acid	amino acid-related	Kersten et al Peptidogenomics
+205.131408	+C9H19NO4	ok	4-N,N-dimethylamino-4-deoxy-5-C-methyl-l-rhamnose	glycosylation	Kersten et al
+206.101505	+C6H14N4O4	ok	3,4-dihydroxyarginine	monomers	NORINE
+206.115424	+C9H18O5	ok	2,3,4-tri-O-methylrhamnose	glycosylation	Kersten et al
+207.089543	+C11H13NO3	ok	N-acetylphenylalanine	monomers	NORINE
+207.089543	+C11H13NO3	ok	vinylogous tyrosine	monomers	NORINE
+208.048407	+C9H8N2O4	ok	3-nitrotyrosine	amino acid-related	Kersten et al Peptidogenomics
+208.067034	+C10H12N2OS	ok	pyridylethylcysteine	amino acid-related	Kersten et al Peptidogenomics
+208.084792	+C10H12N2O3	ok	D-kynurenine	monomers	NORINE
+208.084792	+C10H12N2O3	ok	kynurenine	monomers	NORINE
+208.109944	+C12H16O3	ok	coronafacic acid	monomers	NORINE
+208.121178	+C11H16N2O2	ok	N,O-dimethyl-tyrosinecarboxamid	monomers	NORINE
+208.121178	+C11H16N2O2	ok	N-methyl-4-methylamino-phenylalanine	monomers	NORINE
+209.105193	+C11H15NO3	ok	3-methyl-homotyrosine	monomers	NORINE
+209.105193	+C11H15NO3	ok	D-N,O-dimethyl-tyrosine	monomers	NORINE
+209.105193	+C11H15NO3	ok	N,O-dimethyl-tyrosine	monomers	NORINE
+209.105193	+C11H15NO3	ok	N-methyl-homotyrosine	monomers	NORINE
+209.105193	+C11H15NO3	ok	alpha-amino-hydroxyphenyl-valeric acid	monomers	NORINE
+209.105193	+C11H15NO3	ok	ethylene inserted tyrosine	monomers	NORINE
+210.004173	+C4H7N2O6P	ok	D-phosphateasparagine	amino acid-related	Kersten et al Peptidogenomics
+210.046299	+C9H10N2O2S	ok	propenoyl-O-methylserinylthiazole acid	amino acid-related	Kersten et al Peptidogenomics
+210.161980	+C13H22O2	ok	10-methyl-2,trans4-dodecenoic acid	monomers	NORINE
+211.016684	+C7H11Cl2NO2	ok	di-chloro-N-methyl-dehydroleucine	monomers	NORINE
+211.040006	+C10H10ClNO2	ok	D-3-chloro-N-methyl-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+211.040006	+C10H10ClNO2	ok	chloro-N-methyl-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+211.084458	+C10H13NO4	ok	beta-methoxy-tyrosine	monomers	NORINE
+212.035459	+C6H12O6S	ok	O-sulfate-2-hydroxy-3-methylpentanoic acid	monomers	NORINE
+212.177630	+C13H24O2	ok	10-methyl-3-dodecenoic acid	monomers	NORINE
+212.177630	+C13H24O2	ok	11-methyl-3-dodecenoic acid	monomers	NORINE
+213.019271	+C9H8ClNO3	ok	beta-hydroxy-chloro-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+213.032334	+C7H13Cl2NO2	ok	di-chloro-N-methyl-leucine	monomers	NORINE
+214.095357	+C9H14N2O4	ok	3-amino-6-hydroxy-2-piperidone	amino acid-related	Kersten et al Peptidogenomics
+214.131742	+C10H18N2O3	ok	methyloxazoline-isoleucine	monomers	NORINE
+214.156895	+C12H22O3	ok	3-hydroxy-5-dodecenoic acid	monomers	NORINE
+214.156895	+C12H22O3	ok	8-hydroxy-2,4,6-trimethyl-4-nonenoic acid	monomers	NORINE
+214.156895	+C12H22O3	ok	9-oxo-2,4-dimethyldecanoic acid	monomers	NORINE
+214.193280	+C13H26O2	ok	10-methyldodecanoic acid	monomers	NORINE
+214.193280	+C13H26O2	ok	11-methyldodecanoic acid	monomers	NORINE
+215.034921	+C9H10ClNO3	ok	chloro-tyrosine	monomers	NORINE
+215.115758	+C10H17NO4	ok	2-amino-9,10-epoxi-8-oxodecanoic acid	monomers	NORINE
+215.152144	+C11H21NO3	ok	4-butenyl-4-methyl-N,4-methyl threonine	monomers	NORINE
+216.089878	+C12H12N2O2	ok	N-methyl-5-hydroxytryptophan	amino acid-related	Kersten et al Peptidogenomics
+216.089878	+C12H12N2O2	ok	methoxytryptophan	amino acid-related	Kersten et al Peptidogenomics
+216.111007	+C9H16N2O4	ok	2,6-diamino-7-hydroxyazelaic acid	amino acid-related	Kersten et al Peptidogenomics
+216.122240	+C8H16N4O3	ok	4-amino-7-guanidino-2,3-dihydroxyheptanoic acid	amino acid-related	Kersten et al Peptidogenomics
+216.172545	+C12H24O3	ok	3-hydroxy-10-methyl-undecanoic acid	monomers	NORINE
+216.172545	+C12H24O3	ok	3-hydroxy-2-methyl-undecanoic acid	monomers	NORINE
+216.172545	+C12H24O3	ok	3-hydroxy-dodecanoic acid	monomers	NORINE
+216.969734	+C8H5Cl2NO2	ok	3,5-dichloro-4-hydroxyphenylglycine	amino acid-related	Kersten et al Peptidogenomics
+217.131408	+C10H19NO4	ok	9-hydroxy-2-amino-8-oxo-decanoic acid	monomers	NORINE
+218.090272	+C8H14N2O5	ok	N-acetyl-N6-formyl-N6-hydroxyornithine	monomers	NORINE
+218.105528	+C12H14N2O2	ok	N1-methyl-tryptophan	monomers	NORINE
+218.115424	+C10H18O5	ok	4-O-acetyl-L-arcanose	glycosylation	Kersten et al
+219.053158	+C11H9NO4	ok	DHP-methyloxazolinyl group	amino acid-related	Kersten et al Peptidogenomics
+219.089543	+C12H13NO3	ok	N-methoxyacetyl-D-phenylalanine	amino acid-related	Kersten et al Peptidogenomics
+220.040341	+C11H9ClN2O	ok	D-6’-chloro-tryptophan	amino acid-related	Kersten et al Peptidogenomics
+220.084792	+C11H12N2O3	ok	5-hydroxytryptophan	monomers	NORINE
+220.084792	+C11H12N2O3	ok	phototryptophan	monomers	NORINE
+220.131074	+C10H20O5	ok	L-nogalose	glycosylation	Kersten et al
+221.014664	+C10H7NO3S	ok	dihydroxyphenylthiazol group	amino acid-related	Kersten et al Peptidogenomics
+221.089937	+C8H15NO6	ok	N-acetyl-D-glucosamine	glycosylation	Kersten et al
+222.013284	+C6H10N2O3S2	ok		GNPS_base	GNPS_base_contributors
+222.073953	+C8H14O7	ok	N-acetyl-D-galactose	glycosylation	Kersten et al
+222.136828	+C12H18N2O2	ok	N-methyl-4-dimethylamino-phenylalanine	monomers	NORINE
+223.084458	+C11H13NO4	ok	vinylogous hydroxy tyrosine	monomers	NORINE
+223.120843	+C12H17NO3	ok	alpha-amino-methoxyphenyl-valeric acid	monomers	NORINE
+224.046692	+C6H12N2O5S	ok	N-methyl-lanthionine	monomers	NORINE
+224.978926	+C9H8BrNO	ok	bromophenylalanine	amino acid-related	Kersten et al Peptidogenomics
+226.058971	+C9H10N2O5	ok	3-nitrotyrosine	monomers	NORINE
+226.193280	+C14H26O2	ok	12-methyl-3-tridecenoic acid	monomers	NORINE
+226.193280	+C14H26O2	ok	7-tetradecenoic acid	monomers	NORINE
+226.967147	+C7H8Cl3NO	ok	tri-chloro-N-methyl-dehydroleucine	amino acid-related	Kersten et al Peptidogenomics
+228.014737	+C4H9N2O7P	ok	D-phosphateasparagine	monomers	NORINE
+228.056863	+C9H12N2O3S	ok	propenoyl-O-methylserinylthiazole acid	monomers	NORINE
+228.089878	+C13H12N2O2	ok	N-acetyltryptophan	amino acid-related	Kersten et al Peptidogenomics
+228.126263	+C14H16N2O	ok	beta,beta,N-trimethyltryptophan	amino acid-related	Kersten et al Peptidogenomics
+228.136159	+C12H20O4	ok	5-oxo-8-hydroxy-2,4,6-trimethyl-4-nonaneic acid	monomers	NORINE
+228.208930	+C14H28O2	ok	12-methyl-tridecanoic acid	monomers	NORINE
+228.208930	+C14H28O2	ok	tetradecanoic acid	monomers	NORINE
+228.982797	+C7H10Cl3NO	ok	tri-chloro-N-methyl-leucine	amino acid-related	Kersten et al Peptidogenomics
+229.050571	+C10H12ClNO3	ok	D-3-chloro-N-methyl-tyrosine	monomers	NORINE
+229.050571	+C10H12ClNO3	ok	chloro-N-methyl-tyrosine	monomers	NORINE
+229.204179	+C13H27NO2	ok	3-amino-tridecanoic acid	monomers	NORINE
+230.051384	+C12H10N2OS	ok	thiazolylphenylalanine	amino acid-related	Kersten et al Peptidogenomics
+230.069142	+C12H10N2O3	ok	D-2-carboxy-tryptophan	amino acid-related	Kersten et al Peptidogenomics
+230.188195	+C13H26O3	ok	3-hydroxy-10-methyl-dodecanoic acid	monomers	NORINE
+230.188195	+C13H26O3	ok	3-hydroxy-11-methyl-dodecanoic acid	monomers	NORINE
+230.188195	+C13H26O3	ok	3-hydroxy-tridecanoic acid	monomers	NORINE
+231.029835	+C9H10ClNO4	ok	beta-hydroxy-chloro-tyrosine	monomers	NORINE
+232.105922	+C9H16N2O5	ok	3-amino-6-hydroxy-2-piperidone	monomers	NORINE
+232.167459	+C12H24O4	ok	PPG repeat unit x4	GNPS_base	Alan Jarmusch
+233.126323	+C10H19NO5	ok	3-O-carbamoyl-4-O-methyl-L-noviose	glycosylation	Kersten et al
+233.126323	+C10H19NO5	ok	4-O-acetyl-D-ravidosamine	glycosylation	Kersten et al
+234.055991	+C12H11ClN2O	ok	N-methyl-6-chloro-tryptophan	amino acid-related	Kersten et al Peptidogenomics
+234.100442	+C12H14N2O3	ok	N-methyl-5-hydroxytryptophan	monomers	NORINE
+234.100442	+C12H14N2O3	ok	methoxytryptophan	monomers	NORINE
+234.121572	+C9H18N2O5	ok	2,6-diamino-7-hydroxyazelaic acid	monomers	NORINE
+234.132805	+C8H18N4O4	ok	4-amino-7-guanidino-2,3-dihydroxyheptanoic acid	monomers	NORINE
+234.980298	+C8H7Cl2NO3	ok	3,5-dichloro-4-hydroxyphenylglycine	monomers	NORINE
+237.063722	+C11H11NO5	ok	DHP-methyloxazolinyl group	monomers	NORINE
+237.100108	+C12H15NO4	ok	N-methoxyacetyl-D-phenylalanine	monomers	NORINE
+237.147727	+C12H19N3O2	ok	pyrrolysine	amino acid-related	Wout Bittremieux
+238.050905	+C11H11ClN2O2	ok	D-6’-chloro-tryptophan	monomers	NORINE
+238.068867	+C8H14O8	ok	ketodeoxyoctonic acid	glycosylation	Kersten et al
+238.994576	+C10H10BrNO	ok	beta-methyl-bromophenylalanine	amino acid-related	Kersten et al Peptidogenomics
+239.025229	+C10H9NO4S	ok	dihydroxyphenylthiazol group	monomers	NORINE
+240.208930	+C15H28O2	ok	12-methyl-3-tetradecenoic acid	monomers	NORINE
+240.973841	+C9H8BrNO2	ok	beta-hydroxy-bromophenylalanine	amino acid-related	Kersten et al Peptidogenomics
+240.973841	+C9H8BrNO2	ok	bromotyrosine	amino acid-related	Kersten et al Peptidogenomics
+242.141913	+C15H18N2O	ok	beta,beta,N1,N-tetramethyltryptophan	amino acid-related	Kersten et al Peptidogenomics
+242.151809	+C13H22O4	ok	2,3-dihydroxy-2,6,8-trimethyldeca-(4Z,6E)-dienoic acid	monomers	NORINE
+242.151809	+C13H22O4	ok	2,3-dihydroxy-trans4,trans6-tridecenoic acid	monomers	NORINE
+242.224580	+C15H30O2	ok	12-methyltetradecanoic acid	monomers	NORINE
+242.989491	+C9H10BrNO2	ok	bromophenylalanine	monomers	NORINE
+243.080338	+C10H15N2O3S	ok		GNPS_base	GNPS_base_contributors
+243.219829	+C14H29NO2	ok	3-amino-12-methyl-tridecanoic acid	monomers	NORINE
+243.219829	+C14H29NO2	ok	3-amino-tetradecanoic acid	monomers	NORINE
+244.203845	+C14H28O3	ok	3-hydroxy-12-methyl-tridecanoic acid	monomers	NORINE
+244.203845	+C14H28O3	ok	3-hydroxy-tetradecanoic acid	monomers	NORINE
+244.977712	+C7H10Cl3NO2	ok	tri-chloro-2-hydroxy-N-methyl-leucine	amino acid-related	Kersten et al Peptidogenomics
+244.977712	+C7H10Cl3NO2	ok	tri-chloro-5-hydroxy-N-methyl-leucine	amino acid-related	Kersten et al Peptidogenomics
+244.977712	+C7H10Cl3NO2	ok	tri-chloro-N-methyl-dehydroleucine	monomers	NORINE
+246.100442	+C13H14N2O3	ok	N-acetyltryptophan	monomers	NORINE
+246.136828	+C14H18N2O2	ok	beta,beta,N-trimethyltryptophan	monomers	NORINE
+246.183109	+C13H26O4	ok	3-hydroxy-2,2,4-trimethyl-7-hydroxydecanoic acid	monomers	NORINE
+246.993362	+C7H12Cl3NO2	ok	tri-chloro-N-methyl-leucine	monomers	NORINE
+248.061949	+C12H12N2O2S	ok	thiazolylphenylalanine	monomers	NORINE
+248.079707	+C12H12N2O4	ok	D-2-carboxy-tryptophan	monomers	NORINE
+249.086189	+C10H11N5O3	ok		GNPS_base	GNPS_base_contributors
+250.050905	+C12H11ClN2O2	ok	N-methyl-6-chloro-5-hydroxytryptophan	amino acid-related	Kersten et al Peptidogenomics
+252.066555	+C12H13ClN2O2	ok	N-methyl-6-chloro-tryptophan	monomers	NORINE
+254.224580	+C16H30O2	ok	7-hexadecenoic acid	monomers	NORINE
+254.224580	+C16H30O2	ok	9-hexadecenoic acid	monomers	NORINE
+254.989491	+C10H10BrNO2	ok	D-3-bromo-N-methyl-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+256.167459	+C14H24O4	ok	2,3-dihydroxy-trans4,trans6-tetradecenoic acid	monomers	NORINE
+256.167459	+C14H24O4	ok	2,6,8-trimethyl-5,7-dihydroxy-trans2,trans8-undecenoic acid	monomers	NORINE
+256.240230	+C16H32O2	ok	hexadecanoic acid	monomers	NORINE
+257.005141	+C10H12BrNO2	ok	beta-methyl-bromophenylalanine	monomers	NORINE
+257.235479	+C15H31NO2	ok	3-amino-12-methyl-tetradecanoic acid	monomers	NORINE
+257.235479	+C15H31NO2	ok	3-amino-13-methyl-tetradecanoic acid	monomers	NORINE
+257.235479	+C15H31NO2	ok	3-amino-pentadecanoic acid	monomers	NORINE
+258.100442	+C14H14N2O3	ok	N1-carboxy-bichomotryptophan	amino acid-related	Kersten et al Peptidogenomics
+258.219495	+C15H30O3	ok	3-hydroxy-12-methyl-tetradecanoic acid	monomers	NORINE
+258.219495	+C15H30O3	ok	3-hydroxy-13-methyl-tetradecanoic acid	monomers	NORINE
+258.219495	+C15H30O3	ok	3-hydroxy-pentadecanoic acid	monomers	NORINE
+258.984405	+C9H10BrNO3	ok	beta-hydroxy-bromophenylalanine	monomers	NORINE
+258.984405	+C9H10BrNO3	ok	bromotyrosine	monomers	NORINE
+259.095691	+C13H13N3O3	ok	isopyoverdin chromophore	amino acid-related	Kersten et al Peptidogenomics
+259.095691	+C13H13N3O3	ok	pyoverdin chromophore	amino acid-related	Kersten et al Peptidogenomics
+260.152478	+C15H20N2O2	ok	beta,beta,N1,N-tetramethyltryptophan	monomers	NORINE
+260.198759	+C14H28O4	ok	3,4-dihydroxy-tetradecanoic acid	monomers	NORINE
+260.198759	+C14H28O4	ok	3-hydroxy-2,2,4-trimethyl-7-methoxydecanoic acid	monomers	NORINE
+261.111341	+C13H15N3O3	ok	5,6-dihydropyoverdin chromophore	amino acid-related	Kersten et al Peptidogenomics
+261.121237	+C11H19NO6	ok	3-N-acetyl-4-O-acetyl-D-ravidosamine	glycosylation	Kersten et al
+261.136493	+C15H19NO3	ok	3-amino-4-hydroxy-6-methyl-8-phenyl-5,7-octadienoic acid	monomers	NORINE
+262.988276	+C7H12Cl3NO3	ok	tri-chloro-2-hydroxy-N-methyl-leucine	monomers	NORINE
+262.988276	+C7H12Cl3NO3	ok	tri-chloro-5-hydroxy-N-methyl-leucine	monomers	NORINE
+263.046154	+C12H10ClN3O2	ok	D-6-chloro-N2-formamidotryptophan	amino acid-related	Kersten et al Peptidogenomics
+263.989825	+C11H9BrN2O	ok	5-bromo-tryptophan	amino acid-related	Kersten et al Peptidogenomics
+265.081104	+C10H11N5O4	ok		GNPS_base	GNPS_base_contributors
+266.188195	+C16H26O3	ok	8,10-dimethyl-9-hydroxy-7-methoxytridecadienoic acid	amino acid-related	Kersten et al Peptidogenomics
+266.260966	+C18H34O	ok	stearoylation	GNPS_base	GNPS_base_contributors
+268.061470	+C12H13ClN2O3	ok	N-methyl-6-chloro-5-hydroxytryptophan	monomers	NORINE
+270.183109	+C15H26O4	ok	2,3-dihydroxy-trans4,trans6-pentadecenoic acid	monomers	NORINE
+270.219495	+C16H30O3	ok	3-hydroxy-9-hexadecenoic acid	monomers	NORINE
+271.107129	+C10H16N3O6S -Cl	ok	GSH-conjugation of organochloride, glutathione conjugation of organochloride	transformations	Emma Schymanski
+271.251129	+C16H33NO2	ok	3-amino-14-methyl-pentadecanoic acid	monomers	NORINE
+271.251129	+C16H33NO2	ok	3-amino-hexadecanoic acid	monomers	NORINE
+272.061949	+C14H12N2O2S	ok	4-propenoyl-2-tyrosylthiazole acid	amino acid-related	Kersten et al Peptidogenomics
+272.235145	+C16H32O3	ok	3-hydroxy-14-methyl-pentadecanoic acid	monomers	NORINE
+272.235145	+C16H32O3	ok	3-hydroxy-hexadecanoic acid	monomers	NORINE
+273.000055	+C10H12BrNO3	ok	D-3-bromo-N-methyl-tyrosine	monomers	NORINE
+276.111007	+C14H16N2O4	ok	N1-carboxy-bichomotryptophan	monomers	NORINE
+277.106256	+C13H15N3O4	ok	isopyoverdin chromophore	monomers	NORINE
+277.106256	+C13H15N3O4	ok	pyoverdin chromophore	monomers	NORINE
+278.005475	+C12H11BrN2O	ok	N-methyl-2-bromo-tryptophan	amino acid-related	Kersten et al Peptidogenomics
+279.121906	+C13H17N3O4	ok	5,6-dihydropyoverdin chromophore	monomers	NORINE
+279.984740	+C11H9BrN2O2	ok	2-bromo-5-hydroxytryptophan	amino acid-related	Kersten et al Peptidogenomics
+281.056719	+C12H12ClN3O3	ok	D-6-chloro-N2-formamidotryptophan	monomers	NORINE
+281.126323	+C14H19NO5	ok	3-amino-8-phenyl-2.4.5-trihydroxyoct-7-enoic acid	monomers	NORINE
+282.000390	+C11H11BrN2O2	ok	5-bromo-tryptophan	monomers	NORINE
+282.255880	+C18H34O2	ok	9-octadecenoic acid	monomers	NORINE
+284.198759	+C16H28O4	ok	8,10-dimethyl-9-hydroxy-7-methoxytridecadienoic acid	monomers	NORINE
+285.074956	+C14H11N3O4	ok	azotobactins chromophore	amino acid-related	Kersten et al Peptidogenomics
+285.266779	+C17H35NO2	ok	3-amino-14-methyl-hexadecanoic acid	monomers	NORINE
+285.266779	+C17H35NO2	ok	3-amino-15-methyl-hexadecanoic acid	monomers	NORINE
+286.250795	+C17H34O3	ok	3-hydroxy-14-methyl-hexadecanoic acid	monomers	NORINE
+286.250795	+C17H34O3	ok	3-hydroxy-15-methyl-hexadecanoic acid	monomers	NORINE
+288.230060	+C16H32O4	ok	3,4-dihydroxy-hexadecanoic acid	monomers	NORINE
+289.073242	+C10H15N3O5S	ok		GNPS_base	GNPS_base_contributors
+290.072513	+C14H14N2O3S	ok	4-propenoyl-2-tyrosylthiazole acid	monomers	NORINE
+296.016040	+C12H13BrN2O2	ok	N-methyl-2-bromo-tryptophan	monomers	NORINE
+297.995304	+C11H11BrN2O3	ok	2-bromo-5-hydroxytryptophan	monomers	NORINE
+298.250795	+C18H34O3	ok	3-hydroxy-9-octadecenoic acid	monomers	NORINE
+302.975627	+C10H10INO2	ok	D-3-iodo-N-methyl-tyrosine	amino acid-related	Kersten et al Peptidogenomics
+303.085521	+C14H13N3O5	ok	azotobactins chromophore	monomers	NORINE
+304.046037	+C10H13N2O7P	ok		GNPS_base	GNPS_base_contributors
+305.041286	+C9H12N3O7P	ok		GNPS_base	GNPS_base_contributors
+305.068156	+C10H15N3O6S	ok	GSH-conjugation, glutathione conjugation	transformations	Emma Schymanski
+306.025302	+C9H11N2O8P	ok		GNPS_base	GNPS_base_contributors
+306.075981	+C10H16N3O6S	ok	GSH-conjugation, glutathione conjugation	transformations	Emma Schymanski
+307.083806	+C10H17N3O6S	ok	GSH-conjugation, glutathione conjugation	transformations	Emma Schymanski
+308.098156	+C11H18NO9	ok	N-5-acetylneuraminic acid	glycosylation	Kersten et al
+310.058971	+C16H10N2O5	ok	actinomycin chromophore	amino acid-related	Kersten et al Peptidogenomics
+312.132136	+C14H20N2O6	ok	3-(5'-methyl-2'-pyrrolylcarbonyl-)4-O-methyl-L-noviose	glycosylation	Kersten et al
+317.199094	+C19H27NO3	ok	O-demethyl-adda	monomers	NORINE
+320.986191	+C10H12INO3	ok	D-3-iodo-N-methyl-tyrosine	monomers	NORINE
+328.069536	+C16H12N2O6	ok	actinomycin chromophore	monomers	NORINE
+329.052520	+C10H12N5O6P	ok		GNPS_base	GNPS_base_contributors
+331.214744	+C20H29NO3	ok	3-amino-9-methoxy-2,6,8-trimethyl-10-phenyldeca-4,6-dienoic acid	monomers	NORINE
+339.047006	+C15H18BrNO3	ok	3-amino-4-hydroxy-6-methyl-8-(p-bromophenyl)-5,7-octadienoic acid	monomers	NORINE
+345.047434	+C10H12N5O7P	ok		GNPS_base	GNPS_base_contributors
+347.173273	+C19H25NO5	ok	3-amino-6-methyl-12-phenyl-2,4,5-trihydroxydodeca-7,9,11-trienoic acid	monomers	NORINE
+351.168188	+C18H25NO6	ok	3-amino-10-(p-ethoxyphenyl)-2,4,5-trihydroxydeca-7,9-dienoic acid	monomers	NORINE
+359.209658	+C21H29NO4	ok	O-acetyl-O-demethyladda	monomers	NORINE
+361.188923	+C20H27NO5	ok	3-amino-6,10-dimethyl-12-phenyl-2,4,5-trihydroxydodeca-7,9,11-trienoic acid	monomers	NORINE
+381.215138	+C20H31NO6	ok	3-amino-6-methyl-12-(p-methoxyphenyl)-2,4,5-trihydroxydodec-11-enoic acid	monomers	NORINE
+384.012368	+C10H14N2O10P2	ok		GNPS_base	GNPS_base_contributors
+385.007617	+C9H13N3O10P2	ok		GNPS_base	GNPS_base_contributors
+385.991632	+C9H12N2O11P2	ok		GNPS_base	GNPS_base_contributors
+409.018850	+C10H13N5O9P2	ok		GNPS_base	GNPS_base_contributors
+425.013765	+C10H13N5O10P2	ok		GNPS_base	GNPS_base_contributors
+748.096819	+C21H33N7O15P3S	ok		GNPS_base	GNPS_base_contributors
+765.099559	+C21H34N7O16P3S	ok		GNPS_base	GNPS_base_contributors
