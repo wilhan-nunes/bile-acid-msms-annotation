@@ -5,6 +5,29 @@ minor revisions as `vN.M`).
 Each entry records the rule change, the expert reasoning behind it, the report that
 prompted it, and the files touched.
 
+## v5.9 — 2026-11-24 (C28 precursor bound; report-rendering text clash)
+
+Both defects were reported by a collaborator running the skill on a dataset with a network.
+
+- **C28 bile-alcohol queries gain a precursor window.** The three track-sheet rows
+  (`C28 alcohol - 1OH/2OH/3OH`) constrain only two low-mass side-chain ions (e.g. m/z 121.10 and
+  139.11), so a scan whose own precursor is 139.11 satisfied them trivially: 605 spectra with a
+  precursor below m/z 300 were called C28 bile alcohols. A C28 trihydroxy bile alcohol is ~434 Da.
+  The executed queries now also require `MS2PREC=X AND X=range(min=350,max=2000)` (valid MassQL;
+  checked against the real `massql` engine). The lower bound sits below [M+H-3H2O]+ (~381) so
+  in-source water losses still pass; confirmed by the skill owner. Applied at load time in
+  `query_catalog.py` (`adapt_c28_precursor`), so `scripts/rules/BA track sheet - PostMN MassQL
+  table.tsv` stays verbatim and `published=True` returns it as written. `msql_eval.py` supports
+  `X=range(min=..,max=..)`; a scan with no precursor fails with a stated reason.
+- **Report no longer stops on "(e.g. N2)".** The parity sentence in `prefill_context.py` said
+  "an even number of N (e.g. N2)"; with a graphml supplied, `network_check` read `N2` as a network
+  analog id and aborted rendering. It now says "(e.g. two nitrogens)".
+- Files: `scripts/query_catalog.py`, `scripts/msql_eval.py`, `scripts/prefill_context.py`,
+  `scripts/annotate_spectrum.py`, `scripts/tests/test_pair_floor.py`, `scripts/tests/synthetic.py`,
+  `SKILL.md` (name), `CHANGELOG.md`. Known unrelated failure:
+  `test_fast_path.py::test_overflow_check_flags_a_wide_table` fails on the unmodified code too.
+- Note: `references/carbon_count_massql_table.md` still lists the C28 queries as published.
+
 ## v5.7 — 2026-10-27 (C24 alkamine observation and nomenclature)
 
 - **Step 4 adds an expert-supplied observation:** when the higher-m/z C24 alkamine-pair ion

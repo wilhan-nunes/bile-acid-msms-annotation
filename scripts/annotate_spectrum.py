@@ -621,7 +621,7 @@ def render_markdown(report: dict) -> str:
                 ratio = match_info["observed_ratio_to_reference"]
                 ratio_text = (f"obs {ratio:.3f}× vs required {match_info['required_ratio']:g}× "
                               f"±{match_info['tolerance_percent']:g}%") if ratio is not None else "—"
-            elif condition["kind"] == "MS2PREC":
+            elif condition["kind"] in ("MS2PREC", "X"):
                 ratio_text = "precursor bound"
             elif (condition["reason"] or "").startswith("reference ion"):
                 ratio_text = f"reference ion ({condition['reason'].split('; ', 1)[-1]})"

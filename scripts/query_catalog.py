@@ -46,6 +46,25 @@ def adapt_pair_floor(name: str, query: str) -> str:
     return _FLOOR_RE.sub(f"INTENSITYPERCENT={ADAPTED_PAIR_FLOOR_PCT:g}", query)
 
 
+# Precursor bound for the C28 bile-alcohol queries. The published rows constrain only two low-mass
+# side-chain ions (m/z 121-143), so a scan whose own precursor is that small (e.g. precursor 139.11)
+# satisfies them trivially; 605 such spectra (precursor < m/z 300) were called C28 bile alcohols.
+# A C28 trihydroxy bile alcohol is ~434 Da, so the executed query also requires a precursor in
+# [C28_PRECURSOR_MIN, C28_PRECURSOR_MAX]. The lower bound sits below [M+H-3H2O]+ (~381) to keep
+# in-source water losses. Applied at load time; `published=True` keeps the rule file verbatim.
+C28_QUERIES = ("C28 alcohol - 1OH", "C28 alcohol - 2OH", "C28 alcohol - 3OH")
+C28_PRECURSOR_MIN = 350
+C28_PRECURSOR_MAX = 2000
+
+
+def adapt_c28_precursor(name: str, query: str) -> str:
+    """The query as executed: C28 rows gain `MS2PREC=X AND X=range(min,max)` (a valid MassQL form)."""
+    if name not in C28_QUERIES or "MS2PREC=X" in query:
+        return query
+    return query.replace(" WHERE ", f" WHERE MS2PREC=X AND X=range(min={C28_PRECURSOR_MIN},"
+                                    f"max={C28_PRECURSOR_MAX}) AND ", 1)
+
+
 def resolve_rule_file(filename: str) -> str:
     """Locate a rule file inside the skill.
 
@@ -93,7 +112,7 @@ def load_core_screen_queries(path: Optional[str] = None, published: bool = False
             query = (row.get("Query") or "").strip()
             if name and query:
                 query = normalize_query(query)
-                queries[name] = query if published else adapt_pair_floor(name, query)
+                queries[name] = query if published else adapt_c28_precursor(name, adapt_pair_floor(name, query))
 
     if not queries:
         raise ValueError(f"no queries parsed from {path}")

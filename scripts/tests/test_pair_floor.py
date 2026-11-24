@@ -45,8 +45,8 @@ def test_rule_file_keeps_the_published_floor():
 def test_only_the_c24_pair_queries_are_adapted():
     adapted, published = qc.load_core_screen_queries(), qc.load_core_screen_queries(published=True)
     changed = {name for name in adapted if adapted[name] != published[name]}
-    assert changed == set(qc.PAIR_FLOOR_ADAPTED)
-    for name in changed:
+    assert changed == set(qc.PAIR_FLOOR_ADAPTED) | set(qc.C28_QUERIES)
+    for name in set(qc.PAIR_FLOOR_ADAPTED):
         assert adapted[name].count("INTENSITYPERCENT=1") == 2 and "INTENSITYPERCENT=5" not in adapted[name]
 
 
@@ -115,3 +115,36 @@ if __name__ == "__main__":
             failed += 1; print(f"FAIL  {name}: {exc!r}")
     print(f"\n{len(tests) - failed}/{len(tests)} passed")
     raise SystemExit(1 if failed else 0)
+
+
+# ---- C28 bile-alcohol precursor bound ------------------------------------------------------------
+
+def _c28_spectrum(precursor, ions=(121.10, 139.11)):
+    peaks = {mz: 1.0e4 for mz in ions}
+    peaks[200.0] = 1.0e5
+    mz = np.array(sorted(peaks))
+    return Spectrum(mz=mz, intensity=np.array([peaks[m] for m in mz]), scan=1, ms_level=2,
+                    precursor_mz=precursor, precursor_charge=1, polarity="positive", collision_energy=45.0)
+
+
+def test_c28_queries_gain_a_precursor_window_and_the_rule_file_is_untouched():
+    adapted, published = qc.load_core_screen_queries(), qc.load_core_screen_queries(published=True)
+    for name in qc.C28_QUERIES:
+        assert "MS2PREC" not in published[name]
+        assert "MS2PREC=X AND X=range(min=350,max=2000)" in adapted[name]
+
+
+def test_low_precursor_no_longer_passes_the_c28_3oh_query():
+    import msql_eval
+    query = qc.load_core_screen_queries()["C28 alcohol - 3OH"]
+    assert not msql_eval.evaluate(query, _c28_spectrum(139.11)).passed       # the reported false positive
+    assert not msql_eval.evaluate(query, _c28_spectrum(299.9)).passed
+    assert msql_eval.evaluate(query, _c28_spectrum(434.4)).passed
+    assert msql_eval.evaluate(qc.load_core_screen_queries(published=True)["C28 alcohol - 3OH"],
+                              _c28_spectrum(139.11)).passed                    # why the bound is needed
+
+
+def test_c28_window_fails_loudly_without_a_precursor():
+    import msql_eval
+    result = msql_eval.evaluate(qc.load_core_screen_queries()["C28 alcohol - 3OH"], _c28_spectrum(None))
+    assert not result.passed and any("precursor" in (c.reason or "") for c in result.conditions)

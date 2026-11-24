@@ -41,7 +41,7 @@ import numpy as np
 
 DEFAULT_MZ_TOLERANCE = 0.1
 
-SUPPORTED_CONDITIONS = {"MS2PROD", "MS2MZ", "MS2PREC"}
+SUPPORTED_CONDITIONS = {"MS2PROD", "MS2MZ", "MS2PREC", "X"}
 SUPPORTED_QUALIFIERS = {
     "TOLERANCEMZ",
     "TOLERANCEPPM",
@@ -317,6 +317,21 @@ def _evaluate_condition(condition: Condition, spectrum, register: dict[str, floa
         result.target_mz = spectrum.precursor_mz
         result.passed = True
         result.reason = "precursor bound to X"
+        return result
+
+    # `X=range(min=a,max=b)` bounds the precursor bound by MS2PREC=X (MassQL's way to say a precursor window).
+    if condition.kind == "X":
+        bounds = re.match(r"^range\(min=([0-9.]+),max=([0-9.]+)\)$", condition.target_expr.strip(), re.IGNORECASE)
+        if not bounds:
+            result.reason = f"only X=range(min=..,max=..) is supported; got {condition.raw!r}"
+            return result
+        low, high = float(bounds.group(1)), float(bounds.group(2))
+        if spectrum.precursor_mz is None:
+            result.reason = "no precursor m/z available for this spectrum"
+            return result
+        result.target_mz = spectrum.precursor_mz
+        result.passed = low <= spectrum.precursor_mz <= high
+        result.reason = f"precursor {spectrum.precursor_mz:.4f} {'inside' if result.passed else 'outside'} [{low:g}, {high:g}]"
         return result
 
     try:
