@@ -101,7 +101,7 @@ def designed_spectra(start_scan: int = 1000) -> list[Spectrum]:
                   [c for c in parsed.conditions if not c.is_reference]
 
         for condition in ordered:
-            if condition.kind == "MS2PREC":
+            if condition.kind in ("MS2PREC", "X"):
                 continue
             target = msql_eval._resolve_mz_expr(condition.target_expr, precursor)
             if target is None:

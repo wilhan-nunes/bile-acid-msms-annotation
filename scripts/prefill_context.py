@@ -513,7 +513,7 @@ def validation_texts(formula, confirmatory) -> tuple[str, str]:
               f"({', '.join(f'{m:.4f}' for m in even) or 'none'}) — "
               + ("each carries an odd number of N in its best formula" if all(r["formula"] and r["has_N"] for r in even_n)
                  else "not all carry N in their best formula; check them")
-              + f". {len(odd_n)} odd-mass ion(s) carry an even number of N (e.g. N2). "
+              + f". {len(odd_n)} odd-mass ion(s) carry an even number of N (e.g. two nitrogens). "
               + ("The nitrogen rule holds for every assigned ion." if not viol
                  else f"Nitrogen-rule violations: {', '.join(f'{m:.4f}' for m in viol)}."))
     return text, parity
@@ -536,7 +536,7 @@ def tree_stall(prepass, formula, cache) -> dict | None:
                 continue
             target = c["target_mz"]
             line = f"<strong>{child}</strong>: {c['clause'].split(':')[0]} resolves to <strong>{target:.4f}</strong> — {c['reason']}."
-            if "X" in c["clause"].split(":")[0] and c["kind"] != "MS2PREC":
+            if "X" in c["clause"].split(":")[0] and c["kind"] not in ("MS2PREC", "X"):
                 line += f" (X = precursor {prepass['input']['precursor_mz']:.4f} as acquired, {prepass['ion_form'].get('best', {}) and prepass['ion_form']['best']['adduct'] or 'adduct assumed'}.)"
             dehyd = target - H2O
             idx = np.nonzero(np.abs(spec.mz - dehyd) <= 0.01)[0]
